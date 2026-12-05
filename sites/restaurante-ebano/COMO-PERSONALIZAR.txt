@@ -1,0 +1,22 @@
+MODELO ÉBANO · COMO PERSONALIZAR PARA UM CLIENTE NOVO (cerca de 15 minutos)
+
+1. Textos e contatos: abra assets/config.js e troque os valores.
+   nome, letra (monograma), slogan, tipo, frase do selo que gira, frase do rodapé,
+   horários, endereço, cidade, link do mapa, telefone, WhatsApp das reservas,
+   Instagram e as duas cores. Não precisa mexer no index.html.
+
+2. Fotos dos pratos: substitua os arquivos em img/pratos/ mantendo os mesmos nomes
+   (vieiras.jpg, file-vinho.jpg, burrata.jpg, salmao.jpg, risoto.jpg, polvo.jpg,
+   ravioli.jpg, agnolotti.jpg, fondant.jpg, esfera.jpg e risoto-topo.jpg, a do topo).
+   Use fotos quadradas, tiradas de cima, com o prato no centro (900 x 900 px).
+
+3. Cardápio completo, preços e vinhos: pelo painel (Área do restaurante), quando o
+   cliente tiver o Supabase configurado. Sem painel, vale o cardápio de exemplo.
+
+4. Imagem que aparece quando o link é enviado no WhatsApp: troque img/og.jpg
+   (1200 x 630 px) e, no index.html, os três textos "og:" no começo do arquivo.
+
+5. Suba a pasta inteira na Hostinger (ex.: public_html/nome-do-cliente/).
+
+Na demonstração, as reservas chegam no WhatsApp da Bistrô Connect.
+Fotos de exemplo: Pexels (uso comercial gratuito). Créditos em img/pratos/CREDITOS.txt.

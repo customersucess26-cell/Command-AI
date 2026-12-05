@@ -145,3 +145,27 @@ body::before{opacity:.09}
 
 .varre{opacity:.45}
 @media (max-width:900px){.varre{display:none}.hero-prato{bottom:24px}.selo-giro text{font-size:8.4px}}
+
+/* ===== v2: quadro sem repetir o topo, reserva com formulário ===== */
+.hero h1{text-transform:uppercase}
+.quadro-cab .sub{margin-top:0}
+.quadro-cab .quadro-tit{letter-spacing:0;margin-right:0;margin-top:16px;font:500 clamp(1.9rem,3.6vw,2.8rem)/1.1 var(--serif);color:var(--creme);max-width:20ch}
+.res-grade{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);text-align:left;align-items:start}
+.res-form h2{font-size:clamp(2rem,3.6vw,2.8rem)}
+.res-form>p{margin:10px 0 22px;color:var(--creme-2)}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-bottom:22px}
+.campos label{display:grid;gap:6px;font:400 .82rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--creme-2)}
+.campos .larga{grid-column:1/-1}
+.campos input,.campos select{font:400 16px var(--sans);letter-spacing:0;text-transform:none;color:var(--creme);background:rgba(255,255,255,.04);border:1px solid rgba(230,211,163,.22);border-radius:10px;padding:13px 14px;min-height:50px;width:100%;color-scheme:dark}
+.campos input:focus,.campos select:focus{outline:none;border-color:var(--ambar-2);box-shadow:0 0 0 3px rgba(230,211,163,.15)}
+.campos select option{background:#161816;color:#ece7dd}
+.res-aviso{min-height:1.4em;margin:12px 0 0;font-size:.92rem;color:var(--ambar-2)}
+.res-info{border-left:1px solid rgba(230,211,163,.16);padding-left:clamp(20px,3vw,40px)}
+.res-info h3{font:400 .8rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--ambar-2);margin:0 0 10px}
+.res-info h3:not(:first-child){margin-top:28px}
+.res-info p,.res-info ul{margin:0;color:var(--creme);line-height:1.7}
+.res-info ul{list-style:none;padding:0}
+.res-info .btn{margin-top:14px;padding:12px 22px;font-size:.88rem}
+.res-info a:not(.btn){color:var(--ambar-2);text-decoration:none}
+@media (max-width:820px){.res-grade{grid-template-columns:minmax(0,1fr)}.res-info{border-left:0;padding-left:0;border-top:1px solid rgba(230,211,163,.16);padding-top:28px}.res-form .btn{width:100%}}
+@media (max-width:420px){.campos{grid-template-columns:minmax(0,1fr)}}
