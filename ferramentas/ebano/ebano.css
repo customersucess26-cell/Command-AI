@@ -169,3 +169,10 @@ body::before{opacity:.09}
 .res-info a:not(.btn){color:var(--ambar-2);text-decoration:none}
 @media (max-width:820px){.res-grade{grid-template-columns:minmax(0,1fr)}.res-info{border-left:0;padding-left:0;border-top:1px solid rgba(230,211,163,.16);padding-top:28px}.res-form .btn{width:100%}}
 @media (max-width:420px){.campos{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== v3: foto menor dentro do prato, com borda suave ===== */
+.prato .foto,.cf-card .foto{padding:11%}
+.prato .foto .real,.cf-card .foto .real{-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 71%);mask-image:radial-gradient(circle,#000 62%,transparent 71%);transform:scale(1.04)}
+.prato:hover .foto .real{transform:scale(1.08)}
+.prato .foto::after{inset:11%}
+.hero-bg{padding:6%}
