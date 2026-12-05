@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rQGsgV5ymgOU/wRkYI9kXi9vbv5VA9k8C3a9B+ORNGU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FpwbJmAoT0IY6Nxg2xgVlOuuUbtDaJnx2BjJEKfGd0k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ébano | Alta Gastronomia</title>
 <meta name="description" content="Ébano, alta gastronomia à luz baixa. Menu da noite, entradas, pratos principais, sobremesas e carta de vinhos.">
@@ -865,6 +865,9 @@ if(FINO)document.querySelectorAll('.prato,.moldura').forEach(el=>el.addEventList
   if(REDUZ){ws.forEach(w=>w.classList.add('aceso'));return}
   const f=()=>{const r=t.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const k=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('aceso',i<k))};
   addEventListener('scroll',()=>raf(f),{passive:true});f()})();
+/* garantia: o que já passou pela tela aparece mesmo se o observador falhar (visualizadores em iframe, celular antigo) */
+(function(){const sel='.rv,.titulo,.rv-t,.arco';const mostra=()=>document.querySelectorAll(sel).forEach(el=>{if(!el.classList.contains('on')&&el.getBoundingClientRect().top<innerHeight*1.1)el.classList.add('on')});
+  addEventListener('scroll',()=>raf(mostra),{passive:true});setTimeout(mostra,1800);setTimeout(()=>document.querySelectorAll(sel).forEach(el=>el.classList.add('on')),9000)})();
 /* prato do topo gira devagar com a rolagem */
 (function(){const pr=document.querySelector('.hero-bg img');if(!pr||REDUZ)return;addEventListener('scroll',()=>raf(()=>{pr.style.rotate=(scrollY*.06)+'deg'}),{passive:true})})();
 

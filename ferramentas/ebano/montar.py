@@ -145,6 +145,9 @@ rep('/* voltar ao topo com anel */','''/* manifesto: palavras acendem com a rola
   if(REDUZ){ws.forEach(w=>w.classList.add('aceso'));return}
   const f=()=>{const r=t.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const k=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('aceso',i<k))};
   addEventListener('scroll',()=>raf(f),{passive:true});f()})();
+/* garantia: o que já passou pela tela aparece mesmo se o observador falhar (visualizadores em iframe, celular antigo) */
+(function(){const sel='.rv,.titulo,.rv-t,.arco';const mostra=()=>document.querySelectorAll(sel).forEach(el=>{if(!el.classList.contains('on')&&el.getBoundingClientRect().top<innerHeight*1.1)el.classList.add('on')});
+  addEventListener('scroll',()=>raf(mostra),{passive:true});setTimeout(mostra,1800);setTimeout(()=>document.querySelectorAll(sel).forEach(el=>el.classList.add('on')),9000)})();
 /* prato do topo gira devagar com a rolagem */
 (function(){const pr=document.querySelector('.hero-bg img');if(!pr||REDUZ)return;addEventListener('scroll',()=>raf(()=>{pr.style.rotate=(scrollY*.06)+'deg'}),{passive:true})})();
 
