@@ -220,3 +220,9 @@ body.lm-burger .opc-topo h2,body.lm-burger .folha-topo h2{font-family:Oswald,san
 .lm-burger .gfoto{aspect-ratio:1}
 .lm-burger .gfoto img{object-fit:cover}
 .lm-burger .gfoto::before{display:none}
+
+/* opção da loja (extra.fotosInteiras): a foto aparece inteira, em moldura de cantos arredondados, sem recorte */
+.fotos-inteiras .pic img{object-fit:contain}
+.fotos-inteiras .m-plate .pic.foto{width:146px;height:146px;border-radius:22px;background:#fff}
+.fotos-inteiras .sobre-foto{aspect-ratio:auto}
+.fotos-inteiras .sobre-foto img{width:100%;height:auto;object-fit:contain;display:block}

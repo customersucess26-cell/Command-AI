@@ -144,6 +144,8 @@
     var modelo = LAYOUTS[loja.modelo] ? loja.modelo : "outro";
     layout = LAYOUTS[modelo];
     document.body.className = "lm-" + layout;
+    /* opção da loja: fotos sempre inteiras (sem recorte redondo) */
+    if (loja.extra && loja.extra.fotosInteiras === true) document.body.classList.add("fotos-inteiras");
     /* cor da marca própria da loja: troca o destaque do modelo (a cor padrão da plataforma mantém o do modelo) */
     var raiz = document.documentElement.style;
     ["--cor", "--cor-txt", "--on", "--on-ink", "--bar", "--bar-ink"].forEach(function (v) { raiz.removeProperty(v); });

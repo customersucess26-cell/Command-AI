@@ -1,0 +1,594 @@
+{
+ "loja": {
+  "slug": "lui",
+  "store_name": "Luï Gastronomia",
+  "modelo": "restaurante",
+  "descricao": "Alta gastronomia com requinte, cultura e tradição. Receitas de família, massas artesanais e o toque do Chef Tuca Strasburger.",
+  "whatsapp": "5542999006578",
+  "address": "Rua Balduíno Taques, 123 · Centro · Ponta Grossa (anexo ao Hotel Vila Velha)",
+  "hours": "Seg a sáb · 18h às 23h",
+  "instagram": "@luigastronomia",
+  "cor": "#C9474F",
+  "logo_url": "/assets/img/exemplo/lui/logo.jpg",
+  "capa_url": "/assets/img/exemplo/lui/capa.jpg",
+  "delivery_fee": 8,
+  "min_order": 15,
+  "pagamentos": [
+   "Pix",
+   "Cartão",
+   "Dinheiro"
+  ],
+  "extra": {
+   "fotosInteiras": true,
+   "secoes": {
+    "sobre": {
+     "titulo": "Uma história de família",
+     "texto": "Nascido em Salvador, o Chef Tuca Strasburger cresceu entre as panelas do pai, Jan Strasburger, mestre cervejeiro e chef alemão, e da mãe, dona Celina, com mãos talentosas para a cozinha nordestina.\nNo Luï, ele dá continuidade a esse legado com identidade própria: receitas de família, massas artesanais e pratos que passeiam pela Itália, pela França, pela Alemanha e pelo Brasil.",
+     "foto": "/assets/img/exemplo/lui/chef-tuca.jpg"
+    },
+    "galeria": {
+     "fotos": [
+      "/assets/img/exemplo/lui/mignon-madagascar.jpg",
+      "/assets/img/exemplo/lui/ravioli-ricota.jpg",
+      "/assets/img/exemplo/lui/torta-balduino.jpg"
+     ]
+    }
+   }
+  }
+ },
+ "categorias": [
+  {
+   "nome": "Entradas e porções",
+   "itens": [
+    {
+     "nome": "Camembert com mel artesanal",
+     "desc": "Camembert da Normandia na massa folhada, mel artesanal, castanhas caramelizadas e calda de frutas vermelhas.",
+     "preco": 97,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/camembert.jpg",
+     "destaque": true,
+     "selo": "Favorito",
+     "opcoes": []
+    },
+    {
+     "nome": "Iscas de mignon",
+     "desc": "Grelhadas com tempero da casa. Acompanham pães e farofa especial Luï.",
+     "preco": 83.9,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/iscas.jpg",
+     "destaque": true,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "prep",
+       "nome": "Como prefere?",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "prep1",
+         "nome": "Aceboladas",
+         "preco": 0
+        },
+        {
+         "id": "prep2",
+         "nome": "Flambadas no conhaque",
+         "preco": 0
+        },
+        {
+         "id": "prep3",
+         "nome": "Ao creme de gorgonzola",
+         "preco": 0
+        },
+        {
+         "id": "prep4",
+         "nome": "Ao molho madeira",
+         "preco": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Hackepeter",
+     "desc": "Receita alemã da família Strasburger: carne bovina crua de primeira (250 g) temperada, com pão preto.",
+     "preco": 57,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/hackepeter.jpg",
+     "destaque": false,
+     "selo": "Receita de família",
+     "opcoes": []
+    },
+    {
+     "nome": "Camarão à milanesa",
+     "desc": "Porção de 400 g empanada, com molho golf.",
+     "preco": 115,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/camarao.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Fritas Luï",
+     "desc": "Batatas crocantes com toque de lemon pepper.",
+     "preco": 22,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/fritas.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    }
+   ]
+  },
+  {
+   "nome": "Massas",
+   "itens": [
+    {
+     "nome": "Ravioli de ricota e nozes",
+     "desc": "Inspiração siciliana: ricota, nozes e espinafre na manteiga de sálvia, com parmesão.",
+     "preco": 69,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/ravioliricota.jpg",
+     "destaque": true,
+     "selo": "Mais pedido",
+     "opcoes": []
+    },
+    {
+     "nome": "Ravioli de pera e gorgonzola",
+     "desc": "Massa artesanal recheada de pera e gorgonzola ao molho Alfredo.",
+     "preco": 80,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/raviolipera.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Lasanha ragu bolognese",
+     "desc": "Massa fresca, muçarela e ragu de carne, finalizada com grana padano.",
+     "preco": 79,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/lasanharagu.jpg",
+     "destaque": true,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Lasanha 4 queijos à bolognese",
+     "desc": "Massa fresca artesanal intercalada com molho 4 queijos à bolognese.",
+     "preco": 83,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/lasanha4q.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Massa ao pesto",
+     "desc": "Massa do dia com pesto de manjericão, castanhas e tomates-cereja.",
+     "preco": 68,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/massaart.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Massa com molho",
+     "desc": "Espaguete ou linguine com o molho que você escolher. Serve 1 pessoa.",
+     "preco": 34,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/massamolho.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "massa",
+       "nome": "Massa",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "massa1",
+         "nome": "Espaguete",
+         "preco": 0
+        },
+        {
+         "id": "massa2",
+         "nome": "Linguine",
+         "preco": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Pratos",
+   "itens": [
+    {
+     "nome": "Mignon com massa",
+     "desc": "Iscas de filé-mignon grelhado com massa na manteiga.",
+     "preco": 48.5,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/mignonmassa.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Mignon com fritas",
+     "desc": "Mignon grelhado e arroz branco, com fritas crocantes ou spaghetti na manteiga.",
+     "preco": 48,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/mignonfritas.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "acomp",
+       "nome": "Acompanhamento",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "acomp1",
+         "nome": "Fritas crocantes",
+         "preco": 0
+        },
+        {
+         "id": "acomp2",
+         "nome": "Spaghetti na manteiga",
+         "preco": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Strogonoff do Tio Florian",
+     "desc": "Receita dos almoços de domingo da família Strasburger, com arroz e batata palha extrafina.",
+     "preco": 39.2,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/estrogonofe.jpg",
+     "destaque": false,
+     "selo": "Receita de família",
+     "opcoes": []
+    },
+    {
+     "nome": "Parmegiana do dia",
+     "desc": "Sua carne preferida empanada, molho de tomate caseiro e muçarela, com arroz e fritas.",
+     "preco": 39.9,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/parmegiana.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    }
+   ]
+  },
+  {
+   "nome": "Saladas",
+   "itens": [
+    {
+     "nome": "Salada Luï",
+     "desc": "Muçarela de búfala, tomate, cebola roxa, presunto de Parma e parmesão com chimichurri.",
+     "preco": 45,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/saladalui.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    }
+   ]
+  },
+  {
+   "nome": "Sobremesas",
+   "itens": [
+    {
+     "nome": "Torta Balduíno",
+     "desc": "Releitura da sobremesa pontagrossense dos anos 80: morangos, suspiro e nata.",
+     "preco": 33.5,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/torta.jpg",
+     "destaque": true,
+     "selo": "Clássico de PG",
+     "opcoes": []
+    },
+    {
+     "nome": "Cioccolato Luï",
+     "desc": "Creme de chocolate belga aerado com brandy e frutas vermelhas.",
+     "preco": 27.6,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/cioccolato.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Tiramisù",
+     "desc": "Biscoito champagne, mascarpone, café expresso e cacau.",
+     "preco": 27.6,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/tiramissu.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Pudim de leite condensado",
+     "desc": "O clássico, com calda de caramelo.",
+     "preco": 19,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/pudim.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    }
+   ]
+  },
+  {
+   "nome": "Combos",
+   "itens": [
+    {
+     "nome": "Mignon + fritas + bebida",
+     "desc": "Mignon grelhado (150 g), fritas e arroz branco soltinho, com uma lata à sua escolha.",
+     "preco": 49.9,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/mignonfritasbeb.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "beb",
+       "nome": "Bebida",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "beb1",
+         "nome": "Coca-Cola",
+         "preco": 0
+        },
+        {
+         "id": "beb2",
+         "nome": "Coca-Cola sem açúcar",
+         "preco": 0
+        },
+        {
+         "id": "beb3",
+         "nome": "Sprite",
+         "preco": 0
+        },
+        {
+         "id": "beb4",
+         "nome": "Fanta Laranja",
+         "preco": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "2 strogonoffs + 2 bebidas",
+     "desc": "Dois strogonoffs de carne com arroz e batata palha, e duas latas.",
+     "preco": 90.4,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/strogonoff2.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Massa artesanal do seu jeito",
+     "desc": "Escolha a massa e o molho.",
+     "preco": 39.9,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/massaart.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "mol",
+       "nome": "Molho",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "mol1",
+         "nome": "Pesto",
+         "preco": 0
+        },
+        {
+         "id": "mol2",
+         "nome": "Sugo",
+         "preco": 0
+        },
+        {
+         "id": "mol3",
+         "nome": "Alfredo",
+         "preco": 0
+        },
+        {
+         "id": "mol4",
+         "nome": "4 queijos",
+         "preco": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Risotto do seu jeito",
+     "desc": "Risotto cremoso com acompanhamento à sua escolha.",
+     "preco": 39.9,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/risotto.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    }
+   ]
+  },
+  {
+   "nome": "Bebidas",
+   "itens": [
+    {
+     "nome": "Coca-Cola lata 350 ml",
+     "desc": "Bem gelada.",
+     "preco": 8,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/coca-cola-lata.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Coca-Cola sem açúcar lata 350 ml",
+     "desc": "Bem gelada.",
+     "preco": 8,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/coca-zero-lata.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Sprite lata 350 ml",
+     "desc": "Original ou Zero.",
+     "preco": 8,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/sprite-lata.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "sp",
+       "nome": "Versão",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "sp1",
+         "nome": "Original",
+         "preco": 0
+        },
+        {
+         "id": "sp2",
+         "nome": "Zero",
+         "preco": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Fanta Laranja lata 350 ml",
+     "desc": "Bem gelada.",
+     "preco": 8,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/fanta-laranja-lata.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Água mineral 500 ml",
+     "desc": "Crystal, com ou sem gás.",
+     "preco": 5,
+     "unid": "",
+     "foto": "",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "gas",
+       "nome": "Tipo",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "gas1",
+         "nome": "Sem gás",
+         "preco": 0
+        },
+        {
+         "id": "gas2",
+         "nome": "Com gás",
+         "preco": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Suco de uva Peculiare 500 ml",
+     "desc": "Suco de uva integral.",
+     "preco": 17.5,
+     "unid": "",
+     "foto": "",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    }
+   ]
+  },
+  {
+   "nome": "Vinhos e espumantes",
+   "itens": [
+    {
+     "nome": "Chac Chac Malbec 2019",
+     "desc": "Mendoza, Argentina. Para o mignon e as carnes.",
+     "preco": 104,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/chacchac.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Esteban Martín branco",
+     "desc": "Cariñena, Espanha. Para massas e saladas.",
+     "preco": 104,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/esteban.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Augguro Brut",
+     "desc": "Espumante da Serra Gaúcha.",
+     "preco": 104,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/augguro.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Frugalle Moscatel",
+     "desc": "Espumante moscatel da Serra Gaúcha. Para as sobremesas.",
+     "preco": 92,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/frugalle.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Frugalle Moscatel Rosé",
+     "desc": "Espumante moscatel rosé da Serra Gaúcha.",
+     "preco": 92,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/frugallerose.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    }
+   ]
+  }
+ ]
+}
