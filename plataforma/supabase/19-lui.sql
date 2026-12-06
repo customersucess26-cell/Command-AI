@@ -24,11 +24,11 @@ begin
   update public.lojas set
     store_name = 'Luï Gastronomia', modelo = 'restaurante', descricao = 'Alta gastronomia com requinte, cultura e tradição. Receitas de família, massas artesanais e o toque do Chef Tuca Strasburger.',
     whatsapp = '5542999006578', address = 'Rua Balduíno Taques, 123 · Centro · Ponta Grossa (anexo ao Hotel Vila Velha)', hours = 'Seg a sáb · 18h às 23h',
-    instagram = '@luigastronomia', cor = '#C9474F',
+    instagram = '@luigastronomia', cor = '#C98A3E',
     logo_url = '/assets/img/exemplo/lui/logo.jpg', capa_url = '/assets/img/exemplo/lui/capa.jpg',
     delivery_fee = 8.0, min_order = 15.0,
     accept_orders = true, faz_entrega = true, faz_retirada = true, pagamentos = array['Pix','Cartão','Dinheiro'], status = 'ativa',
-    extra = coalesce(extra, '{}'::jsonb) || '{"fotosInteiras": true, "secoes": {"sobre": {"titulo": "Uma história de família", "texto": "Nascido em Salvador, o Chef Tuca Strasburger cresceu entre as panelas do pai, Jan Strasburger, mestre cervejeiro e chef alemão, e da mãe, dona Celina, com mãos talentosas para a cozinha nordestina.\nNo Luï, ele dá continuidade a esse legado com identidade própria: receitas de família, massas artesanais e pratos que passeiam pela Itália, pela França, pela Alemanha e pelo Brasil.", "foto": "/assets/img/exemplo/lui/chef-tuca.jpg"}, "galeria": {"fotos": ["/assets/img/exemplo/lui/mignon-madagascar.jpg", "/assets/img/exemplo/lui/ravioli-ricota.jpg", "/assets/img/exemplo/lui/torta-balduino.jpg"]}}}'::jsonb
+    extra = coalesce(extra, '{}'::jsonb) || '{"fotosInteiras": true, "layout": "burger", "tema": "ambar", "secoes": {"sobre": {"titulo": "Uma história de família", "texto": "Nascido em Salvador, o Chef Tuca Strasburger cresceu entre as panelas do pai, Jan Strasburger, mestre cervejeiro e chef alemão, e da mãe, dona Celina, com mãos talentosas para a cozinha nordestina.\nNo Luï, ele dá continuidade a esse legado com identidade própria: receitas de família, massas artesanais e pratos que passeiam pela Itália, pela França, pela Alemanha e pelo Brasil.", "foto": "/assets/img/exemplo/lui/chef-tuca.jpg"}, "galeria": {"fotos": ["/assets/img/exemplo/lui/mignon-madagascar.jpg", "/assets/img/exemplo/lui/ravioli-ricota.jpg", "/assets/img/exemplo/lui/torta-balduino.jpg"]}}}'::jsonb
   where id = v_loja;
 
   delete from public.products where loja_id = v_loja;

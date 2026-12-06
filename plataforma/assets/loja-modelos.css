@@ -226,3 +226,29 @@ body.lm-burger .opc-topo h2,body.lm-burger .folha-topo h2{font-family:Oswald,san
 .fotos-inteiras .m-plate .pic.foto{width:146px;height:146px;border-radius:22px;background:#fff}
 .fotos-inteiras .sobre-foto{aspect-ratio:auto}
 .fotos-inteiras .sobre-foto img{width:100%;height:auto;object-fit:contain;display:block}
+
+/* paleta "ambar" (carvão, creme e âmbar, como o site da Luï), ligada por extra.tema = "ambar" */
+body.lm-burger.tema-ambar{
+  --fundo:#110F0D;--cartao:#1A1713;--tinta:#F1E8DA;--suave:#B3A693;--linha:#2E2720;--cor:#E8BF7A;--cor-txt:#110F0D;
+  --pill:#1A1713;--pill-ink:#F1E8DA;--pill-line:#3A3128;--on:#C98A3E;--on-ink:#110F0D;--bar:#C98A3E;--bar-ink:#110F0D;
+  --f-titulo:Cormorant,Georgia,serif;--titulo-caixa:none;--titulo-esp:.01em;background:#110F0D
+}
+.tema-ambar .topo-burger .t-nome{font-family:Cormorant,Georgia,serif;font-weight:500;text-transform:none;letter-spacing:.01em;color:#F1E8DA}
+.tema-ambar .topo-burger .t-nome::before,.tema-ambar .topo-burger .t-nome::after{color:#C98A3E}
+.tema-ambar .topo-burger.com-capa .t-etiqueta{color:#E8BF7A}
+.tema-ambar .topo-burger.com-capa .t-logo{box-shadow:0 0 0 2px #C98A3E,0 18px 40px rgba(0,0,0,.6)}
+.tema-ambar .topo-burger.com-capa{background-color:#110F0D}
+.tema-ambar .topo-burger.com-capa::before{background:linear-gradient(180deg,rgba(17,15,13,.15) 0%,rgba(17,15,13,.35) 35%,rgba(17,15,13,.85) 70%,#110F0D 100%)}
+.tema-ambar .secao h2{border-left-color:#C98A3E!important}
+.tema-ambar .m-dest-tit{font-family:Cormorant,Georgia,serif;font-weight:600;font-size:26px;text-transform:none;letter-spacing:.01em}
+.tema-ambar .m-dest-tit::before{background:#C98A3E}
+.tema-ambar .m-dest-it{background:#1A1713;border-color:rgba(232,191,122,.14)}
+.tema-ambar .m-dest-tx .m-name{font-family:Cormorant,Georgia,serif;font-weight:600;font-size:22px;color:#F1E8DA}
+.tema-ambar .m-dest-tx .m-price,.tema-ambar.lm-burger .m-row .m-price{font-family:Jost,"DM Sans",sans-serif;font-weight:500;color:#E8BF7A}
+body.lm-burger.tema-ambar .m-row .m-name{font:italic 500 24px/1.1 Cormorant,Georgia,serif;color:#F1E8DA}
+body.lm-burger.tema-ambar .m-row .m-desc{text-transform:none;letter-spacing:0;font-size:13px;color:#B3A693}
+/* fotos inteiras também no visual escuro: destaques, linhas e capa sem recorte */
+.fotos-inteiras.lm-burger .m-dest-it>:first-child img{object-fit:contain}
+.fotos-inteiras.lm-burger .m-dest-it>:first-child{background:#0c0b09}
+.fotos-inteiras.lm-burger .m-row .pic.foto{background:#0c0b09}
+.fotos-inteiras .topo-burger.com-capa{background-size:100% auto!important;background-position:center top!important;background-repeat:no-repeat}

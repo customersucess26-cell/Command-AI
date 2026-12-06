@@ -143,9 +143,14 @@
   function montaLoja() {
     var modelo = LAYOUTS[loja.modelo] ? loja.modelo : "outro";
     layout = LAYOUTS[modelo];
+    /* opção da loja: usar o visual de outro modelo (ex.: restaurante com o visual escuro da hamburgueria) */
+    var lx = loja.extra && loja.extra.layout;
+    if (lx && FUNDO_TEMA.hasOwnProperty(lx)) layout = lx;
     document.body.className = "lm-" + layout;
     /* opção da loja: fotos sempre inteiras (sem recorte redondo) */
     if (loja.extra && loja.extra.fotosInteiras === true) document.body.classList.add("fotos-inteiras");
+    /* opção da loja: paleta própria (ex.: "ambar" = carvão e âmbar do site da Luï) */
+    if (loja.extra && /^[a-z]{3,20}$/.test(loja.extra.tema || "")) document.body.classList.add("tema-" + loja.extra.tema);
     /* cor da marca própria da loja: troca o destaque do modelo (a cor padrão da plataforma mantém o do modelo) */
     var raiz = document.documentElement.style;
     ["--cor", "--cor-txt", "--on", "--on-ink", "--bar", "--bar-ink"].forEach(function (v) { raiz.removeProperty(v); });

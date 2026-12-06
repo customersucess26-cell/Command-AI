@@ -81,9 +81,9 @@ loja = {'slug': 'lui', 'store_name': 'Luï Gastronomia', 'modelo': 'restaurante'
   'descricao': 'Alta gastronomia com requinte, cultura e tradição. Receitas de família, massas artesanais e o toque do Chef Tuca Strasburger.',
   'whatsapp': '5542999006578',  # demonstração: pedidos chegam no WhatsApp da Bistrô Connect. O do Luï é 5542991211313.
   'address': 'Rua Balduíno Taques, 123 · Centro · Ponta Grossa (anexo ao Hotel Vila Velha)',
-  'hours': 'Seg a sáb · 18h às 23h', 'instagram': '@luigastronomia', 'cor': '#C9474F',
+  'hours': 'Seg a sáb · 18h às 23h', 'instagram': '@luigastronomia', 'cor': '#C98A3E',
   'logo_url': logo, 'capa_url': capa, 'delivery_fee': 8, 'min_order': 15, 'pagamentos': ['Pix', 'Cartão', 'Dinheiro'],
-  'extra': {'fotosInteiras': True, 'secoes': {'sobre': {'titulo': 'Uma história de família',
+  'extra': {'fotosInteiras': True, 'layout': 'burger', 'tema': 'ambar', 'secoes': {'sobre': {'titulo': 'Uma história de família',
     'texto': 'Nascido em Salvador, o Chef Tuca Strasburger cresceu entre as panelas do pai, Jan Strasburger, mestre cervejeiro e chef alemão, e da mãe, dona Celina, com mãos talentosas para a cozinha nordestina.\nNo Luï, ele dá continuidade a esse legado com identidade própria: receitas de família, massas artesanais e pratos que passeiam pela Itália, pela França, pela Alemanha e pelo Brasil.',
     'foto': chef}, 'galeria': {'fotos': gal}}}}
 json.dump({'loja': loja, 'categorias': cats}, open(os.path.join(RAIZ, 'plataforma/supabase/sementes/lui.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
