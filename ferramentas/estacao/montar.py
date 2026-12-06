@@ -2,7 +2,7 @@
 Uso: python3 ferramentas/estacao/montar.py <dados.json> <pasta-fotos>
 Lê o cardápio extraído da página de pedidos deles e gera sites/demo-estacao-grill."""
 import json, os, re, shutil, sys, html
-from PIL import Image
+from PIL import Image, ImageFilter, ImageDraw, ImageEnhance
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = os.path.join(RAIZ, 'sites/restaurante-ebano')
@@ -41,6 +41,23 @@ def preco(v):
     v = float(v)
     return str(int(v)) if v == int(v) else f'{v:.2f}'.replace('.', ',')
 
+def inteira(im, lado):
+    """Foto inteira (sem perder nada) dentro do círculo visível; o resto do círculo é a própria foto desfocada."""
+    w, h = im.size
+    k = max(lado / w, lado / h)
+    fundo = im.resize((round(w * k), round(h * k)), Image.LANCZOS)
+    fundo = fundo.crop(((fundo.width - lado) // 2, (fundo.height - lado) // 2, (fundo.width - lado) // 2 + lado, (fundo.height - lado) // 2 + lado))
+    fundo = ImageEnhance.Brightness(fundo.filter(ImageFilter.GaussianBlur(lado * .035))).enhance(.72)
+    diag = lado * .90                      # diagonal da foto cabe no círculo visível
+    e = diag / (w * w + h * h) ** .5
+    fw, fh = round(w * e), round(h * e)
+    frente = im.resize((fw, fh), Image.LANCZOS)
+    m = Image.new('L', (fw, fh), 0); r = round(min(fw, fh) * .07)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, fw - 1, fh - 1), r, fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(lado * .006))
+    fundo.paste(frente, ((lado - fw) // 2, (lado - fh) // 2), m)
+    return fundo
+
 FOTO_DE = {}
 for c in dados['catalogo']['categorias'].values():
     for it in c['itens'].values():
@@ -62,8 +79,8 @@ def foto(nome):
     chave = 'f' + os.path.splitext(arq_por_url[u])[0]
     if chave not in usadas:
         im = Image.open(os.path.join(FOTOS, arq_por_url[u])).convert('RGB')
-        w, h = im.size
-        if w > 900: im = im.resize((900, round(h * 900 / w)), Image.LANCZOS)
+        w, h = im.size; q = min(w, h)
+        im = im.crop(((w - q) // 2, (h - q) // 2, (w - q) // 2 + q, (h - q) // 2 + q)).resize((720, 720), Image.LANCZOS)
         im.save(f'{DEST}/img/pratos/{chave}.jpg', quality=84, optimize=True, progressive=True)
         usadas[chave] = f'img/pratos/{chave}.jpg'
     return chave
@@ -129,8 +146,8 @@ CARDAPIO = f'''<nav class="nav-cardapio" aria-label="Cardápio">
 shutil.copy(os.path.join(FOTOS, 'logo.png'), f'{DEST}/img/logo.png')
 def recorta(nome_item, destino, lado=900):
     u = FOTO_DE[nome_item]; im = Image.open(os.path.join(FOTOS, arq_por_url[u])).convert('RGB')
-    w, h = im.size
-    (im.resize((lado, round(h * lado / w)), Image.LANCZOS) if w > lado else im).save(destino, quality=86, optimize=True, progressive=True)
+    w, h = im.size; q = min(w, h)
+    im.crop(((w - q) // 2, (h - q) // 2, (w - q) // 2 + q, (h - q) // 2 + q)).resize((lado, lado), Image.LANCZOS).save(destino, quality=86, optimize=True, progressive=True)
 recorta('Poke Clássico', f'{DEST}/img/pratos/hero.jpg')
 recorta('Uramaki Filadélfia Especial - 10 unid.', f'{DEST}/img/ambiente.jpg')
 
@@ -216,25 +233,10 @@ css = '''
 .prato .foto::after{inset:14%}
 @media (max-width:620px){.prato{grid-template-columns:150px minmax(0,1fr);gap:16px}}
 @media (max-width:380px){.prato{grid-template-columns:124px minmax(0,1fr)}}
-/* foto do "Sobre": prato escuro como os do cardápio */
+/* foto do "Sobre": prato escuro igual aos do cardápio */
 .janela{width:min(420px,100%);padding:0;border:0}
 .janela div{padding:13%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#2b2d2a,#121312 62%,#0a0b0a);box-shadow:0 0 0 1px var(--fio),0 40px 70px -30px #000,inset 0 2px 0 rgba(255,255,255,.05)}
 .janela img{transform:none;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 66%,transparent 70.5%);mask-image:radial-gradient(circle,#000 66%,transparent 70.5%)}
-/* ===== fotos inteiras, sem nenhum recorte ===== */
-.foto,.prato .foto,.cf-card .foto{aspect-ratio:auto;padding:0;border-radius:14px;background:none;overflow:hidden;border:1px solid color-mix(in srgb,var(--ambar) 30%,transparent);box-shadow:0 28px 44px -26px #000}
-.prato .foto .real,.cf-card .foto .real,.foto .real{-webkit-mask-image:none;mask-image:none;border-radius:0;width:100%;height:auto;object-fit:initial;display:block;transform:none;rotate:none!important;animation:none!important}
-.prato:hover .foto .real{transform:scale(1.04)}
-.prato .foto::after{display:none}
-.prato .foto::before{border-radius:14px}
-.js-fx .prato .foto{transform:translateY(26px);opacity:0}
-.js-fx .on .prato .foto,.js-fx .prato.on .foto{transform:none;opacity:1}
-.cf-card .foto{margin:0}
-.hero-bg{inset:auto;left:2%;right:2%;top:50%;translate:0 -50%;padding:0;border-radius:18px;background:none;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--ambar) 40%,transparent),0 50px 80px -30px #000}
-.hero-bg img{height:auto;border-radius:0;display:block;box-shadow:none;animation:none!important;rotate:none!important}
-.selo-giro,.anel-giro{display:none}
-.janela{width:min(460px,100%)}
-.janela div{padding:0;border-radius:18px;background:none;box-shadow:0 0 0 1px color-mix(in srgb,var(--ambar) 35%,transparent),0 40px 70px -30px #000}
-.janela img{aspect-ratio:auto;height:auto;display:block;border-radius:0;-webkit-mask-image:none;mask-image:none;transform:none}
 /* ===== celular ===== */
 .marca{flex-wrap:nowrap;white-space:nowrap}
 @media (max-width:620px){
@@ -242,14 +244,15 @@ css = '''
   .marca{font-size:1.45rem;gap:9px}
   .marca-logo{width:32px!important;height:32px!important}
   .topo .btn{padding:9px 14px;font-size:.78rem;white-space:nowrap;letter-spacing:.04em}
-  .prato{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;text-align:left}
-  .prato .foto{width:100%}
-  .prato .txt p{max-width:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .grade{gap:38px!important}
+  .prato{grid-template-columns:minmax(0,1fr)!important;justify-items:center;text-align:center;gap:10px!important}
+  .prato .foto{width:min(250px,72vw)}
+  .prato .txt p{max-width:34ch;margin-inline:auto}
+  .prato .txt .preco::after{margin-inline:auto;background:linear-gradient(90deg,transparent,var(--ambar),transparent)}
+  .grade{gap:44px!important}
   .quadro{padding-left:18px!important;padding-right:18px!important}
   .quadro::before{inset:8px}
   .rodape{grid-template-columns:1fr!important;gap:26px}
-  .hero-prato{width:min(92vw,460px)}
+  .janela{width:min(330px,88vw)}
 }
 @media (max-width:360px){.marca{font-size:1.25rem}.topo .btn{padding:8px 11px}}
 @media (max-width:620px){.logo-cliente{width:92px;height:92px}.marca-logo{width:34px;height:34px}}
