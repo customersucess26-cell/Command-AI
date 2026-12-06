@@ -273,8 +273,21 @@ p.intro{font-size:19px;color:var(--suave);max-width:38em;margin:0 0 40px}
 
 /* lado com foto e cartões flutuando */
 .lado{position:relative;overflow:hidden;isolation:isolate}
-.lado-foto{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,20,16,.55),rgba(30,20,16,.92) 70%),url(/assets/img/inicio/0353de7e98.jpg) center/cover;
-  filter:saturate(1.1);transform:scale(1.08);animation:zoomlento 24s ease-in-out infinite alternate}
+/* fundo neutro (vale para qualquer negócio): grafite com pontilhado discreto, sem foto de comida */
+.lado-foto{position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,248,238,.07) 1px,transparent 1.4px) 0 0/22px 22px,linear-gradient(165deg,#241a15 0%,#16110e 55%,#0f0c0a 100%);
+  transform:scale(1.08);animation:zoomlento 24s ease-in-out infinite alternate}
+/* entrada com a marca da loja (?loja=slug): capa da loja ao fundo, escurecida, e a logo em destaque */
+.lado.com-loja .lado-foto{background-position:center;background-size:cover;filter:blur(3px) saturate(1.05)}
+.lado.com-loja::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,10,9,.62),rgba(12,10,9,.9) 70%)}
+.lado.com-loja::after{background:radial-gradient(600px 400px at 0% 100%,color-mix(in srgb,var(--cor-loja,#C98A3E) 35%,transparent),transparent 60%)}
+.lado.com-loja .flutuantes,.lado.com-loja ul{display:none}
+.entrada-loja .abas,.entrada-loja #etapas{display:none!important}
+.lado.com-loja h1 em{color:var(--cor-loja,var(--mostarda))}
+.lado.com-loja .marca-logo{opacity:.75;max-width:150px;height:auto}
+.logo-da-loja{display:block;width:132px;height:132px;object-fit:contain;border-radius:50%;background:#0c0a09;border:1.5px solid var(--cor-loja,#C98A3E);
+  box-shadow:0 0 0 6px rgba(0,0,0,.25),0 0 40px -6px var(--cor-loja,#C98A3E);margin:0 0 22px}
+@media (max-width:900px){.logo-da-loja{width:96px;height:96px;margin-bottom:16px}}
+@media (prefers-reduced-motion:reduce){.lado-foto{animation:none}}
 @keyframes zoomlento{to{transform:scale(1.18) translateY(-2%)}}
 .lado::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(500px 300px at 100% 0%,rgba(242,181,68,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(226,85,43,.4),transparent 60%)}
 .flutuantes{position:relative;height:220px;margin:8px 0}
