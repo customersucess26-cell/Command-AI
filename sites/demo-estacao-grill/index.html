@@ -569,6 +569,14 @@ body::before{opacity:.09}
 .bebidas b{color:var(--ambar);font-weight:500;white-space:nowrap}
 .pedir-online{margin:64px auto 0;text-align:center;max-width:560px}
 .pedir-online p{margin:0 0 18px;opacity:.85}
+/* pratos: círculo maior, foto menor e inteira dentro dele */
+.prato{grid-template-columns:minmax(150px,250px) minmax(0,1fr)}
+.prato .foto,.cf-card .foto{padding:14%}
+.prato .foto .real,.cf-card .foto .real{-webkit-mask-image:radial-gradient(circle,#000 66%,transparent 70.5%);mask-image:radial-gradient(circle,#000 66%,transparent 70.5%);transform:none}
+.prato:hover .foto .real{transform:scale(1.03)}
+.prato .foto::after{inset:14%}
+@media (max-width:620px){.prato{grid-template-columns:150px minmax(0,1fr);gap:16px}}
+@media (max-width:380px){.prato{grid-template-columns:124px minmax(0,1fr)}}
 @media (max-width:620px){.logo-cliente{width:92px;height:92px}.marca-logo{width:34px;height:34px}}
 
 </style>
