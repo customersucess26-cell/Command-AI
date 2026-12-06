@@ -11,6 +11,31 @@
   var convite = (params.get("convite") || (location.hash.match(/convite=([a-f0-9]{32,64})/) || [])[1] || "").trim();
   if (convite && !/^[a-f0-9]{32,64}$/.test(convite)) convite = "";
   var recuperando = false, db = null;
+  /* entrada com a marca da loja: entrar.html?loja=slug mostra a capa e a logo da loja (o resto da tela não muda) */
+  var lojaMarca = (params.get("loja") || "").trim().toLowerCase();
+  if (!/^[a-z0-9-]{3,40}$/.test(lojaMarca)) lojaMarca = "";
+  function marcaDaLoja() {
+    if (!lojaMarca || !BC.supabaseUrl || !BC.supabaseKey) return;
+    var https = function (u) { return typeof u === "string" && /^https:\/\/[^\s"'()<>\\]+$/.test(u) ? u : ""; };
+    fetch(BC.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/lojas?select=store_name,logo_url,capa_url,cor&slug=eq." + encodeURIComponent(lojaMarca) + "&limit=1", {
+      headers: { apikey: BC.supabaseKey, Authorization: "Bearer " + BC.supabaseKey }, cache: "no-store"
+    }).then(function (r) { return r.ok ? r.json() : []; }).then(function (r) {
+      var l = r && r[0]; if (!l) return;
+      var lado = document.querySelector(".lado"), foto = document.querySelector(".lado-foto"), nome = String(l.store_name || "").slice(0, 60);
+      lado.classList.add("com-loja"); document.body.classList.add("entrada-loja");
+      if (/^#[0-9a-fA-F]{6}$/.test(l.cor || "")) lado.style.setProperty("--cor-loja", l.cor);
+      var capa = https(l.capa_url); if (capa) foto.style.backgroundImage = "url(\"" + capa + "\")";
+      var logo = https(l.logo_url);
+      if (logo) {
+        var img = document.createElement("img"); img.className = "logo-da-loja"; img.src = logo; img.alt = nome;
+        var bloco = lado.querySelector("h1").parentNode; bloco.insertBefore(img, bloco.firstChild);
+      }
+      var h1 = lado.querySelector("h1"); h1.textContent = "";
+      h1.appendChild(document.createTextNode("Painel ")); var em = document.createElement("em"); em.textContent = nome ? "da " + nome : "da loja"; h1.appendChild(em);
+      lado.querySelector("h1 + p").textContent = "Área restrita da equipe. Entre com seu e-mail e senha para cuidar do cardápio e dos pedidos.";
+      if (nome) document.title = "Entrar · " + nome;
+    }).catch(function () {});
+  }
 
   var ETAPA = { passoConta: 1, passoConfirmar: 1, passoNovaSenha: 1, passoTemLoja: 2, passoLoja: 2, passoPronto: 3 };
   function etapas(id) {
@@ -309,6 +334,7 @@
     if (recuperando) return;
     if (r.data && r.data.session) return continuar();
     mostra("passoConta");
-    aba(!convite);
-  }).catch(function () { mostra("passoConta"); aba(!convite); });
+    aba(!convite && !lojaMarca);
+  }).catch(function () { mostra("passoConta"); aba(!convite && !lojaMarca); });
+  marcaDaLoja();
 })();

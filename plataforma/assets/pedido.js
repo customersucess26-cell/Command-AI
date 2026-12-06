@@ -68,8 +68,14 @@
     if (!p) { $("erro").hidden = false; $("pedido").hidden = true; return; }
     $("erro").hidden = true; $("pedido").hidden = false;
 
-    var tema = TEMAS[p.modelo] || "plates";
-    document.body.className = "lm-" + tema;
+    var tema = TEMAS[p.modelo] || "plates", ex = p.extra || {};
+    /* opções de visual da loja (as mesmas do cardápio): modelo, paleta e a logo da loja no topo */
+    if (/^(grid|cafe|burger|plates)$/.test(ex.layout || "")) tema = ex.layout;
+    document.body.className = "lm-" + tema + (/^[a-z]{3,20}$/.test(ex.tema || "") ? " tema-" + ex.tema : "");
+    var lg = foto(p.logo_url), fx = document.querySelector(".faixa img");
+    if (fx && ex.logoNoTopo === true && lg && fx.dataset.loja !== lg) {
+      fx.src = lg; fx.alt = p.store_name || ""; fx.dataset.loja = lg; fx.classList.add("logo-loja");
+    }
     if (p.store_name) document.title = "Pedido " + p.code + " · " + p.store_name;
     if (p.slug && /^[a-z0-9-]{3,40}$/.test(p.slug)) $("voltar").href = "/l/" + p.slug;
 
