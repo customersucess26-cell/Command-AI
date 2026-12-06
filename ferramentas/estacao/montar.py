@@ -62,8 +62,8 @@ def foto(nome):
     chave = 'f' + os.path.splitext(arq_por_url[u])[0]
     if chave not in usadas:
         im = Image.open(os.path.join(FOTOS, arq_por_url[u])).convert('RGB')
-        w, h = im.size; s = min(w, h)
-        im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((720, 720), Image.LANCZOS)
+        w, h = im.size
+        if w > 900: im = im.resize((900, round(h * 900 / w)), Image.LANCZOS)
         im.save(f'{DEST}/img/pratos/{chave}.jpg', quality=84, optimize=True, progressive=True)
         usadas[chave] = f'img/pratos/{chave}.jpg'
     return chave
@@ -129,11 +129,10 @@ CARDAPIO = f'''<nav class="nav-cardapio" aria-label="Cardápio">
 shutil.copy(os.path.join(FOTOS, 'logo.png'), f'{DEST}/img/logo.png')
 def recorta(nome_item, destino, lado=900):
     u = FOTO_DE[nome_item]; im = Image.open(os.path.join(FOTOS, arq_por_url[u])).convert('RGB')
-    w, h = im.size; s = min(w, h)
-    im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((lado, lado), Image.LANCZOS).save(destino, quality=86, optimize=True, progressive=True)
+    w, h = im.size
+    (im.resize((lado, round(h * lado / w)), Image.LANCZOS) if w > lado else im).save(destino, quality=86, optimize=True, progressive=True)
 recorta('Poke Clássico', f'{DEST}/img/pratos/hero.jpg')
-u = FOTO_DE['Combinado Estação 2 pessoas - 49 peças']
-Image.open(os.path.join(FOTOS, arq_por_url[u])).convert('RGB').save(f'{DEST}/img/ambiente.jpg', quality=86)
+recorta('Uramaki Filadélfia Especial - 10 unid.', f'{DEST}/img/ambiente.jpg')
 
 # ---------- HTML ----------
 p = f'{DEST}/index.html'
@@ -173,7 +172,7 @@ s = re.sub(r'<h2 class="divide rv-t">Conheça a nossa <em>história</em></h2>.*?
     <p class="rv">A Estação Grill serve sushi e cozinha oriental no Centro de Ponta Grossa, no almoço e no jantar. Do combinado individual ao de 49 peças para dois, dos especiais maçaricados aos yakissobas no wok, tudo é montado na hora do pedido.</p>
     <div class="numeros rv"><div><b data-conta="{TOTAL}">{TOTAL}</b><span>itens no cardápio</span></div><div><b data-conta="49">49</b><span>peças no combinado para dois</span></div><div><b data-conta="7">7</b><span>dias por semana</span></div></div>
     <a class="btn btn-linha magnetico rv" href="#reserva">Reservar uma mesa</a>''', s, flags=re.S)
-troca('alt="Mesa posta com taças de vinho e velas acesas"', 'alt="Combinado Estação para duas pessoas"')
+troca('alt="Mesa posta com taças de vinho e velas acesas"', 'alt="Uramaki Filadélfia Especial servido em prato escuro"')
 troca('<option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option><option>22:30</option>',
       '<option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option selected>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option>')
 troca('<option>Jantar</option>', '<option>Almoço</option><option>Jantar</option>')
@@ -217,6 +216,42 @@ css = '''
 .prato .foto::after{inset:14%}
 @media (max-width:620px){.prato{grid-template-columns:150px minmax(0,1fr);gap:16px}}
 @media (max-width:380px){.prato{grid-template-columns:124px minmax(0,1fr)}}
+/* foto do "Sobre": prato escuro como os do cardápio */
+.janela{width:min(420px,100%);padding:0;border:0}
+.janela div{padding:13%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#2b2d2a,#121312 62%,#0a0b0a);box-shadow:0 0 0 1px var(--fio),0 40px 70px -30px #000,inset 0 2px 0 rgba(255,255,255,.05)}
+.janela img{transform:none;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 66%,transparent 70.5%);mask-image:radial-gradient(circle,#000 66%,transparent 70.5%)}
+/* ===== fotos inteiras, sem nenhum recorte ===== */
+.foto,.prato .foto,.cf-card .foto{aspect-ratio:auto;padding:0;border-radius:14px;background:none;overflow:hidden;border:1px solid color-mix(in srgb,var(--ambar) 30%,transparent);box-shadow:0 28px 44px -26px #000}
+.prato .foto .real,.cf-card .foto .real,.foto .real{-webkit-mask-image:none;mask-image:none;border-radius:0;width:100%;height:auto;object-fit:initial;display:block;transform:none;rotate:none!important;animation:none!important}
+.prato:hover .foto .real{transform:scale(1.04)}
+.prato .foto::after{display:none}
+.prato .foto::before{border-radius:14px}
+.js-fx .prato .foto{transform:translateY(26px);opacity:0}
+.js-fx .on .prato .foto,.js-fx .prato.on .foto{transform:none;opacity:1}
+.cf-card .foto{margin:0}
+.hero-bg{inset:auto;left:2%;right:2%;top:50%;translate:0 -50%;padding:0;border-radius:18px;background:none;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--ambar) 40%,transparent),0 50px 80px -30px #000}
+.hero-bg img{height:auto;border-radius:0;display:block;box-shadow:none;animation:none!important;rotate:none!important}
+.selo-giro,.anel-giro{display:none}
+.janela{width:min(460px,100%)}
+.janela div{padding:0;border-radius:18px;background:none;box-shadow:0 0 0 1px color-mix(in srgb,var(--ambar) 35%,transparent),0 40px 70px -30px #000}
+.janela img{aspect-ratio:auto;height:auto;display:block;border-radius:0;-webkit-mask-image:none;mask-image:none;transform:none}
+/* ===== celular ===== */
+.marca{flex-wrap:nowrap;white-space:nowrap}
+@media (max-width:620px){
+  .topo .wrap{gap:12px;padding-block:12px}
+  .marca{font-size:1.45rem;gap:9px}
+  .marca-logo{width:32px!important;height:32px!important}
+  .topo .btn{padding:9px 14px;font-size:.78rem;white-space:nowrap;letter-spacing:.04em}
+  .prato{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;text-align:left}
+  .prato .foto{width:100%}
+  .prato .txt p{max-width:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .grade{gap:38px!important}
+  .quadro{padding-left:18px!important;padding-right:18px!important}
+  .quadro::before{inset:8px}
+  .rodape{grid-template-columns:1fr!important;gap:26px}
+  .hero-prato{width:min(92vw,460px)}
+}
+@media (max-width:360px){.marca{font-size:1.25rem}.topo .btn{padding:8px 11px}}
 @media (max-width:620px){.logo-cliente{width:92px;height:92px}.marca-logo{width:34px;height:34px}}
 '''
 s = s.replace('\n</style>\n</head>', css + '\n</style>\n</head>', 1)
