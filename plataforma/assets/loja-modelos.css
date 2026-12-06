@@ -252,3 +252,18 @@ body.lm-burger.tema-ambar .m-row .m-desc{text-transform:none;letter-spacing:0;fo
 .fotos-inteiras.lm-burger .m-dest-it>:first-child{background:#0c0b09}
 .fotos-inteiras.lm-burger .m-row .pic.foto{background:#0c0b09}
 .fotos-inteiras .topo-burger.com-capa{background-size:100% auto!important;background-position:center top!important;background-repeat:no-repeat}
+
+/* grade de 2 em 2 (extra.grade): 2 colunas no celular e no tablet, 4 no computador; a última linha fica centralizada */
+.em-grade .m-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.em-grade .m-grid>.m-card{flex:0 0 calc(50% - 6px);min-width:0}
+@media (min-width:960px){.em-grade .m-grid{gap:16px}.em-grade .m-grid>.m-card{flex-basis:calc(25% - 12px)}}
+.em-grade .m-card .m-unit:empty,.em-grade.lm-burger .m-card .m-unit{display:none}
+.em-grade.lm-burger .m-card{background:var(--cartao);border:1px solid var(--linha)}
+.em-grade.lm-burger .m-card .m-name{font:600 19px/1.15 var(--f-titulo);color:var(--tinta);text-transform:none}
+.em-grade.lm-burger .m-card .m-desc{font-size:12.5px;line-height:1.4;color:var(--suave);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:52px}
+.em-grade.lm-burger .m-card .m-price{font-family:Jost,"DM Sans",sans-serif;font-weight:500;color:var(--cor)}
+.fotos-inteiras .m-card .pic.foto{background:#0c0b09}
+/* logo no lugar do nome (extra.logoNoTopo): o nome segue no código para leitores de tela */
+.logo-topo .t-nome{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.logo-topo .topo-burger.com-capa .t-logo{width:168px;height:168px;border-radius:30px}
+@media (max-width:640px){.logo-topo .topo-burger.com-capa .t-logo{width:138px;height:138px;border-radius:26px}}

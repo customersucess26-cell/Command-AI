@@ -149,6 +149,9 @@
     document.body.className = "lm-" + layout;
     /* opção da loja: fotos sempre inteiras (sem recorte redondo) */
     if (loja.extra && loja.extra.fotosInteiras === true) document.body.classList.add("fotos-inteiras");
+    /* opção da loja: cartões em grade de 2 em 2 e a logo no lugar do nome, no topo */
+    if (loja.extra && loja.extra.grade === true) document.body.classList.add("em-grade");
+    if (loja.extra && loja.extra.logoNoTopo === true && urlSegura(loja.logo_url)) document.body.classList.add("logo-topo");
     /* opção da loja: paleta própria (ex.: "ambar" = carvão e âmbar do site da Luï) */
     if (loja.extra && /^[a-z]{3,20}$/.test(loja.extra.tema || "")) document.body.classList.add("tema-" + loja.extra.tema);
     /* cor da marca própria da loja: troca o destaque do modelo (a cor padrão da plataforma mantém o do modelo) */
@@ -328,7 +331,8 @@
     meta.appendChild(pr); meta.appendChild(controle(p)); t.appendChild(meta); c.appendChild(t);
     return c;
   }
-  function cartao(p) { return layout === "grid" ? cartaoGrade(p) : layout === "plates" ? cartaoPrato(p) : cartaoLinha(p); }
+  function emGrade() { return layout === "grid" || !!(loja && loja.extra && loja.extra.grade === true); }
+  function cartao(p) { return emGrade() ? cartaoGrade(p) : layout === "plates" ? cartaoPrato(p) : cartaoLinha(p); }
 
   /* categorias com produto; produto sem categoria vai para "Mais opções" */
   function listaCategorias() {
@@ -374,7 +378,7 @@
         box.appendChild(fx);
       }
     }
-    var cls = layout === "grid" ? "m-grid" : layout === "plates" ? "m-plates" : "m-rows";
+    var cls = emGrade() ? "m-grid" : layout === "plates" ? "m-plates" : "m-rows";
     var l = el("div", cls); itens.forEach(function (p) { l.appendChild(cartao(p)); });
     box.appendChild(l);
     return box;

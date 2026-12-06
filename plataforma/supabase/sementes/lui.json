@@ -22,6 +22,8 @@
    "fotosInteiras": true,
    "layout": "burger",
    "tema": "ambar",
+   "grade": true,
+   "logoNoTopo": true,
    "secoes": {
     "sobre": {
      "titulo": "Uma história de família",
@@ -39,6 +41,196 @@
   }
  },
  "categorias": [
+  {
+   "nome": "Promoções",
+   "itens": [
+    {
+     "nome": "Lasanha para 2",
+     "desc": "Duas lasanhas de massa fresca com muçarela e ragu, finalizadas com grana padano, e uma bebida.",
+     "preco": 91.8,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/lasanha2.jpg",
+     "destaque": false,
+     "selo": "Para dividir",
+     "opcoes": [
+      {
+       "id": "las",
+       "nome": "Escolha as lasanhas",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "las1",
+         "nome": "2 Ragu bolognese",
+         "preco": 0
+        },
+        {
+         "id": "las2",
+         "nome": "2 Quatro queijos à bolognese",
+         "preco": 0
+        },
+        {
+         "id": "las3",
+         "nome": "1 de cada",
+         "preco": 0
+        }
+       ]
+      },
+      {
+       "id": "beb",
+       "nome": "Bebida",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "beb1",
+         "nome": "Água sem gás 500 ml",
+         "preco": 5
+        },
+        {
+         "id": "beb2",
+         "nome": "Água com gás 500 ml",
+         "preco": 5
+        },
+        {
+         "id": "beb3",
+         "nome": "Coca-Cola lata",
+         "preco": 7
+        },
+        {
+         "id": "beb4",
+         "nome": "Coca-Cola sem açúcar lata",
+         "preco": 7
+        },
+        {
+         "id": "beb5",
+         "nome": "Fanta Laranja lata",
+         "preco": 7
+        },
+        {
+         "id": "beb6",
+         "nome": "Sprite lata",
+         "preco": 7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Mignon + fritas + bebida",
+     "desc": "Mignon grelhado (150 g), fritas e arroz branco soltinho, com uma lata à sua escolha.",
+     "preco": 49.9,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/mignonfritasbeb.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "bebm",
+       "nome": "Bebida",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "bebm1",
+         "nome": "Coca-Cola",
+         "preco": 0
+        },
+        {
+         "id": "bebm2",
+         "nome": "Coca-Cola sem açúcar",
+         "preco": 0
+        },
+        {
+         "id": "bebm3",
+         "nome": "Sprite",
+         "preco": 0
+        },
+        {
+         "id": "bebm4",
+         "nome": "Fanta Laranja",
+         "preco": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "2 strogonoffs + 2 bebidas",
+     "desc": "Dois strogonoffs de carne com arroz e batata palha, e duas latas.",
+     "preco": 90.4,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/strogonoff2.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Parmegiana do dia",
+     "desc": "Sua carne preferida empanada, molho de tomate caseiro e muçarela, com arroz e fritas.",
+     "preco": 39.9,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/parmegiana.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    }
+   ]
+  },
+  {
+   "nome": "Luï do seu jeito",
+   "itens": [
+    {
+     "nome": "Massa artesanal do seu jeito",
+     "desc": "Escolha a massa e o molho.",
+     "preco": 39.9,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/massaart.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "mol",
+       "nome": "Molho",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "mol1",
+         "nome": "Pesto",
+         "preco": 0
+        },
+        {
+         "id": "mol2",
+         "nome": "Sugo",
+         "preco": 0
+        },
+        {
+         "id": "mol3",
+         "nome": "Alfredo",
+         "preco": 0
+        },
+        {
+         "id": "mol4",
+         "nome": "4 queijos",
+         "preco": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Risotto do seu jeito",
+     "desc": "Risotto cremoso com acompanhamento à sua escolha.",
+     "preco": 39.9,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/risotto.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    }
+   ]
+  },
   {
    "nome": "Entradas e porções",
    "itens": [
@@ -112,6 +304,35 @@
      "opcoes": []
     },
     {
+     "nome": "Mini pastéis",
+     "desc": "Oito unidades, com requeijão cremoso.",
+     "preco": 49,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/pasteis.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "rech",
+       "nome": "Recheio",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "rech1",
+         "nome": "Linguiça Blumenau",
+         "preco": 0
+        },
+        {
+         "id": "rech2",
+         "nome": "Camarão",
+         "preco": 33
+        }
+       ]
+      }
+     ]
+    },
+    {
      "nome": "Fritas Luï",
      "desc": "Batatas crocantes com toque de lemon pepper.",
      "preco": 22,
@@ -120,6 +341,89 @@
      "destaque": false,
      "selo": "",
      "opcoes": []
+    }
+   ]
+  },
+  {
+   "nome": "Executivo",
+   "itens": [
+    {
+     "nome": "Strogonoff do Tio Florian",
+     "desc": "Receita dos almoços de domingo da família Strasburger, com arroz e batata palha extrafina.",
+     "preco": 39.2,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/estrogonofe.jpg",
+     "destaque": false,
+     "selo": "Receita de família",
+     "opcoes": []
+    },
+    {
+     "nome": "Mignon com massa",
+     "desc": "Iscas de filé-mignon grelhado com massa na manteiga.",
+     "preco": 48.5,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/mignonmassa.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Massa com molho",
+     "desc": "Espaguete ou linguine com o molho que você escolher. Serve 1 pessoa.",
+     "preco": 34,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/massamolho.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "massa",
+       "nome": "Massa",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "massa1",
+         "nome": "Espaguete",
+         "preco": 0
+        },
+        {
+         "id": "massa2",
+         "nome": "Linguine",
+         "preco": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Mignon com fritas",
+     "desc": "Mignon grelhado e arroz branco, com fritas crocantes ou spaghetti na manteiga.",
+     "preco": 48,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/mignonfritas.jpg",
+     "destaque": true,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "acomp",
+       "nome": "Acompanhamento",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "acomp1",
+         "nome": "Fritas crocantes",
+         "preco": 0
+        },
+        {
+         "id": "acomp2",
+         "nome": "Spaghetti na manteiga",
+         "preco": 0
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -177,97 +481,33 @@
      "opcoes": []
     },
     {
-     "nome": "Massa com molho",
-     "desc": "Espaguete ou linguine com o molho que você escolher. Serve 1 pessoa.",
-     "preco": 34,
+     "nome": "Gnocchi tradicional",
+     "desc": "Gnocchi de batata ao molho sugo ou Alfredo.",
+     "preco": 63,
      "unid": "",
-     "foto": "/assets/img/exemplo/lui/massamolho.jpg",
+     "foto": "/assets/img/exemplo/lui/gnocchi.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": [
       {
-       "id": "massa",
-       "nome": "Massa",
+       "id": "mg",
+       "nome": "Molho",
        "min": 1,
        "max": 1,
        "itens": [
         {
-         "id": "massa1",
-         "nome": "Espaguete",
+         "id": "mg1",
+         "nome": "Sugo",
          "preco": 0
         },
         {
-         "id": "massa2",
-         "nome": "Linguine",
+         "id": "mg2",
+         "nome": "Alfredo",
          "preco": 0
         }
        ]
       }
      ]
-    }
-   ]
-  },
-  {
-   "nome": "Pratos",
-   "itens": [
-    {
-     "nome": "Mignon com massa",
-     "desc": "Iscas de filé-mignon grelhado com massa na manteiga.",
-     "preco": 48.5,
-     "unid": "",
-     "foto": "/assets/img/exemplo/lui/mignonmassa.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": []
-    },
-    {
-     "nome": "Mignon com fritas",
-     "desc": "Mignon grelhado e arroz branco, com fritas crocantes ou spaghetti na manteiga.",
-     "preco": 48,
-     "unid": "",
-     "foto": "/assets/img/exemplo/lui/mignonfritas.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": [
-      {
-       "id": "acomp",
-       "nome": "Acompanhamento",
-       "min": 1,
-       "max": 1,
-       "itens": [
-        {
-         "id": "acomp1",
-         "nome": "Fritas crocantes",
-         "preco": 0
-        },
-        {
-         "id": "acomp2",
-         "nome": "Spaghetti na manteiga",
-         "preco": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "nome": "Strogonoff do Tio Florian",
-     "desc": "Receita dos almoços de domingo da família Strasburger, com arroz e batata palha extrafina.",
-     "preco": 39.2,
-     "unid": "",
-     "foto": "/assets/img/exemplo/lui/estrogonofe.jpg",
-     "destaque": false,
-     "selo": "Receita de família",
-     "opcoes": []
-    },
-    {
-     "nome": "Parmegiana do dia",
-     "desc": "Sua carne preferida empanada, molho de tomate caseiro e muçarela, com arroz e fritas.",
-     "preco": 39.9,
-     "unid": "",
-     "foto": "/assets/img/exemplo/lui/parmegiana.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": []
     }
    ]
   },
@@ -283,6 +523,108 @@
      "destaque": false,
      "selo": "",
      "opcoes": []
+    },
+    {
+     "nome": "Salada Jan Strasburger",
+     "desc": "Folhas nobres, chutney de manga e bacon, cebola caramelizada, molho dijon e morangos.",
+     "preco": 33,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/saladajan.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "tj",
+       "nome": "Tamanho",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "tj1",
+         "nome": "P · serve 1",
+         "preco": 0
+        },
+        {
+         "id": "tj2",
+         "nome": "Grande · serve 2",
+         "preco": 23
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Salada Caesar",
+     "desc": "Alface, croutons, lascas de parmesão e molho cremoso, com frango grelhado ou camarão.",
+     "preco": 33,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/caesar.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "tc",
+       "nome": "Como prefere?",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "tc1",
+         "nome": "Frango · P · serve 1",
+         "preco": 0
+        },
+        {
+         "id": "tc2",
+         "nome": "Frango · Grande · serve 2",
+         "preco": 23
+        },
+        {
+         "id": "tc3",
+         "nome": "Camarão · P · serve 1",
+         "preco": 23
+        },
+        {
+         "id": "tc4",
+         "nome": "Camarão · Grande · serve 2",
+         "preco": 46.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Salada Grill Luï",
+     "desc": "Folhas, tomate-cereja, palmito e molho italiano cítrico, com o grelhado que você escolher (200 g).",
+     "preco": 43,
+     "unid": "",
+     "foto": "/assets/img/exemplo/lui/grill.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "gr",
+       "nome": "Grelhado",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "gr1",
+         "nome": "Peito de frango",
+         "preco": 0
+        },
+        {
+         "id": "gr2",
+         "nome": "Peixe",
+         "preco": 14
+        },
+        {
+         "id": "gr3",
+         "nome": "Mignon",
+         "preco": 24
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -325,109 +667,6 @@
      "preco": 19,
      "unid": "",
      "foto": "/assets/img/exemplo/lui/pudim.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": []
-    }
-   ]
-  },
-  {
-   "nome": "Combos",
-   "itens": [
-    {
-     "nome": "Mignon + fritas + bebida",
-     "desc": "Mignon grelhado (150 g), fritas e arroz branco soltinho, com uma lata à sua escolha.",
-     "preco": 49.9,
-     "unid": "",
-     "foto": "/assets/img/exemplo/lui/mignonfritasbeb.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": [
-      {
-       "id": "beb",
-       "nome": "Bebida",
-       "min": 1,
-       "max": 1,
-       "itens": [
-        {
-         "id": "beb1",
-         "nome": "Coca-Cola",
-         "preco": 0
-        },
-        {
-         "id": "beb2",
-         "nome": "Coca-Cola sem açúcar",
-         "preco": 0
-        },
-        {
-         "id": "beb3",
-         "nome": "Sprite",
-         "preco": 0
-        },
-        {
-         "id": "beb4",
-         "nome": "Fanta Laranja",
-         "preco": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "nome": "2 strogonoffs + 2 bebidas",
-     "desc": "Dois strogonoffs de carne com arroz e batata palha, e duas latas.",
-     "preco": 90.4,
-     "unid": "",
-     "foto": "/assets/img/exemplo/lui/strogonoff2.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": []
-    },
-    {
-     "nome": "Massa artesanal do seu jeito",
-     "desc": "Escolha a massa e o molho.",
-     "preco": 39.9,
-     "unid": "",
-     "foto": "/assets/img/exemplo/lui/massaart.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": [
-      {
-       "id": "mol",
-       "nome": "Molho",
-       "min": 1,
-       "max": 1,
-       "itens": [
-        {
-         "id": "mol1",
-         "nome": "Pesto",
-         "preco": 0
-        },
-        {
-         "id": "mol2",
-         "nome": "Sugo",
-         "preco": 0
-        },
-        {
-         "id": "mol3",
-         "nome": "Alfredo",
-         "preco": 0
-        },
-        {
-         "id": "mol4",
-         "nome": "4 queijos",
-         "preco": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "nome": "Risotto do seu jeito",
-     "desc": "Risotto cremoso com acompanhamento à sua escolha.",
-     "preco": 39.9,
-     "unid": "",
-     "foto": "/assets/img/exemplo/lui/risotto.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -572,23 +811,32 @@
     },
     {
      "nome": "Frugalle Moscatel",
-     "desc": "Espumante moscatel da Serra Gaúcha. Para as sobremesas.",
+     "desc": "Espumante moscatel da Serra Gaúcha, branco ou rosé. Para as sobremesas.",
      "preco": 92,
      "unid": "",
      "foto": "/assets/img/exemplo/lui/frugalle.jpg",
      "destaque": false,
      "selo": "",
-     "opcoes": []
-    },
-    {
-     "nome": "Frugalle Moscatel Rosé",
-     "desc": "Espumante moscatel rosé da Serra Gaúcha.",
-     "preco": 92,
-     "unid": "",
-     "foto": "/assets/img/exemplo/lui/frugallerose.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": []
+     "opcoes": [
+      {
+       "id": "fr",
+       "nome": "Versão",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "fr1",
+         "nome": "Moscatel",
+         "preco": 0
+        },
+        {
+         "id": "fr2",
+         "nome": "Moscatel Rosé",
+         "preco": 0
+        }
+       ]
+      }
+     ]
     }
    ]
   }
