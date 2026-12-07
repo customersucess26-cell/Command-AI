@@ -301,3 +301,17 @@ h1,h2,h3{font-family:var(--f-titulo);font-weight:var(--titulo-peso);letter-spaci
 .opc-foto{position:relative;margin:14px 0 4px;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#000}
 .opc-foto img{display:block;width:100%;height:100%;object-fit:cover}
 .opc-selo{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);color:#141414;font:800 11px/1 var(--f-corpo);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
+
+/* foto do produto na escolha de opções: inteira, sem corte (qualquer proporção) */
+.opc-foto{aspect-ratio:auto;display:grid;place-items:center;background:color-mix(in srgb,var(--tinta) 6%,var(--fundo))}
+.opc-foto img{width:100%;height:auto;max-height:46vh;max-height:46svh;object-fit:contain}
+/* leve também: cartões no tom da loja, em grade de 2 (nada cortado na lateral) */
+.sug-fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+.sug{background:var(--cartao);min-width:0}
+.sug-foto{background:color-mix(in srgb,var(--tinta) 6%,var(--cartao))}
+.sug-txt b{color:var(--tinta);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.sug .add{width:100%;min-height:38px;font-size:13px;padding:0 8px}
+.sug .passo{width:100%;justify-content:space-between}
+/* foto do "Sobre": sempre inteira, na proporção original */
+.sobre-foto{aspect-ratio:auto;align-self:start}
+.sobre-foto img{display:block;height:auto;max-height:520px;object-fit:contain;margin:0 auto}
