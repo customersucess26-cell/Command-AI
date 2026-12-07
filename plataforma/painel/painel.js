@@ -251,6 +251,27 @@ function abrePedido(id){const o=OD(id);if(!o)return;const f=$('#fichaPedido');f.
   <label class="lbl-form">Anotações internas<textarea id="pdNotas" maxlength="1000" placeholder="Só a equipe vê">${esc(o.admin_notes||'')}</textarea></label>`;
   $('#pdNotas').addEventListener('change',function(){tenta(()=>grava('orders',{admin_notes:this.value.trim()},o.id),'Anotação salva')});
   abreGaveta(f)}
+/* excluir pedido: só com a senha master da loja, conferida no banco (função excluir_pedido) */
+function pedeSenha(titulo,texto,dupla){return new Promise(res=>{const m=document.createElement('div');m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px';
+  const campo=ph=>`<input type="password" autocomplete="new-password" placeholder="${ph}" required style="font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line,#ccc);background:transparent;color:inherit">`;
+  m.innerHTML=`<form style="background:var(--surface,#fff);color:var(--fg,#222);border-radius:16px;padding:20px;width:min(380px,100%);display:grid;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.35)"><b style="font-size:17px">${esc(titulo)}</b><span style="font-size:14px;opacity:.75">${esc(texto)}</span>${campo('Senha master')}${dupla?campo('Repita a senha'):''}<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px"><button type="button" class="btn small" data-x>Cancelar</button><button type="submit" class="btn small primary">Confirmar</button></div></form>`;
+  const fim=v=>{m.remove();res(v)};
+  m.querySelector('[data-x]').addEventListener('click',()=>fim(null));m.addEventListener('click',e=>{if(e.target===m)fim(null)});m.addEventListener('keydown',e=>{if(e.key==='Escape')fim(null)});
+  m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const c=[...m.querySelectorAll('input')].map(i=>i.value);if(dupla&&c[0].length<6){toast('Use pelo menos 6 caracteres');return}if(dupla&&c[0]!==c[1]){toast('As senhas não são iguais');return}fim(c[0])});
+  document.body.appendChild(m);m.querySelector('input').focus()})}
+async function excluiPedido(id){const o=OD(id);if(!o)return;
+  if(demo){if(!confirm('Excluir o pedido '+o.code+'? (demonstração)'))return;orders=orders.filter(x=>String(x.id)!==String(id));fechaGavetas();render();toast('Pedido '+o.code+' excluído');return}
+  const s=await pedeSenha('Excluir pedido '+o.code,'Digite a senha master da loja. O pedido sai do painel e do financeiro, e não dá para desfazer.');if(s==null)return;
+  try{const r=await db.rpc('excluir_pedido',{p_pedido:o.id,p_senha:s});if(r.error)throw r.error;
+    if(r.data==='ok'){fechaGavetas();await carregar('orders');toast('Pedido '+o.code+' excluído');return}
+    if(r.data==='senha'){toast('Senha master incorreta');return}
+    if(r.data==='limite'){toast('Muitas tentativas erradas. Espere 10 minutos.');return}
+    if(r.data==='sem_senha'){const n=await pedeSenha('Criar senha master','Esta loja ainda não tem senha master. Só o dono pode criar. Use pelo menos 6 caracteres e guarde bem.',true);if(n==null)return;
+      const d=await db.rpc('definir_senha_master',{p_loja:o.loja_id,p_nova:n});if(d.error)throw d.error;toast('Senha master criada. Confirme a exclusão de novo.');return excluiPedido(id)}
+    toast('Não foi possível excluir')}catch(e){console.error(e);toast(erroAmigavel(e))}}
+{const _abreP=abrePedido;abrePedido=function(id){_abreP(id);const a=$('#pdAcoes');if(a&&!a.querySelector('[data-exclui]'))a.insertAdjacentHTML('beforeend',`<button class="btn small perigo" type="button" data-exclui="${esc(id)}">Excluir pedido</button>`)}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-exclui]');if(b){e.preventDefault();e.stopPropagation();excluiPedido(b.dataset.exclui)}},true);
 function imprime(id){const o=OD(id);if(o)imprimeComanda(o,1)}
 
 /* ================= financeiro ================= */
