@@ -433,7 +433,8 @@
     var atual = null;
     lista.forEach(function (c) {
       var on = c.id === catAtual; if (on) atual = c;
-      var b = el("button", "aba" + (on ? " ativa" : ""), c.nome); b.type = "button";
+      var b = el("button", "aba" + (on ? " ativa" : ""), premium ? "" : c.nome); b.type = "button";
+      if (premium) { b.appendChild(el("span", "aba-txt", c.nome)); b.title = c.nome; }
       if (premium) b.insertAdjacentHTML("afterbegin", '<svg class="aba-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconeCategoria(c.nome) + "</svg>"); b.dataset.cat = c.id; b.setAttribute("aria-pressed", on ? "true" : "false");
       trilho.appendChild(b);
     });
