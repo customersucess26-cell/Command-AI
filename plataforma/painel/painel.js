@@ -114,8 +114,16 @@ async function tenta(fn,ok){try{await fn();if(ok)toast(ok)}catch(e){console.erro
 
 /* ================= alerta de pedido novo ================= */
 let audio=null;
-function bip(){if(!somLigado)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const t0=audio.currentTime;
-  [[880,0],[1175,.18],[1568,.36]].forEach(([f,d])=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.35,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.32);o.connect(g).connect(audio.destination);o.start(t0+d);o.stop(t0+d+.34)})}catch(e){}}
+/* o navegador só libera som depois de um clique ou toque na página: o primeiro clique em qualquer lugar destrava o áudio */
+function abreAudio(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch(e){}return audio}
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,abreAudio,{passive:true}));
+let avisouSom=false;
+function tocaBip(){const t0=audio.currentTime;
+  [[880,0],[1175,.18],[1568,.36]].forEach(([f,d])=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.35,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.32);o.connect(g).connect(audio.destination);o.start(t0+d);o.stop(t0+d+.34)})}
+function bip(){if(!somLigado)return;try{if(!abreAudio())return;
+  if(audio.state==='running'){tocaBip();return}
+  audio.resume().then(()=>{if(audio.state==='running')tocaBip()}).catch(()=>{});
+  setTimeout(()=>{if(audio.state!=='running'&&!avisouSom){avisouSom=true;toast('Para ouvir o aviso de pedido, clique uma vez em qualquer lugar do painel.')}},400)}catch(e){}}
 function pendentes(){return orders.filter(o=>o.status==='novo').length}
 function verificaNovos(){
   const novos=orders.filter(o=>!vistos.has(String(o.id)));orders.forEach(o=>vistos.add(String(o.id)));
@@ -889,7 +897,7 @@ async function start(){if(started)return;started=true;
     await carregar();
     const fl='loja_id=eq.'+lojaId;canal=db.channel('loja-'+lojaId).on('postgres_changes',{event:'*',schema:'public',table:'orders',filter:fl},()=>carregar('orders')).on('postgres_changes',{event:'*',schema:'public',table:'products',filter:fl},()=>carregar('products')).on('postgres_changes',{event:'*',schema:'public',table:'categories',filter:fl},()=>carregar('categories')).on('postgres_changes',{event:'*',schema:'public',table:'lojas',filter:'id=eq.'+lojaId},()=>carregar('settings'))
       .subscribe(st=>$('#aoVivo').classList.toggle('on',st==='SUBSCRIBED'));
-    setInterval(()=>{if(!document.hidden)carregar('orders')},60000)}
+    setInterval(()=>carregar('orders'),20000)}
   else{orders.forEach(o=>vistos.add(String(o.id)));primeiraCarga=false;$('#aoVivo').classList.add('on');$('#contaEmail').textContent='Demonstração'}
   waInicia();
   abrirAba('inicio')}
