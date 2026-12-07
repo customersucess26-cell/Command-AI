@@ -14,10 +14,12 @@ window.LOJA = {
   mapa: "https://www.google.com/maps/search/?api=1&query=-25.102335602721837,-50.16112198722511",                            // link do Google Maps (vazio = busca pelo nome e endereço)
   telefone: "(42) 9850-9460",
   // WhatsApp que recebe as reservas: DDD + número. Na demonstração, é o WhatsApp da Bistrô Connect.
+  cardapioDigital: "https://bistroconnect.com.br/l/estacao-grill",  // botões "Pedir agora" e "Pedir pelo cardápio digital"
   whatsapp: "42999006578",
   instagram: "@estacaogrillpg",                       // ex.: "@ebano.restaurante" (vazio = não aparece)
-  cor: "#D9A35B",                      // cor principal (dourado)
-  corSecundaria: "#B3332E",            // cor das folhas e do botão verde
+  cor: "#BDBDBD",                      // cor principal (dourado)
+  corClara: "#FFFFFF",              // tom claro da cor principal (títulos em itálico, preços)
+  corSecundaria: "#6F6F6F",            // cor das folhas e do botão verde
   // Supabase do restaurante (opcional). Vazio = cardápio do próprio site.
   supabaseUrl: "",
   supabaseKey: "",

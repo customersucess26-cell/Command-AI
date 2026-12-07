@@ -146,7 +146,9 @@
     /* opção da loja: usar o visual de outro modelo (ex.: restaurante com o visual escuro da hamburgueria) */
     var lx = loja.extra && loja.extra.layout;
     if (lx && FUNDO_TEMA.hasOwnProperty(lx)) layout = lx;
-    document.body.className = "lm-" + layout;
+    /* paleta escolhida no painel: claro, escuro ou grafite (sem escolha fica a do modelo) */
+    var paleta = ({ claro: 1, escuro: 1, grafite: 1 })[(loja.extra && loja.extra.paleta) || ""] ? loja.extra.paleta : "";
+    document.body.className = "lm-" + layout + (paleta ? " pal-" + paleta : "");
     /* opção da loja: fotos sempre inteiras (sem recorte redondo) */
     if (loja.extra && loja.extra.fotosInteiras === true) document.body.classList.add("fotos-inteiras");
     /* opção da loja: cartões em grade de 2 em 2 e a logo no lugar do nome, no topo */
@@ -155,14 +157,17 @@
     /* opção da loja: paleta própria (ex.: "ambar" = carvão e âmbar do site da Luï) */
     if (loja.extra && /^[a-z]{3,20}$/.test(loja.extra.tema || "")) document.body.classList.add("tema-" + loja.extra.tema);
     /* cor da marca própria da loja: troca o destaque do modelo (a cor padrão da plataforma mantém o do modelo) */
-    var raiz = document.documentElement.style;
+    /* no body: os modelos redefinem --cor no body, então a cor da loja precisa ficar no mesmo nível para valer */
+    var raiz = document.body.style;
     ["--cor", "--cor-txt", "--on", "--on-ink", "--bar", "--bar-ink"].forEach(function (v) { raiz.removeProperty(v); });
     if (/^#[0-9a-f]{6}$/i.test(loja.cor || "") && !/^#b0703f$/i.test(loja.cor)) {
-      var viva = (layout === "grid" || layout === "plates") ? loja.cor : clareia(loja.cor), tx = corTexto(viva);
+      var escura = paleta ? paleta !== "claro" : (layout === "cafe" || layout === "burger");
+      /* no fundo escuro, cor de marca muito escura (ex.: preto) vira o tom claro da paleta para não sumir */
+      var viva = !escura ? loja.cor : (paleta && luz(loja.cor) < 0.12 ? (paleta === "grafite" ? "#D8B676" : "#F2EFEA") : clareia(loja.cor)), tx = corTexto(viva);
       raiz.setProperty("--cor", viva); raiz.setProperty("--cor-txt", tx); raiz.setProperty("--on", viva); raiz.setProperty("--on-ink", tx);
       raiz.setProperty("--bar", viva); raiz.setProperty("--bar-ink", tx);
     }
-    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", FUNDO_TEMA[layout]);
+    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", ({ claro: "#FBF8F3", escuro: "#0E0E0E", grafite: "#1E2023" })[paleta] || FUNDO_TEMA[layout]);
     document.title = loja.store_name + " · Cardápio";
 
     var aberta = loja.accept_orders !== false;
@@ -179,7 +184,7 @@
     }
     var cab = el("div", "t-head");
     if (layout !== "grid") cab.appendChild(logoEl("t-logo"));
-    cab.appendChild(el("p", "t-etiqueta", ETIQUETAS[modelo]));
+    cab.appendChild(el("p", "t-etiqueta", String((loja.extra && loja.extra.etiqueta) || ETIQUETAS[modelo]).slice(0, 60)));
     var h1 = el("h1", "t-nome", loja.store_name); h1.id = "nome"; cab.appendChild(h1);
     if (loja.descricao) cab.appendChild(el("p", "t-desc", loja.descricao));
     var selo = el("span", "selo" + (aberta ? "" : " fechada"), aberta ? "Recebendo pedidos" : "Pedidos pausados"); cab.appendChild(selo);

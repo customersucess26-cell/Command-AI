@@ -19,7 +19,7 @@ j = troca(j, "mostraFotoLoja();preencheSec();preencheCupom()}", "mostraFotoLoja(
 j = troca(j, "if(!$('#sEntrega').checked&&!$('#sRetirada').checked)return toast('Marque entrega, retirada ou os dois');",
           "if(!$('#sEntrega').checked&&!$('#sRetirada').checked)return toast('Marque entrega, retirada ou os dois');\n  const bairros=lerBairros();if(bairros===null)return;")
 j = troca(j, "accept_orders:$('#sAceita').checked}),'Dados da loja salvos')});",
-          "accept_orders:$('#sAceita').checked,extra:Object.assign({},settings.extra||{},{bairros})}),'Dados da loja salvos')});")
+          "accept_orders:$('#sAceita').checked,extra:Object.assign({},settings.extra||{},{bairros,paleta:$('#sPaleta').value})}),'Dados da loja salvos')});")
 j = troca(j, "opcAtual=JSON.parse(JSON.stringify(p.opcoes||[]));desenhaOpc();", "opcAtual=JSON.parse(JSON.stringify(p.opcoes||[]));desenhaOpc();desenhaCombina(p);")
 j = troca(j, "else delete linha.extra.origem;", "else delete linha.extra.origem;\n    {const cb=[...document.querySelectorAll('#prCombina input:checked')].map(x=>x.value).slice(0,3);if(cb.length)linha.extra.combina=cb;else delete linha.extra.combina}")
 
