@@ -124,7 +124,7 @@ SECOES = [
 NAV = ''.join(f'\n    <a href="#{i}">{re.sub("<.*?>", "", t)}</a>' for i, t, _ in SECOES) + '\n    <a href="#bebidas">Bebidas</a>'
 blocos = ''.join(f'''
 <section class="categoria" id="{i}"><div class="wrap">
-  <div class="titulo"><h2 class="divide">{t}</h2><p>{s}</p></div>
+  <div class="titulo"><h2 class="divide"><span>{t}</span></h2><p>{s}</p></div>
   <div class="grade" data-cat="{i}"></div>
 </div></section>
 ''' for i, t, s in SECOES)
@@ -135,7 +135,7 @@ CARDAPIO = f'''<nav class="nav-cardapio" aria-label="Cardápio">
 </nav>
 {blocos}
 <section class="categoria" id="bebidas" style="padding-bottom:110px"><div class="wrap">
-  <div class="titulo"><h2 class="divide"><em>Bebidas</em></h2><p>Geladas, para acompanhar</p></div>
+  <div class="titulo"><h2 class="divide"><span><em>Bebidas</em></span></h2><p>Geladas, para acompanhar</p></div>
   <ul class="bebidas rv">{beb}</ul>
   <div class="pedir-online rv"><p>Prefere receber em casa? O delivery continua no mesmo lugar.</p><a class="btn btn-ouro magnetico" href="https://estacaogrillpg.uptecnologias.app.br/estacaogrillpg/pedidos" target="_blank" rel="noopener">Pedir pelo delivery</a></div>
 </div></section>
@@ -200,6 +200,21 @@ s = re.sub(r'<div class="wrap aviso">.*?·', '<div class="wrap aviso">Demonstra�
 s = s.replace(" rel=\"nofollow\" style=\"color:inherit;opacity:.7\">Área do restaurante</a>", ' rel="nofollow" style="display:none"></a>')
 troca("Olá! Quero reservar uma mesa no Ébano.", "Olá! Quero reservar uma mesa na Estação Grill.")
 
+# ---------- paleta da marca: preto, branco e o vermelho das embalagens ----------
+PALETA = {
+ '#f3e6c4':'#f6f3ee','#c9b07a':'#c8161d','#e6d3a3':'#ee3b36','#9b8657':'#8f1217','#ffe2aa':'#ffffff','#7d6c45':'#6e1216',
+ '#8a8a62':'#8a8a8a','#7f8f5e':'#9a9a9a','#5a5f45':'#4a4a4a','#3f4c33':'#383838','#83925f':'#8c8c8c','#6f7d52':'#6f6f6f',
+ '#9aa77a':'#a8a8a8','#8d9c68':'#9a9a9a','#5d6a43':'#4d4d4d',
+ '#3c3f3b':'#3c3c3c','#1a1c1a':'#1a1a1a','#161816':'#161616','#121412':'#121212','#0d0e0d':'#0c0c0c','#0c0d0c':'#0c0c0c',
+ '#0b0c0b':'#0b0b0b','#3b3e3a':'#3b3b3b','#2b2d2a':'#2b2b2b','#1f221f':'#1f1f1f','#1b1d1b':'#1b1b1b','#191b19':'#191919',
+ '#171917':'#171717','#141614':'#141414','#121312':'#121212','#101210':'#101010','#b3a693':'#b9b4ac','#f1e8da':'#f3efe8'}
+for a, b in PALETA.items():
+    s = re.sub(a, b, s, flags=re.I)
+for a, b in {'rgba(230,211,163':'rgba(238,59,54','rgba(201,176,122':'rgba(200,22,29','rgba(255,226,170':'rgba(255,255,255','rgba(255,240,210':'rgba(255,255,255','rgba(240,226,190':'rgba(255,255,255','rgba(214,190,140':'rgba(238,59,54','rgba(240,220,170':'rgba(255,255,255','rgba(111,125,82':'rgba(120,120,120','rgba(70,84,60':'rgba(60,60,60','rgba(52,62,46':'rgba(45,45,45','rgba(245,210,150':'rgba(238,59,54','rgba(200,170,110':'rgba(200,22,29','rgba(156,90,43':'rgba(140,20,25','rgba(255,225,170':'rgba(255,255,255','rgba(255,235,205':'rgba(255,255,255'}.items():
+    s = s.replace(a, b)
+s = s.replace("raiz.setProperty('--ambar-2','color-mix(in srgb,'+L.cor+' 62%,#fff)')", "raiz.setProperty('--ambar-2',cor.test(L.corClara||'')?L.corClara:'color-mix(in srgb,'+L.cor+' 62%,#fff)')")
+assert 'L.corClara' in s
+
 # dados dos pratos
 IMG = {k: v for k, v in usadas.items()}
 def js(v): return json.dumps(v, ensure_ascii=False)
@@ -233,6 +248,12 @@ css = '''
 .prato .foto::after{inset:14%}
 @media (max-width:620px){.prato{grid-template-columns:150px minmax(0,1fr);gap:16px}}
 @media (max-width:380px){.prato{grid-template-columns:124px minmax(0,1fr)}}
+/* botões nas cores da marca */
+.btn-ouro{background:linear-gradient(180deg,#e2262c,#a90f15);color:#fff;border-color:#ee3b36}
+.btn-cobre{background:linear-gradient(180deg,#2c2c2c,#141414);color:#f6f3ee;border-color:rgba(246,243,238,.35)}
+.btn-linha{color:#f6f3ee;border-color:rgba(238,59,54,.7)}
+.btn-linha:hover{color:#fff}
+.marca{color:#f6f3ee}
 /* foto do "Sobre": prato escuro igual aos do cardápio */
 .janela{width:min(420px,100%);padding:0;border:0}
 .janela div{padding:13%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#2b2d2a,#121312 62%,#0a0b0a);box-shadow:0 0 0 1px var(--fio),0 40px 70px -30px #000,inset 0 2px 0 rgba(255,255,255,.05)}
@@ -255,6 +276,26 @@ css = '''
   .janela{width:min(330px,88vw)}
 }
 @media (max-width:360px){.marca{font-size:1.25rem}.topo .btn{padding:8px 11px}}
+/* ===== celular compacto ===== */
+.cf-card:not(.ativo) h3,.cf-card:not(.ativo) .preco{opacity:0;transition:opacity .4s}
+@media (max-width:620px){
+  .hero h1{font-size:clamp(2.3rem,11.5vw,3.2rem)!important;line-height:1.02}
+  .grade,.quadro-grade{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:34px 14px!important}
+  .prato{gap:8px!important}
+  .prato .foto{width:100%!important}
+  .prato .txt h4{font-size:.78rem!important;letter-spacing:.08em!important;line-height:1.3}
+  .prato .txt p{font-size:.76rem!important;line-height:1.45;-webkit-line-clamp:2!important;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px}
+  .prato .txt .preco{font-size:1.02rem!important;margin-top:6px!important}
+  .prato .txt .preco::after{margin-top:8px!important;width:60%}
+  .quadro{padding-left:12px!important;padding-right:12px!important}
+  .quadro .ramo{display:none}
+  .quadro-cab .quadro-tit{font-size:1.75rem}
+  .titulo h2{gap:12px;font-size:2.1rem}
+  .titulo h2::before,.titulo h2::after{width:34px}
+  .categoria{padding-top:56px}
+}
+@media (max-width:620px){.prato .txt h4{overflow-wrap:anywhere;hyphens:auto}.numeros{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important}.numeros b{font-size:2rem!important}.numeros span{font-size:.72rem;line-height:1.3;display:block}}
+@media (max-width:360px){.grade,.quadro-grade{gap:30px 10px!important}.prato .txt h4{font-size:.72rem!important}}
 @media (max-width:620px){.logo-cliente{width:92px;height:92px}.marca-logo{width:34px;height:34px}}
 '''
 s = s.replace('\n</style>\n</head>', css + '\n</style>\n</head>', 1)
@@ -273,6 +314,7 @@ c('horarios', ['Almoço: todos os dias, 11h às 14h', 'Jantar: todos os dias, 18
 c('endereco', 'Rua Doutor Paula Xavier, 854 · Centro'); c('cidade', 'Ponta Grossa · PR')
 c('mapa', 'https://www.google.com/maps/search/?api=1&query=-25.102335602721837,-50.16112198722511')
 c('telefone', '(42) 9850-9460'); c('instagram', '@estacaogrillpg')
-c('cor', '#D9A35B'); c('corSecundaria', '#B3332E')
+c('cor', '#C8161D'); c('corSecundaria', '#6F6F6F')
+cfg = cfg.replace('\n  corSecundaria:', '\n  corClara: "#EE3B36",              // tom claro da cor principal (títulos em itálico, preços)\n  corSecundaria:', 1)
 open(f'{DEST}/assets/config.js', 'w').write(cfg)
 print('ok', len(usadas), 'fotos,', sum(len(v) for v in PRATOS.values()), 'itens nas grades,', len(BEBIDAS), 'bebidas, total', TOTAL)

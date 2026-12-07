@@ -16,8 +16,9 @@ window.LOJA = {
   // WhatsApp que recebe as reservas: DDD + número. Na demonstração, é o WhatsApp da Bistrô Connect.
   whatsapp: "42999006578",
   instagram: "@estacaogrillpg",                       // ex.: "@ebano.restaurante" (vazio = não aparece)
-  cor: "#D9A35B",                      // cor principal (dourado)
-  corSecundaria: "#B3332E",            // cor das folhas e do botão verde
+  cor: "#C8161D",                      // cor principal (dourado)
+  corClara: "#EE3B36",              // tom claro da cor principal (títulos em itálico, preços)
+  corSecundaria: "#6F6F6F",            // cor das folhas e do botão verde
   // Supabase do restaurante (opcional). Vazio = cardápio do próprio site.
   supabaseUrl: "",
   supabaseKey: "",
