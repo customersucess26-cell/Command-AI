@@ -272,8 +272,8 @@ body.pal-premium .t-desc-2{color:#F6F1E7;font-size:clamp(16px,2.3vw,23px)}
 body.pal-premium .t-head .selo{background:rgba(0,0,0,.45);border:1.5px solid #E2B85C;color:#F6F1E7;padding:9px 26px;font:500 clamp(14px,1.8vw,17px) Fraunces,Georgia,serif;margin-top:8px}
 body.pal-premium .t-head .selo::before{width:12px;height:12px;background:#3BC45C;box-shadow:0 0 10px #3BC45C}
 /* foto larga de ponta a ponta, que nasce do escuro e termina numa curva dourada */
-body.pal-premium .capa-faixa{position:relative;max-width:none;padding:0;margin:-90px 0 0;z-index:0}
-body.pal-premium .capa-faixa img{width:100%;aspect-ratio:16/6;max-height:520px;border-radius:0 0 50% 50%/0 0 18% 18%;border-bottom:3px solid #E2B85C;box-shadow:0 22px 44px -20px rgba(226,184,92,.5);
+body.pal-premium .capa-faixa{position:relative;max-width:1100px;padding:0 24px;margin:-60px auto 0;z-index:0}
+body.pal-premium .capa-faixa img{width:100%;aspect-ratio:16/6;max-height:400px;border-radius:24px 24px 50% 50%/24px 24px 18% 18%;border-bottom:3px solid #E2B85C;box-shadow:0 22px 44px -20px rgba(226,184,92,.5);
   -webkit-mask-image:linear-gradient(transparent 0,rgba(0,0,0,.55) 16%,#000 42%);mask-image:linear-gradient(transparent 0,rgba(0,0,0,.55) 16%,#000 42%)}
 /* chips de informação: ficam na seção "Visite" */
 body.pal-premium .infos{display:none}
@@ -314,11 +314,13 @@ body.pal-premium .rodape{position:relative;padding-top:96px;background:url("data
   body.pal-premium .t-logo{width:92px;height:92px}
   body.pal-premium .t-desc-1{gap:10px;text-align:center}
   body.pal-premium .t-desc-1::before,body.pal-premium .t-desc-1::after{width:22px}
-  body.pal-premium .capa-faixa{margin-top:-60px}
+  body.pal-premium .capa-faixa{margin-top:-50px;padding:0}
   body.pal-premium .capa-faixa img{aspect-ratio:4/3;border-radius:0 0 50% 50%/0 0 12% 12%}
-  body.pal-premium .abas-trilho{gap:10px}
-  body.pal-premium .aba{min-width:0;padding:8px 16px;font-size:15px;min-height:44px;gap:8px}
-  body.pal-premium .aba-ico{width:18px;height:18px}
+  body.pal-premium .abas{margin-top:18px}
+  body.pal-premium .abas-trilho{gap:8px;padding:4px 12px}
+  body.pal-premium .aba{min-width:0;padding:6px 13px;font-size:13.5px;min-height:38px;gap:6px;border-width:1.2px}
+  body.pal-premium .aba-ico{width:15px;height:15px}
+  body.pal-premium .menu{padding-top:22px}
   body.pal-premium .m-plates{gap:12px}
   body.pal-premium .m-plate{padding:9px 9px 14px;gap:7px}
   body.pal-premium .m-plate .m-name{font-size:16px;min-height:40px;margin-top:6px}
