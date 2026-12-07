@@ -93,7 +93,7 @@ semente = {
     'instagram': '@estacaogrillpg', 'cor': '#1A1A1A',
     'logo_url': WEB + 'logo.png', 'capa_url': capa,
     'delivery_fee': 8, 'min_order': 0, 'pagamentos': ['Pix', 'Cartão', 'Dinheiro'],
-    'extra': {'paleta': 'escuro', 'etiqueta': 'Sushi · poke · cozinha oriental', 'secoes': {
+    'extra': {'paleta': 'premium', 'etiqueta': 'Sushi · poke · cozinha oriental', 'secoes': {
       'sobre': {'titulo': 'Montado na hora do pedido', 'texto': 'Salmão cortado na hora, especiais maçaricados e combinados do individual ao de 49 peças.\nPeça aqui e acompanhe o seu pedido até a sua porta.', 'foto': sobre},
       'galeria': {'fotos': galeria}}}},
   'categorias': cats}

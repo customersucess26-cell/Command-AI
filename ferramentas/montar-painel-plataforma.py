@@ -100,7 +100,7 @@ h = troca(h, '''          <label class="full inline" data-recurso="pedidos"><inp
             <label class="inline"><input type="checkbox" data-pag="Cartão"> Cartão</label>
             <label class="inline"><input type="checkbox" data-pag="Dinheiro"> Dinheiro</label></fieldset>
           <label>Cor da marca<input id="sCor" type="color" value="#B0703F"></label>
-          <label>Paleta do cardápio<select id="sPaleta"><option value="">Padrão do modelo</option><option value="claro">Claro (creme)</option><option value="escuro">Escuro (preto)</option><option value="grafite">Grafite</option></select></label>
+          <label>Paleta do cardápio<select id="sPaleta"><option value="premium">Premium (preto e dourado)</option><option value="escuro">Escuro (preto)</option><option value="grafite">Grafite</option><option value="claro">Claro (creme)</option><option value="modelo">Clássico do modelo</option></select></label>
           <div class="full fotos-loja">
             <div class="foto-campo"><div class="foto-prev" id="sLogoPrev"><span>Logo</span></div><div class="foto-acoes"><label class="btn small">Enviar logo<input type="file" id="sLogo" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" class="btn small" data-tira="logo_url">Tirar</button></div></div>
             <div class="foto-campo"><div class="foto-prev larga" id="sCapaPrev"><span>Capa</span></div><div class="foto-acoes"><label class="btn small">Enviar capa<input type="file" id="sCapa" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" class="btn small" data-tira="capa_url">Tirar</button><p class="muted fino">Foto larga do ambiente ou dos produtos (fica no topo da loja).</p></div></div>
@@ -187,7 +187,7 @@ j = troca(j, "$('#btnDemo').addEventListener('click',async()=>{demo=true;await d
 
 # dados da loja: campos novos
 j = troca(j, "$('#sAceita').checked=settings.accept_orders!==false}",
-          "$('#sAceita').checked=settings.accept_orders!==false;\n  $('#sDesc').value=settings.descricao||'';$('#sEntrega').checked=settings.faz_entrega!==false;$('#sRetirada').checked=settings.faz_retirada!==false;$('#sCor').value=/^#[0-9a-f]{6}$/i.test(settings.cor||'')?settings.cor:'#B0703F';$('#sPaleta').value=['claro','escuro','grafite'].includes((settings.extra||{}).paleta)?settings.extra.paleta:'';\n  document.querySelectorAll('[data-pag]').forEach(c=>c.checked=(settings.pagamentos||['Pix','Cartão','Dinheiro']).includes(c.dataset.pag));mostraFotoLoja()}")
+          "$('#sAceita').checked=settings.accept_orders!==false;\n  $('#sDesc').value=settings.descricao||'';$('#sEntrega').checked=settings.faz_entrega!==false;$('#sRetirada').checked=settings.faz_retirada!==false;$('#sCor').value=/^#[0-9a-f]{6}$/i.test(settings.cor||'')?settings.cor:'#B0703F';$('#sPaleta').value=['premium','claro','escuro','grafite','modelo'].includes((settings.extra||{}).paleta)?settings.extra.paleta:'premium';\n  document.querySelectorAll('[data-pag]').forEach(c=>c.checked=(settings.pagamentos||['Pix','Cartão','Dinheiro']).includes(c.dataset.pag));mostraFotoLoja()}")
 j = troca(j, "  const w=digitos($('#sWhats').value);if(w&&(w.length<10||w.length>13))return toast('Confira o WhatsApp: DDD + número');\n  tenta(()=>grava('settings',{store_name:nome.slice(0,80),whatsapp:$('#sWhats').value.trim().slice(0,20),",
           "  let w=digitos($('#sWhats').value);if(w.length===10||w.length===11)w='55'+w;if(w&&(w.length<12||w.length>13))return toast('Confira o WhatsApp: DDD + número');\n  const pags=[...document.querySelectorAll('[data-pag]')].filter(c=>c.checked).map(c=>c.dataset.pag);if(!pags.length)return toast('Marque pelo menos uma forma de pagamento');\n  if(!$('#sEntrega').checked&&!$('#sRetirada').checked)return toast('Marque entrega, retirada ou os dois');\n  tenta(()=>grava('settings',{store_name:nome.slice(0,80),descricao:$('#sDesc').value.trim().slice(0,300),faz_entrega:$('#sEntrega').checked,faz_retirada:$('#sRetirada').checked,pagamentos:pags,cor:$('#sCor').value,whatsapp:w,")
 j = troca(j, "instagram:$('#sInsta').value.trim().slice(0,60),address:$('#sEnd').value.trim().slice(0,160),hours:$('#sHoras').value.trim().slice(0,160),",
@@ -375,7 +375,7 @@ exec(open("ferramentas/painel-visual.pyfrag", encoding="utf-8").read())
 open(f"{DEST}/painel.js", "w", encoding="utf-8").write(j)
 open(f"{DEST}/painel.css", "a", encoding="utf-8").write(css)
 # versão nos arquivos do painel: o navegador baixa de novo quando mudar (troque a data a cada atualização)
-VERSAO = "20261207a"
+VERSAO = "20261207b"
 _h = open(f"{DEST}/index.html", encoding="utf-8").read()
 for _f in ("painel.css", "painel.js", "../assets/exemplo.js"):
     _h = _h.replace('"%s"' % _f, '"%s?v=%s"' % (_f, VERSAO))
