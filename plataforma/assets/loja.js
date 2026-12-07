@@ -145,7 +145,8 @@
     layout = LAYOUTS[modelo];
     document.body.className = "lm-" + layout;
     /* cor da marca própria da loja: troca o destaque do modelo (a cor padrão da plataforma mantém o do modelo) */
-    var raiz = document.documentElement.style;
+    /* no body: os modelos redefinem --cor no body, então a cor da loja precisa ficar no mesmo nível para valer */
+    var raiz = document.body.style;
     ["--cor", "--cor-txt", "--on", "--on-ink", "--bar", "--bar-ink"].forEach(function (v) { raiz.removeProperty(v); });
     if (/^#[0-9a-f]{6}$/i.test(loja.cor || "") && !/^#b0703f$/i.test(loja.cor)) {
       var viva = (layout === "grid" || layout === "plates") ? loja.cor : clareia(loja.cor), tx = corTexto(viva);
@@ -169,7 +170,7 @@
     }
     var cab = el("div", "t-head");
     if (layout !== "grid") cab.appendChild(logoEl("t-logo"));
-    cab.appendChild(el("p", "t-etiqueta", ETIQUETAS[modelo]));
+    cab.appendChild(el("p", "t-etiqueta", String((loja.extra && loja.extra.etiqueta) || ETIQUETAS[modelo]).slice(0, 60)));
     var h1 = el("h1", "t-nome", loja.store_name); h1.id = "nome"; cab.appendChild(h1);
     if (loja.descricao) cab.appendChild(el("p", "t-desc", loja.descricao));
     var selo = el("span", "selo" + (aberta ? "" : " fechada"), aberta ? "Recebendo pedidos" : "Pedidos pausados"); cab.appendChild(selo);

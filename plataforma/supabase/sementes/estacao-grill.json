@@ -1,0 +1,2419 @@
+{
+ "loja": {
+  "slug": "estacao-grill",
+  "store_name": "Estação Grill",
+  "modelo": "restaurante",
+  "descricao": "Sushi, pokes e cozinha oriental no Centro de Ponta Grossa. Montado na hora do pedido.",
+  "whatsapp": "5542999006578",
+  "address": "Rua Doutor Paula Xavier, 854 · Centro · Ponta Grossa",
+  "hours": "Todos os dias · 11h às 14h e 18h30 às 22h",
+  "instagram": "@estacaogrillpg",
+  "cor": "#1A1A1A",
+  "logo_url": "/assets/img/exemplo/estacao/logo.png",
+  "capa_url": "/assets/img/exemplo/estacao/capa.jpg",
+  "delivery_fee": 8,
+  "min_order": 0,
+  "pagamentos": [
+   "Pix",
+   "Cartão",
+   "Dinheiro"
+  ],
+  "extra": {
+   "etiqueta": "Sushi · poke · cozinha oriental",
+   "secoes": {
+    "sobre": {
+     "titulo": "Montado na hora do pedido",
+     "texto": "Salmão cortado na hora, especiais maçaricados e combinados do individual ao de 49 peças.\nPeça aqui e acompanhe o seu pedido até a sua porta.",
+     "foto": "/assets/img/exemplo/estacao/sobre.jpg"
+    },
+    "galeria": {
+     "fotos": [
+      "/assets/img/exemplo/estacao/p1291935.jpg",
+      "/assets/img/exemplo/estacao/p1291953.jpg",
+      "/assets/img/exemplo/estacao/p1291923.jpg",
+      "/assets/img/exemplo/estacao/p1291920.jpg",
+      "/assets/img/exemplo/estacao/p1291930.jpg",
+      "/assets/img/exemplo/estacao/p1291963.jpg"
+     ]
+    }
+   }
+  }
+ },
+ "categorias": [
+  {
+   "nome": "Combinados",
+   "itens": [
+    {
+     "nome": "Combo Perfeito",
+     "desc": "Esse combinado vem Tudo de melhor! 8 Philadelphia, 2 nigiri, 2 sashimi, 2 joe, 4 Nutella roll, 4 hot e mais um Onigiri! Acompanha molho de maracujá e tarê!",
+     "preco": 95,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1309246.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1170884",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6992199",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6992200",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6992201",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6992202",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6992203",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Combinado Estação Individual",
+     "desc": "Uma seleção Completa de sushis selecionados para você! 2 Nigiris de salmão, 2 Nigiris flambados, 1 Uramaki especial com crispy de couve, 1 Uramaki especial com crispy de batata doce, 2 Uramakis Philadelphia, 2 sashimis de salmão e 2 Mini Temaki hot",
+     "preco": 45,
+     "unid": "12 peças",
+     "foto": "/assets/img/exemplo/estacao/p1291905.jpg",
+     "destaque": true,
+     "selo": "Mais pedido",
+     "opcoes": [
+      {
+       "id": "g1153537",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893013",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893014",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893015",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893016",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893017",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Combinado Individual",
+     "desc": "Desfrute de um combinado individual com 5 Uramaki Philadelphia, 4 Hossomaki Salmão e 4 Nigiris fresquinhos",
+     "preco": 43,
+     "unid": "13 peças",
+     "foto": "/assets/img/exemplo/estacao/p1291913.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153544",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893048",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893049",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893050",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893051",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893052",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Combinado Estação Individual",
+     "desc": "10 uramaki Filadelfia,2 sashimis de salmão, 2 joy, 2 nigiri.",
+     "preco": 63,
+     "unid": "16 peças",
+     "foto": "/assets/img/exemplo/estacao/p1291922.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1152444",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6887011",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6887016",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6887023",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6887028",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6887031",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      },
+      {
+       "id": "g1153553",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893093",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893094",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893095",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893096",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893097",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Combinado Estação",
+     "desc": "Saboreie o Combinado Estação com 10 Uramaki Philadelphia, 4 Nigiri Salmão e 5 Sashimi Salmão, ideal para uma refeição deliciosa e completa.",
+     "preco": 52,
+     "unid": "19 peças",
+     "foto": "/assets/img/exemplo/estacao/p1291928.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153559",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893123",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893124",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893125",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893126",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893127",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Combinado Premium Individual",
+     "desc": "Experimente o Combinado Premium com 5 Uramaki Philadelphia, 5 Uramaki Philadelphia com lâmina de salmão flambada com crispy, 4 Hossomaki Salmão, 2 Nigiri especial, 2 Joe e 4 Sashimi Salmão.",
+     "preco": 72,
+     "unid": "24 peças",
+     "foto": "/assets/img/exemplo/estacao/p1291932.jpg",
+     "destaque": true,
+     "selo": "Mais pedido",
+     "opcoes": [
+      {
+       "id": "g1153563",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893143",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893144",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893145",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893146",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893147",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Combinado Salmão",
+     "desc": "Compartilhe o Combinado Salmão com 6 sashimis, 2 nigiris salmão, 2 joe de salmão, 10 Uramaki Philadelphia e 10 Hot Roll",
+     "preco": 90,
+     "unid": "30 peças",
+     "foto": "/assets/img/exemplo/estacao/p1291936.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153567",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893163",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893164",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893165",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893166",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893167",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Combinado Estação 2 pessoas",
+     "desc": "Delicie-se com o Mais Pedido Combinado Estação Premium para dois, incluindo 10 Uramaki Philadelphia Especial, 10 Uramaki Ebi Especial,5 Uramaki Philadelphia, 4 Nigiri, 4 Nigiri especial, 4 Joe salmão flambado com Camarão na manteiga, 4 Camarão Station, 4 Sashimi salmão, 4 Sashimi Salmão Selado",
+     "preco": 259.9,
+     "unid": "49 peças",
+     "foto": "/assets/img/exemplo/estacao/p1291939.jpg",
+     "destaque": true,
+     "selo": "Mais pedido",
+     "opcoes": [
+      {
+       "id": "g1153570",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893178",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893179",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893180",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893181",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893182",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Pokes",
+   "itens": [
+    {
+     "nome": "Monte seu Poke!",
+     "desc": "Crie o seu poke personalizado com: base de arroz, 1 proteína, 1 molho, 4 acompanhamentos, 1 crispy.",
+     "preco": 50,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291919.jpg",
+     "destaque": true,
+     "selo": "Mais pedido",
+     "opcoes": [
+      {
+       "id": "g1152431",
+       "nome": "Escolha a sua proteína:",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6886964",
+         "nome": "Salmão em cubos",
+         "preco": 0
+        },
+        {
+         "id": "c6886965",
+         "nome": "Salmão selado",
+         "preco": 0
+        },
+        {
+         "id": "c6886970",
+         "nome": "Camarão crispy",
+         "preco": 0
+        }
+       ]
+      },
+      {
+       "id": "g1152436",
+       "nome": "Escolha o seu molho:",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6886977",
+         "nome": "Tarê",
+         "preco": 0
+        },
+        {
+         "id": "c6886984",
+         "nome": "Ponzu",
+         "preco": 0
+        },
+        {
+         "id": "c6886987",
+         "nome": "Sweet Chilly",
+         "preco": 0
+        },
+        {
+         "id": "c6886991",
+         "nome": "Molho de Ostra",
+         "preco": 0
+        },
+        {
+         "id": "c6886998",
+         "nome": "Geléia de pimenta",
+         "preco": 0
+        },
+        {
+         "id": "c6886999",
+         "nome": "Molho Maracujá",
+         "preco": 0
+        }
+       ]
+      },
+      {
+       "id": "g1152443",
+       "nome": "Escolha os seus acompanhamentos:",
+       "min": 1,
+       "max": 4,
+       "itens": [
+        {
+         "id": "c6887005",
+         "nome": "Manga",
+         "preco": 0
+        },
+        {
+         "id": "c6887010",
+         "nome": "Kani",
+         "preco": 0
+        },
+        {
+         "id": "c6887017",
+         "nome": "Sunomono",
+         "preco": 0
+        },
+        {
+         "id": "c6887024",
+         "nome": "Alga",
+         "preco": 0
+        },
+        {
+         "id": "c6887027",
+         "nome": "Cebola Roxa",
+         "preco": 0
+        },
+        {
+         "id": "c6887034",
+         "nome": "Tomate Cereja",
+         "preco": 0
+        },
+        {
+         "id": "c6887039",
+         "nome": "Cream Cheese",
+         "preco": 0
+        },
+        {
+         "id": "c6887044",
+         "nome": "Mix de Nuts",
+         "preco": 0
+        },
+        {
+         "id": "c6887050",
+         "nome": "Edamame",
+         "preco": 0
+        }
+       ]
+      },
+      {
+       "id": "g1152452",
+       "nome": "Escolha o seu crispy:",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6887061",
+         "nome": "Crispy Harumaki",
+         "preco": 0
+        },
+        {
+         "id": "c6887064",
+         "nome": "Couve Manteiga",
+         "preco": 0
+        },
+        {
+         "id": "c6887068",
+         "nome": "Batata Salsa",
+         "preco": 0
+        },
+        {
+         "id": "c6887071",
+         "nome": "Batata Doce",
+         "preco": 0
+        }
+       ]
+      },
+      {
+       "id": "g1153539",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893023",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893024",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893025",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893026",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893027",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Poke Clássico",
+     "desc": "Arroz, salmão, crispy batata doce, crispy couve, cebola roxa, sunomono e manga.",
+     "preco": 50,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291935.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153566",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893158",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893159",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893160",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893161",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893162",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Novidades do mês",
+   "itens": [
+    {
+     "nome": "Biscoito da Sorte",
+     "desc": "Como está sua sorte hoje?",
+     "preco": 3.5,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291908.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153540",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893028",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893029",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893030",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893031",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893032",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Nutella Roll",
+     "desc": "",
+     "preco": 28,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291912.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153543",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893043",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893044",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893045",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893046",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893047",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Quentes",
+   "itens": [
+    {
+     "nome": "Yakissoba Frango",
+     "desc": "Macarrão japonês combinado com pedaços de frango suculentos e legumes crocantes salteados no wok, criando uma experiência oriental deliciosa.",
+     "preco": 39,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291906.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153538",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893018",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893019",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893020",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893021",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893022",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Yakissoba Carne",
+     "desc": "Massa japonesa com tiras de carne macia e um mix de vegetais frescos, cozidos no molho especial que realça os sabores.",
+     "preco": 45,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291917.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153548",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893068",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893069",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893070",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893071",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893072",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Yakissoba Misto",
+     "desc": "Combinação perfeita de frango e carne com legumes sobre macarrão ao molho, oferecendo uma explosão de sabores orientais.",
+     "preco": 50,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291926.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153557",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893113",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893114",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893115",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893116",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893117",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Yakissoba Camarão",
+     "desc": "Camarões salteados com macarrão, legumes frescos e molho oriental, proporcionando uma experiência gastronômica sofisticada.",
+     "preco": 54,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291930.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153561",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893133",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893134",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893135",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893136",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893137",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Temakis",
+   "itens": [
+    {
+     "nome": "Temaki Salmão",
+     "desc": "Sushi em formato de cone, recheado com salmão e cebolinha.",
+     "preco": 34,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291909.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153541",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893033",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893034",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893035",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893036",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893037",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Temaki Filadélfia",
+     "desc": "Sushi em formato de cone, recheado com salmão, cream cheese e cebolinha.",
+     "preco": 35,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291920.jpg",
+     "destaque": true,
+     "selo": "Mais pedido",
+     "opcoes": [
+      {
+       "id": "g1153551",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893083",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893084",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893085",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893086",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893087",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Temaki Salmão Grelhado",
+     "desc": "Sushi em formato de cone, recheado com salmão grelhado, cream cheese e cebolinha, finalizado com nosso tarê da casa.",
+     "preco": 34,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291927.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153558",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893118",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893119",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893120",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893121",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893122",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Temaki Hot",
+     "desc": "Recheio de salmão e cream cheese, enrolado por uma massa crocante de base panko.",
+     "preco": 35,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291931.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153562",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893138",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893139",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893140",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893141",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893142",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Temaki Camarão empanado",
+     "desc": "Camarão empanado na panko, combinado com cream cheese e o irresistível molho Sweet Chilly.",
+     "preco": 39,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291934.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153565",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893153",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893154",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893155",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893156",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893157",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Especiais Estação",
+   "itens": [
+    {
+     "nome": "Joy salmão Especial",
+     "desc": "Joe de salmão flambado finalizado com patê de salmão, molho de ostra, flor de sal e crispy de harumaki, uma combinação única.",
+     "preco": 29,
+     "unid": "4 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291923.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153554",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893098",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893099",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893100",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893101",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893102",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Joy Camarão",
+     "desc": "Joe de salmão maçaricado com camarão na manteiga, finalizado com raspas de limão siciliano. A união perfeita entre salmão e camarão",
+     "preco": 30,
+     "unid": "4 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291929.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153560",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893128",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893129",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893130",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893131",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893132",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Nigiri Salmão Especial",
+     "desc": "Saboreie o nigiri de salmão flambado com azeite trufado e flor de sal.",
+     "preco": 31,
+     "unid": "4 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291963.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1152458",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6887098",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6887102",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6887105",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6887109",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6887115",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      },
+      {
+       "id": "g1153564",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893148",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893149",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893150",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893151",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893152",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Sashimi Kampai",
+     "desc": "Sashimi salmão maçaricado, coberto com geléia de pimenta, tare da casa, crispy de couve e crispy da batata doce.",
+     "preco": 30,
+     "unid": "5 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291938.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153569",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893173",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893174",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893175",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893176",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893177",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Uramaki Filadélfia Especial",
+     "desc": "Delicie-se com o Filadélfia envolto por lâmina de salmão, molho de maracujá da casa e crispy de couve manteiga.",
+     "preco": 35,
+     "unid": "10 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291940.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153571",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893183",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893184",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893185",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893186",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893187",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Uramaki Estação Li",
+     "desc": "Experimente o filadelfia envolto por lâmina de salmão, molho tarê da casa e crispy de batata doce",
+     "preco": 35,
+     "unid": "10 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291943.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1152468",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6887149",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6887151",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6887155",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6887156",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6887160",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Sashimi Especial",
+     "desc": "Sashimi de salmão com molho tarê e crispy de Harumaki",
+     "preco": 32,
+     "unid": "5 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291948.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153579",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893223",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893224",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893225",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893226",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893227",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Uramaki Camarão Especial",
+     "desc": "Uramaki de camarão empanado na farinha panko, com lâmina de salmão flambado, finalizado com molho Sweet Chilly e crispy de couve manteiga.",
+     "preco": 37,
+     "unid": "10 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291950.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1152473",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6887166",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6887169",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6887170",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6887172",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6887173",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Entradas",
+   "itens": [
+    {
+     "nome": "Camarão empanado na Panko",
+     "desc": "Nosso camarão empanado na farinha panko para uma crocância perfeita!",
+     "preco": 82,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291910.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153542",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893038",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893039",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893040",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893041",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893042",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Sunomono",
+     "desc": "",
+     "preco": 11,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291916.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153547",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893063",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893064",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893065",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893066",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893067",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Gyoza Suína",
+     "desc": "Pastelzinho chinês recheado com carne suína, cozido no vapor e finalizado na manteiga.",
+     "preco": 23.5,
+     "unid": "4 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291918.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153549",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893073",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893074",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893075",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893076",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893077",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Ceviche clássico",
+     "desc": "Salmão em cubos, temperados com leite de tigre, cebola roxa, coentro e pimenta dedo de moça.",
+     "preco": 30.5,
+     "unid": "150g",
+     "foto": "/assets/img/exemplo/estacao/p1291921.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153552",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893088",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893089",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893090",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893091",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893092",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Harumaki queijo",
+     "desc": "Experimente um rolinho crocante recheado com queijo cremoso, perfeito para os amantes de queijo que buscam uma entrada saborosa.",
+     "preco": 16,
+     "unid": "2 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291924.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153555",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893103",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893104",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893105",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893106",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893107",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Uramakis",
+   "itens": [
+    {
+     "nome": "Uramaki Filadélfia",
+     "desc": "Enrolado com salmão fresco e cream cheese, uma combinação clássica e irresistível que derrete na boca.",
+     "preco": 34,
+     "unid": "10 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291941.jpg",
+     "destaque": true,
+     "selo": "Mais pedido",
+     "opcoes": [
+      {
+       "id": "g1153573",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893193",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893194",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893195",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893196",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893197",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Uramaki Ebi",
+     "desc": "Enrolado com camarão empanado e cream cheese.",
+     "preco": 36,
+     "unid": "10 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291947.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153578",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893218",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893219",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893220",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893221",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893222",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Romeu e Julieta",
+     "desc": "Enrolado doce, com goiabada e morango, oferecendo uma experiência única de sabores contrastantes e deliciosamente equilibrados.",
+     "preco": 27,
+     "unid": "10 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291952.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1152475",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6887179",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6887180",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6887181",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6887182",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6887183",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      },
+      {
+       "id": "g1153583",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893243",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893244",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893245",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893246",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893247",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Skin Especial",
+     "desc": "Enrolado com pele de salmão crocante, cream cheese e molho tarê da casa finalizado com crispy de alho poró.",
+     "preco": 28,
+     "unid": "10 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291954.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153585",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893253",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893254",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893255",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893256",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893257",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Hot rolls",
+   "itens": [
+    {
+     "nome": "Hot Roll Especial",
+     "desc": "Sushi empanado e frito, recheado com salmão, cream cheese, coberto com tartar de salmão, tare e crispy de couve.",
+     "preco": 36,
+     "unid": "10 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291944.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153575",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893203",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893204",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893205",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893206",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893207",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Hot Roll Filadélfia",
+     "desc": "Enrolado com cream cheese e salmão, empanado com farinha Panko e frito mantendo crocância! Acompanha com molho tarê",
+     "preco": 35,
+     "unid": "10 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291946.jpg",
+     "destaque": true,
+     "selo": "Mais pedido",
+     "opcoes": [
+      {
+       "id": "g1153577",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893213",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893214",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893215",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893216",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893217",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Combo Hot Roll Filadélfia - 10 unid. + Harumaki queijo",
+     "desc": "Hot Philadelphia dourado e harumaki de queijo crocante, com recheio quente e irresistível",
+     "preco": 50,
+     "unid": "2 unid",
+     "foto": "/assets/img/exemplo/estacao/p1303321.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1165363",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6963815",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6963816",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6963817",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6963818",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6963819",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Sashimi",
+   "itens": [
+    {
+     "nome": "Sashimi Salmão",
+     "desc": "Delicadas fatias de salmão fresco, nobre e selecionado",
+     "preco": 29,
+     "unid": "5 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291953.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153584",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893248",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893249",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893250",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893251",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893252",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Sashimi Kampai",
+     "desc": "Sashimi de Salmão, crispy de batata doce e couve manteiga",
+     "preco": 32,
+     "unid": "5 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291957.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153587",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893263",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893264",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893265",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893266",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893267",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Sashimi Especial",
+     "desc": "Finas fatias de salmão fresco, com molho tarê e crispy de harumaki",
+     "preco": 30,
+     "unid": "5 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291959.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153588",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893268",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893269",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893270",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893271",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893272",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Nigiri",
+   "itens": [
+    {
+     "nome": "Nigiri Salmão",
+     "desc": "Sushi tradicional, bolinha de arroz com salmão encima.",
+     "preco": 23.5,
+     "unid": "4 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291955.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1153586",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6893258",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6893259",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6893260",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6893261",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6893262",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Nigiri Flambado",
+     "desc": "Saboreie o nigiri com salmão flambado!",
+     "preco": 26,
+     "unid": "4 unid",
+     "foto": "/assets/img/exemplo/estacao/p1291963.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "g1152479",
+       "nome": "Sobremesa?",
+       "min": 0,
+       "max": 1,
+       "itens": [
+        {
+         "id": "c6887195",
+         "nome": "Biscoito da Sorte",
+         "preco": 3
+        },
+        {
+         "id": "c6887197",
+         "nome": "Nutella Roll",
+         "preco": 28
+        },
+        {
+         "id": "c6887198",
+         "nome": "Harumaki Banana - 2 unid.",
+         "preco": 14.9
+        },
+        {
+         "id": "c6887200",
+         "nome": "Chiclete Marukawa",
+         "preco": 3.5
+        },
+        {
+         "id": "c6887202",
+         "nome": "Sunomono",
+         "preco": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Bebidas",
+   "itens": [
+    {
+     "nome": "Agua Crystal 500Ml",
+     "desc": "",
+     "preco": 4.5,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291956.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Água Crystal com Gás 500ml",
+     "desc": "Garrafa 500ml",
+     "preco": 4.5,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291958.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Refrigerante Coca-Cola Lata 350ml",
+     "desc": "Lata 350ml",
+     "preco": 8,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291961.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Refrigerante Guaraná Antartica Lata 350ml",
+     "desc": "",
+     "preco": 8,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291964.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Heineken Long Neck 330ml",
+     "desc": "Produto Para Maiores de 18 Anos",
+     "preco": 12,
+     "unid": "",
+     "foto": "/assets/img/exemplo/estacao/p1291965.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    }
+   ]
+  }
+ ]
+}
