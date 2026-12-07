@@ -138,6 +138,8 @@
     pizza: '<path d="M12 21 3.5 6a14 14 0 0 1 17 0z"/><circle cx="10" cy="10" r="1"/><circle cx="14" cy="13" r="1"/>',
     lanche: '<path d="M4 11a8 6 0 0 1 16 0zM3 14h18M4 17h16a0 0 0 0 1 0 0 3 3 0 0 1-3 3H7a3 3 0 0 1-3-3"/>',
     bolo: '<path d="M4 21h16v-8H4zM4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 0M12 13V9M12 6v.01"/>',
+    moto: '<circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M8 17.5h7l3-6h-4l-2-4H9M14 11.5H8l-2.5 6M17 7h2l1.5 4.5"/>',
+    escudo: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.6"/>',
     cartao: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
     pao: '<path d="M5 20h14a2 2 0 0 0 2-2V9a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v9a2 2 0 0 0 2 2zM9 9v6M15 9v6"/>'
   };
@@ -206,13 +208,22 @@
     if (layout !== "grid") cab.appendChild(logoEl("t-logo"));
     cab.appendChild(el("p", "t-etiqueta", String((loja.extra && loja.extra.etiqueta) || ETIQUETAS[modelo]).slice(0, 60)));
     var h1 = el("h1", "t-nome", loja.store_name); h1.id = "nome"; cab.appendChild(h1);
-    if (loja.descricao) cab.appendChild(el("p", "t-desc", loja.descricao));
+    if (loja.descricao) {
+      var dsc = el("p", "t-desc");
+      /* premium: primeira frase em dourado entre filetes, o resto em branco na linha de baixo */
+      var fr = premium ? /^(.+?[.!?])\s+(.+)$/.exec(String(loja.descricao)) : null;
+      if (fr) { dsc.appendChild(el("span", "t-desc-1", fr[1])); dsc.appendChild(el("span", "t-desc-2", fr[2])); }
+      else { var d1 = el("span", premium ? "t-desc-1" : "", loja.descricao); dsc.appendChild(d1); }
+      cab.appendChild(dsc);
+    }
     var selo = el("span", "selo" + (aberta ? "" : " fechada"), aberta ? "Recebendo pedidos" : "Pedidos pausados"); cab.appendChild(selo);
     topo.appendChild(cab);
     $("pausa").hidden = aberta;
 
     /* capa enviada pela loja: faixa de foto logo abaixo do topo */
     var fx = $("capaFaixa"); fx.textContent = ""; var capa = urlSegura(loja.capa_url); fx.hidden = !capa;
+    document.body.style.removeProperty("--capa-url");
+    if (capa && premium) document.body.style.setProperty("--capa-url", 'url("' + capa.replace(/["\\]/g, "") + '")');
     if (capa) { var ic = el("img"); ic.alt = ""; ic.src = capa; ic.decoding = "async"; ic.addEventListener("error", function () { fx.hidden = true; }); fx.appendChild(ic); }
     /* hamburgueria e pizzaria: a capa vira o fundo do topo, com a marca em destaque sobre ela */
     topo.classList.toggle("com-capa", !!capa && layout === "burger");
@@ -338,10 +349,13 @@
   }
   function cartaoPrato(p) {
     var c = el("article", "m-plate revela");
-    c.appendChild(fotoCartao(p, "redonda"));
+    var fc = fotoCartao(p, "redonda");
+    /* premium: o selo fica na borda de cima do cartão, fora da foto */
+    if (premium) { var tg = fc.querySelector(".m-tag"); if (tg) c.appendChild(tg); }
+    c.appendChild(fc);
     c.appendChild(el("h3", "m-name", p.name));
     c.appendChild(el("p", "m-desc", p.description || ""));
-    c.appendChild(el("p", "m-price", brl(p.price) + (p.unit ? " · " + p.unit : "")));
+    c.appendChild(el("p", "m-price", brl(p.price) + (p.unit ? (premium ? " - " : " · ") + p.unit : "")));
     c.appendChild(controle(p));
     return c;
   }
@@ -436,14 +450,12 @@
     s.appendChild(el("h2", "", titulo)); return s;
   }
   function faixaConfianca(box) {
-    var pags = (loja.pagamentos && loja.pagamentos.length ? loja.pagamentos : ["Pix", "Cartão", "Dinheiro"]).slice(0, 3).join(", ");
-    var itens = [["talher", "Pedido online", "Monte pelo celular"], ["estrela", "Acompanhe o pedido", "Status pelo link do pedido"], ["cartao", "Pagamento", pags]];
-    if (loja.faz_entrega) itens[0][2] = "Entrega ou retirada";
+    var itens = [[loja.faz_entrega === false ? "talher" : "moto", loja.faz_entrega === false ? "Retirada na loja" : "Entrega Rápida"], ["escudo", "Pedido Seguro"], ["talher", "Qualidade Garantida"]];
     var f = el("div", "confianca");
     itens.forEach(function (x) {
       var d = el("div", "conf-it");
-      d.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[x[0]] + "</svg>");
-      var t = el("div"); t.appendChild(el("b", "", x[1])); t.appendChild(el("small", "", x[2])); d.appendChild(t); f.appendChild(d);
+      d.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[x[0]] + "</svg>");
+      d.appendChild(el("span", "", x[1])); f.appendChild(d);
     });
     box.appendChild(f);
   }
