@@ -164,6 +164,8 @@ s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="descriptio
 s = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="Estação Grill · Ponta Grossa">', s)
 s = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Os mais pedidos, o cardápio completo e reserva de mesa pelo WhatsApp.">', s)
 s = re.sub(r'<meta property="og:image" content="[^"]*">\n', '', s)
+# demonstração: fora do Google até o cliente aprovar
+s = s.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
 s = re.sub(r'(<[^>]*data-cfg="nome"[^>]*>)Ébano<', r'\1Estação Grill<', s)
 # logo no lugar do monograma e ao lado do nome no topo
 s, n = re.subn(r'<svg class="mono".*?</svg>', '<img class="mono logo-cliente" src="img/logo.png" alt="Logo da Estação Grill" width="200" height="200">', s, count=1, flags=re.S)
