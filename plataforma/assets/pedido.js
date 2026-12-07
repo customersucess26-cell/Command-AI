@@ -79,10 +79,42 @@
       o.connect(g); g.connect(audio.destination); o.start(t0 + n[1]); o.stop(t0 + n[1] + 0.32);
     });
   }
-  function avisaFase() {
-    try { if (navigator.vibrate) navigator.vibrate([180, 90, 180]); } catch (e) {}
+  /* iPhone: o Web Audio fica mudo com a chave do silencioso; um <audio> com WAV
+     gerado aqui toca mesmo assim. Ele é destravado no primeiro toque. */
+  var somEl = null, elOk = false;
+  function wavUrl() {
+    var sr = 22050, dur = 0.75, n = Math.floor(sr * dur), b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+    function w(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
+    w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+    var notas = [[784, 0], [1047, 0.16], [1319, 0.32]];
+    for (var i = 0; i < n; i++) {
+      var t = i / sr, a = 0;
+      notas.forEach(function (q) { var d = t - q[1]; if (d >= 0 && d < 0.4) a += Math.sin(2 * Math.PI * q[0] * d) * Math.min(1, d / 0.01) * Math.exp(-d * 9); });
+      v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, a * 0.45)) * 32767, true);
+    }
+    return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+  }
+  function abreEl() {
+    if (elOk) return;
+    try {
+      somEl = somEl || new Audio(wavUrl()); somEl.preload = "auto"; somEl.muted = true;
+      var pr = somEl.play();
+      var fim = function () { somEl.pause(); somEl.currentTime = 0; somEl.muted = false; elOk = true; };
+      if (pr && pr.then) pr.then(fim).catch(function () { somEl.muted = false; }); else fim();
+    } catch (e) {}
+  }
+  function toca() {
+    if (elOk && somEl) { try { somEl.currentTime = 0; var pr = somEl.play(); if (pr && pr.catch) pr.catch(function () { tomWeb(); }); return; } catch (e) {} }
+    tomWeb();
+  }
+  function tomWeb() {
     if (!abreAudio()) return;
     if (audio.state === "running") tom(); else audio.resume().then(tom).catch(function () {});
+  }
+  function avisaFase() {
+    try { if (navigator.vibrate) navigator.vibrate([180, 90, 180]); } catch (e) {}
+    toca();
   }
   function marcaSom() {
     var b = document.getElementById("btnSomPed"); if (!b) return;
@@ -90,7 +122,7 @@
     b.setAttribute("aria-pressed", String(somOk));
   }
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
-    document.addEventListener(ev, function () { abreAudio(); if (audio && !somOk) { somOk = true; marcaSom(); } }, { passive: true });
+    document.addEventListener(ev, function () { abreAudio(); abreEl(); if (audio && !somOk) { somOk = true; marcaSom(); } }, { passive: true });
   });
 
   function mostra(p) {
@@ -242,7 +274,7 @@
   if (demo) window.addEventListener("message", function (e) { if (e.origin === location.origin && e.data && typeof e.data.bcDemo === "number") { demoPasso = Math.max(0, Math.min(4, e.data.bcDemo)); busca(); } });
   (function () {
     var b = document.getElementById("btnSomPed"); if (!b) return;
-    b.addEventListener("click", function () { abreAudio(); somOk = true; marcaSom(); tom(); });
+    b.addEventListener("click", function () { abreAudio(); abreEl(); somOk = true; marcaSom(); setTimeout(toca, 250); });
     marcaSom();
   })();
   busca();
