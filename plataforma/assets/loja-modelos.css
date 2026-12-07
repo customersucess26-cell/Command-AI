@@ -342,3 +342,10 @@ body.pal-premium .aba-txt{overflow:hidden;text-overflow:ellipsis;white-space:now
   body.pal-premium .aba{justify-content:flex-start;padding:6px 12px}
 }
 @media (min-width:761px){body.pal-premium .abas-trilho{max-width:1040px}body.pal-premium .aba{padding:10px 14px;font-size:16px;gap:10px}}
+/* premium: mesma grade, mas a última linha incompleta fica centralizada */
+body.pal-premium .abas-trilho{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+body.pal-premium .aba{flex:0 0 calc((100% - 42px)/4);width:auto}
+@media (max-width:760px){
+  body.pal-premium .abas-trilho{gap:8px}
+  body.pal-premium .aba{flex-basis:calc((100% - 8px)/2)}
+}
