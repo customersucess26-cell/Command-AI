@@ -12,7 +12,7 @@ FOTOS = sys.argv[2]
 
 if os.path.exists(DEST):
     shutil.rmtree(DEST)
-shutil.copytree(BASE, DEST, ignore=shutil.ignore_patterns('*.png', '*.jpg', 'COMO-PERSONALIZAR.txt', 'admin'))
+shutil.copytree(BASE, DEST, ignore=shutil.ignore_patterns('*.png', '*.jpg', 'COMO-PERSONALIZAR.txt', 'CREDITOS.txt', 'admin'))
 os.makedirs(f'{DEST}/img/pratos', exist_ok=True)
 
 # ---------- cardápio ----------
