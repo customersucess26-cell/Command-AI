@@ -116,7 +116,7 @@ def copia_painel(dest, d):
     for f in ("painel.css", "painel.js"):
         shutil.copy(os.path.join(pl, "painel", f), adm)
     h = open(os.path.join(pl, "painel/index.html"), encoding="utf-8").read()
-    h = h.replace('<script src="../assets/exemplo.js?v=20261207a" defer></script>\n', "")
+    h = h.replace('<script src="../assets/exemplo.js?v=20261207b" defer></script>\n', "")
     h = h.replace('<p class="muted fino centro">Ainda não tem loja? <a href="../index.html#contato">Peça sua vaga</a></p>', '<p class="muted fino centro">Acesso da equipe de ' + re.sub(r"[<>&]", "", d["nome"]) + '.</p>')
     h = h.replace('<b class="loja-nome">Minha loja</b>', '<b class="loja-nome">' + re.sub(r"[<>&]", "", d["nome"]) + '</b>')
     h = h.replace("<title>Painel · Bistrô Connect</title>", "<title>Painel · " + re.sub(r"[<>&]", "", d["nome"]) + "</title>")

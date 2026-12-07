@@ -28,7 +28,7 @@ begin
     logo_url = '/assets/img/exemplo/estacao/logo.png', capa_url = '/assets/img/exemplo/estacao/capa.jpg',
     delivery_fee = 8.0, min_order = 0.0,
     accept_orders = true, faz_entrega = true, faz_retirada = true, pagamentos = array['Pix','Cartão','Dinheiro'], status = 'ativa',
-    extra = coalesce(extra, '{}'::jsonb) || '{"paleta": "escuro", "etiqueta": "Sushi · poke · cozinha oriental", "secoes": {"sobre": {"titulo": "Montado na hora do pedido", "texto": "Salmão cortado na hora, especiais maçaricados e combinados do individual ao de 49 peças.\nPeça aqui e acompanhe o seu pedido até a sua porta.", "foto": "/assets/img/exemplo/estacao/sobre.jpg"}, "galeria": {"fotos": ["/assets/img/exemplo/estacao/p1291935.jpg", "/assets/img/exemplo/estacao/p1291953.jpg", "/assets/img/exemplo/estacao/p1291923.jpg", "/assets/img/exemplo/estacao/p1291920.jpg", "/assets/img/exemplo/estacao/p1291930.jpg", "/assets/img/exemplo/estacao/p1291963.jpg"]}}}'::jsonb
+    extra = coalesce(extra, '{}'::jsonb) || '{"paleta": "premium", "etiqueta": "Sushi · poke · cozinha oriental", "secoes": {"sobre": {"titulo": "Montado na hora do pedido", "texto": "Salmão cortado na hora, especiais maçaricados e combinados do individual ao de 49 peças.\nPeça aqui e acompanhe o seu pedido até a sua porta.", "foto": "/assets/img/exemplo/estacao/sobre.jpg"}, "galeria": {"fotos": ["/assets/img/exemplo/estacao/p1291935.jpg", "/assets/img/exemplo/estacao/p1291953.jpg", "/assets/img/exemplo/estacao/p1291923.jpg", "/assets/img/exemplo/estacao/p1291920.jpg", "/assets/img/exemplo/estacao/p1291930.jpg", "/assets/img/exemplo/estacao/p1291963.jpg"]}}}'::jsonb
   where id = v_loja;
 
   delete from public.products where loja_id = v_loja;

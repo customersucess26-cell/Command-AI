@@ -124,7 +124,32 @@
   /* cada tipo de loja usa um dos 4 modelos da página de vendas: grade (padaria), café, hambúrguer e pratos (restaurante) */
   var LAYOUTS = { padaria: "grid", doceria: "grid", cafeteria: "cafe", hamburgueria: "burger", pizzaria: "burger", restaurante: "plates", outro: "plates" };
   var FUNDO_TEMA = { grid: "#231710", cafe: "#2A1A12", burger: "#121212", plates: "#FBF8F3" };
-  var layout = "plates", catAtual = "";
+  var layout = "plates", catAtual = "", premium = false;
+  /* ícones das categorias (vitrine premium): escolhidos pelo nome da categoria */
+  var ICONES = {
+    talher: '<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/>',
+    tigela: '<path d="M3 11h18a9 9 0 0 1-18 0zM8 20h8M9 7c0-1.5 1-2 1-3.5M13 7c0-1.5 1-2 1-3.5"/>',
+    estrela: '<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6-4.5-4.2 6.1-.8z"/>',
+    quente: '<path d="M7 20c-2-3 2-5 0-8s2-5 0-8M12 20c-2-3 2-5 0-8s2-5 0-8M17 20c-2-3 2-5 0-8s2-5 0-8"/>',
+    cone: '<path d="M5 8h14l-7 13zM6 8a6 6 0 0 1 12 0"/>',
+    cloche: '<path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V6M10 6h4"/>',
+    rolo: '<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><ellipse cx="12" cy="7" rx="3" ry="1.2"/>',
+    copo: '<path d="M6 4h12l-1.5 16h-9zM6.5 9h11"/>',
+    pizza: '<path d="M12 21 3.5 6a14 14 0 0 1 17 0z"/><circle cx="10" cy="10" r="1"/><circle cx="14" cy="13" r="1"/>',
+    lanche: '<path d="M4 11a8 6 0 0 1 16 0zM3 14h18M4 17h16a0 0 0 0 1 0 0 3 3 0 0 1-3 3H7a3 3 0 0 1-3-3"/>',
+    bolo: '<path d="M4 21h16v-8H4zM4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 0M12 13V9M12 6v.01"/>',
+    cartao: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    pao: '<path d="M5 20h14a2 2 0 0 0 2-2V9a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v9a2 2 0 0 0 2 2zM9 9v6M15 9v6"/>'
+  };
+  function iconeCategoria(nome) {
+    var n = String(nome || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    var regras = [[/combin|combo|kit|festival|rodizio/, "talher"], [/poke|bowl|salad|acai|tigela/, "tigela"], [/sushi|maki|niguiri|nigiri|sashimi|roll|joy|hot ?roll|japones/, "rolo"],
+      [/temaki|sorvete|casquinha/, "cone"], [/quente|hot|grelh|frit|sopa|lamen|yakisoba|chapa|assad/, "quente"], [/entrada|porc|petisco|aperitivo|prato|executiv|almoco|jantar/, "cloche"],
+      [/novidade|especia|destaque|promo|chef|mes|semana/, "estrela"], [/bebida|drink|suco|refri|cervej|vinho|agua|cafe|cha/, "copo"], [/pizza/, "pizza"],
+      [/burger|lanche|hamb|sanduich|smash/, "lanche"], [/doce|sobremesa|bolo|torta|brigadeiro|confeit/, "bolo"], [/pao|paes|padaria|salgad/, "pao"]];
+    for (var i = 0; i < regras.length; i++) if (regras[i][0].test(n)) return ICONES[regras[i][1]];
+    return ICONES.talher;
+  }
   var SVG_MENU = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   var SVG_SACOLA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
   function iniciaisDe(nome) {
@@ -146,8 +171,15 @@
     /* opção da loja: usar o visual de outro modelo (ex.: restaurante com o visual escuro da hamburgueria) */
     var lx = loja.extra && loja.extra.layout;
     if (lx && FUNDO_TEMA.hasOwnProperty(lx)) layout = lx;
-    /* paleta escolhida no painel: claro, escuro ou grafite (sem escolha fica a do modelo) */
-    var paleta = ({ claro: 1, escuro: 1, grafite: 1 })[(loja.extra && loja.extra.paleta) || ""] ? loja.extra.paleta : "";
+    /* paleta escolhida no painel. Sem escolha vale a "premium" (preto e dourado, padrão de todas as lojas),
+       menos nas lojas com visual próprio (extra.layout ou extra.tema, como a Luï);
+       "modelo" volta ao visual clássico de cada tipo de loja */
+    var pedida = (loja.extra && loja.extra.paleta) || "";
+    var proprio = !!((loja.extra && loja.extra.tema) || (lx && FUNDO_TEMA.hasOwnProperty(lx)));
+    var paleta = ({ premium: 1, claro: 1, escuro: 1, grafite: 1 })[pedida] ? pedida : (pedida === "modelo" || proprio) ? "" : "premium";
+    premium = paleta === "premium";
+    /* no premium todas as lojas usam a vitrine de cartões com foto */
+    if (premium) layout = "plates";
     document.body.className = "lm-" + layout + (paleta ? " pal-" + paleta : "");
     /* opção da loja: fotos sempre inteiras (sem recorte redondo) */
     if (loja.extra && loja.extra.fotosInteiras === true) document.body.classList.add("fotos-inteiras");
@@ -160,14 +192,14 @@
     /* no body: os modelos redefinem --cor no body, então a cor da loja precisa ficar no mesmo nível para valer */
     var raiz = document.body.style;
     ["--cor", "--cor-txt", "--on", "--on-ink", "--bar", "--bar-ink"].forEach(function (v) { raiz.removeProperty(v); });
-    if (/^#[0-9a-f]{6}$/i.test(loja.cor || "") && !/^#b0703f$/i.test(loja.cor)) {
+    if (!premium && /^#[0-9a-f]{6}$/i.test(loja.cor || "") && !/^#b0703f$/i.test(loja.cor)) {
       var escura = paleta ? paleta !== "claro" : (layout === "cafe" || layout === "burger");
       /* no fundo escuro, cor de marca muito escura (ex.: preto) vira o tom claro da paleta para não sumir */
       var viva = !escura ? loja.cor : (paleta && luz(loja.cor) < 0.12 ? (paleta === "grafite" ? "#D8B676" : "#F2EFEA") : clareia(loja.cor)), tx = corTexto(viva);
       raiz.setProperty("--cor", viva); raiz.setProperty("--cor-txt", tx); raiz.setProperty("--on", viva); raiz.setProperty("--on-ink", tx);
       raiz.setProperty("--bar", viva); raiz.setProperty("--bar-ink", tx);
     }
-    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", ({ claro: "#FBF8F3", escuro: "#0E0E0E", grafite: "#1E2023" })[paleta] || FUNDO_TEMA[layout]);
+    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", ({ premium: "#0A0A0A", claro: "#FBF8F3", escuro: "#0E0E0E", grafite: "#1E2023" })[paleta] || FUNDO_TEMA[layout]);
     document.title = loja.store_name + " · Cardápio";
 
     var aberta = loja.accept_orders !== false;
@@ -400,7 +432,8 @@
     var atual = null;
     lista.forEach(function (c) {
       var on = c.id === catAtual; if (on) atual = c;
-      var b = el("button", "aba" + (on ? " ativa" : ""), c.nome); b.type = "button"; b.dataset.cat = c.id; b.setAttribute("aria-pressed", on ? "true" : "false");
+      var b = el("button", "aba" + (on ? " ativa" : ""), c.nome); b.type = "button";
+      if (premium) b.insertAdjacentHTML("afterbegin", '<svg class="aba-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconeCategoria(c.nome) + "</svg>"); b.dataset.cat = c.id; b.setAttribute("aria-pressed", on ? "true" : "false");
       trilho.appendChild(b);
     });
     $("abas").hidden = lista.length < 2;
@@ -415,8 +448,21 @@
     var s = el("section", "secao bloco " + (classe || "")); s.id = id;
     s.appendChild(el("h2", "", titulo)); return s;
   }
+  function faixaConfianca(box) {
+    var pags = (loja.pagamentos && loja.pagamentos.length ? loja.pagamentos : ["Pix", "Cartão", "Dinheiro"]).slice(0, 3).join(", ");
+    var itens = [["talher", "Pedido online", "Monte pelo celular"], ["estrela", "Acompanhe o pedido", "Status pelo link do pedido"], ["cartao", "Pagamento", pags]];
+    if (loja.faz_entrega) itens[0][2] = "Entrega ou retirada";
+    var f = el("div", "confianca");
+    itens.forEach(function (x) {
+      var d = el("div", "conf-it");
+      d.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[x[0]] + "</svg>");
+      var t = el("div"); t.appendChild(el("b", "", x[1])); t.appendChild(el("small", "", x[2])); d.appendChild(t); f.appendChild(d);
+    });
+    box.appendChild(f);
+  }
   function desenhaSecoes() {
     var box = $("secoes"); box.textContent = "";
+    if (premium) faixaConfianca(box);
     var conf = (loja.extra && loja.extra.secoes) || {}, nome = loja.store_name;
 
     /* como pedir */
