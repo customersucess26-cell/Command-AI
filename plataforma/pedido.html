@@ -117,6 +117,7 @@ body.lm-cafe .feito .tag,body.lm-burger .feito .tag{color:#7FD6A2}
   .tag{font-size:12.5px;padding:5px 9px}
 }
 @media (prefers-reduced-motion:reduce){.atual .bola,.giro{animation:none}}
+.som-ped{display:block;margin:4px auto 14px;padding:9px 16px;border-radius:999px;border:1px solid var(--linha,rgba(0,0,0,.15));background:transparent;color:inherit;font:600 14px/1 inherit;cursor:pointer}.som-ped[aria-pressed="true"]{opacity:.7}
 </style>
 </head>
 <body class="lm-plates">
@@ -143,6 +144,7 @@ body.lm-cafe .feito .tag,body.lm-burger .feito .tag{color:#7FD6A2}
 
     <section class="est">
       <header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><div><b>Acompanhe seu pedido</b><small id="estSub"></small></div></header>
+      <button class="som-ped" id="btnSomPed" type="button" aria-pressed="false">🔔 Ativar aviso sonoro</button>
       <div class="hst" id="hst" aria-hidden="true"></div>
       <ol class="passos" id="passos"></ol>
       <div class="aviso erro" id="cancelado" hidden>Este pedido foi cancelado. Fale com a loja se tiver alguma dúvida.</div>
@@ -168,6 +170,6 @@ body.lm-cafe .feito .tag,body.lm-burger .feito .tag{color:#7FD6A2}
   </div>
 </main>
 <script src="/assets/config.js"></script>
-<script src="/assets/pedido.js?v=20261206a"></script>
+<script src="/assets/pedido.js?v=20261207b"></script>
 </body>
 </html>

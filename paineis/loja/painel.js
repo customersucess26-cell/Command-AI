@@ -102,7 +102,7 @@ async function carregar(qual){
 async function grava(tabela,linha,id){
   if(demo){const lista={categories:cats,products:prods,orders:orders}[tabela];
     if(tabela==='settings'){Object.assign(settings,linha);render();return settings}
-    const cur=id!=null?lista.find(x=>String(x.id)===String(id)):null;if(cur){Object.assign(cur,linha);render();return cur}
+    const cur=id!=null?lista.find(x=>String(x.id)===String(id)):null;if(cur){const mudou=tabela==='orders'&&linha.status&&linha.status!==cur.status;Object.assign(cur,linha);if(mudou){faseVista[String(cur.id)]=cur.status;somFase()}render();return cur}
     const n=Object.assign({id:linha.id||('d'+Date.now()+Math.random().toString(36).slice(2,6)),created_at:new Date().toISOString()},linha);lista.push(n);render();return n}
   const q=tabela==='settings'?db.from('settings').update(linha).eq('id',1):id!=null?db.from(tabela).update(linha).eq('id',id):db.from(tabela).insert(linha);
   const {data,error}=await q.select().maybeSingle();if(error)throw error;await carregar(tabela);return data}
@@ -118,12 +118,20 @@ function abreAudio(){try{audio=audio||new (window.AudioContext||window.webkitAud
 let avisouSom=false;
 function tocaBip(){const t0=audio.currentTime;
   [[880,0],[1175,.18],[1568,.36]].forEach(([f,d])=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.35,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.32);o.connect(g).connect(audio.destination);o.start(t0+d);o.stop(t0+d+.34)})}
+/* tom curto e diferente para mudança de fase do pedido */
+function tocaFase(){const t0=audio.currentTime;[[660,0],[990,.14]].forEach(([f,d])=>{const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.3,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.22);o.connect(g).connect(audio.destination);o.start(t0+d);o.stop(t0+d+.24)})}
+function somFase(){if(!somLigado)return;try{if(!abreAudio())return;if(audio.state==='running')tocaFase();else audio.resume().then(()=>{if(audio.state==='running')tocaFase()}).catch(()=>{})}catch(e){}}
+/* pedido novo fica apitando a cada 6 segundos até alguém confirmar (ou mudar a fase) */
+setInterval(()=>{if(!demo&&!$('#app').hidden&&pendentes()>0)bip()},6000);
 function bip(){if(!somLigado)return;try{if(!abreAudio())return;
   if(audio.state==='running'){tocaBip();return}
   audio.resume().then(()=>{if(audio.state==='running')tocaBip()}).catch(()=>{});
   setTimeout(()=>{if(audio.state!=='running'&&!avisouSom){avisouSom=true;toast('Para ouvir o aviso de pedido, clique uma vez em qualquer lugar do painel.')}},400)}catch(e){}}
 function pendentes(){return orders.filter(o=>o.status==='novo').length}
+const faseVista={};
 function verificaNovos(){
+  let mudouFase=false;orders.forEach(o=>{const k=String(o.id),a=faseVista[k];if(a&&a!==o.status&&o.status!=='novo')mudouFase=true;faseVista[k]=o.status});
+  if(mudouFase&&!primeiraCarga)somFase();
   const novos=orders.filter(o=>!vistos.has(String(o.id)));orders.forEach(o=>vistos.add(String(o.id)));
   if(primeiraCarga){primeiraCarga=false;return}
   const chegaram=novos.filter(o=>o.status==='novo');if(!chegaram.length)return;

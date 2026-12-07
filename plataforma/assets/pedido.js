@@ -62,8 +62,41 @@
     cancelado: "Este pedido foi cancelado."
   };
 
+  /* aviso sonoro quando o pedido muda de fase. O navegador só libera som depois de um toque na página:
+     o botão "Ativar aviso sonoro" (ou qualquer toque) destrava o áudio. */
+  var audio = null, somOk = false;
+  function abreAudio() {
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume(); } catch (e) {}
+    return audio;
+  }
+  function tom() {
+    if (!audio || audio.state !== "running") return;
+    var t0 = audio.currentTime;
+    [[784, 0], [1047, 0.16], [1319, 0.32]].forEach(function (n) {
+      var o = audio.createOscillator(), g = audio.createGain();
+      o.type = "sine"; o.frequency.value = n[0];
+      g.gain.setValueAtTime(0.0001, t0 + n[1]); g.gain.exponentialRampToValueAtTime(0.3, t0 + n[1] + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[1] + 0.3);
+      o.connect(g); g.connect(audio.destination); o.start(t0 + n[1]); o.stop(t0 + n[1] + 0.32);
+    });
+  }
+  function avisaFase() {
+    try { if (navigator.vibrate) navigator.vibrate([180, 90, 180]); } catch (e) {}
+    if (!abreAudio()) return;
+    if (audio.state === "running") tom(); else audio.resume().then(tom).catch(function () {});
+  }
+  function marcaSom() {
+    var b = document.getElementById("btnSomPed"); if (!b) return;
+    b.textContent = somOk ? "🔔 Aviso sonoro ligado" : "🔔 Ativar aviso sonoro";
+    b.setAttribute("aria-pressed", String(somOk));
+  }
+  ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, function () { abreAudio(); if (audio && !somOk) { somOk = true; marcaSom(); } }, { passive: true });
+  });
+
   function mostra(p) {
+    var antes = ultimo && ultimo.status;
     ultimo = p;
+    if (p && antes && p.status !== antes) avisaFase();
     $("carregando").hidden = true;
     if (!p) { $("erro").hidden = false; $("pedido").hidden = true; return; }
     $("erro").hidden = true; $("pedido").hidden = false;
@@ -207,8 +240,13 @@
   }
 
   if (demo) window.addEventListener("message", function (e) { if (e.origin === location.origin && e.data && typeof e.data.bcDemo === "number") { demoPasso = Math.max(0, Math.min(4, e.data.bcDemo)); busca(); } });
+  (function () {
+    var b = document.getElementById("btnSomPed"); if (!b) return;
+    b.addEventListener("click", function () { abreAudio(); somOk = true; marcaSom(); tom(); });
+    marcaSom();
+  })();
   busca();
-  timer = setInterval(function () { if (!document.hidden) busca(); }, demo ? 1000 : 6000);
+  timer = setInterval(function () { busca(); }, demo ? 1000 : 6000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden && timer) busca(); });
   $("erro").addEventListener("click", function () { if (!ultimo && !demo) { $("carregando").hidden = false; $("erro").hidden = true; busca(); } });
   window.addEventListener("hashchange", function () { location.reload(); });
