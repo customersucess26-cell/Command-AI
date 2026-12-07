@@ -16,7 +16,7 @@
   if (!/^[a-z0-9-]{3,40}$/.test(lojaMarca)) lojaMarca = "";
   function marcaDaLoja() {
     if (!lojaMarca || !BC.supabaseUrl || !BC.supabaseKey) return;
-    var https = function (u) { return typeof u === "string" && /^https:\/\/[^\s"'()<>\\]+$/.test(u) ? u : ""; };
+    var https = function (u) { u = typeof u === "string" ? u.trim() : ""; return /^https:\/\/[^\s"'()<>\\]+$/.test(u) || /^\/[^\/\s"'()<>\\][^\s"'()<>\\]*$/.test(u) ? u : ""; };
     fetch(BC.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/lojas?select=store_name,logo_url,capa_url,cor&slug=eq." + encodeURIComponent(lojaMarca) + "&limit=1", {
       headers: { apikey: BC.supabaseKey, Authorization: "Bearer " + BC.supabaseKey }, cache: "no-store"
     }).then(function (r) { return r.ok ? r.json() : []; }).then(function (r) {
