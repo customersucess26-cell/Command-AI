@@ -87,7 +87,7 @@
   var urlInsta = 'https://www.instagram.com/' + encodeURIComponent(L.instagram) + '/';
   $('#linkInsta').textContent = '@' + L.instagram; $('#linkInsta').href = urlInsta;
   $('#rodapeInsta').href = urlInsta; $('#redeInsta').href = urlInsta; $('#rodapeInsta span').textContent = '@' + L.instagram;
-  $('#rodapeEmail').textContent = L.email; $('#rodapeEmail').href = 'mailto:' + L.email;
+  $('#rodapeEmail').appendChild(document.createTextNode(L.email)); $('#rodapeEmail').href = 'mailto:' + L.email;
   $('#pixTxt').textContent = L.descontoPix + '% de desconto · aprovação na hora';
   $('#cartaoTxt').textContent = 'Em até ' + L.parcelasSemJuros + 'x sem juros';
 
@@ -282,8 +282,8 @@
     var soma = ids.reduce(function (s, it) { return s + porId[it.id].preco; }, 0);
     var ganha = ids.length >= M.minimoDesconto;
     $('#monteDe').textContent = ganha ? brl(soma) : '';
-    $('#montePor').textContent = ids.length ? brl(ganha ? soma * (1 - L.descontoLook / 100) : soma) : 'Seu look está vazio';
-    $('#monteNota').textContent = !ids.length ? 'Comece pela peça principal' : ganha ? L.descontoLook + '% off no look com ' + ids.length + ' peças' : 'Falta' + (M.minimoDesconto - ids.length > 1 ? 'm ' : ' ') + (M.minimoDesconto - ids.length) + ' peça' + (M.minimoDesconto - ids.length > 1 ? 's' : '') + ' para ganhar ' + L.descontoLook + '% off';
+    $('#montePor').textContent = brl(ganha ? soma * (1 - L.descontoLook / 100) : soma);
+    $('#monteNota').textContent = !ids.length ? 'Toque numa peça para começar · com ' + M.minimoDesconto + ' peças, ' + L.descontoLook + '% off' : ganha ? L.descontoLook + '% off no look com ' + ids.length + ' peças' : 'Falta' + (M.minimoDesconto - ids.length > 1 ? 'm ' : ' ') + (M.minimoDesconto - ids.length) + ' peça' + (M.minimoDesconto - ids.length > 1 ? 's' : '') + ' para ganhar ' + L.descontoLook + '% off';
     $('#monteAdd').disabled = !ids.length;
     $('#monteLimpar').hidden = !ids.length;
     var msg = 'Olá! Montei este look no site, o que acham?\n\n' + ids.map(function (it) { var p = porId[it.id]; return '• ' + p.nome + ' (' + it.cor + ') ' + brl(p.preco); }).join('\n') + (ids.length ? '\n\nTotal: ' + brl(ganha ? soma * (1 - L.descontoLook / 100) : soma) : '');

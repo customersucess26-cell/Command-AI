@@ -662,3 +662,149 @@ body{background:var(--marfim)}
 .foto>img{opacity:0;transition:opacity .5s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .foto.tem-foto>img{opacity:1}
 .foto.tem-foto>img.fundo{opacity:.85}
+
+/* =====================================================================
+   VISUAL 3: layout do mockup Anallu Cavalcante
+   ===================================================================== */
+/* topo */
+.topo{background:rgba(247,238,227,.94)}
+.marca-txt{align-items:flex-start}
+.marca-nome{font:500 30px/1 var(--serif);letter-spacing:0;text-transform:none}
+.marca-sub{font:italic 400 21px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--ouro);margin:-4px 0 0 auto;padding:0 6px 0 0}
+.menu a{font:400 13.5px/1 var(--sans);letter-spacing:.03em;text-transform:none}
+.faixa{background:#F2E4D3}
+
+/* hero */
+.hero{background:linear-gradient(90deg,#F7EDE2 0%,#F1E2D0 45%,#E9D3BC 100%)}
+.hero-foto{aspect-ratio:1692/1584}
+.hero-foto>img.principal{object-position:center bottom}
+.hero .sobre-linha{font:400 20px/1 var(--serif);letter-spacing:.02em;text-transform:none}
+.hero h1 em{font-style:italic}
+
+/* títulos */
+.titulo-linha{font:400 clamp(26px,2.6vw,34px)/1.1 var(--serif);letter-spacing:0;text-transform:none}
+.sobre-linha.sobre-esq{justify-content:flex-start}
+.cab .sobre,.look-info .sobre{display:flex;align-items:center;justify-content:center;gap:14px;font:400 19px/1 var(--serif);letter-spacing:.02em;text-transform:none;color:var(--texto)}
+.cab .sobre::before,.cab .sobre::after,.look-info .sobre::before{content:"";width:56px;height:1px;background:currentColor;opacity:.5}
+.look-info .sobre{justify-content:flex-start}
+.cab h2{font-size:clamp(32px,3.6vw,46px)}
+
+/* filtros: só a ativa em pílula */
+.vitrine .chip{border-color:transparent;background:transparent;font-size:13px;letter-spacing:.02em}
+.vitrine .chip[aria-selected="true"]{background:var(--cafe);border-color:var(--cafe);color:#fff}
+.btn-add{background:#2E1D14;border-color:#2E1D14;text-transform:none;letter-spacing:.04em;font-size:13px}
+
+/* categorias */
+.categorias .cab{margin-bottom:28px}
+.cat .foto{aspect-ratio:244/840;border-radius:120px 120px 6px 6px;box-shadow:0 14px 30px -22px rgba(60,35,20,.45)}
+.cat span{font:400 17px/1 var(--serif);letter-spacing:.01em;text-transform:none}
+
+/* compre o look */
+.look{grid-template-columns:1.1fr 1fr;background:var(--linho);max-width:none;padding-left:max(var(--lado),calc((100% - var(--max))/2 + var(--lado)));padding-right:max(var(--lado),calc((100% - var(--max))/2 + var(--lado)))}
+.look-foto{max-width:460px;aspect-ratio:3/3.8;border-radius:6px;justify-self:end}
+.look-info h2{font-size:clamp(38px,4vw,52px)}
+
+/* monte seu look */
+.monte{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(24px,4vw,60px);align-items:start}
+.monte-foto{aspect-ratio:694/768;border-radius:6px;position:sticky;top:96px}
+.monte-lado h2{font-size:clamp(34px,3.6vw,48px);margin:0 0 6px}
+.monte-lado h2 em{color:var(--texto)}
+.monte-lead{margin:0 0 22px;text-align:left;max-width:none}
+.monte-escolha{background:transparent;border:0;padding:0;margin:0}
+.monte-abas{gap:4px;margin-bottom:12px}
+.monte-abas .chip{height:34px;border-color:transparent;background:transparent;font-size:13px;letter-spacing:.02em;text-transform:none}
+.monte-abas .chip[aria-selected="true"]{background:var(--cafe);border-color:var(--cafe);color:#fff}
+.monte-dica{margin:0 0 12px;font-size:13px;color:var(--suave)}
+.monte-dica b{color:var(--texto);font-weight:500}
+.monte-opcoes{grid-auto-columns:clamp(96px,9.4vw,124px);gap:10px}
+.opcao-look .foto{border-radius:4px;background:#fff}
+.ol-nome{text-transform:none;letter-spacing:0;font-size:11.5px}
+.monte-quadro{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:rgba(255,253,249,.6);border:1px solid var(--borda);border-radius:6px;padding:14px;margin-top:20px;min-height:0}
+.monte-principal,.monte-grade{display:contents}
+.monte-titulo{position:static;grid-column:1/-1;margin:0;text-align:left;font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mocha)}
+.monte-principal .slot-wrap{height:auto;display:block}
+.slot-grande,.slot-grande .foto{height:auto}
+.slot-grande .foto,.slot .foto{min-height:0;aspect-ratio:3/4}
+.slot-nome,.slot-grande .slot-nome{font:500 10.5px/1.25 var(--sans);letter-spacing:.04em;margin-top:4px}
+.slot-cor{font-size:11px}
+.slot-mais{width:30px;height:30px;bottom:10px;font-size:18px}
+.slot-tirar{width:24px;height:24px;font-size:16px;top:4px;right:4px}
+.slot.ativo .foto{outline-offset:2px}
+.monte-total{border-top:0;margin-top:16px;padding-top:0}
+.monte-soma{margin:0;font-size:15px}
+.monte-soma strong{font:500 24px/1.1 var(--serif);margin-left:4px}
+.monte-botoes{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.monte-botoes .btn{min-height:46px;text-transform:none;letter-spacing:.03em;font-size:13px;gap:8px}
+.monte-botoes #monteLimpar{min-width:110px}
+.monte-botoes #monteAdd{background:#2E1D14;border-color:#2E1D14}
+.ico-whats{fill:currentColor;stroke:none}
+
+/* banner com a bolsa */
+.banner-foto{aspect-ratio:1734/684;max-width:64%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%);mask-image:linear-gradient(90deg,transparent 0%,#000 24%)}
+.banner-foto>img.principal{object-position:center}
+
+/* depoimentos */
+.depoimentos .cab{margin-bottom:26px}
+.dep-sub{margin:6px 0 4px;font-size:15px;color:var(--suave)}
+.nota-geral b{font-weight:500}
+.dep{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"av est" "av txt" "av nome";gap:2px 14px;align-items:center;padding:18px 20px;border-radius:6px}
+.dep footer{display:contents}
+.dep .inicial{grid-area:av;width:54px;height:54px;font-size:22px;background:var(--areia)}
+.dep .estrelas{grid-area:est;font-size:12px}
+.dep p{grid-area:txt;font-size:16.5px}
+.dep footer div{grid-area:nome}
+.dep .verif{display:none}
+
+/* instagram */
+.insta .cab h2{line-height:1.15}
+.insta h2 a{font-size:.7em;font-style:normal;border:0}
+
+/* rodapé marrom */
+.rodape{background:#3A2519;color:#D9C8B6}
+.rodape-in{grid-template-columns:1.4fr 1fr 1fr 1.2fr}
+.marca-rodape{display:inline-flex}
+.marca-rodape .marca-nome{color:#F6EADB;font-size:34px}
+.rodape-redes{display:flex;gap:10px}
+.rodape .rede{border-color:#D9C8B6;color:#F6EADB}
+.rodape .rede:hover{background:#F6EADB;color:#3A2519}
+.rodape-in a.rede{display:grid;padding:0}
+.rodape-contato a{display:flex;align-items:center;gap:10px}
+.rodape-contato svg{width:18px;height:18px}
+.rodape h3{font:500 15px/1 var(--serif);letter-spacing:.02em;text-transform:none;color:#F6EADB}
+.rodape-pag{align-items:center;gap:18px;flex-wrap:wrap}
+.rodape-pag .legal{margin:0;padding:0;border:0;font-size:12px;color:#BCA996;flex:1 1 300px}
+.pag-lista{display:flex;gap:8px;flex-wrap:wrap}
+.pag-lista span{display:inline-grid;place-items:center;height:26px;min-width:44px;padding:0 8px;border-radius:4px;background:#fff;font:700 12px/1 var(--sans);letter-spacing:.02em;border:0}
+.pag-lista .pg-visa{color:#1A1F71;font-style:italic}
+.pag-lista .pg-elo{color:#111;font-size:14px!important}
+.pag-lista .pg-amex{background:#2E77BB!important;color:#fff}
+.pag-lista .pg-pix{color:#32BCAD}
+.pg-master{position:relative;grid-auto-flow:column;gap:0}
+.pg-master i{width:14px;height:14px;border-radius:50%;background:#EB001B;display:block}
+.pg-master i+i{background:#F79E1B;margin-left:-6px;opacity:.9}
+.rodape-pag .ssl{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#F6EADB}
+
+@media (max-width:900px){
+  .look{grid-template-columns:1fr}
+  .monte{grid-template-columns:minmax(0,1fr)}
+  .monte-foto{position:relative;top:0;max-width:440px;width:100%;justify-self:center}
+  .rodape-in{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .marca-nome{font-size:21px}
+  .marca-sub{display:block;font-size:15px;margin-top:-2px}
+  .monte-quadro{gap:6px;padding:10px}
+  .slot-cor{display:none}
+  .slot-nome,.slot-grande .slot-nome{font-size:9.5px}
+  .monte-botoes .btn{flex:1 1 100%}
+  .dep-lista{grid-template-columns:1fr}
+  .rodape-in{grid-template-columns:1fr}
+  .marca-rodape .marca-nome{font-size:28px}
+}
+.hero h1{font-size:clamp(50px,5.4vw,82px)}
+.hero-texto>*{max-width:540px}
+.rodape-in,.rodape-pag{max-width:calc(var(--max) - 2*var(--lado))}
+@media (max-width:900px){.look-foto{justify-self:center;max-width:440px;width:100%}}
+.rodape-in a.marca-rodape{display:inline-flex;padding:0}
+.sobre-linha.sobre-esq{font:400 20px/1 var(--serif);letter-spacing:.02em;text-transform:none;margin-bottom:16px}
+.sobre-linha.sobre-esq::after{display:none}

@@ -26,7 +26,8 @@
 <div class="faixa" role="region" aria-label="Vantagens">
   <span><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h3.5l2.5 3v3h-6"/><circle cx="6.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg>Frete grátis acima de&nbsp;<b data-txt="freteGratis"></b></span>
   <span><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Compra segura</span>
-  <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Até&nbsp;<b data-txt="parcelas"></b>&nbsp;sem juros ·&nbsp;<b data-txt="pix"></b>&nbsp;off no PIX</span>
+  <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Até&nbsp;<b data-txt="parcelas"></b>&nbsp;sem juros</span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><path d="M8.5 12l3.5-3.5 3.5 3.5-3.5 3.5z"/></svg><b data-txt="pix"></b>&nbsp;off no PIX</span>
 </div>
 
 <header class="topo" id="topo">
@@ -35,7 +36,6 @@
       <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
     </button>
     <a class="marca" href="#" aria-label="Anallu Cavalcante: início">
-      <svg class="logo-ac" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><text x="50" y="56" text-anchor="middle" class="logo-ac-ini">AC</text><text x="50" y="72" text-anchor="middle" class="logo-ac-nome">Anallu Cavalcante</text></svg>
       <span class="marca-txt"><span class="marca-nome" data-txt="nome"></span>
       <span class="marca-sub" data-txt="assinatura"></span></span>
     </a>
@@ -65,7 +65,7 @@
     <div class="hero-foto foto" data-foto="hero" data-forma="vestido-longo" data-enquadre="inteiro"></div>
     <div class="hero-texto">
       <p class="sobre-linha"><span>Moda que inspira</span></p>
-      <h1>Crie o seu<br>look <em>completo</em></h1>
+      <h1>Crie o seu<br><em>look</em> completo</h1>
       <p class="hero-lead">Estilo, elegância e conforto em uma só escolha. Curadoria com marcas como FARM Rio, do dia a dia à ocasião especial.</p>
       <div class="hero-botoes">
         <a class="btn" href="#vitrine">Ver novidades <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -94,7 +94,6 @@
 
   <!-- COMPRE O LOOK -->
   <section class="bloco look" id="look" aria-labelledby="tLook">
-    <figure class="look-foto foto" data-foto="look" data-forma="conjunto"></figure>
     <div class="look-info">
       <p class="sobre">Compre o look</p>
       <h2 id="tLook" data-txt="lookTitulo"></h2>
@@ -106,40 +105,40 @@
           <strong id="lookPor"></strong>
           <small id="lookNota"></small>
         </div>
-        <button class="btn" id="levarLook">Levar o look completo</button>
+        <button class="btn" id="levarLook">Levar o look completo <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
+    <figure class="look-foto foto" data-foto="look" data-forma="conjunto"></figure>
   </section>
 
   <!-- MONTE SEU LOOK -->
   <section class="bloco monte" id="monte" aria-labelledby="tMonte">
-    <div class="cab">
-      <p class="sobre">Monte seu look</p>
-      <h2 id="tMonte">Crie o seu <em>look completo</em></h2>
+    <figure class="monte-foto foto" data-foto="monte" data-forma="vestido-longo"></figure>
+    <div class="monte-lado">
+      <p class="sobre-linha sobre-esq"><span>Monte seu look</span></p>
+      <h2 id="tMonte">Crie o seu <em>look</em> completo</h2>
       <p class="monte-lead" id="monteLead"></p>
-    </div>
-    <div class="monte-quadro">
-      <div class="monte-titulo" aria-hidden="true"><span>Meu</span><em>look</em><small data-txt="nome"></small></div>
-      <div class="monte-principal" id="monteGrande"></div>
-      <div class="monte-grade" id="monteGrade"></div>
-    </div>
-    <div class="monte-escolha" id="monteEscolha" aria-live="polite">
-      <div class="monte-escolha-cab">
-        <p>Escolha: <b id="monteParteNome"></b> <span id="monteParteDica"></span></p>
+      <div class="monte-escolha" id="monteEscolha" aria-live="polite">
         <div class="monte-abas" id="monteAbas" role="tablist" aria-label="Partes do look"></div>
+        <p class="monte-dica">Escolha: <b id="monteParteNome"></b> <span id="monteParteDica"></span></p>
+        <div class="monte-opcoes" id="monteOpcoes"></div>
       </div>
-      <div class="monte-opcoes" id="monteOpcoes"></div>
-    </div>
-    <div class="monte-total">
-      <div>
-        <span class="look-de" id="monteDe"></span>
-        <strong id="montePor"></strong>
-        <small id="monteNota"></small>
+      <div class="monte-quadro" aria-label="Seu look">
+        <p class="monte-titulo">Seu look</p>
+        <div class="monte-principal" id="monteGrande"></div>
+        <div class="monte-grade" id="monteGrade"></div>
+      </div>
+      <div class="monte-total">
+        <div>
+          <span class="look-de" id="monteDe"></span>
+          <p class="monte-soma">Total: <strong id="montePor"></strong></p>
+          <small id="monteNota"></small>
+        </div>
       </div>
       <div class="monte-botoes">
         <button class="btn btn-linha btn-p" id="monteLimpar" type="button">Limpar</button>
-        <a class="btn btn-linha" id="monteWhats" href="#" target="_blank" rel="noopener noreferrer">Pedir opinião no WhatsApp</a>
-        <button class="btn" id="monteAdd" type="button">Adicionar look à sacola</button>
+        <a class="btn btn-linha" id="monteWhats" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico-whats" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>Pedir opinião no WhatsApp</a>
+        <button class="btn" id="monteAdd" type="button"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>Adicionar look à sacola</button>
       </div>
     </div>
   </section>
@@ -152,16 +151,16 @@
         <p>Porque você merece se sentir ainda mais linda.</p>
         <a class="btn btn-ouro" href="#vitrine">Conheça nossa coleção <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="banner-foto foto" data-foto="editorial" data-forma="vestido-longo" data-enquadre="inteiro"></div>
+      <div class="banner-foto foto" data-foto="banner" data-forma="bolsa" data-enquadre="inteiro"></div>
     </div>
   </section>
 
   <!-- DEPOIMENTOS -->
   <section class="bloco depoimentos" aria-labelledby="tDep">
     <div class="cab">
-      <p class="sobre">Quem veste, aprova</p>
-      <h2 id="tDep">Amada por milhares de clientes</h2>
-      <p class="nota-geral"><span class="estrelas" aria-hidden="true">★★★★★</span> 4,9 de 5 · avaliações de compras verificadas</p>
+      <h2 id="tDep">Quem veste, aprova</h2>
+      <p class="dep-sub">Amada por milhares de clientes</p>
+      <p class="nota-geral"><span class="estrelas" aria-hidden="true">★★★★★</span> <b>4,9/5</b></p>
     </div>
     <div class="dep-lista" id="depoimentos"></div>
   </section>
@@ -169,8 +168,7 @@
   <!-- INSTAGRAM -->
   <section class="bloco insta" aria-labelledby="tInsta">
     <div class="cab">
-      <p class="sobre">Siga a gente</p>
-      <h2 id="tInsta"><a id="linkInsta" target="_blank" rel="noopener noreferrer"></a></h2>
+      <h2 id="tInsta">Siga a gente<br><a id="linkInsta" target="_blank" rel="noopener noreferrer"></a></h2>
     </div>
     <div class="insta-grade" id="instaGrade"></div>
   </section>
@@ -217,38 +215,44 @@
 <footer class="rodape">
   <div class="rodape-in">
     <div class="rodape-marca">
-      <svg class="logo-ac logo-rodape" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><text x="50" y="56" text-anchor="middle" class="logo-ac-ini">AC</text><text x="50" y="72" text-anchor="middle" class="logo-ac-nome">Anallu Cavalcante</text></svg>
-      <span class="marca-nome" data-txt="nome"></span>
-      <p>Moda feminina elegante, atemporal e feita para você se sentir bem em cada momento.</p>
-      <a class="insta-link" id="rodapeInsta" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg><span></span></a>
+      <a class="marca marca-rodape" href="#" aria-label="Anallu Cavalcante: início"><span class="marca-txt"><span class="marca-nome" data-txt="nome"></span><span class="marca-sub" data-txt="assinatura"></span></span></a>
+      <p>Moda feminina com estilo, elegância e você.</p>
+      <div class="rodape-redes">
+        <a class="rede" id="rodapeInsta" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg><span class="sr"></span></a>
+        <a class="rede link-whats" href="#" data-whats="Olá! Vim pelo site." aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M5 19l1.3-3.9A7.5 7.5 0 1 1 9 18.2L5 19z"/><path d="M9.5 9.5c.3 2 2 3.8 4 4.4l1.1-1.1 1.6.8c-.3 1-1.1 1.6-2 1.4-2.8-.6-5-2.8-5.6-5.6-.2-.9.4-1.7 1.4-2l.8 1.6-1.3 1.5z"/></svg></a>
+      </div>
     </div>
     <div>
-      <h3>Ajuda</h3>
-      <a href="#" data-abrir="medidas">Tabela de medidas</a>
+      <h3>Navegação</h3>
+      <a href="#vitrine" data-filtro="novidades">Novidades</a>
+      <a href="#vitrine" data-filtro="vestidos">Vestidos</a>
+      <a href="#vitrine" data-filtro="conjuntos">Conjuntos</a>
+      <a href="#vitrine" data-filtro="casacos">Casacos</a>
+      <a href="#vitrine" data-filtro="blusas">Tricôs</a>
+    </div>
+    <div>
+      <h3>Suporte</h3>
+      <a href="#" class="link-whats" data-whats="Olá! Vim pelo site e queria tirar uma dúvida.">Fale conosco</a>
       <a href="#" data-abrir="trocas">Trocas e devoluções</a>
+      <a href="#" data-abrir="medidas">Tabela de medidas</a>
       <a href="#" data-abrir="entrega">Prazos de entrega</a>
-      <a href="#" data-abrir="pagamento">Formas de pagamento</a>
-    </div>
-    <div>
-      <h3>Institucional</h3>
-      <a href="#" data-abrir="sobre">Sobre a marca</a>
       <a href="#" data-abrir="privacidade">Política de privacidade</a>
       <a href="#" data-abrir="termos">Termos de uso</a>
     </div>
-    <div>
-      <h3>Atendimento</h3>
-      <a href="#" class="link-whats" data-whats="Olá! Vim pelo site e queria tirar uma dúvida.">WhatsApp</a>
-      <a id="rodapeEmail"></a>
+    <div class="rodape-contato">
+      <h3>Contato</h3>
+      <a href="#" class="link-whats" data-whats="Olá! Vim pelo site."><svg viewBox="0 0 24 24"><path d="M5 19l1.3-3.9A7.5 7.5 0 1 1 9 18.2L5 19z"/></svg>WhatsApp</a>
+      <a id="rodapeEmail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
       <p class="mini">Seg. a sex., 9h às 18h · Sáb., 9h às 13h</p>
     </div>
   </div>
   <div class="rodape-pag">
+    <p class="legal">© <span id="ano"></span> <span data-txt="nome"></span> <span data-txt="assinatura"></span>. Todos os direitos reservados. · CNPJ <span data-txt="cnpj"></span></p>
     <div class="pag-lista" aria-label="Formas de pagamento">
-      <span>PIX</span><span>Visa</span><span>Mastercard</span><span>Elo</span><span>Amex</span><span>Boleto</span>
+      <span class="pg-visa">VISA</span><span class="pg-master" aria-label="Mastercard"><i></i><i></i></span><span class="pg-elo">elo</span><span class="pg-amex">AMEX</span><span class="pg-pix">PIX</span>
     </div>
-    <div class="ssl"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Site seguro · Conexão criptografada (HTTPS)</div>
+    <div class="ssl"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Compra segura</div>
   </div>
-  <p class="legal"><span data-txt="nome"></span> · CNPJ <span data-txt="cnpj"></span> · © <span id="ano"></span> Todos os direitos reservados.</p>
 </footer>
 
 <!-- WhatsApp flutuante -->

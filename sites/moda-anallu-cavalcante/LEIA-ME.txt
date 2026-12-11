@@ -15,7 +15,7 @@ O QUE TROCAR ANTES DE PUBLICAR (assets/loja.js)
 - freteGratisAcima, descontoPix, parcelasSemJuros, cupom
 
 FOTOS (sem foto aparece uma ilustração, nunca imagem quebrada)
-- img/hero.jpg, img/hero2.jpg, img/look.jpg, img/editorial.jpg (verticais, 1200x1600)
+- img/hero.jpg (topo, foto quase quadrada ~1200x1120), img/look.jpg (Compre o look, vertical), img/monte.jpg (Monte seu look, ~700x770), img/banner.jpg (faixa escura, horizontal ~1300x510)
 - img/produtos/<id>.jpg (3:4, 900x1200): o nome é o id da peça em assets/loja.js
 - img/categorias/vestidos.jpg, conjuntos.jpg, alfaiataria.jpg, saias.jpg, blusas.jpg, acessorios.jpg (quadradas)
 - img/instagram/1.jpg ... 6.jpg                   (quadradas, fotos do feed)

@@ -28,9 +28,9 @@ window.LOJA = {
      Sem a foto, o site mostra uma ilustração no lugar (nunca uma imagem quebrada). */
   fotos: {
     hero: 'img/hero.jpg',
-    hero2: 'img/hero2.jpg',
     look: 'img/look.jpg',
-    editorial: 'img/editorial.jpg'
+    banner: 'img/banner.jpg',
+    monte: 'img/monte.jpg'
   }
 };
 
