@@ -44,6 +44,13 @@ im = Image.open(f'{EB}/pratos/file-vinho.jpg').convert('RGB'); w, h = im.size; q
 im.crop(((w - q) // 2, (h - q) // 2, (w - q) // 2 + q, (h - q) // 2 + q)).resize((900, 900), Image.LANCZOS).save(f'{DEST}/img/pratos/hero.jpg', quality=86, optimize=True, progressive=True)
 shutil.copy(f'{EB}/ambiente.jpg', f'{DEST}/img/ambiente.jpg')
 Image.open(f'{AQUI}/logo.png').convert('RGB').resize((320, 320), Image.LANCZOS).save(f'{DEST}/img/logo.png', optimize=True)
+# foto do topo: o prato da referência aprovada (sem os textos dela); a borda esquerda escurece para o texto do site
+ref = Image.open(f'{AQUI}/referencia-topo.webp').convert('RGB').crop((800, 122, 1672, 752))
+ref = ref.resize((ref.width * 2, ref.height * 2), Image.LANCZOS)
+fundo = Image.new('RGB', ref.size, (14, 9, 9)); m = Image.new('L', ref.size, 255); faixa = 300
+for xx in range(faixa):
+    m.paste(int(255 * (xx / faixa) ** 1.6), (xx, 0, xx + 1, ref.height))
+Image.composite(ref, fundo, m).save(f'{DEST}/img/topo.jpg', quality=86, optimize=True, progressive=True)
 
 # ---------- cardápio (sem preço até o cliente mandar o dele) ----------
 P = {
@@ -228,6 +235,136 @@ css = '''
   .bebidas li{font-size:.9rem}
 }
 @media (max-width:360px){.marca{font-size:1.15rem}.topo .btn{padding:8px 11px}.grade,.quadro-grade{gap:30px 10px!important}.prato .txt h4{font-size:.72rem!important}}
+'''
+
+# ---------- topo no padrão da referência (aprovado pelo cliente) ----------
+IC = {
+ 'casa': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="currentColor"/></svg>',
+ 'talher': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6M17 21V3c-2.2 1.4-3 3.6-3 6.5V13h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ 'agenda': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+ 'seta': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ 'cloche': '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 36h36M9 36a15 15 0 0 1 30 0M24 21v-3M21 18h6M4 40h40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+ 'diamante': '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h20l8 10-18 22L6 18zM6 18h36M19 8l-4 10 9 22 9-22-4-10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+ 'taca': '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 5h16l-1 13a7 7 0 0 1-14 0zM17 14h14M24 25v15M17 42h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ 'estrela': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" fill="url(#gEst)"/><defs><linearGradient id="gEst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dca0"/><stop offset="1" stop-color="#b9893a"/></linearGradient></defs></svg>',
+ 'mouse': '<svg viewBox="0 0 24 40" aria-hidden="true"><rect x="2" y="2" width="20" height="30" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 9v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m7 35 5 4 5-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+}
+HERO = f'''<section class="hero he" id="inicio">
+  <div class="he-foto" id="hero-bg" role="img" aria-label="Prato servido em cumbuca escura, com taça de vinho ao fundo"><img src="img/topo.jpg" alt=""></div>
+  <div class="wrap he-wrap">
+    <div class="he-txt">
+      <div class="he-div"><i></i>{IC['estrela']}<i></i></div>
+      <h1 class="he-nome"><span>ESTRELA</span><b>GASTROBAR</b></h1>
+      <p class="he-sub"><i></i><span>SABORES INESQUECÍVEIS<br>EM UM SÓ LUGAR</span><i></i></p>
+      <p class="he-lede">Uma experiência gastronômica única, <br>com pratos que encantam e momentos que permanecem.</p>
+      <div class="he-acoes">
+        <a class="he-btn he-ouro" href="#menu">{IC['talher']}<span>Ver Cardápio</span>{IC['seta']}</a>
+        <a class="he-btn he-linha" href="#reserva">{IC['agenda']}<span>Reservar Mesa</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap he-faixa">
+    <div>{IC['cloche']}<span>Buffet no almoço</span></div>
+    <div>{IC['diamante']}<span>À la carte à noite</span></div>
+    <div>{IC['taca']}<span>Happy hour e música ao vivo</span></div>
+  </div>
+  <a class="he-rolar" href="#menu" aria-label="Rolar para baixo"><i></i>{IC['mouse']}<i></i></a>
+</section>'''
+sub(r'<section class="hero" id="inicio">.*?</section>', HERO)
+sub(r'<a class="marca" href="#inicio">.*?</a>',
+    '<a class="marca he-marca" href="#inicio"><img class="marca-logo" src="img/logo.png" alt="Estrela Gastrobar" width="64" height="64"><span><b>ESTRELA</b><i>GASTROBAR</i></span></a>')
+sub(r'<nav class="menu-topo" aria-label="Principal">.*?</nav>\s*<a class="btn btn-linha magnetico" href="#reserva">Reservar mesa</a>',
+    f'''<nav class="menu-topo" aria-label="Principal">
+      <a class="ativo" href="#inicio">{IC['casa']}Início</a>
+      <a href="#menu">Cardápio</a>
+      <a href="#historia">Sobre</a>
+      <a href="#bebidas">Bebidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="he-btn he-linha he-topo-btn" href="#reserva">{IC['agenda']}<span>Reservar mesa</span></a>''')
+css += '''
+/* ===== topo no padrão da referência ===== */
+.topo{background:linear-gradient(180deg,rgba(10,6,6,.92),rgba(10,6,6,.55));border-bottom:1px solid rgba(210,168,91,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.topo .wrap{max-width:1320px}
+.he-marca{display:flex;align-items:center;gap:16px;text-decoration:none;font:inherit!important}
+.he-marca .marca-logo{width:64px!important;height:64px!important;box-shadow:0 0 0 2px rgba(210,168,91,.55),0 6px 18px rgba(0,0,0,.5)}
+.he-marca span{display:flex;flex-direction:column;line-height:1}
+.he-marca b{font:400 1.7rem/1 var(--sans);letter-spacing:.32em;color:#f6ead0}
+.he-marca i{font:400 .82rem/1 var(--sans);font-style:normal;letter-spacing:.62em;color:#e3c27a;margin-top:8px}
+.menu-topo{gap:clamp(18px,3vw,46px)}
+.menu-topo a{display:inline-flex;align-items:center;gap:8px;font-size:1.02rem;color:#f6ead0;padding-block:10px;border-bottom:2px solid transparent}
+.menu-topo a svg{width:18px;height:18px;color:#e3c27a}
+.menu-topo a.ativo{color:#e3c27a;border-bottom-color:#d2a85b}
+.he-btn{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:15px 28px;font:500 1.06rem var(--sans);text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.he-btn svg{width:22px;height:22px;flex:none}
+.he-btn:hover{transform:translateY(-2px)}
+.he-ouro{background:linear-gradient(180deg,#f3d9a0,#c99a45);color:#1a0f08;box-shadow:0 10px 30px -10px rgba(210,168,91,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.he-ouro svg:last-child{width:18px;height:18px;margin-left:6px}
+.he-linha{border:1.5px solid #d2a85b;color:#f6ead0;background:rgba(10,6,6,.35)}
+.he-linha svg{color:#e3c27a}
+.he-linha:hover{background:rgba(210,168,91,.12)}
+.he-topo-btn{padding:12px 24px;font-size:.98rem}
+.hero.he{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;align-items:stretch;background:#0e0909}
+.hero.he::before{background:linear-gradient(90deg,#0e0909 0%,rgba(14,9,9,.92) 30%,rgba(14,9,9,.35) 48%,transparent 62%),linear-gradient(0deg,#0e0909 0%,transparent 26%)}
+.he-foto{position:absolute;z-index:0;top:0;right:0;bottom:0;width:min(66vw,1150px)}
+.he-foto img{width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+.he-wrap{position:relative;z-index:2;max-width:1320px;padding-block:20px 40px!important}
+.he-txt{max-width:720px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.he-div{display:flex;align-items:center;gap:18px;width:min(470px,100%)}
+.he-div i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#d2a85b)}
+.he-div i:last-child{background:linear-gradient(90deg,#d2a85b,transparent)}
+.he-div svg{width:46px;height:46px;filter:drop-shadow(0 2px 8px rgba(210,168,91,.45))}
+.he-nome{margin:18px 0 0;display:flex;flex-direction:column;align-items:center;line-height:1;background:none!important;-webkit-text-fill-color:initial!important;animation:none!important}
+.he-nome span{font:400 clamp(2.6rem,5.4vw,5.4rem)/1 var(--sans);letter-spacing:.4em;margin-right:-.4em;color:#fbf5ea}
+.he-nome b{font:500 clamp(2.8rem,6vw,6rem)/1.05 var(--serif);letter-spacing:.16em;margin-right:-.16em;margin-top:.12em;background:linear-gradient(180deg,#f6dca0,#c99a45 60%,#a97a2f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.he-sub{display:flex;align-items:center;gap:30px;margin:26px 0 0;width:min(820px,100%)}
+.he-sub i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(210,168,91,.8))}
+.he-sub i:last-child{background:linear-gradient(90deg,rgba(210,168,91,.8),transparent)}
+.he-sub span{font:400 1.02rem/1.9 var(--sans);letter-spacing:.5em;margin-right:-.5em;color:#f6ead0}
+.he-lede{margin:20px 0 0;font:300 1.2rem/1.55 var(--sans);color:#efe4d2}
+.he-acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;margin-top:34px}
+.he-faixa{position:relative;z-index:2;max-width:1180px;display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto;border-top:1px solid rgba(210,168,91,.35);border-bottom:1px solid rgba(210,168,91,.35);padding:22px 0!important}
+.he-faixa div{display:flex;align-items:center;justify-content:center;gap:18px;font:400 1.08rem var(--sans);color:#f6ead0}
+.he-faixa div+div{border-left:1px solid rgba(210,168,91,.45)}
+.he-faixa svg{width:48px;height:48px;color:#e3c27a;flex:none}
+.he-rolar{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:28px;margin:16px auto 22px;width:min(560px,80%);color:#d2a85b}
+.he-rolar i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(210,168,91,.7))}
+.he-rolar i:last-child{background:linear-gradient(90deg,rgba(210,168,91,.7),transparent)}
+.he-rolar svg{width:26px;height:42px;animation:he-desce 2.4s ease-in-out infinite}
+@keyframes he-desce{50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.he-rolar svg{animation:none}}
+.hero .he-wrap>div{max-width:min(720px,52vw)}
+.hero .he-faixa{display:grid!important;width:calc(100% - 48px)}.hero .he-faixa>div{max-width:none}
+.he-faixa div+div{padding-left:10px}
+@media (max-width:1100px){.menu-topo{display:none}}
+@media (max-width:860px){
+  .hero.he{padding-top:96px;justify-content:flex-start}
+  .he-foto{position:relative;width:100%;height:auto;aspect-ratio:4/3;order:2;margin-top:-10px}
+  .he-foto img{object-position:62% 50%}
+  .hero.he::before{background:linear-gradient(180deg,#0e0909 0%,transparent 12%),linear-gradient(0deg,#0e0909 0%,transparent 22%)}
+  .he-foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0e0909 0%,transparent 28%,transparent 75%,#0e0909 100%)}
+  .he-wrap{order:1}.he-faixa{order:3;margin-top:0}.he-rolar{order:4}
+  .hero .he-wrap>div{max-width:none}
+  .he-wrap{padding-inline:18px!important}
+  .he-nome span{font-size:min(2.7rem,11vw);letter-spacing:.3em;margin-right:-.3em}
+  .he-nome b{font-size:min(3rem,11.5vw);letter-spacing:.08em;margin-right:-.08em}
+  .hero .he-faixa{width:calc(100% - 36px)}
+  .he-faixa div+div{padding-left:8px}
+  .he-sub{gap:14px}.he-sub span{font-size:.72rem;letter-spacing:.32em;margin-right:-.32em}
+  .he-lede{font-size:1rem}.he-lede br{display:none}
+  .he-acoes{gap:12px;margin-top:26px;width:100%}
+  .he-btn{padding:13px 20px;font-size:.95rem;gap:9px}
+  .he-acoes .he-btn{flex:1 1 0;justify-content:center;min-width:0}
+  .he-ouro svg:last-child{display:none}
+  .he-faixa{grid-template-columns:1fr;padding:6px 0!important}
+  .he-faixa div{justify-content:flex-start;padding:12px 8px;font-size:.98rem}
+  .he-faixa div+div{border-left:0;border-top:1px solid rgba(210,168,91,.25)}
+  .he-faixa svg{width:36px;height:36px}
+  .he-marca .marca-logo{width:46px!important;height:46px!important}
+  .he-marca b{font-size:1.15rem;letter-spacing:.26em}.he-marca i{font-size:.6rem;letter-spacing:.5em;margin-top:6px}
+  .he-topo-btn{padding:9px 14px;font-size:.8rem;gap:7px}.he-topo-btn svg{width:17px;height:17px}
+}
+@media (max-width:400px){.he-topo-btn span{display:none}.he-topo-btn{padding:10px}.he-acoes .he-btn{padding:12px 12px;font-size:.88rem}}
 '''
 s = s.replace("  const ig=document.getElementById('insta')", "  if(/^https:\\/\\/[^\\s\"'<>]+$/.test(L.cardapioDigital||''))document.querySelectorAll('[data-cardapio]').forEach(a=>{a.href=L.cardapioDigital});\n  const ig=document.getElementById('insta')", 1)
 s = s.replace('\n</style>\n</head>', css + '\n</style>\n</head>', 1)
