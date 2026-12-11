@@ -134,12 +134,17 @@
     $("erro").hidden = true; $("pedido").hidden = false;
 
     var tema = TEMAS[p.modelo] || "plates", ex = p.extra || {};
-    /* opções de visual da loja (as mesmas do cardápio): modelo, paleta e a logo da loja no topo */
+    /* opções de visual da loja (as mesmas do cardápio): modelo e paleta própria (ex.: Luï) */
     if (/^(grid|cafe|burger|plates)$/.test(ex.layout || "")) tema = ex.layout;
     document.body.className = "lm-" + tema + (/^[a-z]{3,20}$/.test(ex.tema || "") ? " tema-" + ex.tema : "");
-    var lg = foto(p.logo_url), fx = document.querySelector(".faixa img");
-    if (fx && ex.logoNoTopo === true && lg && fx.dataset.loja !== lg) {
-      fx.src = lg; fx.alt = p.store_name || ""; fx.dataset.loja = lg; fx.classList.add("logo-loja");
+    var cl = String(p.cor || ""), st = document.body.style;
+    ["--cor", "--on", "--bar", "--on-ink", "--bar-ink", "--hdr", "--hdr-ink"].forEach(function (k) { st.removeProperty(k); });
+    if (/^#[0-9a-f]{6}$/i.test(cl)) {
+      var n = parseInt(cl.slice(1), 16), lu = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+      if (lu > 0.6) cl = "#141414";   /* cor muito clara (ex.: cinza da logo) some no fundo claro: usa preto */
+      var tinta = "#FFFFFF";
+      st.setProperty("--cor", cl); st.setProperty("--on", cl); st.setProperty("--bar", cl); st.setProperty("--hdr", cl);
+      st.setProperty("--on-ink", tinta); st.setProperty("--bar-ink", tinta); st.setProperty("--hdr-ink", tinta);
     }
     if (p.store_name) document.title = "Pedido " + p.code + " · " + p.store_name;
     var lg = foto(p.logo_url), fl = $("faixaLogo");
