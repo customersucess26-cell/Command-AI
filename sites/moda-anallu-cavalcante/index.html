@@ -72,7 +72,7 @@
       <p class="hero-lead">Curadoria de moda feminina com marcas como FARM Rio: vestidos, casacos, tricôs e conjuntos escolhidos a dedo para cada ocasião.</p>
       <div class="hero-botoes">
         <a class="btn" href="#vitrine">Ver coleção <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-linha" href="#look">Compre o look</a>
+        <a class="btn btn-linha" href="#monte">Monte seu look</a>
       </div>
       <ul class="selos">
         <li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Compra segura</b>Site protegido</span></li>
@@ -126,6 +126,39 @@
           <small id="lookNota"></small>
         </div>
         <button class="btn" id="levarLook">Levar o look completo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MONTE SEU LOOK -->
+  <section class="bloco monte" id="monte" aria-labelledby="tMonte">
+    <div class="cab">
+      <p class="sobre">Monte seu look</p>
+      <h2 id="tMonte">Crie o seu <em>look completo</em></h2>
+      <p class="monte-lead" id="monteLead"></p>
+    </div>
+    <div class="monte-quadro">
+      <div class="monte-titulo" aria-hidden="true"><span>Meu</span><em>look</em><small data-txt="nome"></small></div>
+      <div class="monte-principal" id="monteGrande"></div>
+      <div class="monte-grade" id="monteGrade"></div>
+    </div>
+    <div class="monte-escolha" id="monteEscolha" aria-live="polite">
+      <div class="monte-escolha-cab">
+        <p>Escolha: <b id="monteParteNome"></b> <span id="monteParteDica"></span></p>
+        <div class="monte-abas" id="monteAbas" role="tablist" aria-label="Partes do look"></div>
+      </div>
+      <div class="monte-opcoes" id="monteOpcoes"></div>
+    </div>
+    <div class="monte-total">
+      <div>
+        <span class="look-de" id="monteDe"></span>
+        <strong id="montePor"></strong>
+        <small id="monteNota"></small>
+      </div>
+      <div class="monte-botoes">
+        <button class="btn btn-linha btn-p" id="monteLimpar" type="button">Limpar</button>
+        <a class="btn btn-linha" id="monteWhats" href="#" target="_blank" rel="noopener noreferrer">Pedir opinião no WhatsApp</a>
+        <button class="btn" id="monteAdd" type="button">Adicionar look à sacola</button>
       </div>
     </div>
   </section>

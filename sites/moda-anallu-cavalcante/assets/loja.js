@@ -87,6 +87,19 @@ window.LOOK = {
   pecas: ['trench-caramelo', 'sueter-saia', 'bota-preta', 'bolsa-caramelo']
 };
 
+/* "Monte seu look": cada parte do quadro e as categorias que ela aceita.
+   A primeira parte aparece grande, à esquerda. */
+window.MONTE = {
+  minimoDesconto: 3, /* peças para ganhar o desconto (usa descontoLook) */
+  partes: [
+    { id: 'principal', nome: 'Peça principal', dica: 'Vestido, conjunto ou macacão', categorias: ['vestidos', 'conjuntos'], forma: 'vestido-longo' },
+    { id: 'cima',      nome: 'Blusa ou tricô', dica: 'Para compor ou sobrepor', categorias: ['blusas'], forma: 'blusa' },
+    { id: 'casaco',    nome: 'Casaco',         dica: 'Trench, jaqueta ou casaco', categorias: ['casacos'], forma: 'jaqueta' },
+    { id: 'calcado',   nome: 'Calçado',        dica: 'Bota, papete ou salto', categorias: ['calcados'], forma: 'bota' },
+    { id: 'bolsa',     nome: 'Bolsa',          dica: 'Para fechar o look', categorias: ['bolsas'], forma: 'bolsa' }
+  ]
+};
+
 window.DEPOIMENTOS = [
   { nome: 'Juliana M.', cidade: 'Recife, PE', texto: 'O blazer veste perfeitamente, tecido de qualidade e chegou super bem embalado. Já quero o próximo!' },
   { nome: 'Camila R.', cidade: 'São Paulo, SP', texto: 'Atendimento pelo WhatsApp impecável, me ajudaram com o tamanho e acertaram em cheio.' },

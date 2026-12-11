@@ -186,12 +186,109 @@
   $('#lookPor').textContent = brl(somaLook * (1 - L.descontoLook / 100));
   $('#lookNota').textContent = L.descontoLook + '% off levando todas as peças';
   $('#levarLook').addEventListener('click', function () {
-    var semTam = lookPecas.filter(function (id) { return porId[id].tamanhos.length > 1; });
-    if (semTam.length) {
-      toast('Escolha o tamanho de cada peça: o desconto entra sozinho na sacola');
-      abrirProduto(semTam[0], { look: true });
-    }
+    iniciarFila(lookPecas.map(function (id) { return { id: id }; }));
   });
+
+  /* Coloca várias peças na sacola: as de tamanho único entram direto,
+     as outras abrem uma a uma para a cliente escolher o tamanho. */
+  function iniciarFila(itens) {
+    var resto = [];
+    itens.forEach(function (it) {
+      var p = porId[it.id]; if (!p) return;
+      if (p.tamanhos.length === 1) adicionar(p.id, it.cor || p.cores[0][0], p.tamanhos[0], 1);
+      else resto.push(it);
+    });
+    if (resto.length) {
+      toast('Escolha o tamanho de cada peça: o desconto entra sozinho na sacola');
+      abrirProduto(resto[0].id, { fila: resto.slice(1), cor: resto[0].cor });
+    } else { toast('Look completo na sacola'); abrirSacola(); }
+  }
+
+  /* ---------- monte seu look ---------- */
+  var M = window.MONTE, partes = M.partes;
+  var escolha = {}; /* parte -> { id, cor } */
+  (function () {
+    var salvo = ler('ac_monte', {}) || {};
+    partes.forEach(function (pt) {
+      var it = salvo[pt.id], p = it && porId[it.id];
+      if (p && pt.categorias.indexOf(p.categoria) > -1) escolha[pt.id] = { id: p.id, cor: p.cores.some(function (c) { return c[0] === it.cor; }) ? it.cor : p.cores[0][0] };
+    });
+  })();
+  var parteAtiva = partes[0].id;
+  $('#monteLead').textContent = 'Escolha cada peça e veja o look pronto. Com ' + M.minimoDesconto + ' peças ou mais, ganhe ' + L.descontoLook + '% off no look.';
+
+  function slotMonte(pt, grande) {
+    var it = escolha[pt.id], p = it && porId[it.id];
+    var b = el('button', { type: 'button', class: 'slot' + (grande ? ' slot-grande' : '') + (p ? ' cheio' : '') + (pt.id === parteAtiva ? ' ativo' : ''), 'aria-label': p ? 'Trocar ' + pt.nome + ': ' + p.nome : 'Escolher ' + pt.nome });
+    var f = el('div', { class: 'foto' });
+    if (p) foto(f, p.img, p.forma, p.nome); else { f.appendChild(ilustracao(pt.forma)); f.appendChild(el('span', { class: 'slot-mais', text: '+' })); }
+    b.appendChild(f);
+    b.appendChild(el('span', { class: 'slot-nome', text: p ? p.nome : pt.nome }));
+    b.appendChild(el('span', { class: 'slot-cor', text: p ? it.cor + ' · ' + brl(p.preco) : pt.dica }));
+    b.addEventListener('click', function () { parteAtiva = pt.id; desenhaMonte(); if (window.innerWidth < 900) $('#monteEscolha').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    var wrap = el('div', { class: 'slot-wrap' }, [b]);
+    if (p) {
+      var x = el('button', { type: 'button', class: 'slot-tirar', 'aria-label': 'Tirar ' + p.nome + ' do look', text: '×' });
+      x.addEventListener('click', function () { delete escolha[pt.id]; parteAtiva = pt.id; salvaMonte(); });
+      wrap.appendChild(x);
+    }
+    return wrap;
+  }
+  function salvaMonte() { gravar('ac_monte', escolha); desenhaMonte(); }
+  function desenhaMonte() {
+    var grande = $('#monteGrande'), grade = $('#monteGrade');
+    grande.textContent = ''; grade.textContent = '';
+    grande.appendChild(slotMonte(partes[0], true));
+    partes.slice(1).forEach(function (pt) { grade.appendChild(slotMonte(pt, false)); });
+
+    var pt = partes.filter(function (x) { return x.id === parteAtiva; })[0];
+    $('#monteParteNome').textContent = pt.nome;
+    $('#monteParteDica').textContent = '(' + pt.dica.toLowerCase() + ')';
+    var abas = $('#monteAbas'); abas.textContent = '';
+    partes.forEach(function (x) {
+      var t = el('button', { type: 'button', role: 'tab', class: 'chip' + (escolha[x.id] ? ' feito' : ''), 'aria-selected': x.id === parteAtiva ? 'true' : 'false', text: x.nome });
+      t.addEventListener('click', function () { parteAtiva = x.id; desenhaMonte(); });
+      abas.appendChild(t);
+    });
+    var op = $('#monteOpcoes'); op.textContent = '';
+    PRODUTOS.filter(function (p) { return pt.categorias.indexOf(p.categoria) > -1; }).forEach(function (p) {
+      var sel = escolha[pt.id] && escolha[pt.id].id === p.id;
+      var b = el('button', { type: 'button', class: 'opcao-look' + (sel ? ' sel' : ''), 'aria-pressed': sel ? 'true' : 'false' }, [
+        foto(el('div', { class: 'foto' }), p.img, p.forma, p.nome),
+        el('span', { class: 'ol-nome', text: p.nome }),
+        el('span', { class: 'ol-preco', text: brl(p.preco) })
+      ]);
+      b.addEventListener('click', function () {
+        if (sel) { delete escolha[pt.id]; } else {
+          escolha[pt.id] = { id: p.id, cor: p.cores[0][0] };
+          var prox = partes.filter(function (x) { return !escolha[x.id]; })[0];
+          if (prox) parteAtiva = prox.id;
+          toast(p.nome + ' no seu look');
+        }
+        salvaMonte();
+      });
+      op.appendChild(b);
+    });
+
+    var ids = partes.map(function (x) { return escolha[x.id]; }).filter(Boolean);
+    var soma = ids.reduce(function (s, it) { return s + porId[it.id].preco; }, 0);
+    var ganha = ids.length >= M.minimoDesconto;
+    $('#monteDe').textContent = ganha ? brl(soma) : '';
+    $('#montePor').textContent = ids.length ? brl(ganha ? soma * (1 - L.descontoLook / 100) : soma) : 'Seu look está vazio';
+    $('#monteNota').textContent = !ids.length ? 'Comece pela peça principal' : ganha ? L.descontoLook + '% off no look com ' + ids.length + ' peças' : 'Falta' + (M.minimoDesconto - ids.length > 1 ? 'm ' : ' ') + (M.minimoDesconto - ids.length) + ' peça' + (M.minimoDesconto - ids.length > 1 ? 's' : '') + ' para ganhar ' + L.descontoLook + '% off';
+    $('#monteAdd').disabled = !ids.length;
+    $('#monteLimpar').hidden = !ids.length;
+    var msg = 'Olá! Montei este look no site, o que acham?\n\n' + ids.map(function (it) { var p = porId[it.id]; return '• ' + p.nome + ' (' + it.cor + ') ' + brl(p.preco); }).join('\n') + (ids.length ? '\n\nTotal: ' + brl(ganha ? soma * (1 - L.descontoLook / 100) : soma) : '');
+    $('#monteWhats').href = linkWhats(msg);
+  }
+  $('#monteLimpar').addEventListener('click', function () { escolha = {}; parteAtiva = partes[0].id; salvaMonte(); });
+  $('#monteAdd').addEventListener('click', function () {
+    var itens = partes.map(function (x) { return escolha[x.id]; }).filter(Boolean);
+    if (!itens.length) return;
+    montado = itens.map(function (it) { return it.id; }); gravar('ac_montado', montado);
+    iniciarFila(itens);
+  });
+  desenhaMonte();
 
   /* ---------- depoimentos ---------- */
   window.DEPOIMENTOS.forEach(function (d) {
@@ -257,10 +354,11 @@
   $('#fecharMenu').addEventListener('click', fecharMenu);
 
   /* ---------- modal de produto ---------- */
-  var mp = { id: null, cor: null, tam: null, qtd: 1, look: false };
+  var mp = { id: null, cor: null, tam: null, qtd: 1, fila: null };
   function abrirProduto(id, opc) {
     var p = porId[id]; if (!p) return;
-    mp = { id: id, cor: p.cores[0][0], tam: p.tamanhos.length === 1 ? p.tamanhos[0] : null, qtd: 1, look: !!(opc && opc.look) };
+    var corPedida = opc && opc.cor && p.cores.some(function (c) { return c[0] === opc.cor; }) ? opc.cor : p.cores[0][0];
+    mp = { id: id, cor: corPedida, tam: p.tamanhos.length === 1 ? p.tamanhos[0] : null, qtd: 1, fila: (opc && opc.fila) || null };
     var box = $('#mpFoto'); box.textContent = ''; box.classList.remove('tem-foto');
     foto(box, p.img, p.forma, p.nome);
     $('#mpCat').textContent = nomeCat(p.categoria);
@@ -285,7 +383,7 @@
       ts.appendChild(b);
     });
     $('#mpQtd').textContent = '1'; $('#mpErro').textContent = '';
-    $('#mpAdd').textContent = mp.look ? 'Adicionar e escolher a próxima peça' : 'Adicionar à sacola';
+    $('#mpAdd').textContent = mp.fila ? (mp.fila.length ? 'Adicionar e ir para a próxima peça' : 'Adicionar e ver a sacola') : 'Adicionar à sacola';
     $('#mpWhats').href = linkWhats('Olá! Tenho uma dúvida sobre a peça "' + p.nome + '" que vi no site.');
     $('#mpWhats').target = '_blank'; $('#mpWhats').rel = 'noopener noreferrer';
     abrir('modalProduto');
@@ -295,12 +393,9 @@
   $('#mpAdd').addEventListener('click', function () {
     if (!mp.tam) { $('#mpErro').textContent = 'Escolha o tamanho para continuar.'; return; }
     adicionar(mp.id, mp.cor, mp.tam, mp.qtd);
-    if (mp.look) {
-      var falta = lookPecas.filter(function (id) { return !sacola.some(function (i) { return i.id === id; }); });
-      var proxima = falta.filter(function (id) { return porId[id].tamanhos.length > 1; })[0];
-      falta.filter(function (id) { return porId[id].tamanhos.length === 1; }).forEach(function (id) { adicionar(id, porId[id].cores[0][0], porId[id].tamanhos[0], 1); });
-      if (proxima) { abrirProduto(proxima, { look: true }); return; }
-      toast('Look completo na sacola com ' + L.descontoLook + '% off');
+    if (mp.fila) {
+      if (mp.fila.length) { abrirProduto(mp.fila[0].id, { fila: mp.fila.slice(1), cor: mp.fila[0].cor }); return; }
+      toast('Look completo na sacola');
     }
     abrirSacola();
   });
@@ -315,6 +410,7 @@
     return { id: p.id, cor: cor, tam: item.tam, qtd: q };
   }
   var sacola = (ler('ac_sacola', []) || []).map(valida).filter(Boolean);
+  var montado = (ler('ac_montado', []) || []).filter(function (id) { return porId[id]; });
   var cupom = ler('ac_cupom', null);
   if (cupom !== L.cupomBoasVindas.codigo) cupom = null;
 
@@ -327,8 +423,15 @@
 
   function totais(pagamento) {
     var sub = sacola.reduce(function (s, i) { return s + porId[i.id].preco * i.qtd; }, 0);
-    var lookOk = lookPecas.length > 1 && lookPecas.every(function (id) { return sacola.some(function (i) { return i.id === id; }); });
-    var dLook = lookOk ? somaLook * L.descontoLook / 100 : 0;
+    /* desconto do look: vale para o look da vitrine e para o look montado pela cliente,
+       quando todas as peças dele estão na sacola (cada peça conta uma vez) */
+    var naSacola = function (id) { return sacola.some(function (i) { return i.id === id; }); };
+    var comDesconto = {};
+    [lookPecas, montado].forEach(function (grupo) {
+      var minimo = grupo === montado ? window.MONTE.minimoDesconto : 2;
+      if (grupo.length >= minimo && grupo.every(naSacola)) grupo.forEach(function (id) { comDesconto[id] = true; });
+    });
+    var dLook = Object.keys(comDesconto).reduce(function (s, id) { return s + porId[id].preco; }, 0) * L.descontoLook / 100;
     var dCupom = cupom ? (sub - dLook) * L.cupomBoasVindas.desconto / 100 : 0;
     var parcial = sub - dLook - dCupom;
     var dPix = pagamento === 'PIX' ? parcial * L.descontoPix / 100 : 0;
