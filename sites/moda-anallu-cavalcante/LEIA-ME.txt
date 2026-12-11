@@ -1,0 +1,31 @@
+LOJA ANALLU CAVALCANTE: site de moda feminina (HTML, CSS e JS puro, sem build)
+
+O QUE TEM
+- Faixa de vantagens, menu, vitrine com filtros, compra rápida, favoritos, busca
+- Preço "de/por", preço no PIX e parcelas sem juros em cada peça
+- "1 ocasião, 1 look" com desconto ao levar o look completo
+- Sacola com barra de frete grátis, cupom de 1ª compra (BEMVINDA10)
+- Checkout com CEP automático (ViaCEP) que envia o pedido pronto pelo WhatsApp
+- Tabela de medidas, trocas, entrega, pagamento, privacidade (LGPD), aviso de cookies
+
+O QUE TROCAR ANTES DE PUBLICAR (assets/loja.js)
+- whatsapp: número com 55 + DDD
+- email, cnpj
+- produtos: nome, preço, cores, tamanhos
+- freteGratisAcima, descontoPix, parcelasSemJuros, cupom
+
+FOTOS (sem foto aparece uma ilustração, nunca imagem quebrada)
+- img/hero.jpg, img/look.jpg, img/editorial.jpg   (verticais, 1200x1500)
+- img/produtos/p01.jpg ... p14.jpg                (3:4, 900x1200)
+- img/categorias/vestidos.jpg, conjuntos.jpg, alfaiataria.jpg, saias.jpg, blusas.jpg, acessorios.jpg (quadradas)
+- img/instagram/1.jpg ... 6.jpg                   (quadradas, fotos do feed)
+
+SEGURANÇA
+- Política de segurança de conteúdo (CSP), HTTPS obrigatório e cabeçalhos no .htaccess
+- Nenhum dado de cartão é digitado no site. O pagamento vai por link seguro (Mercado Pago,
+  PagSeguro, InfinitePay) ou PIX pelo WhatsApp.
+- Preços sempre recalculados a partir do catálogo (a sacola salva não altera preço)
+
+PRÓXIMO PASSO (se quiser checkout automático com cartão)
+- Ligar os produtos a Nuvemshop, Yampi ou Mercado Pago Checkout Pro e trocar o botão
+  "Enviar pedido pelo WhatsApp" pelo link de pagamento.

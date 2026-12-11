@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://viacep.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Anallu Cavalcante | Moda Feminina</title>
+<meta name="description" content="Moda feminina elegante: alfaiataria, vestidos, conjuntos e acessórios. Frete grátis acima de R$ 299, 6x sem juros e 5% off no PIX.">
+<meta name="theme-color" content="#F6F1EA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anallu Cavalcante | Moda Feminina">
+<meta property="og:description" content="Peças atemporais, feitas para você. Compre online com frete grátis acima de R$ 299.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cormorant-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Faixa de vantagens -->
+<div class="faixa" role="region" aria-label="Vantagens">
+  <div class="faixa-trilho">
+    <span>Frete grátis acima de <b data-txt="freteGratis"></b></span>
+    <span><b data-txt="parcelas"></b> sem juros no cartão</span>
+    <span><b data-txt="pix"></b> off no PIX</span>
+    <span>1ª troca grátis</span>
+    <span>Cupom <b data-txt="cupom"></b> na primeira compra</span>
+  </div>
+</div>
+
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <button class="ico so-mobile" id="abrirMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+    </button>
+    <a class="marca" href="#" aria-label="Início">
+      <span class="marca-nome" data-txt="nome"></span>
+      <span class="marca-sub" data-txt="assinatura"></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Categorias">
+      <button class="ico fechar-menu so-mobile" id="fecharMenu" aria-label="Fechar menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <a href="#vitrine" data-filtro="novidades">Novidades</a>
+      <a href="#vitrine" data-filtro="vestidos">Vestidos</a>
+      <a href="#vitrine" data-filtro="conjuntos">Conjuntos</a>
+      <a href="#vitrine" data-filtro="alfaiataria">Alfaiataria</a>
+      <a href="#vitrine" data-filtro="saias">Saias</a>
+      <a href="#vitrine" data-filtro="acessorios">Acessórios</a>
+      <a href="#vitrine" data-filtro="sale" class="sale">Sale</a>
+    </nav>
+    <div class="acoes">
+      <button class="ico" id="abrirBusca" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+      <button class="ico so-desktop" id="abrirFavoritos" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><i class="bolha" id="qtdFav" hidden></i></button>
+      <button class="ico" id="abrirSacola" aria-label="Sacola de compras"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i class="bolha" id="qtdSacola" hidden></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="sobre">Nova coleção · Verão 2027</p>
+      <h1>Vista o seu<br><em>momento.</em></h1>
+      <p class="hero-lead">Peças atemporais em alfaiataria, linho e cetim. Escolhidas a dedo, feitas para durar.</p>
+      <div class="hero-botoes">
+        <a class="btn" href="#vitrine">Ver coleção <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-linha" href="#look">Compre o look</a>
+      </div>
+      <ul class="selos">
+        <li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Compra segura</b>Site protegido</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 7h11v9H4zM15 10h3l2 3v3h-5"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg><span><b>Envio para todo o Brasil</b>Rastreio por WhatsApp</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg><span><b>Troca fácil</b>Em até 7 dias</span></li>
+      </ul>
+    </div>
+    <figure class="hero-foto foto" data-foto="hero" data-forma="blazer">
+      <figcaption class="hero-etiqueta"><span>New in</span>Alfaiataria Marfim</figcaption>
+    </figure>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="bloco categorias" aria-labelledby="tCat">
+    <div class="cab">
+      <p class="sobre">Compre por estilo</p>
+      <h2 id="tCat">Encontre a peça perfeita</h2>
+    </div>
+    <div class="cat-lista" id="categorias"></div>
+  </section>
+
+  <!-- VITRINE -->
+  <section class="bloco vitrine" id="vitrine" aria-labelledby="tVit">
+    <div class="cab cab-linha">
+      <div>
+        <p class="sobre">The edit</p>
+        <h2 id="tVit">Os mais desejados</h2>
+      </div>
+      <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar produtos"></div>
+    </div>
+    <div class="grade" id="grade" aria-live="polite"></div>
+  </section>
+
+  <!-- COMPRE O LOOK -->
+  <section class="bloco look" id="look" aria-labelledby="tLook">
+    <figure class="look-foto foto" data-foto="look" data-forma="conjunto"></figure>
+    <div class="look-info">
+      <p class="sobre">Compre o look</p>
+      <h2 id="tLook" data-txt="lookTitulo"></h2>
+      <p class="look-sub" data-txt="lookSub"></p>
+      <div class="look-pecas" id="lookPecas"></div>
+      <div class="look-total">
+        <div>
+          <span class="look-de" id="lookDe"></span>
+          <strong id="lookPor"></strong>
+          <small id="lookNota"></small>
+        </div>
+        <button class="btn" id="levarLook">Levar o look completo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL -->
+  <section class="editorial foto" data-foto="editorial" data-forma="vestido-longo">
+    <div class="editorial-texto">
+      <h2>Seu estilo.<br><em>Sua história.</em></h2>
+      <p>Roupas que acompanham o seu ritmo. Confiança que fica com você.</p>
+      <a class="btn btn-claro" href="#vitrine" data-filtro="vestidos">Explorar vestidos <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="bloco depoimentos" aria-labelledby="tDep">
+    <div class="cab">
+      <p class="sobre">Quem veste, aprova</p>
+      <h2 id="tDep">Amada por milhares de clientes</h2>
+      <p class="nota-geral"><span class="estrelas" aria-hidden="true">★★★★★</span> 4,9 de 5 · avaliações de compras verificadas</p>
+    </div>
+    <div class="dep-lista" id="depoimentos"></div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="bloco insta" aria-labelledby="tInsta">
+    <div class="cab">
+      <p class="sobre">Siga a gente</p>
+      <h2 id="tInsta"><a id="linkInsta" target="_blank" rel="noopener noreferrer"></a></h2>
+    </div>
+    <div class="insta-grade" id="instaGrade"></div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="news" aria-labelledby="tNews">
+    <div class="news-in">
+      <p class="sobre">Lista VIP</p>
+      <h2 id="tNews">Ganhe <em data-txt="cupomPct"></em> na primeira compra</h2>
+      <p>Receba lançamentos antes de todo mundo e ofertas exclusivas. Sem spam.</p>
+      <form class="news-form" id="newsForm" novalidate>
+        <label class="sr" for="newsEmail">Seu e-mail</label>
+        <input id="newsEmail" type="email" inputmode="email" autocomplete="email" placeholder="Seu melhor e-mail" maxlength="120" required>
+        <button class="btn" type="submit">Quero meu cupom</button>
+      </form>
+      <p class="news-ok" id="newsOk" role="status" hidden></p>
+      <p class="mini">Ao se cadastrar, você concorda com a nossa <a href="#" data-abrir="privacidade">Política de Privacidade</a>.</p>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="beneficios" aria-label="Benefícios">
+    <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Pagamento seguro</b><span>Dados protegidos</span></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 7h11v9H4zM15 10h3l2 3v3h-5"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg><b>Frete grátis</b><span data-txt="freteFrase"></span></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg><b>Troca fácil</b><span>Primeira troca grátis</span></div>
+    <div><svg viewBox="0 0 24 24"><path d="M5 19l1.3-3.9A7.5 7.5 0 1 1 9 18.2L5 19z"/></svg><b>Atendimento</b><span>Pelo WhatsApp</span></div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-in">
+    <div class="rodape-marca">
+      <span class="marca-nome" data-txt="nome"></span>
+      <p>Moda feminina elegante, atemporal e feita para você se sentir bem em cada momento.</p>
+      <a class="insta-link" id="rodapeInsta" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg><span></span></a>
+    </div>
+    <div>
+      <h3>Ajuda</h3>
+      <a href="#" data-abrir="medidas">Tabela de medidas</a>
+      <a href="#" data-abrir="trocas">Trocas e devoluções</a>
+      <a href="#" data-abrir="entrega">Prazos de entrega</a>
+      <a href="#" data-abrir="pagamento">Formas de pagamento</a>
+    </div>
+    <div>
+      <h3>Institucional</h3>
+      <a href="#" data-abrir="sobre">Sobre a marca</a>
+      <a href="#" data-abrir="privacidade">Política de privacidade</a>
+      <a href="#" data-abrir="termos">Termos de uso</a>
+    </div>
+    <div>
+      <h3>Atendimento</h3>
+      <a href="#" class="link-whats" data-whats="Olá! Vim pelo site e queria tirar uma dúvida.">WhatsApp</a>
+      <a id="rodapeEmail"></a>
+      <p class="mini">Seg. a sex., 9h às 18h · Sáb., 9h às 13h</p>
+    </div>
+  </div>
+  <div class="rodape-pag">
+    <div class="pag-lista" aria-label="Formas de pagamento">
+      <span>PIX</span><span>Visa</span><span>Mastercard</span><span>Elo</span><span>Amex</span><span>Boleto</span>
+    </div>
+    <div class="ssl"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Site seguro · Conexão criptografada (HTTPS)</div>
+  </div>
+  <p class="legal"><span data-txt="nome"></span> · CNPJ <span data-txt="cnpj"></span> · © <span id="ano"></span> Todos os direitos reservados.</p>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a class="whats-flut link-whats" href="#" data-whats="Olá! Vim pelo site e gostaria de ajuda para escolher uma peça." aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<!-- Fundo escuro dos painéis -->
+<div class="veu" id="veu" hidden></div>
+
+<!-- Sacola -->
+<aside class="gaveta" id="sacola" role="dialog" aria-modal="true" aria-labelledby="tSacola" hidden>
+  <div class="gaveta-cab">
+    <h2 id="tSacola">Sua sacola</h2>
+    <button class="ico" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="frete-barra" id="freteBarra"><p></p><div class="barra"><i></i></div></div>
+  <div class="gaveta-corpo" id="sacolaItens"></div>
+  <div class="gaveta-pe" id="sacolaPe">
+    <form class="cupom" id="cupomForm">
+      <label class="sr" for="cupomCampo">Cupom de desconto</label>
+      <input id="cupomCampo" placeholder="Cupom de desconto" maxlength="20" autocomplete="off">
+      <button type="submit" class="btn btn-linha btn-p">Aplicar</button>
+    </form>
+    <p class="cupom-msg" id="cupomMsg" role="status"></p>
+    <dl class="resumo" id="resumo"></dl>
+    <button class="btn btn-bloco" id="irCheckout">Finalizar compra</button>
+    <p class="mini centro"><svg class="cadeado" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Compra 100% segura</p>
+  </div>
+</aside>
+
+<!-- Checkout -->
+<aside class="gaveta" id="checkout" role="dialog" aria-modal="true" aria-labelledby="tCheck" hidden>
+  <div class="gaveta-cab">
+    <button class="ico" id="voltarSacola" aria-label="Voltar para a sacola"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <h2 id="tCheck">Finalizar pedido</h2>
+    <button class="ico" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <form class="gaveta-corpo form" id="formCheckout" novalidate>
+    <fieldset>
+      <legend>1. Seus dados</legend>
+      <label>Nome completo<input name="nome" autocomplete="name" maxlength="80" required></label>
+      <label>WhatsApp<input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="16" required></label>
+    </fieldset>
+    <fieldset>
+      <legend>2. Entrega</legend>
+      <div class="linha2">
+        <label>CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required></label>
+        <label>Número<input name="numero" maxlength="10" required></label>
+      </div>
+      <p class="mini" id="cepMsg" role="status"></p>
+      <label>Endereço<input name="rua" autocomplete="address-line1" maxlength="120" required></label>
+      <label>Complemento <small>(opcional)</small><input name="comp" autocomplete="address-line2" maxlength="60"></label>
+      <div class="linha2">
+        <label>Bairro<input name="bairro" maxlength="60" required></label>
+        <label>Cidade/UF<input name="cidade" autocomplete="address-level2" maxlength="60" required></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>3. Pagamento</legend>
+      <div class="pagamentos">
+        <label class="opcao"><input type="radio" name="pag" value="PIX" checked><span><b>PIX</b><small id="pixTxt"></small></span></label>
+        <label class="opcao"><input type="radio" name="pag" value="Cartão de crédito"><span><b>Cartão de crédito</b><small id="cartaoTxt"></small></span></label>
+        <label class="opcao"><input type="radio" name="pag" value="Boleto"><span><b>Boleto</b><small>Vence em 2 dias úteis</small></span></label>
+      </div>
+      <p class="mini aviso-seg"><svg class="cadeado" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Nenhum dado de cartão é digitado neste site. Você recebe o link de pagamento seguro ou a chave PIX pelo WhatsApp.</p>
+    </fieldset>
+    <dl class="resumo" id="resumoCheckout"></dl>
+    <p class="erro" id="erroCheckout" role="alert"></p>
+    <button class="btn btn-bloco btn-whats" type="submit">
+      <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z"/></svg>
+      Enviar pedido pelo WhatsApp
+    </button>
+    <label class="aceite"><input type="checkbox" name="aceite" required> Li e aceito a <a href="#" data-abrir="privacidade">Política de Privacidade</a> e as <a href="#" data-abrir="trocas">regras de troca</a>.</label>
+  </form>
+</aside>
+
+<!-- Produto -->
+<div class="modal" id="modalProduto" role="dialog" aria-modal="true" aria-labelledby="mpNome" hidden>
+  <button class="ico modal-x" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="mp">
+    <figure class="mp-foto foto" id="mpFoto"></figure>
+    <div class="mp-info">
+      <p class="sobre" id="mpCat"></p>
+      <h2 id="mpNome"></h2>
+      <p class="avaliacao"><span class="estrelas" aria-hidden="true">★★★★★</span> <span id="mpAval"></span></p>
+      <div class="preco-bloco" id="mpPreco"></div>
+      <div class="escolha">
+        <p>Cor: <b id="mpCorNome"></b></p>
+        <div class="cores" id="mpCores" role="radiogroup" aria-label="Cor"></div>
+      </div>
+      <div class="escolha">
+        <p>Tamanho <button class="link" data-abrir="medidas">Tabela de medidas</button></p>
+        <div class="tamanhos" id="mpTam" role="radiogroup" aria-label="Tamanho"></div>
+      </div>
+      <p class="erro" id="mpErro" role="alert"></p>
+      <div class="mp-acoes">
+        <div class="qtd" aria-label="Quantidade">
+          <button type="button" id="mpMenos" aria-label="Diminuir">−</button>
+          <output id="mpQtd">1</output>
+          <button type="button" id="mpMais" aria-label="Aumentar">+</button>
+        </div>
+        <button class="btn btn-bloco" id="mpAdd">Adicionar à sacola</button>
+      </div>
+      <a class="btn btn-linha btn-bloco link-whats" id="mpWhats" href="#">Tirar dúvida no WhatsApp</a>
+      <ul class="mp-lista">
+        <li>Envio em até 2 dias úteis</li>
+        <li>Primeira troca grátis em até 7 dias</li>
+        <li>Embalagem para presente sem custo</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Busca -->
+<div class="busca" id="busca" role="dialog" aria-modal="true" aria-label="Buscar produtos" hidden>
+  <div class="busca-in">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+    <label class="sr" for="buscaCampo">Buscar</label>
+    <input id="buscaCampo" type="search" placeholder="Buscar vestidos, blazers, saias…" maxlength="60" autocomplete="off">
+    <button class="ico" data-fechar aria-label="Fechar busca"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="busca-res" id="buscaRes"></div>
+</div>
+
+<!-- Páginas de informação -->
+<div class="modal modal-texto" id="modalInfo" role="dialog" aria-modal="true" aria-labelledby="infoTitulo" hidden>
+  <button class="ico modal-x" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="info" id="infoCorpo"></div>
+</div>
+
+<!-- Aviso de cookies (LGPD) -->
+<div class="cookies" id="cookies" hidden>
+  <p>Usamos cookies essenciais para manter sua sacola e melhorar sua experiência. Saiba mais na <a href="#" data-abrir="privacidade">Política de Privacidade</a>.</p>
+  <button class="btn btn-p" id="aceitarCookies">Entendi</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/loja.js"></script>
+<script src="assets/ilustracoes.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
