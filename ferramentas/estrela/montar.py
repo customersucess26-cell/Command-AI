@@ -304,8 +304,8 @@ css += '''
 .he-linha svg{color:#e3c27a}
 .he-linha:hover{background:rgba(210,168,91,.12)}
 .he-topo-btn{padding:12px 24px;font-size:.98rem}
-.hero.he{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;align-items:stretch;background:#0e0909}
-.hero.he::before{background:linear-gradient(0deg,#0e0909 0%,transparent 20%)}
+.hero.he{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;align-items:stretch;background:radial-gradient(ellipse 60% 55% at 28% 42%,rgba(210,168,91,.10),transparent 70%),radial-gradient(ellipse 50% 60% at 78% 50%,rgba(142,28,34,.10),transparent 70%)}
+.hero.he::before{display:none}
 .he-foto{position:absolute;z-index:0;top:136px;bottom:176px;left:calc(50% - 170px);right:max(2vw,calc(50% - 720px));width:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
 .he-foto img{width:100%;height:100%;object-fit:cover;object-position:70% 55%}
 .he-wrap{position:relative;z-index:2;max-width:1320px;padding-block:20px 40px!important}
@@ -341,8 +341,6 @@ css += '''
   .hero.he{padding-top:96px;justify-content:flex-start}
   .he-foto{position:relative;top:auto;bottom:auto;right:auto;left:auto;width:calc(100% + 32px);max-width:560px;margin:0 -16px;align-self:center;height:auto;aspect-ratio:4/3;order:2}
   .he-foto img{object-position:62% 50%}
-  .hero.he::before{background:linear-gradient(180deg,#0e0909 0%,transparent 12%),linear-gradient(0deg,#0e0909 0%,transparent 22%)}
-  .he-foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0e0909 0%,transparent 28%,transparent 75%,#0e0909 100%)}
   .he-wrap{order:1}.he-faixa{order:3;margin-top:0}.he-rolar{order:4}
   .hero .he-wrap>div{max-width:none}
   .he-wrap{padding-inline:18px!important}
@@ -393,6 +391,8 @@ GALERIA = f'''<section class="secao galeria-sec" id="galeria" hidden><div class=
 troca('<section class="secao" id="reserva"', GALERIA + '<section class="secao" id="reserva"')
 troca('      <a href="#bebidas">Bebidas</a>\n      <a href="#contato">Contato</a>', '      <a href="#bebidas">Bebidas</a>\n      <a href="#galeria">Galeria</a>\n      <a href="#contato">Contato</a>')
 # só mostra as fotos que existem, sempre em número par; sem fotos, a seção não aparece
+# foto do topo não desce sobre a faixa ao rolar
+s = s.replace('${-my*14 + s*.25}px', '${-my*14 - s*.06}px')
 s = s.replace('/* voltar ao topo com anel */', '''/* galeria: só as fotos que carregaram, sempre em par */
 (function(){const sec=document.getElementById('galeria');if(!sec)return;const its=[...sec.querySelectorAll('.gal-item')];let fim=0;
   const pronto=()=>{if(++fim<its.length)return;const ok=its.filter(f=>f.dataset.ok);const passo=ok.length>=4?4:2;while(ok.length%passo)ok.pop().dataset.ok='';

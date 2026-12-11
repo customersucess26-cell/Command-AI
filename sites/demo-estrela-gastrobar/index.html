@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rkjljiqmAANmUVuLEYdEsd1cIQL+8j3RUzO5fHlsJOk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KHPPEYrvzaODGKhuUmhejZRH0yul/SyVGDFwQSkrDog='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Estrela Gastrobar | Ponta Grossa</title>
@@ -625,8 +625,8 @@ body::before{opacity:.09}
 .he-linha svg{color:#e3c27a}
 .he-linha:hover{background:rgba(210,168,91,.12)}
 .he-topo-btn{padding:12px 24px;font-size:.98rem}
-.hero.he{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;align-items:stretch;background:#0e0909}
-.hero.he::before{background:linear-gradient(0deg,#0e0909 0%,transparent 20%)}
+.hero.he{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;align-items:stretch;background:radial-gradient(ellipse 60% 55% at 28% 42%,rgba(210,168,91,.10),transparent 70%),radial-gradient(ellipse 50% 60% at 78% 50%,rgba(142,28,34,.10),transparent 70%)}
+.hero.he::before{display:none}
 .he-foto{position:absolute;z-index:0;top:136px;bottom:176px;left:calc(50% - 170px);right:max(2vw,calc(50% - 720px));width:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
 .he-foto img{width:100%;height:100%;object-fit:cover;object-position:70% 55%}
 .he-wrap{position:relative;z-index:2;max-width:1320px;padding-block:20px 40px!important}
@@ -662,8 +662,6 @@ body::before{opacity:.09}
   .hero.he{padding-top:96px;justify-content:flex-start}
   .he-foto{position:relative;top:auto;bottom:auto;right:auto;left:auto;width:calc(100% + 32px);max-width:560px;margin:0 -16px;align-self:center;height:auto;aspect-ratio:4/3;order:2}
   .he-foto img{object-position:62% 50%}
-  .hero.he::before{background:linear-gradient(180deg,#0e0909 0%,transparent 12%),linear-gradient(0deg,#0e0909 0%,transparent 22%)}
-  .he-foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0e0909 0%,transparent 28%,transparent 75%,#0e0909 100%)}
   .he-wrap{order:1}.he-faixa{order:3;margin-top:0}.he-rolar{order:4}
   .hero .he-wrap>div{max-width:none}
   .he-wrap{padding-inline:18px!important}
@@ -966,7 +964,7 @@ if(c&&!REDUZ){const x=c.getContext('2d'),hero=document.body,dpr=Math.min(2,devic
 
 if(!REDUZ){
   const bg=document.getElementById('hero-bg');let mx=0,my=0;
-  function pos(){const s=Math.min(scrollY,1000);bg.style.translate=`${-mx*20}px ${-my*14 + s*.25}px`;const fx=document.querySelector('.hero-fx');if(fx)fx.style.translate=bg.style.translate}
+  function pos(){const s=Math.min(scrollY,1000);bg.style.translate=`${-mx*20}px ${-my*14 - s*.06}px`;const fx=document.querySelector('.hero-fx');if(fx)fx.style.translate=bg.style.translate}
   if(FINO)document.querySelector('.hero').addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5);raf(pos)});
   addEventListener('scroll',()=>raf(pos),{passive:true});
   const jan=document.getElementById('janela-img');
