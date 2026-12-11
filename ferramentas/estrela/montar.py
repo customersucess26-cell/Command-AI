@@ -305,8 +305,8 @@ css += '''
 .he-linha:hover{background:rgba(210,168,91,.12)}
 .he-topo-btn{padding:12px 24px;font-size:.98rem}
 .hero.he{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;align-items:stretch;background:#0e0909}
-.hero.he::before{background:linear-gradient(90deg,#0e0909 0%,rgba(14,9,9,.92) 30%,rgba(14,9,9,.35) 48%,transparent 62%),linear-gradient(0deg,#0e0909 0%,transparent 26%)}
-.he-foto{position:absolute;z-index:0;top:0;right:0;bottom:0;width:min(66vw,1150px)}
+.hero.he::before{background:linear-gradient(0deg,#0e0909 0%,transparent 20%)}
+.he-foto{position:absolute;z-index:0;top:110px;bottom:150px;right:max(24px,calc((100vw - 1320px)/2));width:min(48vw,760px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
 .he-foto img{width:100%;height:100%;object-fit:cover;object-position:60% 55%}
 .he-wrap{position:relative;z-index:2;max-width:1320px;padding-block:20px 40px!important}
 .he-txt{max-width:720px;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -315,8 +315,8 @@ css += '''
 .he-div i:last-child{background:linear-gradient(90deg,#d2a85b,transparent)}
 .he-div svg{width:46px;height:46px;filter:drop-shadow(0 2px 8px rgba(210,168,91,.45))}
 .he-nome{margin:18px 0 0;display:flex;flex-direction:column;align-items:center;line-height:1;background:none!important;-webkit-text-fill-color:initial!important;animation:none!important}
-.he-nome span{font:400 clamp(2.6rem,5.4vw,5.4rem)/1 var(--sans);letter-spacing:.4em;margin-right:-.4em;color:#fbf5ea}
-.he-nome b{font:500 clamp(2.8rem,6vw,6rem)/1.05 var(--serif);letter-spacing:.16em;margin-right:-.16em;margin-top:.12em;background:linear-gradient(180deg,#f6dca0,#c99a45 60%,#a97a2f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.he-nome span{font:400 clamp(2.4rem,4.6vw,4.6rem)/1 var(--sans);letter-spacing:.4em;margin-right:-.4em;color:#fbf5ea}
+.he-nome b{font:500 clamp(2.6rem,5vw,5rem)/1.05 var(--serif);letter-spacing:.16em;margin-right:-.16em;margin-top:.12em;background:linear-gradient(180deg,#f6dca0,#c99a45 60%,#a97a2f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .he-sub{display:flex;align-items:center;gap:30px;margin:26px 0 0;width:min(820px,100%)}
 .he-sub i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(210,168,91,.8))}
 .he-sub i:last-child{background:linear-gradient(90deg,rgba(210,168,91,.8),transparent)}
@@ -333,13 +333,13 @@ css += '''
 .he-rolar svg{width:26px;height:42px;animation:he-desce 2.4s ease-in-out infinite}
 @keyframes he-desce{50%{transform:translateY(5px)}}
 @media (prefers-reduced-motion:reduce){.he-rolar svg{animation:none}}
-.hero .he-wrap>div{max-width:min(720px,52vw)}
+.hero .he-wrap>div{max-width:min(640px,46vw)}
 .hero .he-faixa{display:grid!important;width:calc(100% - 48px)}.hero .he-faixa>div{max-width:none}
 .he-faixa div+div{padding-left:10px}
 @media (max-width:1100px){.menu-topo{display:none}}
 @media (max-width:860px){
   .hero.he{padding-top:96px;justify-content:flex-start}
-  .he-foto{position:relative;width:100%;height:auto;aspect-ratio:4/3;order:2;margin-top:-10px}
+  .he-foto{position:relative;top:auto;bottom:auto;right:auto;width:min(86%,460px);margin:4px auto 0;height:auto;aspect-ratio:4/3;order:2}
   .he-foto img{object-position:62% 50%}
   .hero.he::before{background:linear-gradient(180deg,#0e0909 0%,transparent 12%),linear-gradient(0deg,#0e0909 0%,transparent 22%)}
   .he-foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0e0909 0%,transparent 28%,transparent 75%,#0e0909 100%)}
