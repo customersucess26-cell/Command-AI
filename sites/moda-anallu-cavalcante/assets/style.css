@@ -658,3 +658,7 @@ body{background:var(--marfim)}
   .hero-texto>*{max-width:470px}
 }
 @media (min-width:901px) and (max-width:1200px){ .hero h1{font-size:62px} }
+/* a foto só aparece depois de carregar (nunca mostra texto ou imagem quebrada) */
+.foto>img{opacity:0;transition:opacity .5s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.foto.tem-foto>img{opacity:1}
+.foto.tem-foto>img.fundo{opacity:.85}
