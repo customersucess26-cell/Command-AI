@@ -34,6 +34,8 @@
   /* ---------- utilidades ---------- */
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function brl(v) { return (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+  /* preço do cardápio: sem preço cadastrado mostra "Consulte" e não deixa adicionar */
+  function pv(p) { return Number(p.price) > 0 ? brl(p.price) : "Consulte"; }
   function r2(v) { return Math.round((Number(v) || 0) * 100) / 100; }
   function digitos(s) { return String(s || "").replace(/\D/g, ""); }
   function urlSegura(u) { u = String(u || "").trim(); return /^https:\/\/[^\s"'<>]+$/i.test(u) || /^\/[^\/\s"'<>][^\s"'<>]*$/.test(u) ? u : ""; }
@@ -303,7 +305,7 @@
     var q = qtd(key);
     if (!q) {
       var b = el("button", "add", redondo ? "+" : "Adicionar"); b.type = "button"; b.dataset.mais = key;
-      b.setAttribute("aria-label", "Adicionar " + p.name); b.disabled = !aberta;
+      b.setAttribute("aria-label", "Adicionar " + p.name); b.disabled = !aberta || !(Number(p.price) > 0);
       box.appendChild(b);
     } else {
       var s = el("div", "passo" + (q === 1 ? " novo" : ""));
@@ -330,7 +332,7 @@
     return f;
   }
   function precoEl(p) {
-    var d = el("span", "preco", brl(p.price));
+    var d = el("span", "preco", pv(p));
     if (p.unit) d.appendChild(el("small", "", p.unit));
     return d;
   }
@@ -345,7 +347,7 @@
     c.appendChild(el("p", "m-desc", p.description || ""));
     c.appendChild(el("hr"));
     c.appendChild(el("p", "m-unit", p.unit || "Unidade"));
-    c.appendChild(el("p", "m-price", brl(p.price)));
+    c.appendChild(el("p", "m-price", pv(p)));
     c.appendChild(controle(p));
     return c;
   }
@@ -357,7 +359,7 @@
     c.appendChild(fc);
     c.appendChild(el("h3", "m-name", p.name));
     c.appendChild(el("p", "m-desc", p.description || ""));
-    c.appendChild(el("p", "m-price", brl(p.price) + (p.unit ? (premium ? " - " : " · ") + p.unit : "")));
+    c.appendChild(el("p", "m-price", pv(p) + (p.unit ? (premium ? " - " : " · ") + p.unit : "")));
     c.appendChild(controle(p));
     return c;
   }
@@ -368,7 +370,7 @@
     t.appendChild(el("h3", "m-name", p.name));
     if (p.description) t.appendChild(el("p", "m-desc", p.description));
     var meta = el("div", "meta"), pr = el("span", "m-preco");
-    pr.appendChild(el("b", "m-price", brl(p.price))); if (p.unit) pr.appendChild(el("small", "m-w", p.unit));
+    pr.appendChild(el("b", "m-price", pv(p))); if (p.unit) pr.appendChild(el("small", "m-w", p.unit));
     meta.appendChild(pr); meta.appendChild(controle(p)); t.appendChild(meta); c.appendChild(t);
     return c;
   }
@@ -397,7 +399,7 @@
         var sh = el("div", "m-shelf");
         dest.forEach(function (p) {
           var it = el("article", "it revela"); it.appendChild(fotoCartao(p));
-          it.appendChild(el("h3", "m-name", p.name)); it.appendChild(el("p", "m-price", brl(p.price))); it.appendChild(controle(p, true)); sh.appendChild(it);
+          it.appendChild(el("h3", "m-name", p.name)); it.appendChild(el("p", "m-price", pv(p))); it.appendChild(controle(p, true)); sh.appendChild(it);
         });
         box.appendChild(sh);
         itens = itens.filter(function (p) { return dest.indexOf(p) < 0; });
@@ -412,7 +414,7 @@
         var fx = el("div", "m-dest");
         top.forEach(function (p) {
           var it = el("article", "m-dest-it revela"); it.appendChild(fotoCartao(p));
-          var tx = el("div", "m-dest-tx"); tx.appendChild(el("h3", "m-name", p.name)); tx.appendChild(el("p", "m-price", brl(p.price)));
+          var tx = el("div", "m-dest-tx"); tx.appendChild(el("h3", "m-name", p.name)); tx.appendChild(el("p", "m-price", pv(p)));
           it.appendChild(tx); it.appendChild(controle(p, false)); fx.appendChild(it);
         });
         box.appendChild(fx);
