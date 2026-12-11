@@ -9,7 +9,7 @@ com camarões, mignon, porções, frituras, massas e risotos; happy hour de ter�
 sexta, das 17h às 19h30, e música ao vivo.
 Sem preços: o cardápio deles com valores ainda não foi enviado. Fotos ilustrativas."""
 import json, os, re, shutil
-from PIL import Image
+from PIL import Image, ImageFilter, ImageEnhance
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = os.path.join(RAIZ, 'sites/restaurante-ebano')
@@ -365,6 +365,52 @@ css += '''
   .he-topo-btn{padding:9px 14px;font-size:.8rem;gap:7px}.he-topo-btn svg{width:17px;height:17px}
 }
 @media (max-width:400px){.he-topo-btn span{display:none}.he-topo-btn{padding:10px}.he-acoes .he-btn{padding:12px 12px;font-size:.88rem}}
+'''
+
+# ---------- galeria com as fotos do Instagram (img/galeria/1.jpg ... 12.jpg) ----------
+os.makedirs(f'{DEST}/img/galeria', exist_ok=True)
+GAL = os.path.join(AQUI, 'galeria')
+if os.path.isdir(GAL):
+    fs = sorted(f for f in os.listdir(GAL) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')))
+    for n, f in enumerate(fs[:12], 1):
+        g = Image.open(os.path.join(GAL, f)).convert('RGB')
+        # foto inteira num quadro 4:5 (formato do Instagram); a sobra é a própria foto desfocada, nada é cortado
+        W4, H4 = 1080, 1350; k = max(W4 / g.width, H4 / g.height)
+        fundo = g.resize((round(g.width * k), round(g.height * k)), Image.LANCZOS)
+        fundo = fundo.crop(((fundo.width - W4) // 2, (fundo.height - H4) // 2, (fundo.width - W4) // 2 + W4, (fundo.height - H4) // 2 + H4))
+        fundo = ImageEnhance.Brightness(fundo.filter(ImageFilter.GaussianBlur(40))).enhance(.55)
+        k = min(W4 / g.width, H4 / g.height); frente = g.resize((round(g.width * k), round(g.height * k)), Image.LANCZOS)
+        fundo.paste(frente, ((W4 - frente.width) // 2, (H4 - frente.height) // 2)); g = fundo
+        g.save(f'{DEST}/img/galeria/{n}.jpg', quality=84, optimize=True, progressive=True)
+fotos = ''.join(f'<figure class="gal-item" hidden><img src="img/galeria/{n}.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure>' for n in range(1, 13))
+GALERIA = f'''<section class="secao galeria-sec" id="galeria" hidden><div class="wrap">
+  <div class="titulo"><h2 class="divide"><span><em>Galeria</em></span></h2><p>Do nosso Instagram</p></div>
+  <div class="gal-grade" id="galGrade">{fotos}</div>
+  <p class="gal-pe"><a class="he-btn he-linha" id="galInsta" href="https://instagram.com/estrelagastrobar" target="_blank" rel="noopener"><span>Ver mais no Instagram @estrelagastrobar</span></a></p>
+</div></section>
+
+'''
+troca('<section class="secao" id="reserva"', GALERIA + '<section class="secao" id="reserva"')
+troca('      <a href="#bebidas">Bebidas</a>\n      <a href="#contato">Contato</a>', '      <a href="#bebidas">Bebidas</a>\n      <a href="#galeria">Galeria</a>\n      <a href="#contato">Contato</a>')
+# só mostra as fotos que existem, sempre em número par; sem fotos, a seção não aparece
+s = s.replace('/* voltar ao topo com anel */', '''/* galeria: só as fotos que carregaram, sempre em par */
+(function(){const sec=document.getElementById('galeria');if(!sec)return;const its=[...sec.querySelectorAll('.gal-item')];let fim=0;
+  const pronto=()=>{if(++fim<its.length)return;const ok=its.filter(f=>f.dataset.ok);const passo=ok.length>=4?4:2;while(ok.length%passo)ok.pop().dataset.ok='';
+    its.forEach(f=>{f.hidden=!f.dataset.ok});sec.hidden=its.filter(f=>!f.hidden).length<2;
+    const l=document.querySelector('.menu-topo a[href="#galeria"]');if(l)l.hidden=sec.hidden};
+  its.forEach(f=>{const i=f.querySelector('img');i.loading='eager';
+    const ok=()=>{f.dataset.ok='1';pronto()},erro=()=>{pronto()};
+    if(i.complete&&i.naturalWidth)ok();else if(i.complete)erro();else{i.addEventListener('load',ok);i.addEventListener('error',erro)}})})();
+/* voltar ao topo com anel */''', 1)
+css += '''
+/* ===== galeria (fotos inteiras, sem corte) ===== */
+.galeria-sec{padding-top:40px}
+.gal-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.gal-item{margin:0;aspect-ratio:4/5;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(210,168,91,.25),0 18px 40px -20px #000;background:#140d0d}
+.gal-item img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .6s var(--ease)}
+.gal-item:hover img{transform:scale(1.03)}
+.gal-pe{text-align:center;margin:30px 0 0}
+@media (max-width:860px){.gal-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal-item{border-radius:10px}.gal-pe .he-btn{font-size:.9rem;padding:12px 18px}}
 '''
 s = s.replace("  const ig=document.getElementById('insta')", "  if(/^https:\\/\\/[^\\s\"'<>]+$/.test(L.cardapioDigital||''))document.querySelectorAll('[data-cardapio]').forEach(a=>{a.href=L.cardapioDigital});\n  const ig=document.getElementById('insta')", 1)
 s = s.replace('\n</style>\n</head>', css + '\n</style>\n</head>', 1)

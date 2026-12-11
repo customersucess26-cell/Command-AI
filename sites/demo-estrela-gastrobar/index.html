@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6AnXzRdGL77Q/lTS69c+sBuByBq0TT5r6DjvmZ2NL8g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rkjljiqmAANmUVuLEYdEsd1cIQL+8j3RUzO5fHlsJOk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Estrela Gastrobar | Ponta Grossa</title>
@@ -687,6 +687,15 @@ body::before{opacity:.09}
 }
 @media (max-width:400px){.he-topo-btn span{display:none}.he-topo-btn{padding:10px}.he-acoes .he-btn{padding:12px 12px;font-size:.88rem}}
 
+/* ===== galeria (fotos inteiras, sem corte) ===== */
+.galeria-sec{padding-top:40px}
+.gal-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.gal-item{margin:0;aspect-ratio:4/5;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(210,168,91,.25),0 18px 40px -20px #000;background:#140d0d}
+.gal-item img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .6s var(--ease)}
+.gal-item:hover img{transform:scale(1.03)}
+.gal-pe{text-align:center;margin:30px 0 0}
+@media (max-width:860px){.gal-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal-item{border-radius:10px}.gal-pe .he-btn{font-size:.9rem;padding:12px 18px}}
+
 </style>
 </head>
 <body>
@@ -707,6 +716,7 @@ body::before{opacity:.09}
       <a href="#menu">Cardápio</a>
       <a href="#historia">Sobre</a>
       <a href="#bebidas">Bebidas</a>
+      <a href="#galeria">Galeria</a>
       <a href="#contato">Contato</a>
     </nav>
     <a class="he-btn he-linha he-topo-btn" href="#reserva"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Reservar mesa</span></a>
@@ -813,6 +823,12 @@ body::before{opacity:.09}
     <a class="btn btn-linha magnetico rv" href="#reserva">Reservar uma mesa</a>
   </div>
   <div class="janela rv"><div><img id="janela-img" src="img/ambiente.jpg" alt="Mesa posta com taças e velas acesas (foto ilustrativa)"></div></div>
+</div></section>
+
+<section class="secao galeria-sec" id="galeria" hidden><div class="wrap">
+  <div class="titulo"><h2 class="divide"><span><em>Galeria</em></span></h2><p>Do nosso Instagram</p></div>
+  <div class="gal-grade" id="galGrade"><figure class="gal-item" hidden><img src="img/galeria/1.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure><figure class="gal-item" hidden><img src="img/galeria/2.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure><figure class="gal-item" hidden><img src="img/galeria/3.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure><figure class="gal-item" hidden><img src="img/galeria/4.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure><figure class="gal-item" hidden><img src="img/galeria/5.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure><figure class="gal-item" hidden><img src="img/galeria/6.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure><figure class="gal-item" hidden><img src="img/galeria/7.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure><figure class="gal-item" hidden><img src="img/galeria/8.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure><figure class="gal-item" hidden><img src="img/galeria/9.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure><figure class="gal-item" hidden><img src="img/galeria/10.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure><figure class="gal-item" hidden><img src="img/galeria/11.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure><figure class="gal-item" hidden><img src="img/galeria/12.jpg" alt="Foto do Estrela Gastrobar no Instagram" loading="lazy"></figure></div>
+  <p class="gal-pe"><a class="he-btn he-linha" id="galInsta" href="https://instagram.com/estrelagastrobar" target="_blank" rel="noopener"><span>Ver mais no Instagram @estrelagastrobar</span></a></p>
 </div></section>
 
 <section class="secao" id="reserva" style="padding-top:0"><div class="wrap">
@@ -1017,6 +1033,14 @@ if(FINO)document.querySelectorAll('.prato,.moldura').forEach(el=>el.addEventList
 /* prato do topo gira devagar com a rolagem */
 (function(){const pr=document.querySelector('.hero-bg img');if(!pr||REDUZ)return;addEventListener('scroll',()=>raf(()=>{pr.style.rotate=(scrollY*.06)+'deg'}),{passive:true})})();
 
+/* galeria: só as fotos que carregaram, sempre em par */
+(function(){const sec=document.getElementById('galeria');if(!sec)return;const its=[...sec.querySelectorAll('.gal-item')];let fim=0;
+  const pronto=()=>{if(++fim<its.length)return;const ok=its.filter(f=>f.dataset.ok);const passo=ok.length>=4?4:2;while(ok.length%passo)ok.pop().dataset.ok='';
+    its.forEach(f=>{f.hidden=!f.dataset.ok});sec.hidden=its.filter(f=>!f.hidden).length<2;
+    const l=document.querySelector('.menu-topo a[href="#galeria"]');if(l)l.hidden=sec.hidden};
+  its.forEach(f=>{const i=f.querySelector('img');i.loading='eager';
+    const ok=()=>{f.dataset.ok='1';pronto()},erro=()=>{pronto()};
+    if(i.complete&&i.naturalWidth)ok();else if(i.complete)erro();else{i.addEventListener('load',ok);i.addEventListener('error',erro)}})})();
 /* voltar ao topo com anel */
 const sub=document.getElementById('subir'),anel=document.getElementById('anel');
 addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight,p=h>0?scrollY/h:0;sub.classList.toggle('on',scrollY>700);anel.style.strokeDashoffset=157.1*(1-p)},{passive:true});
