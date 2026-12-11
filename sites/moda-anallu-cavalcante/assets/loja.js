@@ -28,86 +28,63 @@ window.LOJA = {
      Sem a foto, o site mostra uma ilustração no lugar (nunca uma imagem quebrada). */
   fotos: {
     hero: 'img/hero.jpg',
+    hero2: 'img/hero2.jpg',
     look: 'img/look.jpg',
     editorial: 'img/editorial.jpg'
   }
 };
 
 /* forma = ilustração usada enquanto não há foto:
-   vestido, vestido-longo, blazer, saia, calca, blusa, conjunto, bolsa, scarpin, colete */
+   vestido, vestido-longo, blazer, saia, calca, blusa, conjunto, bolsa, scarpin, colete, bota, jaqueta
+   PREÇOS: valores de exemplo. Troque pelos preços reais da loja. */
 window.CATEGORIAS = [
-  { id: 'vestidos',    nome: 'Vestidos',    forma: 'vestido' },
-  { id: 'conjuntos',   nome: 'Conjuntos',   forma: 'conjunto' },
-  { id: 'alfaiataria', nome: 'Alfaiataria', forma: 'blazer' },
-  { id: 'saias',       nome: 'Saias',       forma: 'saia' },
-  { id: 'blusas',      nome: 'Blusas',      forma: 'blusa' },
-  { id: 'acessorios',  nome: 'Acessórios',  forma: 'bolsa' }
+  { id: 'vestidos',  nome: 'Vestidos',          forma: 'vestido' },
+  { id: 'conjuntos', nome: 'Conjuntos',         forma: 'conjunto' },
+  { id: 'casacos',   nome: 'Casacos',           forma: 'blazer' },
+  { id: 'blusas',    nome: 'Blusas e tricôs',   forma: 'blusa' },
+  { id: 'calcados',  nome: 'Calçados',          forma: 'bota' },
+  { id: 'bolsas',    nome: 'Bolsas',            forma: 'bolsa' }
 ];
+
+function P(id, nome, categoria, forma, preco, extra) {
+  var p = { id: id, nome: nome, categoria: categoria, forma: forma, preco: preco, img: 'img/produtos/' + id + '.jpg' };
+  for (var k in extra) p[k] = extra[k];
+  return p;
+}
+var PP_G = ['PP', 'P', 'M', 'G', 'GG'], P_G = ['P', 'M', 'G'], PES = ['34', '35', '36', '37', '38', '39'];
 
 window.PRODUTOS = [
-  { id: 'p01', nome: 'Blazer Alfaiataria Marfim', categoria: 'alfaiataria', forma: 'blazer',
-    preco: 389.9, precoDe: 459.9, selo: 'Mais vendido', img: 'img/produtos/p01.jpg',
-    cores: [['Marfim', '#EFE6D8'], ['Areia', '#CDB89D'], ['Preto', '#1C1917']],
-    tamanhos: ['PP', 'P', 'M', 'G', 'GG'] },
-  { id: 'p02', nome: 'Saia Midi Plissada', categoria: 'saias', forma: 'saia',
-    preco: 229.9, selo: 'Novo', img: 'img/produtos/p02.jpg',
-    cores: [['Café', '#5B4032'], ['Off-white', '#F3EEE6']],
-    tamanhos: ['P', 'M', 'G'] },
-  { id: 'p03', nome: 'Vestido Envelope Cetim', categoria: 'vestidos', forma: 'vestido-longo',
-    preco: 319.9, precoDe: 369.9, img: 'img/produtos/p03.jpg',
-    cores: [['Chocolate', '#4A3127'], ['Vinho', '#5E1F24'], ['Preto', '#1C1917']],
-    tamanhos: ['P', 'M', 'G', 'GG'] },
-  { id: 'p04', nome: 'Conjunto Linho Colete e Calça', categoria: 'conjuntos', forma: 'conjunto',
-    preco: 449.9, selo: 'Novo', img: 'img/produtos/p04.jpg',
-    cores: [['Natural', '#E4D7C3'], ['Oliva', '#6B6A4B']],
-    tamanhos: ['PP', 'P', 'M', 'G'] },
-  { id: 'p05', nome: 'Trench Coat Clássico com Cinto', categoria: 'alfaiataria', forma: 'blazer',
-    preco: 489.9, selo: 'News da semana', img: 'img/produtos/p05.jpg',
-    cores: [['Chocolate', '#5B3A2A'], ['Camel', '#A9825F']],
-    tamanhos: ['P', 'M', 'G'] },
-  { id: 'p06', nome: 'Blusa Ombro a Ombro Canelada', categoria: 'blusas', forma: 'blusa',
-    preco: 139.9, precoDe: 169.9, selo: 'Mais vendido', img: 'img/produtos/p06.jpg',
-    cores: [['Off-white', '#F3EEE6'], ['Preto', '#1C1917'], ['Mocha', '#7A5642']],
-    tamanhos: ['P', 'M', 'G'] },
-  { id: 'p07', nome: 'Vestido Midi Um Ombro Só', categoria: 'vestidos', forma: 'vestido',
-    preco: 299.9, img: 'img/produtos/p07.jpg',
-    cores: [['Preto', '#1C1917'], ['Areia', '#CDB89D']],
-    tamanhos: ['P', 'M', 'G'] },
-  { id: 'p08', nome: 'Colete Alfaiataria Acinturado', categoria: 'alfaiataria', forma: 'colete',
-    preco: 199.9, img: 'img/produtos/p08.jpg',
-    cores: [['Marfim', '#EFE6D8'], ['Preto', '#1C1917']],
-    tamanhos: ['PP', 'P', 'M', 'G'] },
-  { id: 'p09', nome: 'Bolsa Estruturada Alça de Mão', categoria: 'acessorios', forma: 'bolsa',
-    preco: 259.9, selo: 'Últimas peças', img: 'img/produtos/p09.jpg',
-    cores: [['Off-white', '#F1EADF'], ['Caramelo', '#9A6B47'], ['Preto', '#1C1917']],
-    tamanhos: ['Único'] },
-  { id: 'p10', nome: 'Bota Cano Alto Bico Fino', categoria: 'acessorios', forma: 'bota',
-    preco: 459.9, img: 'img/produtos/p10.jpg',
-    cores: [['Caramelo', '#8A5A3C'], ['Preto', '#1C1917']],
-    tamanhos: ['34', '35', '36', '37', '38', '39'] },
-  { id: 'p11', nome: 'Conjunto Tweed Blazer e Saia', categoria: 'conjuntos', forma: 'conjunto',
-    preco: 529.9, precoDe: 599.9, selo: 'Exclusivo', img: 'img/produtos/p11.jpg',
-    cores: [['Marfim', '#EFE6D8']],
-    tamanhos: ['P', 'M', 'G'] },
-  { id: 'p12', nome: 'Jaqueta de Couro Ecológico', categoria: 'alfaiataria', forma: 'jaqueta',
-    preco: 389.9, img: 'img/produtos/p12.jpg',
-    cores: [['Preto', '#1C1917'], ['Chocolate', '#4A3127']],
-    tamanhos: ['P', 'M', 'G'] },
-  { id: 'p13', nome: 'Vestido Longo Estampado FARM Rio', categoria: 'vestidos', forma: 'vestido-longo',
-    preco: 698, selo: 'FARM Rio', img: 'img/produtos/p13.jpg',
-    cores: [['Floral amarelo', '#C99A2E'], ['Tropical', '#4E5B3A']],
-    tamanhos: ['PP', 'P', 'M', 'G'] },
-  { id: 'p14', nome: 'Suéter Tricô Gola Alta', categoria: 'blusas', forma: 'blusa',
-    preco: 219.9, selo: 'Novo', img: 'img/produtos/p14.jpg',
-    cores: [['Off-white', '#F1EADF'], ['Preto', '#1C1917']],
-    tamanhos: ['P', 'M', 'G'] }
+  P('farm-floral', 'Vestido Longo Floral FARM Rio', 'vestidos', 'vestido-longo', 798, { selo: 'FARM Rio', cores: [['Floral amarelo', '#D9A520']], tamanhos: PP_G }),
+  P('trench-caramelo', 'Trench Coat Caramelo com Cinto', 'casacos', 'blazer', 489.9, { selo: 'News da semana', cores: [['Caramelo', '#7B4A2C']], tamanhos: P_G }),
+  P('longo-azul', 'Vestido Longo Estampa Azul', 'vestidos', 'vestido-longo', 389.9, { selo: 'Mais vendido', cores: [['Azul e branco', '#2F5D9A']], tamanhos: PP_G }),
+  P('conjunto-vermelho', 'Conjunto Estampado Cropped e Pantalona', 'conjuntos', 'conjunto', 459.9, { selo: 'Novo', cores: [['Vermelho e off', '#B3262A']], tamanhos: P_G }),
+  P('casaco-pelo', 'Casaco Longo Gola de Pelo', 'casacos', 'blazer', 549.9, { precoDe: 629.9, cores: [['Bege', '#CDB48F']], tamanhos: P_G }),
+  P('vestido-vermelho-curto', 'Vestido Curto Transpassado', 'vestidos', 'vestido', 249.9, { precoDe: 299.9, cores: [['Vermelho', '#D32424']], tamanhos: P_G }),
+  P('jaqueta-couro', 'Jaqueta Bomber Couro Ecológico', 'casacos', 'jaqueta', 389.9, { selo: 'Mais vendido', cores: [['Preto', '#1C1917']], tamanhos: P_G }),
+  P('conjunto-amarelo', 'Conjunto Alfaiataria Colete e Calça', 'conjuntos', 'conjunto', 479.9, { cores: [['Amarelo', '#EED77A']], tamanhos: PP_G }),
+  P('vestido-onca', 'Vestido Longo Animal Print', 'vestidos', 'vestido-longo', 369.9, { cores: [['Onça', '#8A5A2B']], tamanhos: P_G }),
+  P('bota-western', 'Bota Western com Tachas', 'calcados', 'bota', 649.9, { selo: 'Exclusivo', cores: [['Café', '#3B2A22']], tamanhos: PES }),
+  P('camisa-couro', 'Camisa Couro Ecológico Caramelo', 'blusas', 'blusa', 279.9, { cores: [['Caramelo', '#8E5A2E']], tamanhos: P_G }),
+  P('longo-vermelho', 'Vestido Longo Frente Única com Fenda', 'vestidos', 'vestido-longo', 359.9, { cores: [['Vermelho', '#C81E2C']], tamanhos: PP_G }),
+  P('conjunto-laranja', 'Conjunto Kimono Estampado', 'conjuntos', 'conjunto', 429.9, { precoDe: 499.9, cores: [['Laranja', '#E5862F']], tamanhos: P_G }),
+  P('casaco-trico', 'Cardigã Tricô Gola de Pelo', 'blusas', 'blusa', 329.9, { selo: 'Novo', cores: [['Preto e off', '#3A332D']], tamanhos: P_G }),
+  P('vestido-verde', 'Vestido Midi Bordado Verde', 'vestidos', 'vestido', 339.9, { cores: [['Verde oliva', '#6C7656']], tamanhos: P_G }),
+  P('bota-preta', 'Bota Cano Alto Couro', 'calcados', 'bota', 599.9, { cores: [['Preto', '#1C1917']], tamanhos: PES }),
+  P('macacao-lima', 'Macacão Frente Única Lima', 'conjuntos', 'conjunto', 349.9, { cores: [['Lima', '#C9C46B']], tamanhos: P_G }),
+  P('sueter-saia', 'Suéter Tricô Ombro a Ombro', 'blusas', 'blusa', 219.9, { cores: [['Off-white', '#E9E4DA']], tamanhos: P_G }),
+  P('vestido-rosa', 'Vestido Assimétrico Rosa', 'vestidos', 'vestido', 289.9, { cores: [['Rosa', '#E3A9C4']], tamanhos: P_G }),
+  P('bolsa-caramelo', 'Bolsa Couro Caramelo', 'bolsas', 'bolsa', 459.9, { selo: 'Últimas peças', cores: [['Caramelo', '#7A4B2A']], tamanhos: ['Único'] }),
+  P('trico-menta', 'Suéter Tricô Gola Alta Menta', 'blusas', 'blusa', 199.9, { cores: [['Menta', '#86B9AD']], tamanhos: P_G }),
+  P('longo-amarelo', 'Vestido Longo Floral Amarelo', 'vestidos', 'vestido-longo', 459.9, { cores: [['Amarelo', '#F0D27A']], tamanhos: P_G }),
+  P('vestido-offwhite', 'Vestido Curto Off-white Texturizado', 'vestidos', 'vestido', 259.9, { cores: [['Off-white', '#EFE9DD']], tamanhos: P_G }),
+  P('sandalia', 'Papete Couro com Fivelas', 'calcados', 'scarpin', 299.9, { cores: [['Caramelo', '#7A4A2A']], tamanhos: PES })
 ];
 
-/* "Compre o look": peças que formam o look da vitrine */
+/* "1 ocasião, 1 look": peças que formam o look da vitrine */
 window.LOOK = {
   titulo: '1 ocasião, 1 look',
-  subtitulo: 'Trench coat chocolate, tricô off-white e bota cano alto: o look pronto para os dias frios, do trabalho ao jantar.',
-  pecas: ['p05', 'p14', 'p10', 'p09']
+  subtitulo: 'Trench coat, tricô e bota de cano alto: o look pronto para os dias frios, do trabalho ao jantar.',
+  pecas: ['trench-caramelo', 'sueter-saia', 'bota-preta', 'bolsa-caramelo']
 };
 
 window.DEPOIMENTOS = [
