@@ -414,3 +414,10 @@ body.pal-premium .m-plate .pic.foto{aspect-ratio:4/3;background:#0b0b0b}
 body.pal-premium .m-plate .pic.foto img{object-fit:contain}
 body.pal-premium .m-plate .pic.foto::after{display:none}
 @media (max-width:760px){body.pal-premium .m-plate .pic.foto{aspect-ratio:4/3}}
+/* premium: cartões em linhas centralizadas (o que sobra fica no meio, nunca num canto) */
+body.pal-premium .m-plates{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+body.pal-premium .m-plate{flex:0 0 calc((100% - 54px)/4);min-width:0}
+@media (max-width:760px){
+  body.pal-premium .m-plates{gap:12px}
+  body.pal-premium .m-plate{flex-basis:calc((100% - 12px)/2)}
+}

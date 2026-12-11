@@ -26,17 +26,19 @@ function foto_previa(string $c, string $site): string {
 
 if ($p) {
     $n = 0; foreach (($p['items'] ?? []) as $i) $n += (int)($i['qty'] ?? 0);
-    $titulo = 'Pedido ' . $p['code'] . ' · ' . ($p['store_name'] ?? 'Bistrô Connect');
+    $loja = trim((string)($p['store_name'] ?? ''));
+    $titulo = 'Pedido ' . $p['code'] . ($loja !== '' ? ' · ' . $loja : '');
     $desc = $n . ($n === 1 ? ' item' : ' itens') . ' · Total ' . reais($p['total'] ?? 0) . ' · ' . rotulo_status($p);
     $img = foto_previa($c, $site);
-    if ($img === '') $img = $site . '/assets/img/og-bistro-connect.jpg';
+    if ($img === '' && !empty($p['logo_url'])) { $u = (string)$p['logo_url']; $img = ($u[0] === '/' && strpos($u, '//') !== 0) ? $site . $u : (preg_match('#^https://#i', $u) ? $u : ''); }
 } else {
-    $titulo = 'Acompanhe seu pedido · Bistrô Connect';
+    $loja = '';
+    $titulo = 'Acompanhe seu pedido';
     $desc = 'Veja o andamento do seu pedido em tempo real.';
-    $img = $site . '/assets/img/og-bistro-connect.jpg';
+    $img = '';
 }
 $meta = '<meta property="og:type" content="website">' . "\n"
-      . '<meta property="og:site_name" content="Bistrô Connect">' . "\n"
+      . '<meta property="og:site_name" content="' . esc($loja !== '' ? $loja : 'Acompanhe seu pedido') . '">' . "\n"
       . '<meta property="og:title" content="' . esc($titulo) . '">' . "\n"
       . '<meta property="og:description" content="' . esc($desc) . '">' . "\n"
       . '<meta property="og:url" content="' . esc($site . '/p/' . $c) . '">' . "\n";

@@ -315,3 +315,23 @@ h1,h2,h3{font-family:var(--f-titulo);font-weight:var(--titulo-peso);letter-spaci
 /* foto do "Sobre": sempre inteira, na proporção original */
 .sobre-foto{aspect-ratio:auto;align-self:start}
 .sobre-foto img{display:block;height:auto;max-height:520px;object-fit:contain;margin:0 auto}
+/* grades sempre fechadas em par: nada fica sobrando sozinho num canto */
+@media (max-width:759px){
+  .galeria-grade>.gfoto:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:12/5}
+}
+@media (min-width:760px){
+  .galeria-grade{grid-template-columns:repeat(6,1fr)}
+  .galeria-grade>.gfoto{grid-column:span 2}
+  .galeria-grade.n4{grid-template-columns:repeat(4,1fr)}
+  .galeria-grade.n4>.gfoto{grid-column:span 1}
+  .galeria-grade.n5>.gfoto:nth-child(n+4){grid-column:span 3;aspect-ratio:9/5}
+  .galeria-grade.n1>.gfoto{grid-column:2/span 4}
+  .galeria-grade.n2>.gfoto{grid-column:span 3}
+}
+/* leve também: a sugestão que sobra fica centralizada */
+.sug-fila{display:flex;flex-wrap:wrap;justify-content:center}
+.sug{flex:0 0 calc(50% - 5px)}
+
+/* rodapé com a logo do cliente (sem a marca da plataforma) */
+.rodape-logo{display:block;width:72px;height:72px;margin:0 auto 10px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 2px color-mix(in srgb,var(--cor) 45%,transparent)}
+.rodape-logo[hidden]{display:none}

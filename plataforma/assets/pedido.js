@@ -142,6 +142,13 @@
       fx.src = lg; fx.alt = p.store_name || ""; fx.dataset.loja = lg; fx.classList.add("logo-loja");
     }
     if (p.store_name) document.title = "Pedido " + p.code + " · " + p.store_name;
+    var lg = foto(p.logo_url), fl = $("faixaLogo");
+    if (lg) { fl.src = lg; fl.alt = "Logo " + (p.store_name || "da loja"); }
+    fl.hidden = !lg; $("faixaSep").hidden = !lg;
+    $("faixaNome").textContent = p.store_name || "Acompanhe seu pedido";
+    var rl = $("rodLoja"); rl.textContent = "";
+    if (p.store_name) { rl.appendChild(el("b", "", p.store_name)); rl.appendChild(document.createTextNode("Obrigado pela preferência!")); }
+    rl.hidden = !p.store_name;
     if (p.slug && /^[a-z0-9-]{3,40}$/.test(p.slug)) $("voltar").href = "/l/" + p.slug;
 
     var lista = passos(p), ordem = lista.map(function (s) { return s[0]; });
