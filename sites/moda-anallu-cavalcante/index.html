@@ -24,13 +24,9 @@
 
 <!-- Faixa de vantagens -->
 <div class="faixa" role="region" aria-label="Vantagens">
-  <div class="faixa-trilho">
-    <span>Frete grátis acima de <b data-txt="freteGratis"></b></span>
-    <span><b data-txt="parcelas"></b> sem juros no cartão</span>
-    <span><b data-txt="pix"></b> off no PIX</span>
-    <span>1ª troca grátis</span>
-    <span>Cupom <b data-txt="cupom"></b> na primeira compra</span>
-  </div>
+  <span><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h3.5l2.5 3v3h-6"/><circle cx="6.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg>Frete grátis acima de&nbsp;<b data-txt="freteGratis"></b></span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Compra segura</span>
+  <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Até&nbsp;<b data-txt="parcelas"></b>&nbsp;sem juros ·&nbsp;<b data-txt="pix"></b>&nbsp;off no PIX</span>
 </div>
 
 <header class="topo" id="topo">
@@ -66,28 +62,23 @@
 
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-foto foto" data-foto="hero" data-forma="vestido-longo" data-enquadre="inteiro"></div>
     <div class="hero-texto">
-      <p class="sobre">News da semana</p>
-      <h1>Vista o seu<br><em>momento.</em></h1>
-      <p class="hero-lead">Curadoria de moda feminina com marcas como FARM Rio: vestidos, casacos, tricôs e conjuntos escolhidos a dedo para cada ocasião.</p>
+      <p class="sobre-linha"><span>Moda que inspira</span></p>
+      <h1>Crie o seu<br>look <em>completo</em></h1>
+      <p class="hero-lead">Estilo, elegância e conforto em uma só escolha. Curadoria com marcas como FARM Rio, do dia a dia à ocasião especial.</p>
       <div class="hero-botoes">
-        <a class="btn" href="#vitrine">Ver coleção <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#vitrine">Ver novidades <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-linha" href="#monte">Monte seu look</a>
       </div>
-      <ul class="selos">
-        <li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Compra segura</b>Site protegido</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 7h11v9H4zM15 10h3l2 3v3h-5"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg><span><b>Envio para todo o Brasil</b>Rastreio por WhatsApp</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg><span><b>Troca fácil</b>Em até 7 dias</span></li>
-      </ul>
     </div>
-    <div class="hero-mosaico">
-      <figure class="hero-foto foto" data-foto="hero" data-forma="blazer">
-        <figcaption class="hero-etiqueta"><span>News da semana</span>Casacos de inverno</figcaption>
-      </figure>
-      <figure class="hero-foto hero-foto2 foto" data-foto="hero2" data-forma="vestido-longo">
-        <figcaption class="hero-etiqueta"><span>Curadoria</span>FARM Rio</figcaption>
-      </figure>
-    </div>
+  </section>
+
+  <!-- VITRINE -->
+  <section class="bloco vitrine" id="vitrine" aria-labelledby="tVit">
+    <h2 class="titulo-linha" id="tVit"><span>Destaques da semana</span></h2>
+    <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar produtos"></div>
+    <div class="grade" id="grade" aria-live="polite"></div>
   </section>
 
   <!-- CATEGORIAS -->
@@ -99,17 +90,7 @@
     <div class="cat-lista" id="categorias"></div>
   </section>
 
-  <!-- VITRINE -->
-  <section class="bloco vitrine" id="vitrine" aria-labelledby="tVit">
-    <div class="cab cab-linha">
-      <div>
-        <p class="sobre">The edit</p>
-        <h2 id="tVit">Os mais desejados</h2>
-      </div>
-      <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar produtos"></div>
-    </div>
-    <div class="grade" id="grade" aria-live="polite"></div>
-  </section>
+
 
   <!-- COMPRE O LOOK -->
   <section class="bloco look" id="look" aria-labelledby="tLook">
@@ -164,11 +145,14 @@
   </section>
 
   <!-- EDITORIAL -->
-  <section class="editorial foto" data-foto="editorial" data-forma="vestido-longo">
-    <div class="editorial-texto">
-      <h2>Seu estilo.<br><em>Sua história.</em></h2>
-      <p>Roupas que acompanham o seu ritmo. Confiança que fica com você.</p>
-      <a class="btn btn-claro" href="#vitrine" data-filtro="vestidos">Explorar vestidos <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <section class="banner" aria-label="Coleção">
+    <div class="banner-in">
+      <div class="banner-texto">
+        <h2>Elegância em<br>todos os detalhes</h2>
+        <p>Porque você merece se sentir ainda mais linda.</p>
+        <a class="btn btn-ouro" href="#vitrine">Conheça nossa coleção <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="banner-foto foto" data-foto="editorial" data-forma="vestido-longo" data-enquadre="inteiro"></div>
     </div>
   </section>
 
@@ -191,29 +175,43 @@
     <div class="insta-grade" id="instaGrade"></div>
   </section>
 
+    <!-- BENEFÍCIOS -->
+  <section class="beneficios" aria-label="Benefícios">
+    <div><svg viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9l3-5z"/><path d="M3 9h18M9 4l3 16 3-16"/></svg><b>Qualidade garantida</b></div>
+    <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h3.5l2.5 3v3h-6"/><circle cx="6.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg><b>Entrega rápida</b></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2-5 2"/></svg><b>Atendimento especializado</b></div>
+    <div><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Pagamento seguro</b></div>
+  </section>
+
   <!-- NEWSLETTER -->
   <section class="news" aria-labelledby="tNews">
+    <svg class="folha folha-e" viewBox="0 0 120 160" aria-hidden="true"><path d="M20 150C40 110 60 70 100 20"/><path d="M38 116c-14-6-22-18-22-30 14 4 22 14 22 30zM50 94c-12-8-18-20-16-32 12 6 18 18 16 32zM62 72c-10-9-14-21-10-32 10 8 14 20 10 32zM74 52c-8-9-10-20-5-30 8 8 10 19 5 30zM48 104c14-2 26 4 32 14-14 2-26-4-32-14zM60 82c13-3 25 2 32 11-13 3-25-2-32-11zM72 60c12-4 23 0 30 8-12 4-23 0-30-8z"/></svg>
+    <svg class="folha folha-d" viewBox="0 0 120 160" aria-hidden="true"><path d="M20 150C40 110 60 70 100 20"/><path d="M38 116c-14-6-22-18-22-30 14 4 22 14 22 30zM50 94c-12-8-18-20-16-32 12 6 18 18 16 32zM62 72c-10-9-14-21-10-32 10 8 14 20 10 32zM74 52c-8-9-10-20-5-30 8 8 10 19 5 30zM48 104c14-2 26 4 32 14-14 2-26-4-32-14zM60 82c13-3 25 2 32 11-13 3-25-2-32-11zM72 60c12-4 23 0 30 8-12 4-23 0-30-8z"/></svg>
     <div class="news-in">
-      <p class="sobre">Lista VIP</p>
-      <h2 id="tNews">Ganhe <em data-txt="cupomPct"></em> na primeira compra</h2>
-      <p>Receba lançamentos antes de todo mundo e ofertas exclusivas. Sem spam.</p>
-      <form class="news-form" id="newsForm" novalidate>
-        <label class="sr" for="newsEmail">Seu e-mail</label>
-        <input id="newsEmail" type="email" inputmode="email" autocomplete="email" placeholder="Seu melhor e-mail" maxlength="120" required>
-        <button class="btn" type="submit">Quero meu cupom</button>
-      </form>
-      <p class="news-ok" id="newsOk" role="status" hidden></p>
-      <p class="mini">Ao se cadastrar, você concorda com a nossa <a href="#" data-abrir="privacidade">Política de Privacidade</a>.</p>
+      <div class="news-txt">
+        <h2 id="tNews">Fique por dentro<br>das novidades!</h2>
+        <p>Receba lançamentos em primeira mão e ganhe <b data-txt="cupomPct"></b> na primeira compra.</p>
+      </div>
+      <div class="news-meio">
+        <form class="news-form" id="newsForm" novalidate>
+          <label class="sr" for="newsEmail">Seu e-mail</label>
+          <input id="newsEmail" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail" maxlength="120" required>
+          <button class="btn" type="submit">Inscrever-se</button>
+        </form>
+        <p class="news-ok" id="newsOk" role="status" hidden></p>
+        <p class="mini">Ao se cadastrar, você concorda com a nossa <a href="#" data-abrir="privacidade">Política de Privacidade</a>.</p>
+      </div>
+      <div class="news-redes">
+        <b>Siga-nos</b>
+        <div>
+          <a class="rede" id="redeInsta" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg></a>
+          <a class="rede link-whats" href="#" data-whats="Olá! Vim pelo site." aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M5 19l1.3-3.9A7.5 7.5 0 1 1 9 18.2L5 19z"/><path d="M9.5 9.5c.3 2 2 3.8 4 4.4l1.1-1.1 1.6.8c-.3 1-1.1 1.6-2 1.4-2.8-.6-5-2.8-5.6-5.6-.2-.9.4-1.7 1.4-2l.8 1.6-1.3 1.5z"/></svg></a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- BENEFÍCIOS -->
-  <section class="beneficios" aria-label="Benefícios">
-    <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Pagamento seguro</b><span>Dados protegidos</span></div>
-    <div><svg viewBox="0 0 24 24"><path d="M4 7h11v9H4zM15 10h3l2 3v3h-5"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg><b>Frete grátis</b><span data-txt="freteFrase"></span></div>
-    <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg><b>Troca fácil</b><span>Primeira troca grátis</span></div>
-    <div><svg viewBox="0 0 24 24"><path d="M5 19l1.3-3.9A7.5 7.5 0 1 1 9 18.2L5 19z"/></svg><b>Atendimento</b><span>Pelo WhatsApp</span></div>
-  </section>
+
 </main>
 
 <footer class="rodape">

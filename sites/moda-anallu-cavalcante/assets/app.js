@@ -53,10 +53,18 @@
     svg.innerHTML = ILUS[forma] || ILUS.vestido; /* conteúdo fixo do próprio site */
     return el('div', { class: 'ilus' }, [svg]);
   }
+  /* A foto aparece inteira (sem cortar cabeça nem pés). O espaço que sobra na
+     moldura é preenchido pela própria foto, desfocada, por trás. */
   function foto(box, src, forma, alt) {
     box.appendChild(ilustracao(forma));
     if (!src) return box;
-    var img = el('img', { alt: alt || '', loading: 'lazy', decoding: 'async' });
+    var inteira = box.getAttribute('data-enquadre') === 'inteiro';
+    var img = el('img', { alt: alt || '', loading: 'lazy', decoding: 'async', class: 'principal' });
+    if (!inteira) {
+      var fundo = el('img', { alt: '', 'aria-hidden': 'true', loading: 'lazy', decoding: 'async', class: 'fundo' });
+      fundo.src = src; box.appendChild(fundo);
+      fundo.addEventListener('error', function () { fundo.remove(); });
+    }
     img.addEventListener('load', function () { box.classList.add('tem-foto'); });
     img.addEventListener('error', function () { img.remove(); });
     img.src = src;
@@ -75,11 +83,10 @@
   };
   $$('[data-txt]').forEach(function (n) { var v = textos[n.getAttribute('data-txt')]; if (v != null) n.textContent = v; });
   /* faixa duplicada para rolar sem emenda */
-  var trilho = $('.faixa-trilho'); trilho.innerHTML += trilho.innerHTML;
   $('#ano').textContent = new Date().getFullYear();
   var urlInsta = 'https://www.instagram.com/' + encodeURIComponent(L.instagram) + '/';
   $('#linkInsta').textContent = '@' + L.instagram; $('#linkInsta').href = urlInsta;
-  $('#rodapeInsta').href = urlInsta; $('#rodapeInsta span').textContent = '@' + L.instagram;
+  $('#rodapeInsta').href = urlInsta; $('#redeInsta').href = urlInsta; $('#rodapeInsta span').textContent = '@' + L.instagram;
   $('#rodapeEmail').textContent = L.email; $('#rodapeEmail').href = 'mailto:' + L.email;
   $('#pixTxt').textContent = L.descontoPix + '% de desconto · aprovação na hora';
   $('#cartaoTxt').textContent = 'Em até ' + L.parcelasSemJuros + 'x sem juros';
@@ -110,9 +117,6 @@
     fav.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
     fav.addEventListener('click', function (e) { e.stopPropagation(); alternaFav(p.id); });
     box.appendChild(fav);
-    var rap = el('button', { class: 'rapido', 'aria-label': 'Compra rápida: ' + p.nome, text: 'Compra rápida' });
-    rap.addEventListener('click', function (e) { e.stopPropagation(); abrirProduto(p.id); });
-    box.appendChild(rap);
     box.addEventListener('click', function () { abrirProduto(p.id); });
     box.addEventListener('keydown', function (e) { if (e.key === 'Enter') abrirProduto(p.id); });
 
@@ -127,7 +131,11 @@
       el('div', { class: 'bolinhas', 'aria-label': 'Cores: ' + p.cores.map(function (c) { return c[0]; }).join(', ') },
         p.cores.map(function (c) { return el('i', { style: 'background:' + c[1], title: c[0] }); }))
     ]);
-    return el('article', { class: 'card' }, [box, info]);
+    var add = el('button', { type: 'button', class: 'btn btn-add', 'aria-label': 'Adicionar ' + p.nome + ' à sacola' });
+    add.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>';
+    add.appendChild(document.createTextNode('Adicionar'));
+    add.addEventListener('click', function () { abrirProduto(p.id); });
+    return el('article', { class: 'card' }, [box, info, add]);
   }
 
   /* ---------- categorias ---------- */
