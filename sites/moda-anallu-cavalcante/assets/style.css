@@ -552,7 +552,7 @@ body{background:var(--marfim)}
 
 /* topo em tela cheia */
 .hero{position:relative;max-width:none;margin:0;display:block;padding:0;min-height:clamp(520px,44vw,660px);background:linear-gradient(90deg,#F6EADD 0%,#F1E1D0 40%,#E6CEB6 100%);overflow:hidden}
-.hero-foto{position:absolute;top:0;right:0;bottom:0;height:100%;width:auto;aspect-ratio:1414/887;max-width:72%;border-radius:0;box-shadow:none;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%)}
+.hero-foto{position:absolute;top:0;right:0;bottom:0;height:100%;width:auto;aspect-ratio:1536/1024;max-width:72%;border-radius:0;box-shadow:none;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%)}
 .hero-foto>img.principal{object-fit:cover;object-position:right bottom}
 .hero-foto .ilus{display:none}
 .hero-texto{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:clamp(56px,7vw,110px) var(--lado)}
@@ -589,7 +589,7 @@ body{background:var(--marfim)}
 .banner p{color:#D8C6B2;font-size:16px;margin:14px 0 26px}
 .btn-ouro{background:transparent;color:#E9D2B0;border-color:#C29A62}
 .btn-ouro:hover{background:#C29A62;color:#1A110C;border-color:#C29A62}
-.banner-foto{position:absolute;right:0;top:0;bottom:0;height:100%;width:auto;aspect-ratio:820/887;max-width:60%;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+.banner-foto{position:absolute;right:0;top:0;bottom:0;height:100%;width:auto;aspect-ratio:1000/1024;max-width:60%;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
 .banner-foto>img.principal{object-fit:cover;object-position:right bottom}
 .banner-foto .ilus{display:none}
 
