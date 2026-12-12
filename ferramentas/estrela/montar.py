@@ -497,6 +497,34 @@ css += """
   .q-faixa>div+div{border-left:0;border-top:1px solid rgba(217,181,106,.18)}
 }
 """
+
+# ---------- todas as categorias no mesmo desenho dos Destaques (pratos redondos centralizados) ----------
+css += """
+/* ===== categorias: prato redondo com aro dourado, nome em caixa alta e traço ===== */
+.categoria .grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:48px 30px!important;margin-top:56px}
+.categoria .grade:has(>.prato:nth-child(5)):not(:has(>.prato:nth-child(7))){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:48px 34px!important}
+.categoria .grade .prato{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.categoria .grade .prato .foto{width:min(250px,100%);padding:3.2%;background:#0b0a09;box-shadow:0 0 0 1.5px rgba(217,181,106,.7),0 26px 44px -22px #000}
+.categoria .grade .prato .txt{margin-top:22px}
+.categoria .grade .prato h4{margin:0 auto;font:500 1.08rem/1.4 var(--serif);letter-spacing:.22em;text-transform:uppercase;color:#EBD7AE;max-width:15em}
+.categoria .grade .prato h4::after{content:"";display:block;width:26px;height:1px;margin:14px auto 0;background:var(--ambar-2,#f0d49a)}
+.categoria .grade .prato:hover h4{color:var(--ambar-2,#f0d49a)}
+.categoria .grade .prato p{margin:12px auto 0;max-width:26ch;font-size:.95rem;line-height:1.55;color:var(--creme-2)}
+.categoria .grade .prato .preco{display:none}
+@media (max-width:1040px){.categoria .grade{grid-template-columns:repeat(2,minmax(0,1fr))!important}.categoria .grade:has(>.prato:nth-child(5)):not(:has(>.prato:nth-child(7))){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:860px){
+  .categoria .grade,.categoria .grade:has(>.prato:nth-child(5)):not(:has(>.prato:nth-child(7))){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:34px 16px!important;margin-top:40px}
+  .categoria .grade .prato .txt{margin-top:16px}
+  .categoria .grade .prato h4{font-size:.9rem!important;letter-spacing:.14em!important}
+  .categoria .grade .prato p{font-size:.82rem!important}
+}
+/* ===== Sobre o Estrela: a logo no lugar da foto ===== */
+#janela-img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;transform:none!important}
+.janela{align-self:center}
+"""
+troca('<img id="janela-img" src="img/ambiente.jpg" alt="Mesa posta com taças e velas acesas (foto ilustrativa)">',
+      '<img id="janela-img" src="img/logo-grande.jpg" alt="Logo do Estrela Gastrobar" width="600" height="600" loading="lazy">')
+shutil.copy(f'{AQUI}/logo-grande.jpg', f'{DEST}/img/logo-grande.jpg')
 s = s.replace('\n</style>\n</head>', css + '\n</style>\n</head>', 1)
 open(p, 'w').write(s)
 
