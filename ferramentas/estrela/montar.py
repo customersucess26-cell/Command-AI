@@ -249,6 +249,7 @@ HERO = f'''<section class="hero he" id="inicio">
   <div class="wrap he-wrap">
     <div class="he-txt">
       <div class="he-div"><i></i>{IC['estrela']}<i></i></div>
+      <p class="he-bv">Bem-vindo ao</p>
       <h1 class="he-nome"><span>ESTRELA</span><b>GASTROBAR</b></h1>
       <p class="he-sub"><i></i><span>SABORES INESQUECÍVEIS<br>EM UM SÓ LUGAR</span><i></i></p>
       <p class="he-lede">Uma experiência gastronômica única, <br>com pratos que encantam e momentos que permanecem.</p>
@@ -303,6 +304,7 @@ css += '''
 .hero.he::before{display:none}
 .he-foto{position:absolute;z-index:0;top:47%;right:0;left:auto;bottom:auto;width:min(92vw,1420px);aspect-ratio:2000/844;transform:translateY(-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 14%,#000 34%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 14%,#000 34%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);mask-composite:intersect}
 .he-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.he-bv{margin:6px 0 14px;font:italic 400 clamp(1.5rem,2.4vw,2.2rem)/1 var(--serif);color:var(--ambar-2,#f0d49a);letter-spacing:.04em;text-align:center}
 .he-wrap{position:relative;z-index:2;max-width:1320px;padding-block:20px 40px!important}
 .he-txt{max-width:720px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .he-div{display:flex;align-items:center;gap:18px;width:min(470px,100%)}
