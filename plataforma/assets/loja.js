@@ -126,7 +126,7 @@
   /* cada tipo de loja usa um dos 4 modelos da página de vendas: grade (padaria), café, hambúrguer e pratos (restaurante) */
   var LAYOUTS = { padaria: "grid", doceria: "grid", cafeteria: "cafe", hamburgueria: "burger", pizzaria: "burger", restaurante: "plates", outro: "plates" };
   var FUNDO_TEMA = { grid: "#231710", cafe: "#2A1A12", burger: "#121212", plates: "#FBF8F3" };
-  var layout = "plates", catAtual = "", premium = false;
+  var layout = "plates", catAtual = "", premium = false, gastro = false;
   /* ícones das categorias (vitrine premium): escolhidos pelo nome da categoria */
   var ICONES = {
     talher: '<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/>',
@@ -179,7 +179,9 @@
     premium = paleta === "premium";
     /* no premium todas as lojas usam a vitrine de cartões com foto */
     if (premium) layout = "plates";
-    document.body.className = "lm-" + layout + (paleta ? " pal-" + paleta : "");
+    /* vitrine "gastro" (premium): todas as categorias numa página só, com barra fixa de categorias */
+    gastro = premium && !!(loja.extra && loja.extra.vitrine === "gastro");
+    document.body.className = "lm-" + layout + (paleta ? " pal-" + paleta : "") + (gastro ? " pal-gastro" : "");
     /* cor da marca própria da loja: troca o destaque do modelo (a cor padrão da plataforma mantém o do modelo) */
     /* no body: os modelos redefinem --cor no body, então a cor da loja precisa ficar no mesmo nível para valer */
     var raiz = document.body.style;
@@ -374,6 +376,33 @@
     meta.appendChild(pr); meta.appendChild(controle(p)); t.appendChild(meta); c.appendChild(t);
     return c;
   }
+  function cartaoGastro(p) {
+    var c = el("article", "g-card revela");
+    var fc = fotoCartao(p, "g-foto"); c.appendChild(fc);
+    var t = el("div", "g-txt");
+    t.appendChild(el("h3", "m-name", p.name));
+    if (p.description) t.appendChild(el("p", "m-desc", p.description));
+    var pe = el("div", "g-pe"), pr = el("p", "m-price", pv(p));
+    if (p.unit) pr.appendChild(el("small", "", p.unit));
+    pe.appendChild(pr); pe.appendChild(controle(p)); t.appendChild(pe); c.appendChild(t);
+    return c;
+  }
+  function blocoGastro(c, i) {
+    var box = el("section", "secao-cat g-sec"); box.id = "s-" + c.id; box.dataset.cat = c.id;
+    var info = ((loja.extra && loja.extra.categorias) || {})[c.nome] || {};
+    var cab = el("header", "g-cab");
+    var lin = el("div", "g-lin");
+    lin.appendChild(el("span", "g-num", (i < 9 ? "0" : "") + (i + 1)));
+    lin.appendChild(el("h2", "g-tit", c.nome));
+    lin.appendChild(el("span", "g-fio"));
+    if (info.nota) lin.appendChild(el("span", "g-nota", String(info.nota).slice(0, 60)));
+    cab.appendChild(lin);
+    if (info.sub) cab.appendChild(el("p", "g-sub", String(info.sub).slice(0, 80)));
+    box.appendChild(cab);
+    var l = el("div", "g-grade" + colunas(c.itens.length)); c.itens.forEach(function (p) { l.appendChild(cartaoGastro(p)); });
+    box.appendChild(l);
+    return box;
+  }
   function cartao(p) { return layout === "grid" ? cartaoGrade(p) : layout === "plates" ? cartaoPrato(p) : cartaoLinha(p); }
 
   /* categorias com produto; produto sem categoria vai para "Mais opções" */
@@ -436,6 +465,11 @@
       $("abas").hidden = true; desenhaSecoes(); return;
     }
     if (!lista.some(function (c) { return c.id === catAtual; })) catAtual = lista[0].id;
+    var marca = $("abas").querySelector(".g-marca"); if (marca) marca.remove();
+    if (gastro) {
+      marca = el("a", "g-marca"); marca.href = "#topo"; marca.appendChild(logoEl("g-logo")); marca.appendChild(el("span", "", loja.store_name));
+      $("abas").insertBefore(marca, trilho);
+    }
     var atual = null;
     lista.forEach(function (c) {
       var on = c.id === catAtual; if (on) atual = c;
@@ -446,8 +480,10 @@
     });
     $("abas").hidden = lista.length < 2;
     trilho.className = "abas-trilho" + colunas(lista.length);
-    menu.appendChild(blocoCategoria(atual, lista[0].id === atual.id));
+    if (gastro) lista.forEach(function (c, i) { menu.appendChild(blocoGastro(c, i)); });
+    else menu.appendChild(blocoCategoria(atual, lista[0].id === atual.id));
     desenhaSecoes();
+    if (gastro) vigiaSecoes();
     if (window.BCEfeitos) { window.BCEfeitos.revelar(menu); window.BCEfeitos.revelar($("secoes")); }
   }
   /* ---------- seções da página: como pedir, sobre, galeria, depoimentos, visite e chamada final ----------
@@ -533,7 +569,29 @@
       fim.appendChild(bb); box.appendChild(fim);
     }
   }
+  /* vitrine gastro: a aba acende conforme a categoria que está na tela */
+  var vigia = null;
+  function marcaAba(id) {
+    catAtual = id;
+    Array.prototype.forEach.call($("abasTrilho").querySelectorAll(".aba"), function (b) {
+      var on = b.dataset.cat === id; b.classList.toggle("ativa", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on && $("abasTrilho").scrollWidth > $("abasTrilho").clientWidth) $("abasTrilho").scrollTo({ left: b.offsetLeft - 16, behavior: "smooth" });
+    });
+  }
+  function vigiaSecoes() {
+    if (vigia) vigia.disconnect(); if (!("IntersectionObserver" in window)) return;
+    vigia = new IntersectionObserver(function (ent) {
+      ent.forEach(function (e) { if (e.isIntersecting && e.target.dataset.cat !== catAtual) marcaAba(e.target.dataset.cat); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll(".g-sec"), function (x) { vigia.observe(x); });
+  }
   $("abasTrilho").addEventListener("click", function (e) {
+    if (gastro) {
+      var g = e.target.closest("[data-cat]"); if (!g) return;
+      var alvo = $("s-" + g.dataset.cat); marcaAba(g.dataset.cat);
+      if (alvo) window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - $("abas").offsetHeight - 8, behavior: "smooth" });
+      return;
+    }
     var b = e.target.closest("[data-cat]"); if (!b || b.dataset.cat === catAtual) return;
     catAtual = b.dataset.cat; desenhaMenu();
     var y = $("abas").getBoundingClientRect().top + window.scrollY;

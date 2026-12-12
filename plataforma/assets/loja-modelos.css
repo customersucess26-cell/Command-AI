@@ -376,3 +376,90 @@ body.pal-premium .m-plate{flex:0 0 calc((100% - 54px)/4);min-width:0}
   body.pal-premium .abas-trilho.col3{max-width:820px}
   body.pal-premium .abas-trilho.col3 .aba{flex-basis:calc((100% - 28px)/3)}
 }
+/* ===== vitrine "gastro" (premium + extra.vitrine = gastro): barra fixa de categorias e todas as seções numeradas ===== */
+body.pal-gastro{--g-ouro:#D9B56A;--g-ouro-2:#F0D49A;--g-fio:rgba(217,181,106,.32);--g-txt:#F3EBDD;--g-suave:#A9A08F;
+  background:radial-gradient(1200px 700px at 50% 0,rgba(40,58,46,.35),transparent 70%) no-repeat,linear-gradient(180deg,#0b0f0d,#080a09 40%,#0a0d0b) fixed,#090b0a}
+body.pal-gastro .abas{position:sticky;top:0;z-index:30;margin-top:30px;display:flex;align-items:center;gap:24px;max-width:none;padding:0 max(16px,calc((100% - 1380px)/2));
+  background:rgba(9,11,10,.92);border-bottom:1px solid rgba(217,181,106,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.pal-gastro .g-marca{display:flex;align-items:center;gap:10px;flex:none;color:var(--g-txt);text-decoration:none;font:500 15px/1 Cormorant,Georgia,serif;letter-spacing:.28em;text-transform:uppercase}
+body.pal-gastro .g-logo{width:38px;height:38px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--g-ouro);flex:none}
+body.pal-gastro .g-logo img{width:100%;height:100%;object-fit:cover}
+body.pal-gastro .abas-trilho,body.pal-gastro .abas-trilho.col3{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:0;max-width:none;flex:1;min-width:0;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+body.pal-gastro .abas-trilho::-webkit-scrollbar{display:none}
+body.pal-gastro .aba,body.pal-gastro .abas-trilho.col3 .aba{flex:none;width:auto;min-width:0;min-height:62px;background:none;border:0;border-radius:0;box-shadow:none;padding:0 18px;gap:9px;
+  color:#D9D1C2;font:400 16px Cormorant,Georgia,serif;letter-spacing:.01em;position:relative;overflow:visible}
+body.pal-gastro .aba+.aba::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:1px;background:rgba(217,181,106,.18)}
+body.pal-gastro .aba-txt{white-space:nowrap;text-align:left}
+body.pal-gastro .aba-ico{color:var(--g-ouro);width:19px;height:19px}
+body.pal-gastro .aba.ativa{background:none;color:var(--g-ouro-2);font-weight:600;box-shadow:none}
+body.pal-gastro .aba.ativa .aba-ico{color:var(--g-ouro-2)}
+body.pal-gastro .aba.ativa::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--g-ouro),transparent);box-shadow:0 0 14px rgba(217,181,106,.7)}
+body.pal-gastro .menu{max-width:1380px;padding:10px 16px 0}
+/* cabeçalho de cada categoria */
+body.pal-gastro .g-sec{padding:54px 0 10px;scroll-margin-top:80px}
+body.pal-gastro .g-cab{margin:0 0 28px}
+body.pal-gastro .g-lin{display:flex;align-items:center;gap:18px}
+body.pal-gastro .g-num{flex:none;color:var(--g-ouro);font:400 22px/1 Cormorant,Georgia,serif;letter-spacing:.2em}
+body.pal-gastro .g-num::after{content:" —";letter-spacing:0}
+body.pal-gastro .g-tit{margin:0;flex:none;color:var(--g-txt);font:400 clamp(34px,4.4vw,56px)/1 Cormorant,Georgia,serif;letter-spacing:-.005em}
+body.pal-gastro .g-tit::after{display:none}
+body.pal-gastro .g-fio{flex:1;height:1px;background:linear-gradient(90deg,var(--g-fio),rgba(217,181,106,.08));min-width:30px}
+body.pal-gastro .g-nota{flex:none;color:var(--g-suave);font:italic 400 15px Cormorant,Georgia,serif;padding-bottom:16px;position:relative}
+body.pal-gastro .g-nota::after{content:"★";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);color:var(--g-ouro);font-size:11px;font-style:normal}
+body.pal-gastro .g-sub{margin:10px 0 0 calc(22px*1 + 18px + 2.4em);color:var(--g-suave);font:500 12.5px/1.4 var(--f-corpo,Figtree,sans-serif);letter-spacing:.3em;text-transform:uppercase}
+/* cartões */
+body.pal-gastro .g-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+body.pal-gastro .g-grade.col3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1040px;margin:0 auto}
+body.pal-gastro .g-card{display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(18,22,20,.9),rgba(10,12,11,.95));border:1px solid var(--g-fio);border-radius:12px;padding:12px;
+  box-shadow:0 22px 40px -28px #000;transition:border-color .3s,transform .3s}
+body.pal-gastro .g-card:hover{border-color:rgba(217,181,106,.6);transform:translateY(-3px)}
+body.pal-gastro .g-foto.pic{position:relative;width:100%;height:auto;aspect-ratio:4/3;border-radius:8px;overflow:hidden;border:0;box-shadow:none;background:#0b0d0c}
+body.pal-gastro .g-foto.pic img{width:100%;height:100%;object-fit:cover}
+body.pal-gastro .g-foto.pic::after{display:none}
+body.pal-gastro .g-foto .m-tag{position:absolute;top:0;left:0;z-index:2;border-radius:6px 0 6px 0;background:linear-gradient(180deg,#E6C47E,#C99A4C);color:#17110A;padding:6px 12px;
+  font:700 11px/1 var(--f-corpo,Figtree,sans-serif);letter-spacing:.08em;text-transform:uppercase}
+body.pal-gastro .g-foto .m-tag::before{content:"★ "}
+body.pal-gastro .g-txt{display:flex;flex-direction:column;flex:1;padding:14px 6px 4px}
+body.pal-gastro .g-card .m-name{margin:0;color:var(--g-txt);font:500 22px/1.15 Cormorant,Georgia,serif;text-align:left;min-height:0}
+body.pal-gastro .g-card .m-desc{margin:8px 0 0;color:var(--g-suave);font:400 14px/1.5 var(--f-corpo,Figtree,sans-serif);text-align:left;min-height:0}
+body.pal-gastro .g-pe{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px}
+body.pal-gastro .g-card .m-price{margin:0;color:var(--g-txt);font:500 23px/1 Cormorant,Georgia,serif;white-space:nowrap}
+body.pal-gastro .g-card .m-price small{margin-left:8px;color:var(--g-suave);font:400 15px Cormorant,Georgia,serif}
+body.pal-gastro .g-card .ctrl{width:auto;margin:0;flex:none}
+body.pal-gastro .g-card .add{min-height:38px;padding:0 18px;background:transparent;color:var(--g-ouro-2);border:1px solid rgba(217,181,106,.7);border-radius:999px;box-shadow:none;
+  font:500 15px Cormorant,Georgia,serif;display:inline-flex;align-items:center;gap:8px}
+body.pal-gastro .g-card .add::before{content:"";width:17px;height:17px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 7H6'/%3E%3Ccircle cx='10' cy='20' r='1.3'/%3E%3Ccircle cx='17' cy='20' r='1.3'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 7H6'/%3E%3Ccircle cx='10' cy='20' r='1.3'/%3E%3Ccircle cx='17' cy='20' r='1.3'/%3E%3C/svg%3E") center/contain no-repeat}
+body.pal-gastro .g-card .add:hover:not(:disabled){background:rgba(217,181,106,.12)}
+body.pal-gastro .g-card .add:disabled{opacity:.45}
+body.pal-gastro .g-card .passo{border-color:rgba(217,181,106,.6);background:rgba(217,181,106,.08)}
+@media (max-width:1100px){body.pal-gastro .g-grade{grid-template-columns:repeat(3,minmax(0,1fr))}body.pal-gastro .g-marca span{display:none}}
+@media (max-width:860px){
+  body.pal-gastro .abas{gap:12px;padding:0 0 0 12px;margin-top:18px}
+  body.pal-gastro .g-logo{width:32px;height:32px}
+  body.pal-gastro .abas-trilho,body.pal-gastro .abas-trilho.col3{justify-content:flex-start}
+  body.pal-gastro .aba,body.pal-gastro .abas-trilho.col3 .aba{min-height:54px;padding:0 13px;font-size:15px;gap:7px}
+  body.pal-gastro .menu{padding:0 12px}
+  body.pal-gastro .g-sec{padding-top:38px;scroll-margin-top:66px}
+  body.pal-gastro .g-lin{gap:10px}
+  body.pal-gastro .g-num{font-size:16px}
+  body.pal-gastro .g-nota{display:none}
+  body.pal-gastro .g-sub{margin-left:0;font-size:11px;letter-spacing:.2em}
+  body.pal-gastro .g-grade,body.pal-gastro .g-grade.col3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body.pal-gastro .g-card{padding:7px;border-radius:10px}
+  body.pal-gastro .g-txt{padding:10px 3px 3px}
+  body.pal-gastro .g-card .m-name{font-size:18px}
+  body.pal-gastro .g-card .m-desc{font-size:12px;line-height:1.4}
+  body.pal-gastro .g-pe{flex-direction:column;align-items:stretch;gap:9px;padding-top:12px}
+  body.pal-gastro .g-card .m-price{font-size:20px;white-space:normal}
+  body.pal-gastro .g-card .m-price small{font-size:13px;margin-left:5px}
+  body.pal-gastro .g-card .add{width:100%;justify-content:center;font-size:15px;min-height:38px;padding:0 8px}
+  body.pal-gastro .g-card .passo{width:100%}
+}
+body.pal-gastro .g-num,body.pal-gastro .g-card .m-price,body.pal-gastro .g-tit{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+body.pal-gastro .aba,body.pal-gastro .abas-trilho.col3 .aba{font-weight:500;font-size:17px}
+body.pal-gastro .g-sub{margin-left:98px}
+body.pal-gastro{background:radial-gradient(1200px 800px at 50% 0,rgba(44,66,52,.38),transparent 70%) no-repeat,linear-gradient(180deg,#0d1311,#0a0e0c 40%,#0c110f) fixed,#0b0f0d}
+body.pal-gastro .abas{background:rgba(11,15,13,.93)}
+@media (max-width:860px){body.pal-gastro .g-sub{margin-left:0}body.pal-gastro .aba,body.pal-gastro .abas-trilho.col3 .aba{font-size:15.5px}}
