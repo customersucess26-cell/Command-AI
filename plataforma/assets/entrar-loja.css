@@ -1,0 +1,48 @@
+/* Entrada com a marca da loja (entrar.html?loja=slug): a tela inteira fica escura, com a cor da loja no lugar do laranja.
+   Só vale com body.entrada-loja; a entrada normal da Bistrô Connect não muda. */
+body.entrada-loja{--cl:var(--cor-loja,#C98A3E);--cl-tinta:#15100c;background:#0e0b09;color:#f4ece1}
+.entrada-loja .lado{background:#0e0b09}
+.entrada-loja .lado h1{font-size:clamp(34px,4vw,50px)}
+.entrada-loja .lado .marca-logo{height:30px;width:auto;opacity:.55}
+.entrada-loja .logo-da-loja{width:150px;height:150px;border-width:1px;border-color:color-mix(in srgb,var(--cl) 70%,transparent);
+  box-shadow:0 0 0 8px rgba(0,0,0,.3),0 0 0 9px color-mix(in srgb,var(--cl) 25%,transparent),0 0 60px -8px var(--cl)}
+@media (max-width:900px){.entrada-loja .logo-da-loja{width:104px;height:104px}}
+
+/* lado do formulário */
+.entrada-loja .painel-form{background:radial-gradient(900px 600px at 100% 0%,color-mix(in srgb,var(--cl) 16%,transparent),transparent 60%),linear-gradient(180deg,#14100d,#0e0b09)}
+.entrada-loja .painel-form::before{background:color-mix(in srgb,var(--cl) 30%,transparent);opacity:.35}
+.entrada-loja .painel-form::after{background:color-mix(in srgb,var(--cl) 18%,transparent);opacity:.3}
+.entrada-loja .painel-form{align-items:center}
+.entrada-loja .caixa.vidro{background:rgba(24,19,15,.78);border:1px solid color-mix(in srgb,var(--cl) 28%,transparent);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.04);color:#f4ece1}
+.entrada-loja .caixa h2{color:#fbf5ec}
+.entrada-loja .caixa h2::after{content:"";display:block;width:46px;height:2px;margin-top:12px;border-radius:2px;background:linear-gradient(90deg,var(--cl),transparent)}
+.entrada-loja .caixa .dica,.entrada-loja .campo small,.entrada-loja .campo.f .f-dica{color:rgba(244,236,225,.62)}
+
+/* campos */
+.entrada-loja .campo.f input{background:rgba(255,255,255,.035);border-color:rgba(244,236,225,.14);color:#f8f1e7}
+.entrada-loja .campo.f input:hover{border-color:rgba(244,236,225,.26)}
+.entrada-loja .campo.f input:focus{background:rgba(255,255,255,.06);border-color:var(--cl);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--cl) 18%,transparent),0 10px 26px -14px color-mix(in srgb,var(--cl) 60%,transparent)}
+.entrada-loja .campo.f input:-webkit-autofill{-webkit-text-fill-color:#f8f1e7;-webkit-box-shadow:0 0 0 60px #221b16 inset;caret-color:#f8f1e7}
+.entrada-loja .campo.f label,.entrada-loja .campo.f input:focus+label,.entrada-loja .campo.f input:not(:placeholder-shown)+label{color:rgba(244,236,225,.6)}
+.entrada-loja .campo.f input:focus+label,.entrada-loja .campo.f:focus-within .f-ico{color:var(--cl)}
+.entrada-loja .campo.f .f-ico{color:rgba(244,236,225,.4)}
+.entrada-loja .campo.f .f-olho{color:rgba(244,236,225,.55)}
+.entrada-loja .campo.f .f-olho:hover{background:rgba(255,255,255,.06);color:#fff}
+
+/* botões e links na cor da loja */
+.entrada-loja .btn-tomate{background:linear-gradient(180deg,color-mix(in srgb,var(--cl) 88%,#fff),var(--cl));color:var(--cl-tinta);font-weight:800;letter-spacing:.02em;
+  box-shadow:0 14px 32px -14px color-mix(in srgb,var(--cl) 85%,transparent)}
+.entrada-loja .btn-tomate:hover{background:color-mix(in srgb,var(--cl) 82%,#000);color:#fff}
+.entrada-loja .link,.entrada-loja .caixa a:not(.btn){color:var(--cl)}
+.entrada-loja .msg.ok{color:#9ad8b4}
+.entrada-loja .lista-lojas li b,.entrada-loja #listaLojas li b{background:var(--cl);color:var(--cl-tinta)}
+.entrada-loja .voltar{color:rgba(244,236,225,.6)}
+
+/* celular: o cartão encosta embaixo do lado da loja, escuro também */
+@media (max-width:900px){
+  .entrada-loja .painel-form{background:#0e0b09}
+  .entrada-loja .caixa.vidro{background:#17120f;border:0;border-top:1px solid color-mix(in srgb,var(--cl) 30%,transparent);box-shadow:0 -24px 40px -30px rgba(0,0,0,.9)}
+}
+.entrada-loja .caixa h2:focus{outline:none}

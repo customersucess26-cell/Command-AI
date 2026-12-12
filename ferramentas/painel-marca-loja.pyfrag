@@ -1,0 +1,64 @@
+# Trecho do montar-painel-plataforma.py (carregado por exec): a marca da loja no painel.
+# * logo da loja no ícone do menu e da tela de entrada (toda loja que tem logo);
+# * com extra.painelMarca = true (no banco), o painel inteiro fica nas cores da loja (escuro por padrão, cor da loja no destaque);
+# * /painel/?loja=slug já abre a tela de entrada com a marca dessa loja e, depois do login, entra direto nela.
+
+j = troca(j, "  const cor=settings.cor||CFG.cor;if(cor&&/^#[0-9a-f]{3,8}$/i.test(cor))document.documentElement.style.setProperty('--marca',cor)}",
+          "  const cor=settings.cor||CFG.cor;if(cor&&/^#[0-9a-f]{3,8}$/i.test(cor))document.documentElement.style.setProperty('--marca',cor);\n  if(!demo&&settings.slug)guardaMarca(settings)}")
+j = troca(j, "  const l=minhas.find(x=>x.id===guardada)||(minhas.length===1?minhas[0]:null);",
+          "  const l=(LOJA_URL&&minhas.find(x=>x.slug===LOJA_URL))||minhas.find(x=>x.id===guardada)||(minhas.length===1?minhas[0]:null);")
+
+_marca = r'''
+/* ===== marca da loja: logo no ícone e, com extra.painelMarca, as cores da loja ===== */
+const LOJA_URL=(new URLSearchParams(location.search).get('loja')||'').trim().toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);
+function urlImgMarca(u){u=typeof u==='string'?u.trim():'';return /^https:\/\/[^\s"'()<>\\]+$/.test(u)||/^\/[^\/\s"'()<>\\][^\s"'()<>\\]*$/.test(u)?u:''}
+let marcaAtual='';
+function aplicaMarcaLoja(m){const chave=JSON.stringify(m||{});if(chave===marcaAtual)return;marcaAtual=chave;
+  const r=document.documentElement,logo=urlImgMarca(m&&m.logo),on=!!(m&&m.tema),c=/^#[0-9a-f]{6}$/i.test((m&&m.cor)||'')?m.cor:'';
+  document.querySelectorAll('.marca-ico').forEach(e=>{e.classList.toggle('com-logo',!!logo);e.style.backgroundImage=logo?'url("'+logo+'")':''});
+  r.classList.toggle('painel-marca',on);
+  if(on&&c)r.style.setProperty('--mc',c);else r.style.removeProperty('--mc');
+  if(on&&lsGet('lj-tema',null)==null)aplicaTema('dark')}
+function guardaMarca(s){if(!s||!s.slug)return;const m={logo:s.logo_url||'',cor:s.cor||'',tema:!!((s.extra||{}).painelMarca)};
+  aplicaMarcaLoja(m);lsSet('bc-marca-'+s.slug,m)}
+/* antes do login: a marca da loja do link (?loja=slug), primeiro a guardada e depois a do banco */
+if(LOJA_URL){const g=lsGet('bc-marca-'+LOJA_URL,null);if(g)aplicaMarcaLoja(g);
+  if(CFG.supabaseUrl&&CFG.supabaseKey)fetch(CFG.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/lojas?select=slug,store_name,logo_url,cor,extra&slug=eq.'+encodeURIComponent(LOJA_URL)+'&limit=1',
+    {headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(r=>{const l=r&&r[0];if(!l||started)return;
+      document.querySelectorAll('#auth .loja-nome').forEach(e=>e.textContent=String(l.store_name||'').slice(0,60));guardaMarca(l)}).catch(()=>{})}
+'''
+_k = j.rstrip().rfind('})();')
+j = j[:_k] + _marca + j[_k:]
+
+css += r"""
+/* ===== marca da loja: logo no ícone ===== */
+.marca-ico.com-logo{background:#0c0a09 center/cover no-repeat;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--mc,#C9A24A) 60%,transparent),0 0 18px -4px var(--mc,#C9A24A)}
+.marca-ico.com-logo::after{content:none}
+.side-brand .marca-ico.com-logo{width:50px;height:50px}
+.auth-brand .marca-ico.com-logo{width:68px;height:68px}
+
+/* ===== painel nas cores da loja (extra.painelMarca) ===== */
+:root.painel-marca{--mc:#C98A3E;--side:#0E0B09;--side-2:#17120F;--side-3:#2A221B;--side-fg:#F4ECE1;--side-muted:#A8977F;--gold:var(--mc);
+  --accent:color-mix(in srgb,var(--mc) 78%,#000);--accent-ink:#FFFFFF;--accent-soft:color-mix(in srgb,var(--mc) 16%,#FFF)}
+:root.painel-marca[data-theme="dark"]{--bg:#0F0C0A;--surface:#1A1512;--surface-2:#231C17;--line:#2F261F;--hover:#211A15;--fg:#F4ECE1;--muted:#B3A28C;
+  --accent:var(--mc);--accent-ink:#17110C;--accent-soft:color-mix(in srgb,var(--mc) 20%,#1A1512)}
+@media (prefers-color-scheme:dark){:root.painel-marca:not([data-theme="light"]):not([data-theme="dark"]){--bg:#0F0C0A;--surface:#1A1512;--surface-2:#231C17;--line:#2F261F;--hover:#211A15;--fg:#F4ECE1;--muted:#B3A28C;
+  --accent:var(--mc);--accent-ink:#17110C;--accent-soft:color-mix(in srgb,var(--mc) 20%,#1A1512)}}
+:root.painel-marca[data-theme="dark"] body{background:radial-gradient(1100px 600px at 100% -10%,color-mix(in srgb,var(--mc) 9%,transparent),transparent 60%) fixed,var(--bg)}
+.painel-marca .side{border-right:1px solid color-mix(in srgb,var(--mc) 16%,transparent)}
+.painel-marca .side-brand{padding-bottom:14px;border-bottom:1px solid var(--side-3)}
+.painel-marca .side-nav button[aria-current="page"]{background:linear-gradient(90deg,color-mix(in srgb,var(--mc) 24%,transparent),transparent);color:#fff}
+.painel-marca .side-nav button[aria-current="page"]::before{background:var(--mc)}
+.painel-marca .side-nav button[aria-current="page"] svg{color:var(--mc)}
+.painel-marca .side-nav button em{background:var(--mc);color:#17110C}
+.painel-marca .auth{background:radial-gradient(900px 520px at 85% -10%,color-mix(in srgb,var(--mc) 24%,transparent),transparent 60%),radial-gradient(700px 500px at -10% 110%,color-mix(in srgb,var(--mc) 12%,transparent),transparent 60%),var(--side)}
+.painel-marca .auth-card{border-color:color-mix(in srgb,var(--mc) 28%,var(--side-3))}
+.painel-marca .auth-card .btn.primary{background:var(--mc);border-color:var(--mc);color:#17110C}
+.painel-marca .auth-card .btn.link,.painel-marca .auth-card a{color:var(--mc)}
+.painel-marca .auth-brand small,.painel-marca .side-brand small{color:var(--mc)}
+.painel-marca .gb i,.painel-marca .grafico.dias7 .gb:last-child i{background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 65%,#FFF),var(--mc))}
+.painel-marca .grafico.dias7 .gb:not(:last-child) i{opacity:.55}
+.painel-marca .meta-bar i,.painel-marca .fm i,.painel-marca .fr-trilho i,.painel-marca .rk .barra i{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--mc) 55%,#FFF))}
+.painel-marca .avatar{background:linear-gradient(135deg,var(--mc),#0E0B09);color:#fff}
+:root.painel-marca[data-theme="dark"] .kcol{background:var(--surface-2)}
+"""

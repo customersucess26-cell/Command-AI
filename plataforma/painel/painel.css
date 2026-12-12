@@ -673,3 +673,34 @@ details.mais[open]>summary{margin-bottom:14px}
 
 .embed .faixa-demo,.embed .side-pe,.embed #btnSom,.embed .seg-tema{display:none!important}
 .embed .main{padding-top:14px}
+
+/* ===== marca da loja: logo no ícone ===== */
+.marca-ico.com-logo{background:#0c0a09 center/cover no-repeat;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--mc,#C9A24A) 60%,transparent),0 0 18px -4px var(--mc,#C9A24A)}
+.marca-ico.com-logo::after{content:none}
+.side-brand .marca-ico.com-logo{width:50px;height:50px}
+.auth-brand .marca-ico.com-logo{width:68px;height:68px}
+
+/* ===== painel nas cores da loja (extra.painelMarca) ===== */
+:root.painel-marca{--mc:#C98A3E;--side:#0E0B09;--side-2:#17120F;--side-3:#2A221B;--side-fg:#F4ECE1;--side-muted:#A8977F;--gold:var(--mc);
+  --accent:color-mix(in srgb,var(--mc) 78%,#000);--accent-ink:#FFFFFF;--accent-soft:color-mix(in srgb,var(--mc) 16%,#FFF)}
+:root.painel-marca[data-theme="dark"]{--bg:#0F0C0A;--surface:#1A1512;--surface-2:#231C17;--line:#2F261F;--hover:#211A15;--fg:#F4ECE1;--muted:#B3A28C;
+  --accent:var(--mc);--accent-ink:#17110C;--accent-soft:color-mix(in srgb,var(--mc) 20%,#1A1512)}
+@media (prefers-color-scheme:dark){:root.painel-marca:not([data-theme="light"]):not([data-theme="dark"]){--bg:#0F0C0A;--surface:#1A1512;--surface-2:#231C17;--line:#2F261F;--hover:#211A15;--fg:#F4ECE1;--muted:#B3A28C;
+  --accent:var(--mc);--accent-ink:#17110C;--accent-soft:color-mix(in srgb,var(--mc) 20%,#1A1512)}}
+:root.painel-marca[data-theme="dark"] body{background:radial-gradient(1100px 600px at 100% -10%,color-mix(in srgb,var(--mc) 9%,transparent),transparent 60%) fixed,var(--bg)}
+.painel-marca .side{border-right:1px solid color-mix(in srgb,var(--mc) 16%,transparent)}
+.painel-marca .side-brand{padding-bottom:14px;border-bottom:1px solid var(--side-3)}
+.painel-marca .side-nav button[aria-current="page"]{background:linear-gradient(90deg,color-mix(in srgb,var(--mc) 24%,transparent),transparent);color:#fff}
+.painel-marca .side-nav button[aria-current="page"]::before{background:var(--mc)}
+.painel-marca .side-nav button[aria-current="page"] svg{color:var(--mc)}
+.painel-marca .side-nav button em{background:var(--mc);color:#17110C}
+.painel-marca .auth{background:radial-gradient(900px 520px at 85% -10%,color-mix(in srgb,var(--mc) 24%,transparent),transparent 60%),radial-gradient(700px 500px at -10% 110%,color-mix(in srgb,var(--mc) 12%,transparent),transparent 60%),var(--side)}
+.painel-marca .auth-card{border-color:color-mix(in srgb,var(--mc) 28%,var(--side-3))}
+.painel-marca .auth-card .btn.primary{background:var(--mc);border-color:var(--mc);color:#17110C}
+.painel-marca .auth-card .btn.link,.painel-marca .auth-card a{color:var(--mc)}
+.painel-marca .auth-brand small,.painel-marca .side-brand small{color:var(--mc)}
+.painel-marca .gb i,.painel-marca .grafico.dias7 .gb:last-child i{background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 65%,#FFF),var(--mc))}
+.painel-marca .grafico.dias7 .gb:not(:last-child) i{opacity:.55}
+.painel-marca .meta-bar i,.painel-marca .fm i,.painel-marca .fr-trilho i,.painel-marca .rk .barra i{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--mc) 55%,#FFF))}
+.painel-marca .avatar{background:linear-gradient(135deg,var(--mc),#0E0B09);color:#fff}
+:root.painel-marca[data-theme="dark"] .kcol{background:var(--surface-2)}
