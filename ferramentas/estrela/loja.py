@@ -68,15 +68,17 @@ def bebida(arq, preco, nome, desc, opcoes=(), compoe=False):
 if os.path.isdir(CARD): shutil.rmtree(CARD)
 # só fotos boas (720 px ou mais); cada categoria com 4, 6 ou 8 itens para as linhas fecharem certinho
 categorias = [
- {'nome': 'Carnes e peixes', 'itens': [
+ {'nome': 'Carnes e peixes', 'itens': [   # fotos do modelo aprovado pelo cliente (ferramentas/estrela/carnes)
    item('mignon', 89.9, True, 'Mais pedido', [PONTO('m1'), ACOMP('m2')], src=f'{EBANO}/file-vinho.jpg'),
-   item('corte', 129.9, opcoes=[PONTO('t1')], unid='serve 2'),
-   item('camarao', 84.9, True, opcoes=[ACOMP('c1')]),
-   item('salmao', 74.9, opcoes=[ACOMP('s1')]),
-   item('polvo', 98.9, nome='Polvo grelhado', desc='Tentáculo grelhado no ponto, sobre creme de páprica defumada.'),
-   item('vieiras', 89.9, nome='Vieiras na manteiga', desc='Vieiras seladas na manteiga noisette, com ervas frescas.')]},
+   item('chateaubriand', 99.9, opcoes=[PONTO('h1'), ACOMP('h2')], nome='Chateaubriand', desc='Miolo do filé alto e suculento, com batatas e molho especial.', src=f'{AQUI}/carnes/chateaubriand.jpg'),
+   item('corte', 129.9, opcoes=[PONTO('t1')], unid='serve 2', src=f'{AQUI}/carnes/corte.jpg'),
+   item('frango-vinho', 64.9, nome='Frango ao vinho', desc='Sobrecoxa cozida lentamente no vinho tinto, com cebolinhas e cogumelos.', src=f'{AQUI}/carnes/frango-vinho.jpg'),
+   item('camarao', 84.9, True, opcoes=[ACOMP('c1')], src=f'{AQUI}/carnes/camarao.jpg'),
+   item('salmao', 74.9, opcoes=[ACOMP('s1')], src=f'{AQUI}/carnes/salmao.jpg'),
+   item('papillote', 79.9, nome='Salmão em papillote', desc='Salmão assado no papel com ervas, limão e legumes.', src=f'{AQUI}/carnes/papillote.jpg'),
+   item('tartare', 54.9, nome='Steak tartare', desc='Carne picada na ponta da faca, temperada, com gema e torradas.', src=f'{AQUI}/carnes/tartare.jpg')]},
  {'nome': 'Massas e risotos', 'itens': [
-   item('risoto', 64.9), item('trufado', 72.9, True, 'Da casa'), item('ravioli', 59.9), item('agnolotti', 56.9)]},
+   item('risoto', 64.9), item('trufado', 72.9, True, 'Especial'), item('ravioli', 59.9), item('agnolotti', 56.9)]},
  {'nome': 'Entradas e porções', 'itens': [
    item('bruschetta', 32.9), item('carpaccio', 46.9),
    item('burrata', 54.9, nome='Burrata com tomates', desc='Burrata cremosa sobre tomates confitados, azeite e manjericão.'),
@@ -85,7 +87,7 @@ categorias = [
    item('fritas', 29.9, opcoes=[TAM('p1')]), item('batata', 39.9, opcoes=[TAM('p2')]), item('onion', 34.9)]},
  {'nome': 'Sobremesas', 'itens': [
    item('fondant', 32.9), item('tiramisu', 29.9), item('cheesecake', 27.9), item('torta', 24.9)]},
- {'nome': 'Cervejas e refrigerantes', 'itens': [
+ {'nome': 'Bebidas', 'itens': [
    bebida('fornalha/beb-cerveja.jpg', 13.9, 'Cerveja long neck', 'Bem gelada.', [g('b1', 'Escolha', 1, 1, [('Heineken', 0), ('Stella Artois', 0), ('Corona', 2)])], compoe=True),
    bebida('fornalha/beb-agua.jpg', 6.0, 'Água mineral', '500 ml.', [g('b2', 'Escolha', 1, 1, [('Sem gás', 0), ('Com gás', 0)])], compoe=True),
    bebida('bebidas/coca-cola-lata.jpg', 7.0, 'Coca-Cola', 'Lata 350 ml.'),
@@ -106,12 +108,19 @@ categorias = [
 ]
 semente = {'loja': {
   'slug': 'estrela-gastrobar', 'store_name': 'Estrela Gastrobar', 'modelo': 'restaurante',
-  'descricao': 'Carnes, camarões, massas, risotos, lanches e porções. Peça aqui e acompanhe o seu pedido.',
+  'descricao': 'Carnes, camarões, massas, risotos e porções. Peça aqui e acompanhe o seu pedido.',
   'whatsapp': '5542999006578', 'address': 'Rua Osório de Almeida Taques, 400 · Estrela · Ponta Grossa',
   'hours': 'Todos os dias · 11h às 23h30', 'instagram': '@estrelagastrobar',
   'cor': '#8E1C22', 'logo_url': f'{URL}/logo.png', 'capa_url': f'{URL}/topo.jpg',
   'delivery_fee': 0, 'min_order': 0, 'accept_orders': True, 'faz_entrega': False, 'faz_retirada': True, 'pagamentos': ['Pix', 'Cartão', 'Dinheiro'],
-  'extra': {'paleta': 'premium', 'etiqueta': 'Gastrobar · Ponta Grossa', 'secoes': {
+  'extra': {'paleta': 'premium', 'vitrine': 'gastro', 'categorias': {
+    'Carnes e peixes': {'sub': 'Grelhados, assados e clássicos do Estrela', 'nota': 'Servidos com acompanhamento'},
+    'Massas e risotos': {'sub': 'Massas frescas e risotos cremosos', 'nota': 'Preparados na hora'},
+    'Entradas e porções': {'sub': 'Para começar e para dividir', 'nota': 'Ideais para a mesa'},
+    'Sobremesas': {'sub': 'O final perfeito', 'nota': 'Para adoçar a noite'},
+    'Bebidas': {'sub': 'Cervejas, refrigerantes e água', 'nota': 'Sempre bem geladas'},
+    'Vinhos e espumantes': {'sub': 'Rótulos para acompanhar o seu prato', 'nota': 'Garrafa de 750 ml'}},
+  'etiqueta': 'Gastrobar · Ponta Grossa', 'secoes': {
     'sobre': {'titulo': 'Sabores inesquecíveis em um só lugar',
               'texto': 'À noite, cardápio à la carte com carnes, camarões, massas, risotos e porções.\nPeça aqui e acompanhe o seu pedido até a sua porta.',
               'foto': f'{URL}/cardapio/tabua.jpg'},

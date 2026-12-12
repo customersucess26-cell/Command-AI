@@ -3,7 +3,7 @@
   "slug": "estrela-gastrobar",
   "store_name": "Estrela Gastrobar",
   "modelo": "restaurante",
-  "descricao": "Carnes, camarões, massas, risotos, lanches e porções. Peça aqui e acompanhe o seu pedido.",
+  "descricao": "Carnes, camarões, massas, risotos e porções. Peça aqui e acompanhe o seu pedido.",
   "whatsapp": "5542999006578",
   "address": "Rua Osório de Almeida Taques, 400 · Estrela · Ponta Grossa",
   "hours": "Todos os dias · 11h às 23h30",
@@ -23,6 +23,33 @@
   ],
   "extra": {
    "paleta": "premium",
+   "vitrine": "gastro",
+   "categorias": {
+    "Carnes e peixes": {
+     "sub": "Grelhados, assados e clássicos do Estrela",
+     "nota": "Servidos com acompanhamento"
+    },
+    "Massas e risotos": {
+     "sub": "Massas frescas e risotos cremosos",
+     "nota": "Preparados na hora"
+    },
+    "Entradas e porções": {
+     "sub": "Para começar e para dividir",
+     "nota": "Ideais para a mesa"
+    },
+    "Sobremesas": {
+     "sub": "O final perfeito",
+     "nota": "Para adoçar a noite"
+    },
+    "Bebidas": {
+     "sub": "Cervejas, refrigerantes e água",
+     "nota": "Sempre bem geladas"
+    },
+    "Vinhos e espumantes": {
+     "sub": "Rótulos para acompanhar o seu prato",
+     "nota": "Garrafa de 750 ml"
+    }
+   },
    "etiqueta": "Gastrobar · Ponta Grossa",
    "secoes": {
     "sobre": {
@@ -105,6 +132,63 @@
      ]
     },
     {
+     "nome": "Chateaubriand",
+     "desc": "Miolo do filé alto e suculento, com batatas e molho especial.",
+     "preco": 99.9,
+     "unid": "",
+     "foto": "/estrelagastrobar/img/cardapio/chateaubriand.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": [
+      {
+       "id": "h1",
+       "nome": "Ponto da carne",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "h11",
+         "nome": "Mal passado",
+         "preco": 0
+        },
+        {
+         "id": "h12",
+         "nome": "Ao ponto",
+         "preco": 0
+        },
+        {
+         "id": "h13",
+         "nome": "Bem passado",
+         "preco": 0
+        }
+       ]
+      },
+      {
+       "id": "h2",
+       "nome": "Acompanhamento",
+       "min": 1,
+       "max": 1,
+       "itens": [
+        {
+         "id": "h21",
+         "nome": "Arroz e batata frita",
+         "preco": 0
+        },
+        {
+         "id": "h22",
+         "nome": "Risoto de parmesão",
+         "preco": 12
+        },
+        {
+         "id": "h23",
+         "nome": "Legumes salteados",
+         "preco": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
      "nome": "Corte grelhado na tábua",
      "desc": "Carne nobre fatiada, servida na tábua com acompanhamentos.",
      "preco": 129.9,
@@ -137,6 +221,16 @@
        ]
       }
      ]
+    },
+    {
+     "nome": "Frango ao vinho",
+     "desc": "Sobrecoxa cozida lentamente no vinho tinto, com cebolinhas e cogumelos.",
+     "preco": 64.9,
+     "unid": "",
+     "foto": "/estrelagastrobar/img/cardapio/frango-vinho.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
     },
     {
      "nome": "Camarões",
@@ -207,21 +301,21 @@
      ]
     },
     {
-     "nome": "Polvo grelhado",
-     "desc": "Tentáculo grelhado no ponto, sobre creme de páprica defumada.",
-     "preco": 98.9,
+     "nome": "Salmão em papillote",
+     "desc": "Salmão assado no papel com ervas, limão e legumes.",
+     "preco": 79.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/cardapio/polvo.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/papillote.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
     },
     {
-     "nome": "Vieiras na manteiga",
-     "desc": "Vieiras seladas na manteiga noisette, com ervas frescas.",
-     "preco": 89.9,
+     "nome": "Steak tartare",
+     "desc": "Carne picada na ponta da faca, temperada, com gema e torradas.",
+     "preco": 54.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/cardapio/vieiras.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/tartare.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -248,7 +342,7 @@
      "unid": "",
      "foto": "/estrelagastrobar/img/cardapio/trufado.jpg",
      "destaque": true,
-     "selo": "Da casa",
+     "selo": "Especial",
      "opcoes": []
     },
     {
@@ -442,7 +536,7 @@
    ]
   },
   {
-   "nome": "Cervejas e refrigerantes",
+   "nome": "Bebidas",
    "itens": [
     {
      "nome": "Cerveja long neck",
