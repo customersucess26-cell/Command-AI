@@ -400,6 +400,14 @@ s = s.replace('/* voltar ao topo com anel */', '''/* galeria: só as fotos que c
     const ok=()=>{f.dataset.ok='1';pronto()},erro=()=>{pronto()};
     if(i.complete&&i.naturalWidth)ok();else if(i.complete)erro();else{i.addEventListener('load',ok);i.addEventListener('error',erro)}})})();
 /* voltar ao topo com anel */''', 1)
+css += """
+/* ===== destaques: fundo na paleta da foto do topo (ardósia escura, quase preta) ===== */
+.quadro{background:radial-gradient(800px 500px at 50% 0%,rgba(210,168,91,.06),transparent 60%),
+  radial-gradient(600px 600px at 100% 100%,rgba(142,28,34,.10),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300' preserveAspectRatio='none'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .085 0 0 0 0 .065 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E") center/100% 100% no-repeat,
+  linear-gradient(160deg,#0f120e,#070806 55%,#0b0d09)}
+.prato .foto,.cf-card .foto{background:radial-gradient(circle at 34% 28%,#2c3027,#11140e 56%,#050604)}
+"""
 css += '''
 /* ===== galeria (fotos inteiras, sem corte) ===== */
 .galeria-sec{padding-top:40px}
