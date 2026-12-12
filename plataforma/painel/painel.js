@@ -964,12 +964,20 @@ function guardaMarca(s){if(!s||!s.slug)return;const m={logo:s.logo_url||'',cor:(
   aplicaMarcaLoja(m);lsSet('bc-marca-'+s.slug,m)}
 /* antes do login: a marca da loja do link (?loja=slug), primeiro a guardada e depois a do banco */
 if(LOJA_URL){const g=lsGet('bc-marca-'+LOJA_URL,null);if(g)aplicaMarcaLoja(g);
-  if(CFG.supabaseUrl&&CFG.supabaseKey)fetch(CFG.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/lojas?select=slug,store_name,logo_url,cor,extra&slug=eq.'+encodeURIComponent(LOJA_URL)+'&limit=1',
+  if(CFG.supabaseUrl&&CFG.supabaseKey)fetch(CFG.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/lojas?select=slug,store_name,logo_url,capa_url,cor,extra&slug=eq.'+encodeURIComponent(LOJA_URL)+'&limit=1',
     {headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(r=>{const l=r&&r[0];if(!l||started)return;
-      document.querySelectorAll('#auth .loja-nome').forEach(e=>e.textContent=String(l.store_name||'').slice(0,60));guardaMarca(l);
+      document.querySelectorAll('#auth .loja-nome').forEach(e=>e.textContent=String(l.store_name||'').slice(0,60));guardaMarca(l);fundoEntrada(l);
       const sl=$('#semLoja');if(sl){const t=sl.querySelector('h1'),m=sl.querySelector('.muted'),bt=sl.querySelector('a.btn');
         if(t)t.textContent='Acesso ainda não liberado';if(m)m.textContent='Esta conta entrou, mas ainda não faz parte da equipe do '+(l.store_name||'restaurante')+'. Peça para o responsável pelo painel liberar o seu acesso.';if(bt)bt.hidden=true};
       const sub=$('#auth .auth-brand small');if(sub)sub.textContent='Painel do restaurante';const pe=$('#fLogin .fino.centro');if(pe)pe.textContent='Acesso da equipe do '+(l.store_name||'restaurante')+'.'}).catch(()=>{})}
 function fontesLuxo(){if(document.getElementById('fontesLuxo'))return;const l=document.createElement('link');l.id='fontesLuxo';l.rel='stylesheet';
   l.href='https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap';document.head.appendChild(l)}
+
+/* ===== entrada padrão: foto do topo do site da loja ao fundo ===== */
+function fundoEntrada(l){const ex=(l&&l.extra)||{},d=urlImgMarca(ex.fundoEntrada||ex.capaEntrada||l.capa_url),c=urlImgMarca(ex.fundoEntradaCelular||ex.capaEntrada||ex.fundoEntrada||l.capa_url);
+  if(!d){$('#auth').classList.remove('com-fundo');return}lsSet('bc-fundo-'+LOJA_URL,{d,c});aplicaFundo(d,c)}
+function aplicaFundo(d,c){const a=$('#auth');a.classList.add('com-fundo');
+  a.style.setProperty('--fundo-d','url("'+d+'")');a.style.setProperty('--fundo-c','url("'+(c||d)+'")');
+  [[d,'--fundo-rd'],[c||d,'--fundo-rc']].forEach(([u,v])=>{const im=new Image();im.onload=()=>a.style.setProperty(v,String(im.naturalHeight/im.naturalWidth));im.src=u})}
+if(LOJA_URL){const f=lsGet('bc-fundo-'+LOJA_URL,null);if(f&&f.d)aplicaFundo(f.d,f.c)}
 })();

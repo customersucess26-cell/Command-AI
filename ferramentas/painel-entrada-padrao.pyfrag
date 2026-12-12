@@ -1,0 +1,45 @@
+# Trecho do montar-painel-plataforma.py (carregado por exec): entrada padrão de todas as lojas.
+# /painel/?loja=slug: o cartão de entrada no meio, por cima da foto do topo do site da loja (inteira, sem corte).
+# Foto: extra.fundoEntrada (computador) e extra.fundoEntradaCelular (celular); sem elas, extra.capaEntrada ou a capa da loja.
+# entrar.html?loja=slug manda para cá, então os dois caminhos mostram a mesma tela (senha e código das 2 etapas).
+j = troca(j, "lojas?select=slug,store_name,logo_url,cor,extra&slug=eq.'+encodeURIComponent(LOJA_URL)",
+          "lojas?select=slug,store_name,logo_url,capa_url,cor,extra&slug=eq.'+encodeURIComponent(LOJA_URL)")
+j = troca(j, "guardaMarca(l);\n      const sl=$('#semLoja');", "guardaMarca(l);fundoEntrada(l);\n      const sl=$('#semLoja');")
+_k = j.rstrip().rfind('})();')
+j = j[:_k] + r'''
+/* ===== entrada padrão: foto do topo do site da loja ao fundo ===== */
+function fundoEntrada(l){const ex=(l&&l.extra)||{},d=urlImgMarca(ex.fundoEntrada||ex.capaEntrada||l.capa_url),c=urlImgMarca(ex.fundoEntradaCelular||ex.capaEntrada||ex.fundoEntrada||l.capa_url);
+  if(!d){$('#auth').classList.remove('com-fundo');return}lsSet('bc-fundo-'+LOJA_URL,{d,c});aplicaFundo(d,c)}
+function aplicaFundo(d,c){const a=$('#auth');a.classList.add('com-fundo');
+  a.style.setProperty('--fundo-d','url("'+d+'")');a.style.setProperty('--fundo-c','url("'+(c||d)+'")');
+  [[d,'--fundo-rd'],[c||d,'--fundo-rc']].forEach(([u,v])=>{const im=new Image();im.onload=()=>a.style.setProperty(v,String(im.naturalHeight/im.naturalWidth));im.src=u})}
+if(LOJA_URL){const f=lsGet('bc-fundo-'+LOJA_URL,null);if(f&&f.d)aplicaFundo(f.d,f.c)}
+''' + j[_k:]
+
+css += r"""
+/* ===== entrada padrão: cartão no meio, foto do topo do site ao fundo, inteira ===== */
+#auth.com-fundo{position:relative;isolation:isolate;background:#0D0B09;overflow:hidden}
+#auth.com-fundo::before{content:"";position:fixed;z-index:-2;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(100vw,calc(100vh / var(--fundo-rd,.6)));height:min(calc(100vw * var(--fundo-rd,.6)),100vh);
+  background:var(--fundo-d) center/100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+#auth.com-fundo::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 34% 60% at 50% 50%,rgba(10,8,6,.5),rgba(10,8,6,.12) 100%)}
+#auth.com-fundo .auth-card{background:rgba(22,18,15,.86);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+  border-color:rgba(232,191,122,.28);box-shadow:0 40px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.35)}
+#auth.com-fundo .auth-pe{border-top-color:rgba(232,191,122,.16)}
+#auth .auth-esqueci{justify-self:center;font-size:13px}
+@media (max-width:700px){
+  #auth.com-fundo{display:block;min-height:100vh;padding:calc(100vw * var(--fundo-rc,.8) - 56px) 14px 28px}
+  #auth.com-fundo::before{position:absolute;left:0;top:0;transform:none;width:100%;height:calc(100vw * var(--fundo-rc,.8));
+    background:var(--fundo-c) top/100% auto no-repeat;
+    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent);-webkit-mask-composite:source-over;mask-composite:add}
+  #auth.com-fundo::after{position:absolute;background:linear-gradient(180deg,rgba(10,8,6,.25),transparent 30%)}
+  #auth.com-fundo .auth-card{max-width:none;padding:26px 20px;background:rgba(22,18,15,.94)}
+}
+"""
+h = troca(h, '''      <button class="btn primary big" type="submit">Entrar</button>
+      <p class="muted fino centro">''', '''      <button class="btn primary big" type="submit">Entrar</button>
+      <a class="btn link auth-esqueci" href="../entrar.html">Esqueci a senha</a>
+      <p class="muted fino centro">''')
+open(f"{DEST}/index.html", "w", encoding="utf-8").write(h)

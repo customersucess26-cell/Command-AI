@@ -14,6 +14,8 @@
   /* entrada com a marca da loja: entrar.html?loja=slug mostra a capa e a logo da loja (o resto da tela não muda) */
   var lojaMarca = (params.get("loja") || "").trim().toLowerCase();
   if (!/^[a-z0-9-]{3,40}$/.test(lojaMarca)) lojaMarca = "";
+  /* entrada padrão das lojas: o cartão do painel por cima da foto do site (o mesmo de /painel/?loja=slug) */
+  if (lojaMarca && !convite && !/type=recovery|access_token/.test(location.hash)) { location.replace("/painel/?loja=" + encodeURIComponent(lojaMarca)); return; }
   /* já pinta a tela no visual escuro da loja antes da resposta do banco (evita piscar o creme) */
   if (lojaMarca) document.body.classList.add("entrada-loja");
   var painelUrl = "/painel/" + (lojaMarca ? "?loja=" + encodeURIComponent(lojaMarca) : "");
