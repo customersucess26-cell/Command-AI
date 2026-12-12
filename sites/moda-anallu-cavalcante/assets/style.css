@@ -910,3 +910,17 @@ body{background:var(--marfim);letter-spacing:.005em}
 @media (prefers-reduced-motion:reduce){.hero-texto>*,.hero-foto{animation:none}}
 .look-foto>img.fundo{display:none}.look-foto>img.principal{object-fit:cover;object-position:center 30%}
 .look-foto>img.principal{object-position:center}
+
+/* topo no estilo original: faixa clara, logo AC, nome em caixa alta */
+.faixa{background:#F2E6D8;color:var(--texto);height:38px;border-bottom:1px solid var(--borda)}
+.faixa b{color:var(--texto)}
+.faixa span+span{border-left-color:rgba(43,36,32,.25)}
+.topo{background:rgba(248,242,235,.92)}
+.topo .marca{gap:14px}
+.topo .marca-txt{align-items:stretch}
+.topo .marca-nome{font:500 27px/1 var(--serif);letter-spacing:.06em;text-transform:uppercase}
+.topo .marca-sub{display:block;font:400 9.5px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--mocha);margin:7px 0 0;padding:0 0 0 2px}
+.topo .menu a{font:500 11.5px/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--texto)}
+@media (max-width:900px){.topo .marca-nome{font-size:21px}.topo .marca-sub{font-size:8.5px;letter-spacing:.36em}.topo .menu a{font-size:13px}}
+@media (max-width:640px){.topo .marca-nome{font-size:17px;letter-spacing:.03em}.topo .marca-sub{display:none}}
+.topo .menu .sale{color:#A0473B}
