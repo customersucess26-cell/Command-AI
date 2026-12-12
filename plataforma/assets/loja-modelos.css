@@ -463,3 +463,11 @@ body.pal-gastro .g-sub{margin-left:98px}
 body.pal-gastro{background:radial-gradient(1200px 800px at 50% 0,rgba(44,66,52,.38),transparent 70%) no-repeat,linear-gradient(180deg,#0d1311,#0a0e0c 40%,#0c110f) fixed,#0b0f0d}
 body.pal-gastro .abas{background:rgba(11,15,13,.93)}
 @media (max-width:860px){body.pal-gastro .g-sub{margin-left:0}body.pal-gastro .aba,body.pal-gastro .abas-trilho.col3 .aba{font-size:15.5px}}
+/* gastro: foto da capa inteira (sem corte), na largura do cardápio, sumindo aos poucos nas bordas até o fundo */
+body.pal-gastro .capa-faixa{max-width:1380px;padding:0 16px;margin:-70px auto 0}
+body.pal-gastro .capa-faixa img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;box-shadow:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 7%,#000 22%,#000 78%,rgba(0,0,0,.35) 93%,transparent 100%),linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 12%,#000 26%,#000 74%,rgba(0,0,0,.5) 88%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 7%,#000 22%,#000 78%,rgba(0,0,0,.35) 93%,transparent 100%),linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 12%,#000 26%,#000 74%,rgba(0,0,0,.5) 88%,transparent 100%);
+  mask-composite:intersect}
+@media (max-width:860px){body.pal-gastro .capa-faixa{padding:0;margin-top:-30px}body.pal-gastro .capa-faixa img{aspect-ratio:auto;border-radius:0}}
