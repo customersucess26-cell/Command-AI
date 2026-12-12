@@ -553,6 +553,7 @@ css += """
 """
 # foto da entrada do painel (extra.painelFoto)
 shutil.copy(f'{AQUI}/entrada-painel.jpg', f'{DEST}/img/entrada-painel.jpg')
+shutil.copy(f'{AQUI}/entrada-painel-larga.jpg', f'{DEST}/img/entrada-painel-larga.jpg')
 s = s.replace('\n</style>\n</head>', css + '\n</style>\n</head>', 1)
 open(p, 'w').write(s)
 

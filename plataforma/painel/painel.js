@@ -963,7 +963,7 @@ function aplicaMarcaLoja(m){const chave=JSON.stringify(m||{});if(chave===marcaAt
 function guardaMarca(s){if(!s||!s.slug)return;const m={logo:s.logo_url||'',cor:((s.extra||{}).painelCor)||s.cor||'',tema:!!((s.extra||{}).painelMarca)};
   aplicaMarcaLoja(m);lsSet('bc-marca-'+s.slug,m)}
 function fotoEntrada(l){const u=urlImgMarca((l.extra||{}).painelFoto),a=$('#auth');if(!u||!a||a.querySelector('.auth-foto'))return;
-  const f=document.createElement('div');f.className='auth-foto';f.setAttribute('aria-hidden','true');f.style.backgroundImage='url("'+u+'")';a.prepend(f);a.classList.add('com-foto');
+  const f=document.createElement('div');f.className='auth-foto';f.setAttribute('aria-hidden','true');f.style.backgroundImage='url("'+u+'")';a.prepend(f);a.classList.add('com-foto');const lg=urlImgMarca((l.extra||{}).painelFotoLarga)||u;a.style.setProperty('--foto-larga','url("'+lg+'")');
   const s=$('#lgSenha');if(s&&!s.parentNode.querySelector('.olho')){const b=document.createElement('button');b.type='button';b.className='olho';b.setAttribute('aria-label','Mostrar senha');b.setAttribute('aria-pressed','false');
     b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
     b.addEventListener('click',()=>{const v=s.type==='password';s.type=v?'text':'password';b.setAttribute('aria-pressed',String(v));b.setAttribute('aria-label',v?'Esconder senha':'Mostrar senha')});s.after(b)}
