@@ -966,5 +966,7 @@ function guardaMarca(s){if(!s||!s.slug)return;const m={logo:s.logo_url||'',cor:s
 if(LOJA_URL){const g=lsGet('bc-marca-'+LOJA_URL,null);if(g)aplicaMarcaLoja(g);
   if(CFG.supabaseUrl&&CFG.supabaseKey)fetch(CFG.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/lojas?select=slug,store_name,logo_url,cor,extra&slug=eq.'+encodeURIComponent(LOJA_URL)+'&limit=1',
     {headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(r=>{const l=r&&r[0];if(!l||started)return;
-      document.querySelectorAll('#auth .loja-nome').forEach(e=>e.textContent=String(l.store_name||'').slice(0,60));guardaMarca(l)}).catch(()=>{})}
+      document.querySelectorAll('#auth .loja-nome').forEach(e=>e.textContent=String(l.store_name||'').slice(0,60));guardaMarca(l);
+      const sl=$('#semLoja');if(sl){const t=sl.querySelector('h1'),m=sl.querySelector('.muted'),bt=sl.querySelector('a.btn');
+        if(t)t.textContent='Acesso ainda não liberado';if(m)m.textContent='Esta conta entrou, mas ainda não faz parte da equipe do '+(l.store_name||'restaurante')+'. Peça para o responsável pelo painel liberar o seu acesso.';if(bt)bt.hidden=true}}).catch(()=>{})}
 })();

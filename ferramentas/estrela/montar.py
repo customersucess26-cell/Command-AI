@@ -545,6 +545,12 @@ LOGO_SVG = """<svg id="janela-img" viewBox="0 0 600 600" role="img" aria-label="
 <text x="303" y="478" text-anchor="middle" font-family="Jost,system-ui,sans-serif" font-weight="500" font-size="36" letter-spacing="9" fill="#f0e2c8">GASTROBAR</text>
 </svg>"""
 troca('<img id="janela-img" src="img/ambiente.jpg" alt="Mesa posta com taças e velas acesas (foto ilustrativa)">', LOGO_SVG)
+# link da área do restaurante (painel com a marca do Estrela) no rodapé
+troca('· <a href="admin/" rel="nofollow" style="display:none"></a></div>',
+      '· <a class="area-rest" href="/painel/?loja=estrela-gastrobar" rel="nofollow">Área do restaurante</a></div>')
+css += """
+.aviso .area-rest{color:var(--ambar-2,#f0d49a);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+"""
 s = s.replace('\n</style>\n</head>', css + '\n</style>\n</head>', 1)
 open(p, 'w').write(s)
 
