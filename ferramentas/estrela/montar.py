@@ -46,6 +46,8 @@ shutil.copy(f'{EB}/ambiente.jpg', f'{DEST}/img/ambiente.jpg')
 Image.open(f'{AQUI}/logo.png').convert('RGB').resize((320, 320), Image.LANCZOS).save(f'{DEST}/img/logo.png', optimize=True)
 # foto do topo: risoto com camarões (lado esquerdo escuro, onde fica o título)
 Image.open(f'{AQUI}/topo-camarao.webp').convert('RGB').crop((600, 0, 2000, 844)).save(f'{DEST}/img/topo.jpg', quality=86, optimize=True, progressive=True)  # corta o vazio da esquerda: prato maior
+# capa da loja (/l/estrela-gastrobar): recorte simétrico em volta do prato, que fica no centro exato
+Image.open(f'{AQUI}/topo-camarao.webp').convert('RGB').crop((400, 44, 2000, 844)).save(f'{DEST}/img/capa-loja.jpg', quality=86, optimize=True, progressive=True)
 
 # ---------- cardápio (sem preço até o cliente mandar o dele) ----------
 P = {
@@ -78,6 +80,8 @@ PRATOS = {
  'porcoes': L('fritas', 'batata', 'onion', 'tabua', 'bruschetta', 'carpaccio'),
  'sobremesas': L('fondant', 'tiramisu', 'cheesecake', 'torta'),
 }
+# quadro "Destaques da noite": 6 pratos em grade 3 x 2 (modelo aprovado pelo cliente)
+PRATOS['destaques'] = L('mignon', 'camarao', 'trufado', 'tabua', 'corte', 'salmao')
 SECOES = [
  ('almoco', 'Buffet do <em>almoço</em>', 'Buffet por quilo, todos os dias'),
  ('carnes', 'Carnes e <em>camarões</em>', 'À la carte, à noite'),
@@ -429,14 +433,118 @@ FACHADA = """<section class="fachada" aria-label="Fachada do Estrela Gastrobar">
 troca('</div></section>\n</main>', '</div></section>\n' + FACHADA + '</main>')
 css += """
 /* ===== fachada no fim do site: foto inteira que nasce e some no fundo escuro ===== */
-.fachada{position:relative;margin:30px 0 0;padding:0}
-.fach-foto{margin:0;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+.fachada{position:relative;margin:30px auto 0;padding:0 max(24px,env(safe-area-inset-left));max-width:1040px}
+.fach-foto{margin:0;--fv:linear-gradient(transparent,#000 12%,#000 82%,transparent);--fh:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:var(--fv),var(--fh);-webkit-mask-composite:source-in;mask-image:var(--fv),var(--fh);mask-composite:intersect}
 .fach-foto img{display:block;width:100%;height:auto}
 .fach-txt{position:relative;text-align:center;margin:-34px auto 0;padding:0 16px 54px;color:var(--suave,#b9ab95)}
 .fach-txt p{margin:0}
 .fach-tit{font:italic 400 clamp(1.6rem,3vw,2.4rem)/1.1 var(--serif);color:var(--ambar-2,#f0d49a);margin-bottom:8px!important}
-@media (max-width:860px){.fach-txt{margin-top:-10px;padding-bottom:40px}}
+@media (max-width:860px){.fachada{padding:0 16px}.fach-txt{margin-top:-6px;padding-bottom:40px}}
 """
+# ===== quadro "Destaques da noite" no modelo aprovado: marca, estrela, 3 x 2 pratos redondos e faixa de 3 ícones =====
+QUADRO_NOVO = '''<div class="quadro-cab">
+        <div class="q-marca"><img src="img/logo.png" alt="" width="84" height="84"><span><b>ESTRELA</b><small>GASTROBAR</small></span></div>
+        <div class="q-estrela" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="m12 2.6 2.8 6.1 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.8 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg><i></i></div>
+        <div class="sub">À LA CARTE</div><h2 class="quadro-tit">Destaques da <em>noite</em></h2><p class="data-noite" data-cfg="horarioCurto">Todos os dias · 11h às 23h30</p></div>
+      <div class="grade quadro-grade" data-cat="destaques"></div>
+      <div class="q-faixa">
+        <div><svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 24h24M6.5 24a9.5 9.5 0 0 1 19 0M16 14.5v-2.2M14 12.3h4M3 27h26"/></svg><span>Buffet no almoço</span></div>
+        <div><svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M9 6h14l5 7-12 14L4 13zM4 13h24M12.5 6 10 13l6 14 6-14-2.5-7"/></svg><span>À la carte à noite</span></div>
+        <div><svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M10 4h12l-.6 8a5.4 5.4 0 0 1-10.8 0zM10.3 9h11.4M16 17.4V27M11 28h10"/></svg><span>Happy hour e música ao vivo</span></div>
+      </div>'''
+s, n_ = re.subn(r'<div class="quadro-cab"><div class="sub"><i></i>À LA CARTE<i></i></div><h2 class="quadro-tit">Destaques da <em>noite</em></h2><p class="data-noite" data-cfg="horarioCurto">[^<]*</p></div>\s*<div class="grade quadro-grade" data-cat="noite"></div>\s*<p class="quadro-pe">.*?</p>', lambda m: QUADRO_NOVO, s, count=1, flags=re.S)
+assert n_ == 1, 'quadro não encontrado'
+css += """
+/* ===== quadro "Destaques da noite" (modelo aprovado) ===== */
+.quadro{max-width:1180px}
+.quadro .ramo{display:none}
+.q-marca{display:flex;align-items:center;justify-content:center;gap:18px}
+.q-marca img{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 1px rgba(217,181,106,.55),0 10px 30px -10px #000}
+.q-marca span{display:flex;flex-direction:column;align-items:flex-start;gap:8px;line-height:1}
+.q-marca b{font:400 2rem/1 var(--sans);letter-spacing:.34em;color:var(--creme)}
+.q-marca small{font:500 .8rem/1 var(--sans);letter-spacing:.62em;color:var(--ambar-2,#f0d49a)}
+.q-estrela{display:flex;align-items:center;justify-content:center;gap:22px;margin:30px 0 22px;color:var(--ambar-2,#f0d49a)}
+.q-estrela i{width:min(220px,26vw);height:1px;background:linear-gradient(90deg,transparent,rgba(217,181,106,.75))}
+.q-estrela i:last-child{background:linear-gradient(90deg,rgba(217,181,106,.75),transparent)}
+.quadro-cab .sub{display:block;margin:0;font:400 .9rem/1 var(--sans);letter-spacing:.5em;margin-right:-.5em;color:var(--creme-2)}
+.quadro-cab h2.quadro-tit{margin:14px 0 0;font:italic 400 clamp(2.6rem,6.2vw,4.8rem)/1.05 var(--serif);letter-spacing:0;margin-right:0;color:var(--creme)}
+.quadro-cab h2.quadro-tit em{color:var(--ambar-2,#f0d49a)}
+.quadro-cab .data-noite{display:flex;align-items:center;gap:18px;margin:16px 0 0;font:italic 400 1.35rem/1.2 var(--serif);color:var(--creme-2);letter-spacing:.02em;text-transform:none}
+.quadro-cab .data-noite::before,.quadro-cab .data-noite::after{content:"";width:64px;height:1px;background:rgba(217,181,106,.55)}
+.quadro .quadro-grade.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:48px 34px!important;margin-top:56px}
+.quadro-grade .prato{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.quadro-grade .prato .foto{width:min(270px,100%);padding:3.2%;background:#0b0a09;box-shadow:0 0 0 1.5px rgba(217,181,106,.7),0 26px 44px -22px #000}
+.quadro-grade .prato .txt{margin-top:22px}
+.quadro-grade .prato h4{margin:0 auto;font:500 1.15rem/1.4 var(--serif);letter-spacing:.26em;text-transform:uppercase;color:#EBD7AE;max-width:15em}
+.quadro-grade .prato h4::after{content:"";display:block;width:26px;height:1px;margin:14px auto 0;background:var(--ambar-2,#f0d49a)}
+.quadro-grade .prato:hover h4{color:var(--ambar-2,#f0d49a)}
+.quadro-grade .prato p{margin:12px auto 0;max-width:26ch;font-size:.98rem;line-height:1.55;color:var(--creme-2)}
+.quadro-grade .prato .preco{display:none}
+.q-faixa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:60px;border-top:1px solid rgba(217,181,106,.28);border-bottom:1px solid rgba(217,181,106,.28)}
+.q-faixa>div{display:flex;align-items:center;justify-content:center;gap:16px;padding:22px 12px;color:var(--ambar-2,#f0d49a)}
+.q-faixa>div+div{border-left:1px solid rgba(217,181,106,.28)}
+.q-faixa span{font:400 1.05rem/1.3 var(--sans);color:var(--creme)}
+@media (max-width:860px){
+  .q-marca img{width:64px;height:64px}.q-marca b{font-size:1.5rem}.q-marca small{font-size:.66rem}
+  .q-estrela{margin:22px 0 16px}
+  .quadro-cab .data-noite{font-size:1.1rem;gap:12px}.quadro-cab .data-noite::before,.quadro-cab .data-noite::after{width:30px}
+  .quadro .quadro-grade.grade{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:34px 16px!important;margin-top:40px}
+  .quadro-grade .prato .txt{margin-top:16px}
+  .quadro-grade .prato h4{font-size:.92rem;letter-spacing:.16em}
+  .quadro-grade .prato p{font-size:.84rem}
+  .q-faixa{grid-template-columns:1fr;margin-top:44px}
+  .q-faixa>div{justify-content:flex-start;padding:14px 8px}
+  .q-faixa>div+div{border-left:0;border-top:1px solid rgba(217,181,106,.18)}
+}
+"""
+
+# ---------- todas as categorias no mesmo desenho dos Destaques (pratos redondos centralizados) ----------
+css += """
+/* ===== categorias: prato redondo com aro dourado, nome em caixa alta e traço ===== */
+.categoria .grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:48px 30px!important;margin-top:56px}
+.categoria .grade:has(>.prato:nth-child(5)):not(:has(>.prato:nth-child(7))){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:48px 34px!important}
+.categoria .grade .prato{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.categoria .grade .prato .foto{width:min(250px,100%);padding:3.2%;background:#0b0a09;box-shadow:0 0 0 1.5px rgba(217,181,106,.7),0 26px 44px -22px #000}
+.categoria .grade .prato .txt{margin-top:22px}
+.categoria .grade .prato h4{margin:0 auto;font:500 1.08rem/1.4 var(--serif);letter-spacing:.22em;text-transform:uppercase;color:#EBD7AE;max-width:15em}
+.categoria .grade .prato h4::after{content:"";display:block;width:26px;height:1px;margin:14px auto 0;background:var(--ambar-2,#f0d49a)}
+.categoria .grade .prato:hover h4{color:var(--ambar-2,#f0d49a)}
+.categoria .grade .prato p{margin:12px auto 0;max-width:26ch;font-size:.95rem;line-height:1.55;color:var(--creme-2)}
+.categoria .grade .prato .preco{display:none}
+@media (max-width:1040px){.categoria .grade{grid-template-columns:repeat(2,minmax(0,1fr))!important}.categoria .grade:has(>.prato:nth-child(5)):not(:has(>.prato:nth-child(7))){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:860px){
+  .categoria .grade,.categoria .grade:has(>.prato:nth-child(5)):not(:has(>.prato:nth-child(7))){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:34px 16px!important;margin-top:40px}
+  .categoria .grade .prato .txt{margin-top:16px}
+  .categoria .grade .prato h4{font-size:.9rem!important;letter-spacing:.14em!important}
+  .categoria .grade .prato p{font-size:.82rem!important}
+}
+/* ===== ajustes de celular: nomes sem hífen quebrado, botões com respiro ===== */
+.categoria .grade .prato h4,.quadro-grade .prato h4{overflow-wrap:normal!important;hyphens:none!important;-webkit-hyphens:none!important;word-break:normal!important}
+.pedir-online{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px}
+.pedir-online p{flex-basis:100%}
+@media (max-width:420px){.categoria .grade .prato h4,.quadro-grade .prato h4{font-size:.8rem!important;letter-spacing:.1em!important}}
+/* ===== Sobre o Estrela: a logo no lugar da foto ===== */
+#janela-img{display:block;width:100%;height:auto;aspect-ratio:1;transform:none!important}
+.janela{align-self:center}
+"""
+LOGO_SVG = """<svg id="janela-img" viewBox="0 0 600 600" role="img" aria-label="Logo do Estrela Gastrobar" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="lg-fundo" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="#9a1424"/><stop offset=".55" stop-color="#6a0814"/><stop offset="1" stop-color="#3c0309"/></radialGradient>
+<linearGradient id="lg-ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dca0"/><stop offset=".5" stop-color="#c8923f"/><stop offset="1" stop-color="#f0cf8a"/></linearGradient>
+<linearGradient id="lg-escudo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0242c"/><stop offset=".45" stop-color="#5a0c12"/><stop offset="1" stop-color="#140406"/></linearGradient>
+</defs>
+<circle cx="300" cy="300" r="300" fill="url(#lg-fundo)"/>
+<circle cx="300" cy="300" r="282" fill="none" stroke="url(#lg-ouro)" stroke-width="3"/>
+<g fill="none" stroke="url(#lg-ouro)" stroke-width="5" stroke-linecap="round">
+<path d="M236 300c-30-8-44-30-36-52 6-16 24-18 30-6 5 10-4 18-11 14"/><path d="M226 270c-18-10-20-34-6-44 10-7 22 0 19 10"/>
+<path d="M364 300c30-8 44-30 36-52-6-16-24-18-30-6-5 10 4 18 11 14"/><path d="M374 270c18-10 20-34 6-44-10-7-22 0-19 10"/>
+</g>
+<path d="M238 166q31-4 62-20q31 16 62 20v84q0 50-62 72q-62-22-62-72z" fill="url(#lg-escudo)" stroke="url(#lg-ouro)" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="300.0,196.0 309.4,223.1 338.0,223.6 315.2,240.9 323.5,268.4 300.0,252.0 276.5,268.4 284.8,240.9 262.0,223.6 290.6,223.1" fill="url(#lg-ouro)"/>
+<text x="300" y="418" text-anchor="middle" font-family="Cormorant,Georgia,serif" font-weight="700" font-size="124" fill="#f8ecd4">Estrela</text>
+<text x="303" y="478" text-anchor="middle" font-family="Jost,system-ui,sans-serif" font-weight="500" font-size="36" letter-spacing="9" fill="#f0e2c8">GASTROBAR</text>
+</svg>"""
+troca('<img id="janela-img" src="img/ambiente.jpg" alt="Mesa posta com taças e velas acesas (foto ilustrativa)">', LOGO_SVG)
 s = s.replace('\n</style>\n</head>', css + '\n</style>\n</head>', 1)
 open(p, 'w').write(s)
 

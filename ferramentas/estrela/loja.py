@@ -111,7 +111,7 @@ semente = {'loja': {
   'descricao': 'Carnes, camarões, massas, risotos e porções. Peça aqui e acompanhe o seu pedido.',
   'whatsapp': '5542999006578', 'address': 'Rua Osório de Almeida Taques, 400 · Estrela · Ponta Grossa',
   'hours': 'Todos os dias · 11h às 23h30', 'instagram': '@estrelagastrobar',
-  'cor': '#8E1C22', 'logo_url': f'{URL}/logo.png', 'capa_url': f'{URL}/topo.jpg',
+  'cor': '#8E1C22', 'logo_url': f'{URL}/logo.png', 'capa_url': f'{URL}/capa-loja.jpg',
   'delivery_fee': 0, 'min_order': 0, 'accept_orders': True, 'faz_entrega': False, 'faz_retirada': True, 'pagamentos': ['Pix', 'Cartão', 'Dinheiro'],
   'extra': {'paleta': 'premium', 'vitrine': 'gastro', 'categorias': {
     'Carnes e peixes': {'sub': 'Grelhados, assados e clássicos do Estrela', 'nota': 'Servidos com acompanhamento'},

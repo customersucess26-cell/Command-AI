@@ -1,0 +1,43 @@
+# entrada do painel com a marca da loja: /painel/?loja=<slug> mostra logo, nome e cores da loja antes do login
+j = troca(j, "document.documentElement.style.setProperty('--marca',cor)}",
+          "document.documentElement.style.setProperty('--marca',cor);marcaLogo()}")
+j = troca(j, "\n/* ================= tema ================= */",
+"""
+/* logo da loja no lugar da letra (entrada e menu lateral) */
+function marcaLogo(){const u=imgUrl(settings.logo_url);document.querySelectorAll('.marca-ico').forEach(e=>{e.style.backgroundImage=u?`url('${u.replace(/'/g,'%27')}')`:'';e.classList.toggle('com-logo',!!u)})}
+/* entrada com a marca da loja: o link /painel/?loja=<slug> é o que o restaurante usa */
+(function entradaDaLoja(){let s='';try{s=(new URLSearchParams(location.search).get('loja')||'').toLowerCase()}catch(e){}
+  if(!/^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/.test(s)||!CFG.supabaseUrl||!CFG.supabaseKey)return;
+  fetch(CFG.supabaseUrl.replace(/\\/+$/,'')+'/rest/v1/lojas?select=store_name,logo_url,cor,extra&slug=eq.'+encodeURIComponent(s),{headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey},cache:'no-store'})
+  .then(r=>r.ok?r.json():[]).then(l=>{l=l&&l[0];if(!l||started)return;
+    settings.store_name=l.store_name||settings.store_name;settings.logo_url=l.logo_url||'';if(l.cor)settings.cor=l.cor;marca();
+    const a=$('#auth');a.classList.add('entrada-loja');if(l.extra&&l.extra.paleta==='premium')a.classList.add('entrada-premium');
+    const sub=a.querySelector('.auth-brand small');if(sub)sub.textContent='Painel do restaurante';
+    const pe=a.querySelector('#fLogin .fino.centro');if(pe)pe.textContent='Acesso da equipe do '+(l.store_name||'restaurante')+'.';
+  }).catch(()=>{})})();
+
+/* ================= tema ================= */""")
+css += """
+/* ===== logo da loja no lugar da letra ===== */
+.marca-ico.com-logo{background:#000 center/cover no-repeat;border-radius:50%;box-shadow:0 0 0 1.5px rgba(217,181,106,.75)}
+.marca-ico.com-logo::after{content:none}
+/* ===== entrada com a marca da loja (/painel/?loja=<slug>) ===== */
+.entrada-loja .auth-brand{flex-direction:column;text-align:center;gap:14px}
+.entrada-loja .auth-brand .marca-ico{width:96px;height:96px}
+.entrada-loja .auth-brand .loja-nome{font-size:24px}
+.entrada-loja .auth-card h1{text-align:center}
+.entrada-loja .auth-card .btn.primary{background:var(--marca,#2BA8FF);border-color:var(--marca,#2BA8FF);color:#fff}
+/* paleta premium: preto, vinho e dourado, como o cardápio digital */
+.entrada-premium{background:radial-gradient(900px 520px at 50% -12%,rgba(142,28,34,.42),transparent 62%),radial-gradient(700px 420px at 50% 115%,rgba(201,162,74,.14),transparent 60%),#0c0908}
+.entrada-premium .auth-card{background:linear-gradient(180deg,#17110e,#110c0a);border-color:rgba(217,181,106,.32);box-shadow:0 40px 90px -40px #000,0 0 0 1px rgba(217,181,106,.08) inset}
+.entrada-premium .auth-card h1,.entrada-premium .auth-brand .loja-nome{font-family:var(--f-display);font-weight:600;color:#F6EAD0}
+.entrada-premium .auth-brand small{color:#D9B56A}
+.entrada-premium .auth-card label{color:#B9A58A}
+.entrada-premium .auth-card input{background:#0c0908;border-color:rgba(217,181,106,.28);color:#F6EAD0}
+.entrada-premium .auth-card input:focus{border-color:#D9B56A;outline:2px solid rgba(217,181,106,.25)}
+.entrada-premium .auth-card .btn.primary{background:linear-gradient(180deg,#f0d49a,#c9973f);border-color:#e2bf7a;color:#1a0b0b}
+.entrada-premium .auth-card .btn.link,.entrada-premium .auth-card a{color:#E6C88A}
+.entrada-premium .auth-card .muted,.entrada-premium .auth-pe{color:#9d8b74}
+.entrada-premium .auth-pe{border-color:rgba(217,181,106,.18)}
+.entrada-premium .marca-ico.com-logo{box-shadow:0 0 0 2px rgba(217,181,106,.8),0 0 0 8px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.6)}
+"""

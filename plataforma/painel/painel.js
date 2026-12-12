@@ -49,9 +49,22 @@ function erroAmigavel(e){const m=(e&&(e.message||e.error_description))||'';
   if(/weak|password should/i.test(m))return 'Senha fraca. Use pelo menos 12 caracteres.';
   return 'Não foi possível concluir. Tente de novo.'}
 function marca(){const n=settings.store_name||CFG.nome||'Minha loja';document.querySelectorAll('.loja-nome').forEach(e=>e.textContent=n);document.querySelectorAll('.marca-ico').forEach(e=>e.dataset.letra=n.trim().charAt(0).toUpperCase());document.title=(pendentes()?'('+pendentes()+') ':'')+'Painel · '+n;
-  const cor=settings.cor||CFG.cor;if(cor&&/^#[0-9a-f]{3,8}$/i.test(cor))document.documentElement.style.setProperty('--marca',cor)}
+  const cor=settings.cor||CFG.cor;if(cor&&/^#[0-9a-f]{3,8}$/i.test(cor))document.documentElement.style.setProperty('--marca',cor);marcaLogo()}
 document.querySelectorAll('[data-recurso="pedidos"]').forEach(el=>{if(!RECURSOS.pedidos)el.hidden=true});
 marca();
+
+/* logo da loja no lugar da letra (entrada e menu lateral) */
+function marcaLogo(){const u=imgUrl(settings.logo_url);document.querySelectorAll('.marca-ico').forEach(e=>{e.style.backgroundImage=u?`url('${u.replace(/'/g,'%27')}')`:'';e.classList.toggle('com-logo',!!u)})}
+/* entrada com a marca da loja: o link /painel/?loja=<slug> é o que o restaurante usa */
+(function entradaDaLoja(){let s='';try{s=(new URLSearchParams(location.search).get('loja')||'').toLowerCase()}catch(e){}
+  if(!/^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/.test(s)||!CFG.supabaseUrl||!CFG.supabaseKey)return;
+  fetch(CFG.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/lojas?select=store_name,logo_url,cor,extra&slug=eq.'+encodeURIComponent(s),{headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey},cache:'no-store'})
+  .then(r=>r.ok?r.json():[]).then(l=>{l=l&&l[0];if(!l||started)return;
+    settings.store_name=l.store_name||settings.store_name;settings.logo_url=l.logo_url||'';if(l.cor)settings.cor=l.cor;marca();
+    const a=$('#auth');a.classList.add('entrada-loja');if(l.extra&&l.extra.paleta==='premium')a.classList.add('entrada-premium');
+    const sub=a.querySelector('.auth-brand small');if(sub)sub.textContent='Painel do restaurante';
+    const pe=a.querySelector('#fLogin .fino.centro');if(pe)pe.textContent='Acesso da equipe do '+(l.store_name||'restaurante')+'.';
+  }).catch(()=>{})})();
 
 /* ================= tema ================= */
 function aplicaTema(t){if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;document.querySelectorAll('[data-tema]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tema===(t||'auto')))}
