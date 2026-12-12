@@ -45,7 +45,7 @@ im.crop(((w - q) // 2, (h - q) // 2, (w - q) // 2 + q, (h - q) // 2 + q)).resize
 shutil.copy(f'{EB}/ambiente.jpg', f'{DEST}/img/ambiente.jpg')
 Image.open(f'{AQUI}/logo.png').convert('RGB').resize((320, 320), Image.LANCZOS).save(f'{DEST}/img/logo.png', optimize=True)
 # foto do topo: risoto com camarões (lado esquerdo escuro, onde fica o título)
-Image.open(f'{AQUI}/topo-camarao.webp').convert('RGB').save(f'{DEST}/img/topo.jpg', quality=86, optimize=True, progressive=True)
+Image.open(f'{AQUI}/topo-camarao.webp').convert('RGB').crop((600, 0, 2000, 844)).save(f'{DEST}/img/topo.jpg', quality=86, optimize=True, progressive=True)  # corta o vazio da esquerda: prato maior
 
 # ---------- cardápio (sem preço até o cliente mandar o dele) ----------
 P = {
@@ -245,7 +245,7 @@ IC = {
  'mouse': '<svg viewBox="0 0 24 40" aria-hidden="true"><rect x="2" y="2" width="20" height="30" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 9v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m7 35 5 4 5-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
 }
 HERO = f'''<section class="hero he" id="inicio">
-  <div class="he-foto" id="hero-bg" role="img" aria-label="Prato servido em cumbuca escura, com taça de vinho ao fundo"><img src="img/topo.jpg" alt=""></div>
+  <div class="he-foto" id="hero-bg" role="img" aria-label="Prato servido em cumbuca escura, com taça de vinho ao fundo"><img src="img/topo.jpg?v=20261212b" alt=""></div>
   <div class="wrap he-wrap">
     <div class="he-txt">
       <div class="he-div"><i></i>{IC['estrela']}<i></i></div>
@@ -302,7 +302,8 @@ css += '''
 .he-topo-btn{padding:12px 24px;font-size:.98rem}
 .hero.he{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;align-items:stretch;background:radial-gradient(ellipse 55% 50% at 28% 42%,rgba(210,168,91,.07),transparent 70%),linear-gradient(180deg,#0e0909 0%,#0e0909 72%,rgba(14,9,9,0) 100%)}
 .hero.he::before{display:none}
-.he-foto{position:absolute;z-index:0;top:47%;right:0;left:auto;bottom:auto;width:min(92vw,1420px);aspect-ratio:2000/844;transform:translateY(-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 14%,#000 34%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 14%,#000 34%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);mask-composite:intersect}
+.he-foto{position:absolute;z-index:0;top:47%;left:calc(50% - 260px);right:auto;bottom:auto;width:min(calc(min(640px,66vh) * 1.659),calc(50vw + 260px));aspect-ratio:1400/844;transform:translateY(-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 9%,#000 20%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 9%,#000 20%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);mask-composite:intersect}
+@media (min-width:861px) and (max-width:1200px){.he-foto{left:auto;right:0;width:calc(100vw - 500px)}}
 .he-foto img{width:100%;height:100%;object-fit:cover;display:block}
 .he-bv{margin:6px 0 14px;font:italic 400 clamp(1.5rem,2.4vw,2.2rem)/1 var(--serif);color:var(--ambar-2,#f0d49a);letter-spacing:.04em;text-align:center}
 .he-wrap{position:relative;z-index:2;max-width:1320px;padding-block:20px 40px!important}
@@ -337,7 +338,7 @@ css += '''
 @media (max-width:860px){
   .hero.he{padding-top:96px;justify-content:flex-start}
   .he-foto{position:relative;transform:none;top:auto;bottom:auto;right:auto;left:auto;width:calc(100% + 32px);max-width:560px;margin:0 -16px;align-self:center;height:auto;aspect-ratio:4/3;order:2}
-  .he-foto img{object-position:73% 50%}
+  .he-foto img{object-position:14% 50%}
   .he-wrap{order:1}.he-faixa{order:3;margin-top:0}.he-rolar{order:4}
   .hero .he-wrap>div{max-width:none}
   .he-wrap{padding-inline:18px!important}
