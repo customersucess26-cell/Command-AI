@@ -139,9 +139,10 @@
   }
 
   /* ---------- categorias ---------- */
-  CATS.forEach(function (c) {
+  var ATALHOS = window.ATALHOS || [];
+  ATALHOS.forEach(function (c) {
     var a = el('a', { class: 'cat revela', href: '#vitrine', 'data-filtro': c.id }, [
-      foto(el('div', { class: 'foto', 'data-enquadre': 'inteiro' }), 'img/categorias/' + c.id + '.webp', c.forma, c.nome),
+      foto(el('div', { class: 'foto', 'data-enquadre': 'inteiro' }), 'img/categorias/' + c.img + '.webp', c.forma, c.nome),
       el('span', { class: 'cat-nome', text: c.nome }),
       el('small', { class: 'cat-ver', text: 'Ver peças →' })
     ]);
@@ -157,10 +158,18 @@
     $('#filtros').appendChild(b);
   });
   function filtrar(f) {
-    if (!filtros.some(function (x) { return x[0] === f; })) f = 'todos';
+    var atalho = null;
+    ATALHOS.forEach(function (x) { if (x.id === f) atalho = x; });
+    if (!atalho && !filtros.some(function (x) { return x[0] === f; })) f = 'todos';
     filtroAtual = f;
     $$('.chip').forEach(function (c) { c.setAttribute('aria-selected', c.dataset.f === f ? 'true' : 'false'); });
     var lista = PRODUTOS.filter(function (p) {
+      if (atalho) {
+        if (atalho.ids && atalho.ids.indexOf(p.id) > -1) return true;
+        if (atalho.categoria && p.categoria !== atalho.categoria) return false;
+        if (atalho.formas) return atalho.formas.indexOf(p.forma) > -1;
+        return !!atalho.categoria;
+      }
       if (f === 'todos') return true;
       if (f === 'novidades') return p.selo === 'Coleção Assinatura' || p.selo === 'Novo' || p.selo === 'Exclusivo' || p.selo === 'News da semana';
       if (f === 'sale') return !!p.precoDe;

@@ -706,7 +706,7 @@ body{background:var(--marfim)}
 
 /* monte seu look */
 .monte{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(24px,4vw,60px);align-items:start}
-.monte-foto{aspect-ratio:694/768;border-radius:6px;position:sticky;top:96px}
+.monte-foto{aspect-ratio:1000/1250;border-radius:6px;position:sticky;top:96px}
 .monte-lado h2{font-size:clamp(34px,3.6vw,48px);margin:0 0 6px}
 .monte-lado h2 em{color:var(--texto)}
 .monte-lead{margin:0 0 22px;text-align:left;max-width:none}
@@ -979,3 +979,60 @@ body{background:var(--marfim);letter-spacing:.005em}
   .musica-txt{display:none}
   .musica-dica{font-size:14px;white-space:normal;max-width:200px}
 }
+
+/* Rádio Anallu */
+.radio{display:flex;align-items:center;gap:6px}
+.musica-btn{height:50px;padding:0 18px 0 16px;gap:11px;text-transform:none;letter-spacing:0}
+.musica-txt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}
+.musica-txt b{font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.musica-txt small{font:italic 400 14px/1.1 var(--serif);opacity:.8;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio-prox{width:40px;height:40px;border-radius:50%;border:1px solid var(--borda);background:rgba(255,253,249,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px -12px rgba(43,30,20,.35)}
+.radio-prox[hidden]{display:none}
+.radio-prox svg{width:14px;height:14px;fill:var(--cafe);stroke:none}
+@media (max-width:640px){
+  .musica-btn{height:44px;padding:0 14px}
+  .musica-txt{display:flex}
+  .musica-txt small{display:none}
+}
+
+/* ================= CORES POR SEÇÃO (ritmo quente: creme, areia, caramelo e café) ================= */
+body{background:#F8F1E8}
+/* fundo de ponta a ponta mesmo com o conteúdo centralizado */
+.boasvindas,.vitrine,.categorias,.momentos,.monte,.jeito,.depoimentos,.insta{border-image:var(--fundo) fill 0 // 0 100vmax}
+.boasvindas{--fundo:linear-gradient(180deg,#EEDDCB,#F4E8DB)}
+.vitrine{--fundo:linear-gradient(#FBF7F2,#FBF7F2)}
+.categorias{--fundo:linear-gradient(180deg,#F3E5D5 0%,#E7D1BA 100%);padding-top:clamp(48px,6vw,80px)!important}
+.categorias .cat .foto::before{opacity:.55}
+.momentos{--fundo:linear-gradient(#FBF7F2,#FBF7F2)}
+.monte{--fundo:linear-gradient(180deg,#F6EBDF,#FBF7F2)}
+.jeito{--fundo:linear-gradient(180deg,#E9D6C1,#E2CBB2)}
+.depoimentos{--fundo:linear-gradient(#FBF7F2,#FBF7F2)}
+.insta{--fundo:linear-gradient(180deg,#F3E6D8,#EEDDCB)}
+.look{background:linear-gradient(90deg,#EAD8C5 0%,#F2E5D7 100%)}
+.beneficios{background:#E4CFB8;border:0}
+.news{background:linear-gradient(90deg,#F3E6D8,#ECDAC6)}
+
+/* frase em café escuro, como a faixa da bolsa */
+.frase{background:radial-gradient(ellipse at 50% 0%,#5A3B28 0%,#3B2619 60%,#2F1E14 100%);color:#F6EDE2}
+.frase blockquote{color:#F6EDE2}
+.frase em{color:#D8B583!important}
+.frase p{color:#D8B583}
+.frase-aspas{fill:#D8B583;opacity:.9}
+
+/* cartões "Para cada momento" com tons diferentes */
+.mom{border-color:transparent}
+.mom:nth-child(1){background:#F1E3D3}
+.mom:nth-child(2){background:#E6E7DA}
+.mom:nth-child(3){background:#F2DED8}
+.mom:nth-child(4){background:#EADBC8}
+.mom:hover{background:#fff}
+
+/* "Nosso jeito": ícones em círculo claro sobre o caramelo */
+.jeito-lista svg{width:62px;height:62px;padding:15px;border-radius:50%;background:rgba(255,253,249,.7);box-sizing:border-box}
+.jeito-lista p{color:#5E4A3C}
+
+/* depoimentos e vitrine: cartões claros sobre o creme */
+.dep{background:#F4E9DD}
+
+/* Rádio: dica acima do botão */
+.musica{flex-direction:column;align-items:flex-end}

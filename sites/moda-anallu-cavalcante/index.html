@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://viacep.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self'; font-src 'self'; media-src 'self'; script-src 'self'; connect-src 'self' https://viacep.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Anallu Cavalcante | Moda Feminina</title>
 <meta name="description" content="Moda feminina elegante: alfaiataria, vestidos, conjuntos e acessórios. Frete grátis acima de R$ 299, 6x sem juros e 5% off no PIX.">
@@ -302,13 +302,16 @@
   </div>
 </footer>
 
-<!-- Música ambiente -->
+<!-- Rádio Anallu -->
 <div class="musica" id="musica">
-  <span class="musica-dica" id="musicaDica" hidden>Que tal uma bossa nova enquanto escolhe? ♪</span>
-  <button class="musica-btn" id="musicaBtn" type="button" aria-pressed="false" aria-label="Ligar música ambiente (bossa nova instrumental)">
-    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="musica-txt">Bossa nova</span>
-  </button>
+  <span class="musica-dica" id="musicaDica" hidden>Rádio Anallu: navegue ouvindo boa música ♪</span>
+  <div class="radio">
+    <button class="musica-btn" id="musicaBtn" type="button" aria-pressed="false" aria-label="Ligar a Rádio Anallu">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="musica-txt"><b>Rádio Anallu</b><small id="radioFaixa">Navegue ouvindo boa música</small></span>
+    </button>
+    <button class="radio-prox" id="radioProx" type="button" aria-label="Próxima música" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM16 6h2v12h-2z"/></svg></button>
+  </div>
 </div>
 
 <!-- WhatsApp flutuante -->

@@ -1,0 +1,15 @@
+RÁDIO ANALLU — como colocar as músicas
+
+1. Coloque aqui os arquivos .mp3 (ex.: 01.mp3, 02.mp3...). Use apenas músicas
+   LICENCIADAS para uso comercial em site (ex.: assinatura de banco de músicas
+   como Epidemic Sound, Artlist, Musicbed, ou faixas compradas com licença).
+   Músicas famosas de rádio/Spotify NÃO podem ser usadas sem licença (e no
+   Brasil há também a cobrança do ECAD para sonorização).
+2. Abra assets/loja.js e preencha a lista window.RADIO, por exemplo:
+   window.RADIO = [
+     { arquivo: 'assets/radio/01.mp3', titulo: 'Nome da música', artista: 'Artista' },
+     { arquivo: 'assets/radio/02.mp3', titulo: 'Outra música', artista: 'Artista' }
+   ];
+3. Pronto: a rádio toca em ordem aleatória, com botão de próxima.
+   Com a lista vazia, toca a bossa instrumental criada pelo próprio site.
+Dica: arquivos de 128 kbps deixam o site leve (cerca de 3 MB por música).

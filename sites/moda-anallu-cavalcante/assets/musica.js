@@ -1,7 +1,9 @@
 /* =========================================================================
-   Música ambiente: bossa nova instrumental gerada no próprio navegador
-   (violão, baixo, piano elétrico e chocalho). Não usa arquivo de áudio,
-   então não há direito autoral a pagar e nada para baixar.
+   Rádio Anallu — "Navegue ouvindo boa música".
+   1) Se window.RADIO (loja.js) tiver faixas .mp3 licenciadas, toca a lista
+      em ordem aleatória, com transição suave e botão de próxima.
+   2) Sem faixas, toca uma bossa nova instrumental suave criada no próprio
+      navegador (sem direito autoral e sem arquivo para baixar).
    Só toca quando a cliente liga (os navegadores bloqueiam som automático).
    ========================================================================= */
 (function () {
@@ -10,9 +12,12 @@
   if (!btn || !(window.AudioContext || window.webkitAudioContext)) {
     var m = document.getElementById('musica'); if (m) m.hidden = true; return;
   }
+  var FAIXAS = (window.RADIO || []).filter(function (f) { return f && f.arquivo; });
+  var rotulo = document.getElementById('radioFaixa'), prox = document.getElementById('radioProx');
+  var PADRAO = rotulo ? rotulo.textContent : '';
   var dica = document.getElementById('musicaDica');
   var ctx = null, mestre = null, tocando = false, timer = null;
-  var BPM = 128, SEMI = 60 / BPM / 4; /* duração de uma semicolcheia */
+  var BPM = 112, SEMI = 60 / BPM / 4; /* duração de uma semicolcheia */
   var passo = 0, proxTempo = 0, compasso = 0;
 
   /* Progressão (um acorde por compasso), em notas MIDI: baixo + acorde */
@@ -27,7 +32,7 @@
     { b: 45, n: [55, 59, 62, 64] }   /* A7sus */
   ];
   /* Batida de violão da bossa (semicolcheias dentro de 2 compassos) */
-  var BATIDA = [0, 3, 6, 10, 12, 18, 22, 24, 27, 30];
+  var BATIDA = [0, 3, 6, 10, 16, 19, 22, 26];
   var BAIXO = [0, 8, 14];
 
   var cordas = {};
@@ -63,11 +68,11 @@
   function prepara() {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     mestre = ctx.createGain(); mestre.gain.value = 0;
-    var tom = ctx.createBiquadFilter(); tom.type = 'lowpass'; tom.frequency.value = 5200;
+    var tom = ctx.createBiquadFilter(); tom.type = 'lowpass'; tom.frequency.value = 3800;
     var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
     tom.connect(comp); comp.connect(mestre); mestre.connect(ctx.destination);
     saidaSeca = ctx.createGain(); saidaSeca.gain.value = 0.9; saidaSeca.connect(tom);
-    var rv = reverb(); saidaMolhada = ctx.createGain(); saidaMolhada.gain.value = 0.28;
+    var rv = reverb(); saidaMolhada = ctx.createGain(); saidaMolhada.gain.value = 0.38;
     saidaMolhada.connect(rv); rv.connect(tom);
   }
   function envia(no, molhado) { no.connect(saidaSeca); if (molhado) no.connect(saidaMolhada); }
@@ -107,7 +112,7 @@
       var d = ruido.getChannelData(0); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
     }
     var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    s.buffer = ruido; f.type = 'highpass'; f.frequency.value = 6500; g.gain.value = forte ? 0.05 : 0.022;
+    s.buffer = ruido; f.type = 'highpass'; f.frequency.value = 6500; g.gain.value = forte ? 0.028 : 0.014;
     s.connect(f); f.connect(g);
     var p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
     if (p) { p.pan.value = -0.35; g.connect(p); envia(p, false); } else envia(g, false);
@@ -120,41 +125,73 @@
     t += leve;
     if (BAIXO.indexOf(pos % 16) > -1) baixo(pos % 16 === 8 ? ac.b + 7 : ac.b, t);
     if (BATIDA.indexOf(pos) > -1) {
-      ac.n.forEach(function (n, k) { toca(n, t + k * 0.012, 0.16, -0.15 + k * 0.1); });
+      ac.n.forEach(function (n, k) { toca(n, t + k * 0.018, k ? 0.1 : 0.12, -0.2 + k * 0.12); });
     }
-    chocalho(t, pos % 4 === 0);
-    if (pos % 16 === 4 && Math.random() < 0.55) {
-      var nota = ac.n[Math.floor(Math.random() * ac.n.length)] + 12;
-      piano(nota, t, SEMI * (4 + Math.floor(Math.random() * 6)));
-      if (Math.random() < 0.5) piano(ac.n[(Math.floor(Math.random() * 4))] + 12, t + SEMI * 6, SEMI * 4);
+    if (pos % 2 === 0) chocalho(t, pos % 8 === 0);
+    /* melodia lenta e cantada no piano: uma nota longa a cada meio compasso */
+    var MEL = [74, 73, 71, 69, 71, 74, 76, 74, 73, 71, 69, 66, 67, 69, 71, 69];
+    if (pos % 8 === 2) {
+      var idx = Math.floor(i / 8) % MEL.length;
+      if (idx % 4 !== 3) piano(MEL[idx], t, SEMI * 7);
     }
   }
   function relogio() {
     while (proxTempo < ctx.currentTime + 0.15) { agenda(proxTempo, passo); proxTempo += SEMI; passo++; }
   }
 
+  /* ---------- lista de faixas licenciadas ---------- */
+  var audio = null, ordem = [], atual = -1;
+  function embaralha() { ordem = FAIXAS.map(function (_, i) { return i; }); for (var i = ordem.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = ordem[i]; ordem[i] = ordem[j]; ordem[j] = x; } }
+  function fade(alvo, ms, fim) {
+    var ini = audio.volume, t0 = Date.now();
+    (function passo() { var k = Math.min(1, (Date.now() - t0) / ms); audio.volume = ini + (alvo - ini) * k; if (k < 1) requestAnimationFrame(passo); else if (fim) fim(); })();
+  }
+  function tocaFaixa(n) {
+    if (!ordem.length) embaralha();
+    atual = (n + ordem.length) % ordem.length;
+    var f = FAIXAS[ordem[atual]];
+    audio.src = f.arquivo; audio.volume = 0; audio.play().catch(function () {});
+    fade(0.55, 1500);
+    if (rotulo) rotulo.textContent = f.titulo ? (f.titulo + (f.artista ? ' · ' + f.artista : '')) : PADRAO;
+  }
+  function ligaLista() {
+    if (!audio) {
+      audio = new Audio(); audio.preload = 'none';
+      audio.addEventListener('ended', function () { tocaFaixa(atual + 1); });
+    }
+    if (atual < 0) tocaFaixa(0); else { audio.play().catch(function () {}); fade(0.55, 1200); }
+  }
+  if (prox) prox.addEventListener('click', function () { if (FAIXAS.length && tocando) fade(0, 500, function () { tocaFaixa(atual + 1); }); });
+
   function liga() {
+    tocando = true; marca(true);
+    if (FAIXAS.length) { ligaLista(); return; }
+    if (rotulo) rotulo.textContent = 'Bossa nova instrumental';
     if (!ctx) prepara();
     if (ctx.state === 'suspended') ctx.resume();
-    tocando = true; proxTempo = ctx.currentTime + 0.08;
+    proxTempo = ctx.currentTime + 0.08;
     mestre.gain.cancelScheduledValues(ctx.currentTime);
     mestre.gain.setTargetAtTime(1, ctx.currentTime, 0.8);
-    timer = setInterval(relogio, 40);
-    btn.setAttribute('aria-pressed', 'true'); btn.classList.add('ligada');
-    btn.setAttribute('aria-label', 'Desligar música ambiente');
-    try { localStorage.setItem('ac_musica', '1'); } catch (e) {}
+    clearInterval(timer); timer = setInterval(relogio, 40);
+  }
+  function marca(on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.classList.toggle('ligada', on);
+    btn.setAttribute('aria-label', on ? 'Desligar a Rádio Anallu' : 'Ligar a Rádio Anallu');
+    if (prox) prox.hidden = !(on && FAIXAS.length > 1);
+    if (!on && rotulo) rotulo.textContent = PADRAO;
+    try { localStorage.setItem('ac_musica', on ? '1' : '0'); } catch (e) {}
   }
   function desliga() {
-    tocando = false;
+    tocando = false; marca(false);
+    if (audio) fade(0, 600, function () { if (!tocando) audio.pause(); });
     if (ctx) mestre.gain.setTargetAtTime(0, ctx.currentTime, 0.35);
     setTimeout(function () { if (!tocando) clearInterval(timer); }, 1500);
-    btn.setAttribute('aria-pressed', 'false'); btn.classList.remove('ligada');
-    btn.setAttribute('aria-label', 'Ligar música ambiente (bossa nova instrumental)');
-    try { localStorage.setItem('ac_musica', '0'); } catch (e) {}
   }
   btn.addEventListener('click', function () { if (dica) dica.hidden = true; tocando ? desliga() : liga(); });
   document.addEventListener('visibilitychange', function () {
-    if (ctx && tocando) { if (document.hidden) ctx.suspend(); else ctx.resume(); }
+    if (!tocando) return;
+    if (audio && FAIXAS.length) { if (document.hidden) audio.pause(); else audio.play().catch(function () {}); }
+    else if (ctx) { if (document.hidden) ctx.suspend(); else ctx.resume(); }
   });
 
   var pref = null; try { pref = localStorage.getItem('ac_musica'); } catch (e) {}

@@ -46,6 +46,22 @@ window.CATEGORIAS = [
   { id: 'bolsas',    nome: 'Bolsas',            forma: 'bolsa' }
 ];
 
+/* Atalhos da seção "Compre por categoria": a legenda descreve o que a modelo
+   está vestindo na foto, e o clique mostra as peças daquele estilo. */
+window.ATALHOS = [
+  { id: 'a-vestidos',  img: 'vestidos',  nome: 'Vestidos',             forma: 'vestido',  categoria: 'vestidos' },
+  { id: 'a-macacoes',  img: 'conjuntos', nome: 'Macacões e conjuntos', forma: 'conjunto', categoria: 'conjuntos', formas: ['conjunto'] },
+  { id: 'a-chemises',  img: 'casacos',   nome: 'Chemises e midis',     forma: 'vestido',  ids: ['ai-chemise', 'ai-vestido-azul', 'vestido-verde', 'farm-floral'] },
+  { id: 'a-camisas',   img: 'blusas',    nome: 'Camisas e blusas',     forma: 'blusa',    categoria: 'blusas' },
+  { id: 'a-alfaiataria', img: 'calcados', nome: 'Alfaiataria',         forma: 'calca',    ids: ['ai-camisa-laco', 'ai-pantalona-preta', 'ai-pantalona-creme', 'ai-calca-caramelo', 'ai-camisa-salvia', 'conjunto-amarelo', 'trench-caramelo'] },
+  { id: 'a-calcas',    img: 'bolsas',    nome: 'Calças e pantalonas',  forma: 'calca',    formas: ['calca'], ids: ['conjunto-amarelo'] }
+];
+
+/* Rádio Anallu: coloque arquivos .mp3 LICENCIADOS na pasta assets/radio/
+   e liste aqui (ex.: { arquivo: 'assets/radio/01.mp3', titulo: 'Nome', artista: 'Artista' }).
+   Com a lista vazia, a rádio toca uma bossa instrumental suave criada pelo próprio site. */
+window.RADIO = [];
+
 function P(id, nome, categoria, forma, preco, extra) {
   var p = { id: id, nome: nome, categoria: categoria, forma: forma, preco: preco, img: 'img/produtos/' + id + '.jpg' };
   for (var k in extra) p[k] = extra[k];
