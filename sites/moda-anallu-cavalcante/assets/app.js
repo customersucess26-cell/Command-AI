@@ -224,7 +224,7 @@
     });
   })();
   var parteAtiva = partes[0].id;
-  $('#monteLead').textContent = 'Escolha cada peça e veja o look pronto. Com ' + M.minimoDesconto + ' peças ou mais, ganhe ' + L.descontoLook + '% off no look.';
+  $('#monteLead').textContent = 'Escolha com calma, sem pressa: cada peça que você toca aparece no seu look. Com ' + M.minimoDesconto + ' peças ou mais, ganhe ' + L.descontoLook + '% off no look.';
 
   function slotMonte(pt, grande) {
     var it = escolha[pt.id], p = it && porId[it.id];
