@@ -46,6 +46,8 @@ shutil.copy(f'{EB}/ambiente.jpg', f'{DEST}/img/ambiente.jpg')
 Image.open(f'{AQUI}/logo.png').convert('RGB').resize((320, 320), Image.LANCZOS).save(f'{DEST}/img/logo.png', optimize=True)
 # foto do topo: risoto com camarões (lado esquerdo escuro, onde fica o título)
 Image.open(f'{AQUI}/topo-camarao.webp').convert('RGB').crop((600, 0, 2000, 844)).save(f'{DEST}/img/topo.jpg', quality=86, optimize=True, progressive=True)  # corta o vazio da esquerda: prato maior
+# capa da loja (/l/estrela-gastrobar): recorte simétrico em volta do prato, que fica no centro exato
+Image.open(f'{AQUI}/topo-camarao.webp').convert('RGB').crop((400, 44, 2000, 844)).save(f'{DEST}/img/capa-loja.jpg', quality=86, optimize=True, progressive=True)
 
 # ---------- cardápio (sem preço até o cliente mandar o dele) ----------
 P = {
