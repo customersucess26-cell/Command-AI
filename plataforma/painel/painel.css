@@ -763,3 +763,34 @@ details.mais[open]>summary{margin-bottom:14px}
   .painel-marca .pp-lista li:hover{transform:none}
 }
 @media (max-width:380px){.painel-marca .side-acoes .btn{padding:4px 10px}.painel-marca .side-brand .loja-nome{font-size:16px}.painel-marca .kpi .val{font-size:18px}}
+
+/* ===== visual do site da loja (Luï): carvão, champanhe, Cormorant e Jost ===== */
+:root.painel-marca{--mc:#C98A3E;--ouro-claro:#E8BF7A;--f-display:'Cormorant',Georgia,'Times New Roman',serif;--f-body:'Jost','Segoe UI',Arial,sans-serif;
+  --side:#110F0D;--side-2:#1A1713;--side-3:#2A241D;--side-fg:#F1E8DA;--side-muted:#B3A693;--gold:#E8BF7A}
+:root.painel-marca[data-theme="dark"]{--bg:#110F0D;--surface:#1A1713;--surface-2:#241F19;--line:#2E2720;--hover:#201C17;--fg:#F1E8DA;--muted:#B3A693;
+  --accent:#C98A3E;--accent-ink:#1A120A;--accent-soft:#33281C}
+@media (prefers-color-scheme:dark){:root.painel-marca:not([data-theme="light"]):not([data-theme="dark"]){--bg:#110F0D;--surface:#1A1713;--surface-2:#241F19;--line:#2E2720;--hover:#201C17;--fg:#F1E8DA;--muted:#B3A693;--accent:#C98A3E;--accent-ink:#1A120A;--accent-soft:#33281C}}
+:root.painel-marca[data-theme="dark"] body{background:radial-gradient(1100px 600px at 100% -10%,rgba(201,138,62,.08),transparent 60%) fixed,#110F0D}
+.painel-marca body{font-family:var(--f-body);font-weight:400;letter-spacing:.005em}
+.painel-marca h1,.painel-marca h2,.painel-marca .kpi .val,.painel-marca .loja-nome,.painel-marca .ult-l b,.painel-marca .ped-top b,.painel-marca .kcol>header b{font-family:var(--f-display)}
+.painel-marca #titulo,.painel-marca .auth-card h1{font-style:italic;font-weight:600;letter-spacing:.005em;
+  background:linear-gradient(100deg,#A8662C 0%,#F5D79C 32%,#C98A3E 60%,#F5D79C 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.06em}
+.painel-marca #titulo{font-size:clamp(34px,3.2vw,44px)}
+.painel-marca h2{font-size:21px;font-weight:600}
+.painel-marca .loja-nome{font-size:21px;font-weight:600;font-style:italic;color:#F5D79C}
+.painel-marca .auth-brand .loja-nome{font-size:25px}
+.painel-marca .kpi .val{font-size:36px;font-weight:600}
+.painel-marca .kpi .lbl,.painel-marca .side-grupo,.painel-marca .auth-brand small,.painel-marca .side-brand small{letter-spacing:.18em}
+.painel-marca .btn.primary,.painel-marca .auth-card .btn.primary,.painel-marca .seg-tema button[aria-pressed="true"]{background:linear-gradient(180deg,#E8BF7A,#C98A3E);border-color:#E8BF7A;color:#1A120A;font-weight:600;letter-spacing:.02em}
+.painel-marca .btn.primary:hover{filter:brightness(1.06)}
+.painel-marca .btn{border-radius:999px}
+.painel-marca .box,.painel-marca .kpi{border-color:rgba(232,191,122,.13)}
+.painel-marca .kpi::after{background:linear-gradient(90deg,#E8BF7A,transparent)}
+.painel-marca .side-nav button[aria-current="page"]{background:linear-gradient(90deg,rgba(232,191,122,.16),transparent)}
+.painel-marca .side-nav button[aria-current="page"] svg{color:#E8BF7A}
+.painel-marca .side-nav button em{background:linear-gradient(180deg,#E8BF7A,#C98A3E);color:#1A120A}
+.painel-marca .side{background:linear-gradient(180deg,#110F0D,#151210)}
+.painel-marca .auth{background:radial-gradient(900px 520px at 85% -10%,rgba(201,138,62,.18),transparent 60%),#110F0D}
+.painel-marca .auth-card{background:#1A1713;border-color:rgba(232,191,122,.2)}
+.painel-marca .auth-card input{background:#110F0D;border-color:#2E2720}
+@media (max-width:860px){.painel-marca .side{background:linear-gradient(180deg,#110F0D,#16130F)}.painel-marca .side-nav{background:rgba(17,15,13,.95)}.painel-marca #titulo{font-size:36px}.painel-marca .kpi .val{font-size:clamp(24px,7.4vw,32px)}}

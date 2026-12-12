@@ -27,6 +27,13 @@
       var l = r && r[0]; if (!l) { document.body.classList.remove("entrada-loja"); return; }
       var lado = document.querySelector(".lado"), foto = document.querySelector(".lado-foto"), nome = String(l.store_name || "").slice(0, 60);
       lado.classList.add("com-loja"); document.body.classList.add("entrada-loja");
+      /* lojas com extra.painelMarca: a entrada no mesmo visual do site da loja (Cormorant, Jost, dourado champanhe) */
+      if ((l.extra || {}).painelMarca) {
+        document.body.classList.add("entrada-luxo");
+        var fl = document.createElement("link"); fl.rel = "stylesheet";
+        fl.href = "https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap";
+        document.head.appendChild(fl);
+      }
       if (/^#[0-9a-fA-F]{6}$/.test(l.cor || "")) { lado.style.setProperty("--cor-loja", l.cor); document.body.style.setProperty("--cor-loja", l.cor); }
       /* extra.capaEntrada: foto própria da entrada, mostrada inteira (sem corte e sem desfoque) no alto do lado esquerdo */
       var inteira = https((l.extra || {}).capaEntrada), capa = inteira || https(l.capa_url);
@@ -41,7 +48,7 @@
             var w = lado.clientWidth; if (window.innerWidth > 900) w = Math.min(w, window.innerHeight * 0.6 * r);
             lado.style.setProperty("--foto-w", Math.round(w) + "px"); lado.style.setProperty("--foto-h", Math.round(w / r) + "px");
           };
-          foto.style.backgroundImage = "linear-gradient(90deg,#0e0b09 0,rgba(14,11,9,0) 9%,rgba(14,11,9,0) 91%,#0e0b09 100%),linear-gradient(180deg,rgba(14,11,9,.4) 0,rgba(14,11,9,0) 18%,rgba(14,11,9,0) 58%,#0e0b09 100%),url(\"" + inteira + "\")";
+          foto.style.backgroundImage = "linear-gradient(90deg,var(--fundo-foto,#0e0b09) 0,transparent 9%,transparent 91%,var(--fundo-foto,#0e0b09) 100%),linear-gradient(180deg,rgba(14,11,9,.4) 0,transparent 18%,transparent 58%,var(--fundo-foto,#0e0b09) 100%),url(\"" + inteira + "\")";
           ajusta(); window.addEventListener("resize", ajusta);
         };
         im.src = inteira;
