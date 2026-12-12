@@ -162,7 +162,7 @@
     $$('.chip').forEach(function (c) { c.setAttribute('aria-selected', c.dataset.f === f ? 'true' : 'false'); });
     var lista = PRODUTOS.filter(function (p) {
       if (f === 'todos') return true;
-      if (f === 'novidades') return p.selo === 'Novo' || p.selo === 'Exclusivo' || p.selo === 'News da semana';
+      if (f === 'novidades') return p.selo === 'Coleção Assinatura' || p.selo === 'Novo' || p.selo === 'Exclusivo' || p.selo === 'News da semana';
       if (f === 'sale') return !!p.precoDe;
       return p.categoria === f;
     });

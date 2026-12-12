@@ -909,3 +909,4 @@ body{background:var(--marfim);letter-spacing:.005em}
 }
 @media (prefers-reduced-motion:reduce){.hero-texto>*,.hero-foto{animation:none}}
 .look-foto>img.fundo{display:none}.look-foto>img.principal{object-fit:cover;object-position:center 30%}
+.look-foto>img.principal{object-position:center}

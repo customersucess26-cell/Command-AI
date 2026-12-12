@@ -39,7 +39,7 @@ window.LOJA = {
    PREÇOS: valores de exemplo. Troque pelos preços reais da loja. */
 window.CATEGORIAS = [
   { id: 'vestidos',  nome: 'Vestidos',          forma: 'vestido' },
-  { id: 'conjuntos', nome: 'Conjuntos',         forma: 'conjunto' },
+  { id: 'conjuntos', nome: 'Conjuntos e calças', forma: 'conjunto' },
   { id: 'casacos',   nome: 'Casacos',           forma: 'blazer' },
   { id: 'blusas',    nome: 'Blusas e tricôs',   forma: 'blusa' },
   { id: 'calcados',  nome: 'Calçados',          forma: 'bota' },
@@ -54,6 +54,16 @@ function P(id, nome, categoria, forma, preco, extra) {
 var PP_G = ['PP', 'P', 'M', 'G', 'GG'], P_G = ['P', 'M', 'G'], PES = ['34', '35', '36', '37', '38', '39'];
 
 window.PRODUTOS = [
+  /* Coleção Assinatura (fotos das modelos de IA) */
+  P('ai-vestido-azul', 'Vestido Midi Floral Azul', 'vestidos', 'vestido', 349.9, { selo: 'Coleção Assinatura', cores: [['Azul royal', '#2448A8']], tamanhos: PP_G }),
+  P('ai-camisa-salvia', 'Camisa Sálvia Manga Bufante', 'blusas', 'blusa', 189.9, { selo: 'Coleção Assinatura', cores: [['Sálvia', '#6F9483']], tamanhos: PP_G }),
+  P('ai-macacao-vermelho', 'Macacão Pantalona Estampa Vermelha', 'conjuntos', 'conjunto', 399.9, { selo: 'Coleção Assinatura', cores: [['Vermelho e nude', '#C8202A']], tamanhos: PP_G }),
+  P('ai-camisa-laco', 'Camisa Preta com Laço Off-white', 'blusas', 'blusa', 229.9, { selo: 'Coleção Assinatura', cores: [['Preto', '#1C1917']], tamanhos: PP_G }),
+  P('ai-chemise', 'Vestido Chemise Chocolate com Cinto', 'vestidos', 'vestido', 359.9, { selo: 'Coleção Assinatura', cores: [['Chocolate', '#5A2E1A']], tamanhos: PP_G }),
+  P('ai-pantalona-creme', 'Calça Pantalona Alfaiataria Creme', 'conjuntos', 'calca', 259.9, { selo: 'Coleção Assinatura', cores: [['Creme', '#EEE3CF']], tamanhos: PP_G }),
+  P('ai-trico-preto', 'Suéter Tricô Preto Decote V', 'blusas', 'blusa', 179.9, { selo: 'Coleção Assinatura', cores: [['Preto', '#1C1917']], tamanhos: PP_G }),
+  P('ai-calca-caramelo', 'Calça Alfaiataria Caramelo', 'conjuntos', 'calca', 259.9, { selo: 'Coleção Assinatura', cores: [['Caramelo', '#9A5A32']], tamanhos: PP_G }),
+  P('ai-pantalona-preta', 'Calça Pantalona Preta', 'conjuntos', 'calca', 249.9, { selo: 'Coleção Assinatura', cores: [['Preto', '#1C1917']], tamanhos: PP_G }),
   P('farm-floral', 'Vestido Longo Floral FARM Rio', 'vestidos', 'vestido-longo', 798, { selo: 'FARM Rio', cores: [['Floral amarelo', '#D9A520']], tamanhos: PP_G }),
   P('trench-caramelo', 'Trench Coat Caramelo com Cinto', 'casacos', 'blazer', 489.9, { selo: 'News da semana', cores: [['Caramelo', '#7B4A2C']], tamanhos: P_G }),
   P('longo-azul', 'Vestido Longo Estampa Azul', 'vestidos', 'vestido-longo', 389.9, { selo: 'Mais vendido', cores: [['Azul e branco', '#2F5D9A']], tamanhos: PP_G }),
@@ -83,8 +93,8 @@ window.PRODUTOS = [
 /* "1 ocasião, 1 look": peças que formam o look da vitrine */
 window.LOOK = {
   titulo: '1 ocasião, 1 look',
-  subtitulo: 'Trench coat, tricô e bota de cano alto: o look pronto para os dias frios, do trabalho ao jantar.',
-  pecas: ['trench-caramelo', 'sueter-saia', 'bota-preta', 'bolsa-caramelo']
+  subtitulo: 'Camisa sálvia, pantalona creme e bolsa caramelo: elegância leve do escritório ao happy hour.',
+  pecas: ['ai-camisa-salvia', 'ai-pantalona-creme', 'bolsa-caramelo']
 };
 
 /* "Monte seu look": cada parte do quadro e as categorias que ela aceita.
