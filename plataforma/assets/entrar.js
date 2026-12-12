@@ -14,16 +14,20 @@
   /* entrada com a marca da loja: entrar.html?loja=slug mostra a capa e a logo da loja (o resto da tela não muda) */
   var lojaMarca = (params.get("loja") || "").trim().toLowerCase();
   if (!/^[a-z0-9-]{3,40}$/.test(lojaMarca)) lojaMarca = "";
+  /* já pinta a tela no visual escuro da loja antes da resposta do banco (evita piscar o creme) */
+  if (lojaMarca) document.body.classList.add("entrada-loja");
+  var painelUrl = "/painel/" + (lojaMarca ? "?loja=" + encodeURIComponent(lojaMarca) : "");
+  if (lojaMarca) Array.prototype.forEach.call(document.querySelectorAll('a[href="/painel/"]'), function (a) { a.setAttribute("href", painelUrl); });
   function marcaDaLoja() {
-    if (!lojaMarca || !BC.supabaseUrl || !BC.supabaseKey) return;
+    if (!lojaMarca || !BC.supabaseUrl || !BC.supabaseKey) { document.body.classList.remove("entrada-loja"); return; }
     var https = function (u) { u = typeof u === "string" ? u.trim() : ""; return /^https:\/\/[^\s"'()<>\\]+$/.test(u) || /^\/[^\/\s"'()<>\\][^\s"'()<>\\]*$/.test(u) ? u : ""; };
     fetch(BC.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/lojas?select=store_name,logo_url,capa_url,cor&slug=eq." + encodeURIComponent(lojaMarca) + "&limit=1", {
       headers: { apikey: BC.supabaseKey, Authorization: "Bearer " + BC.supabaseKey }, cache: "no-store"
     }).then(function (r) { return r.ok ? r.json() : []; }).then(function (r) {
-      var l = r && r[0]; if (!l) return;
+      var l = r && r[0]; if (!l) { document.body.classList.remove("entrada-loja"); return; }
       var lado = document.querySelector(".lado"), foto = document.querySelector(".lado-foto"), nome = String(l.store_name || "").slice(0, 60);
       lado.classList.add("com-loja"); document.body.classList.add("entrada-loja");
-      if (/^#[0-9a-fA-F]{6}$/.test(l.cor || "")) lado.style.setProperty("--cor-loja", l.cor);
+      if (/^#[0-9a-fA-F]{6}$/.test(l.cor || "")) { lado.style.setProperty("--cor-loja", l.cor); document.body.style.setProperty("--cor-loja", l.cor); }
       var capa = https(l.capa_url); if (capa) foto.style.backgroundImage = "url(\"" + capa + "\")";
       var logo = https(l.logo_url);
       if (logo) {
@@ -197,6 +201,8 @@
     return db.rpc("minhas_lojas").then(function (r) {
       if (r.error) throw r.error;
       var lojas = r.data || [];
+      /* veio pela entrada da loja (?loja=slug) e a conta tem essa loja: vai direto para o painel dela */
+      if (lojaMarca && lojas.some(function (l) { return l.slug === lojaMarca; })) { location.href = painelUrl; return; }
       if (lojas.length) {
         var ul = $("listaLojas"); ul.textContent = "";
         lojas.forEach(function (l, i) {
@@ -215,7 +221,7 @@
       if (r.error) throw r.error;
       convite = "";
       try { history.replaceState(null, "", "/entrar.html"); } catch (e) {}
-      location.href = "/painel/";
+      location.href = painelUrl;
     }).catch(function (e) {
       $("passoConvite").querySelector("h2").textContent = "Não deu para aceitar o convite";
       erro($("msgConvite"), amigavel(e));

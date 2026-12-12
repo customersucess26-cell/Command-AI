@@ -49,22 +49,10 @@ function erroAmigavel(e){const m=(e&&(e.message||e.error_description))||'';
   if(/weak|password should/i.test(m))return 'Senha fraca. Use pelo menos 12 caracteres.';
   return 'Não foi possível concluir. Tente de novo.'}
 function marca(){const n=settings.store_name||CFG.nome||'Minha loja';document.querySelectorAll('.loja-nome').forEach(e=>e.textContent=n);document.querySelectorAll('.marca-ico').forEach(e=>e.dataset.letra=n.trim().charAt(0).toUpperCase());document.title=(pendentes()?'('+pendentes()+') ':'')+'Painel · '+n;
-  const cor=settings.cor||CFG.cor;if(cor&&/^#[0-9a-f]{3,8}$/i.test(cor))document.documentElement.style.setProperty('--marca',cor);marcaLogo()}
+  const cor=settings.cor||CFG.cor;if(cor&&/^#[0-9a-f]{3,8}$/i.test(cor))document.documentElement.style.setProperty('--marca',cor);
+  if(!demo&&settings.slug)guardaMarca(settings)}
 document.querySelectorAll('[data-recurso="pedidos"]').forEach(el=>{if(!RECURSOS.pedidos)el.hidden=true});
 marca();
-
-/* logo da loja no lugar da letra (entrada e menu lateral) */
-function marcaLogo(){const u=imgUrl(settings.logo_url);document.querySelectorAll('.marca-ico').forEach(e=>{e.style.backgroundImage=u?`url('${u.replace(/'/g,'%27')}')`:'';e.classList.toggle('com-logo',!!u)})}
-/* entrada com a marca da loja: o link /painel/?loja=<slug> é o que o restaurante usa */
-(function entradaDaLoja(){let s='';try{s=(new URLSearchParams(location.search).get('loja')||'').toLowerCase()}catch(e){}
-  if(!/^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/.test(s)||!CFG.supabaseUrl||!CFG.supabaseKey)return;
-  fetch(CFG.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/lojas?select=store_name,logo_url,cor,extra&slug=eq.'+encodeURIComponent(s),{headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey},cache:'no-store'})
-  .then(r=>r.ok?r.json():[]).then(l=>{l=l&&l[0];if(!l||started)return;
-    settings.store_name=l.store_name||settings.store_name;settings.logo_url=l.logo_url||'';if(l.cor)settings.cor=l.cor;marca();
-    const a=$('#auth');a.classList.add('entrada-loja');if(l.extra&&l.extra.paleta==='premium')a.classList.add('entrada-premium');
-    const sub=a.querySelector('.auth-brand small');if(sub)sub.textContent='Painel do restaurante';
-    const pe=a.querySelector('#fLogin .fino.centro');if(pe)pe.textContent='Acesso da equipe do '+(l.store_name||'restaurante')+'.';
-  }).catch(()=>{})})();
 
 /* ================= tema ================= */
 function aplicaTema(t){if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;document.querySelectorAll('[data-tema]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tema===(t||'auto')))}
@@ -428,7 +416,7 @@ async function escolheLoja(){
   const r=await db.rpc('minhas_lojas');if(r.error)throw r.error;minhas=(r.data||[]).filter(l=>l.status!=='cancelada');
   if(!minhas.length)return mostraForm('semLoja');
   let guardada='';try{guardada=sessionStorage.getItem('bc-loja')||''}catch(e){}
-  const l=minhas.find(x=>x.id===guardada)||(minhas.length===1?minhas[0]:null);
+  const l=(LOJA_URL&&minhas.find(x=>x.slug===LOJA_URL))||minhas.find(x=>x.id===guardada)||(minhas.length===1?minhas[0]:null);
   if(l)return usaLoja(l);
   $('#listaLojas').innerHTML=minhas.map(x=>`<button type="button" class="item" data-usa-loja="${esc(x.id)}"><div class="who"><b>${esc(x.store_name)}</b><span class="muted">${esc(NOMES_PAPEL[x.papel]||x.papel)} · /l/${esc(x.slug)}</span></div><span class="chip">${x.status==='ativa'?'Ativa':'Suspensa'}</span></button>`).join('');
   mostraForm('escolheLoja')}
@@ -961,4 +949,22 @@ async function start(){if(started)return;started=true;
   window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;const d=e.data;
     if(d.bcVista&&['quadro','lista','grade'].includes(d.bcVista)){vistaPed=d.bcVista;if(aba==='pedidos')desenhaPedidos()}
     if(d.bcAba&&started)abrirAba(d.bcAba)})})();
+
+/* ===== marca da loja: logo no ícone e, com extra.painelMarca, as cores da loja ===== */
+const LOJA_URL=(new URLSearchParams(location.search).get('loja')||'').trim().toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);
+function urlImgMarca(u){u=typeof u==='string'?u.trim():'';return /^https:\/\/[^\s"'()<>\\]+$/.test(u)||/^\/[^\/\s"'()<>\\][^\s"'()<>\\]*$/.test(u)?u:''}
+let marcaAtual='';
+function aplicaMarcaLoja(m){const chave=JSON.stringify(m||{});if(chave===marcaAtual)return;marcaAtual=chave;
+  const r=document.documentElement,logo=urlImgMarca(m&&m.logo),on=!!(m&&m.tema),c=/^#[0-9a-f]{6}$/i.test((m&&m.cor)||'')?m.cor:'';
+  document.querySelectorAll('.marca-ico').forEach(e=>{e.classList.toggle('com-logo',!!logo);e.style.backgroundImage=logo?'url("'+logo+'")':''});
+  r.classList.toggle('painel-marca',on);
+  if(on&&c)r.style.setProperty('--mc',c);else r.style.removeProperty('--mc');
+  if(on&&lsGet('lj-tema',null)==null)aplicaTema('dark')}
+function guardaMarca(s){if(!s||!s.slug)return;const m={logo:s.logo_url||'',cor:s.cor||'',tema:!!((s.extra||{}).painelMarca)};
+  aplicaMarcaLoja(m);lsSet('bc-marca-'+s.slug,m)}
+/* antes do login: a marca da loja do link (?loja=slug), primeiro a guardada e depois a do banco */
+if(LOJA_URL){const g=lsGet('bc-marca-'+LOJA_URL,null);if(g)aplicaMarcaLoja(g);
+  if(CFG.supabaseUrl&&CFG.supabaseKey)fetch(CFG.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/lojas?select=slug,store_name,logo_url,cor,extra&slug=eq.'+encodeURIComponent(LOJA_URL)+'&limit=1',
+    {headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(r=>{const l=r&&r[0];if(!l||started)return;
+      document.querySelectorAll('#auth .loja-nome').forEach(e=>e.textContent=String(l.store_name||'').slice(0,60));guardaMarca(l)}).catch(()=>{})}
 })();

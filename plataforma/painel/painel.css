@@ -674,25 +674,92 @@ details.mais[open]>summary{margin-bottom:14px}
 .embed .faixa-demo,.embed .side-pe,.embed #btnSom,.embed .seg-tema{display:none!important}
 .embed .main{padding-top:14px}
 
-/* ===== logo da loja no lugar da letra ===== */
-.marca-ico.com-logo{background:#000 center/cover no-repeat;border-radius:50%;box-shadow:0 0 0 1.5px rgba(217,181,106,.75)}
+/* ===== marca da loja: logo no ícone ===== */
+.marca-ico.com-logo{background:#0c0a09 center/cover no-repeat;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--mc,#C9A24A) 60%,transparent),0 0 18px -4px var(--mc,#C9A24A)}
 .marca-ico.com-logo::after{content:none}
-/* ===== entrada com a marca da loja (/painel/?loja=<slug>) ===== */
-.entrada-loja .auth-brand{flex-direction:column;text-align:center;gap:14px}
-.entrada-loja .auth-brand .marca-ico{width:96px;height:96px}
-.entrada-loja .auth-brand .loja-nome{font-size:24px}
-.entrada-loja .auth-card h1{text-align:center}
-.entrada-loja .auth-card .btn.primary{background:var(--marca,#2BA8FF);border-color:var(--marca,#2BA8FF);color:#fff}
-/* paleta premium: preto, vinho e dourado, como o cardápio digital */
-.entrada-premium{background:radial-gradient(900px 520px at 50% -12%,rgba(142,28,34,.42),transparent 62%),radial-gradient(700px 420px at 50% 115%,rgba(201,162,74,.14),transparent 60%),#0c0908}
-.entrada-premium .auth-card{background:linear-gradient(180deg,#17110e,#110c0a);border-color:rgba(217,181,106,.32);box-shadow:0 40px 90px -40px #000,0 0 0 1px rgba(217,181,106,.08) inset}
-.entrada-premium .auth-card h1,.entrada-premium .auth-brand .loja-nome{font-family:var(--f-display);font-weight:600;color:#F6EAD0}
-.entrada-premium .auth-brand small{color:#D9B56A}
-.entrada-premium .auth-card label{color:#B9A58A}
-.entrada-premium .auth-card input{background:#0c0908;border-color:rgba(217,181,106,.28);color:#F6EAD0}
-.entrada-premium .auth-card input:focus{border-color:#D9B56A;outline:2px solid rgba(217,181,106,.25)}
-.entrada-premium .auth-card .btn.primary{background:linear-gradient(180deg,#f0d49a,#c9973f);border-color:#e2bf7a;color:#1a0b0b}
-.entrada-premium .auth-card .btn.link,.entrada-premium .auth-card a{color:#E6C88A}
-.entrada-premium .auth-card .muted,.entrada-premium .auth-pe{color:#9d8b74}
-.entrada-premium .auth-pe{border-color:rgba(217,181,106,.18)}
-.entrada-premium .marca-ico.com-logo{box-shadow:0 0 0 2px rgba(217,181,106,.8),0 0 0 8px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.6)}
+.side-brand .marca-ico.com-logo{width:50px;height:50px}
+.auth-brand .marca-ico.com-logo{width:68px;height:68px}
+
+/* ===== painel nas cores da loja (extra.painelMarca) ===== */
+:root.painel-marca{--mc:#C98A3E;--side:#0E0B09;--side-2:#17120F;--side-3:#2A221B;--side-fg:#F4ECE1;--side-muted:#A8977F;--gold:var(--mc);
+  --accent:color-mix(in srgb,var(--mc) 78%,#000);--accent-ink:#FFFFFF;--accent-soft:color-mix(in srgb,var(--mc) 16%,#FFF)}
+:root.painel-marca[data-theme="dark"]{--bg:#0F0C0A;--surface:#1A1512;--surface-2:#231C17;--line:#2F261F;--hover:#211A15;--fg:#F4ECE1;--muted:#B3A28C;
+  --accent:var(--mc);--accent-ink:#17110C;--accent-soft:color-mix(in srgb,var(--mc) 20%,#1A1512)}
+@media (prefers-color-scheme:dark){:root.painel-marca:not([data-theme="light"]):not([data-theme="dark"]){--bg:#0F0C0A;--surface:#1A1512;--surface-2:#231C17;--line:#2F261F;--hover:#211A15;--fg:#F4ECE1;--muted:#B3A28C;
+  --accent:var(--mc);--accent-ink:#17110C;--accent-soft:color-mix(in srgb,var(--mc) 20%,#1A1512)}}
+:root.painel-marca[data-theme="dark"] body{background:radial-gradient(1100px 600px at 100% -10%,color-mix(in srgb,var(--mc) 9%,transparent),transparent 60%) fixed,var(--bg)}
+.painel-marca .side{border-right:1px solid color-mix(in srgb,var(--mc) 16%,transparent)}
+.painel-marca .side-brand{padding-bottom:14px;border-bottom:1px solid var(--side-3)}
+.painel-marca .side-nav button[aria-current="page"]{background:linear-gradient(90deg,color-mix(in srgb,var(--mc) 24%,transparent),transparent);color:#fff}
+.painel-marca .side-nav button[aria-current="page"]::before{background:var(--mc)}
+.painel-marca .side-nav button[aria-current="page"] svg{color:var(--mc)}
+.painel-marca .side-nav button em{background:var(--mc);color:#17110C}
+.painel-marca .auth{background:radial-gradient(900px 520px at 85% -10%,color-mix(in srgb,var(--mc) 24%,transparent),transparent 60%),radial-gradient(700px 500px at -10% 110%,color-mix(in srgb,var(--mc) 12%,transparent),transparent 60%),var(--side)}
+.painel-marca .auth-card{border-color:color-mix(in srgb,var(--mc) 28%,var(--side-3))}
+.painel-marca .auth-card .btn.primary{background:var(--mc);border-color:var(--mc);color:#17110C}
+.painel-marca .auth-card .btn.link,.painel-marca .auth-card a{color:var(--mc)}
+.painel-marca .auth-brand small,.painel-marca .side-brand small{color:var(--mc)}
+.painel-marca .gb i,.painel-marca .grafico.dias7 .gb:last-child i{background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 65%,#FFF),var(--mc))}
+.painel-marca .grafico.dias7 .gb:not(:last-child) i{opacity:.55}
+.painel-marca .meta-bar i,.painel-marca .fm i,.painel-marca .fr-trilho i,.painel-marca .rk .barra i{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--mc) 55%,#FFF))}
+.painel-marca .avatar{background:linear-gradient(135deg,var(--mc),#0E0B09);color:#fff}
+:root.painel-marca[data-theme="dark"] .kcol{background:var(--surface-2)}
+
+/* ===== celular (painel nas cores da loja): cabeçalho limpo, menu de abas embaixo, números sem quebrar ===== */
+@media (max-width:860px){
+  .painel-marca .side{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 10px;padding:14px 16px 14px;
+    background:linear-gradient(180deg,#0E0B09,#14100D);border-right:0;border-bottom:1px solid color-mix(in srgb,var(--mc) 22%,transparent);height:auto;overflow:visible}
+  .painel-marca .side-brand{padding:0;border:0;min-width:0;gap:12px}
+  .painel-marca .side-brand>div{min-width:0}
+  .painel-marca .side-brand .loja-nome{font-size:18px;line-height:1.15;overflow-wrap:anywhere}
+  .painel-marca .side-brand small{display:none}
+  .painel-marca .side-brand .marca-ico.com-logo{width:46px;height:46px}
+  .painel-marca .side-pe{display:contents}
+  .painel-marca .side-acoes{grid-column:2;grid-row:1;display:flex;gap:6px;flex-wrap:nowrap}
+  .painel-marca .side-acoes .btn{min-height:34px;padding:4px 11px;font-size:12.5px;border-radius:999px;border-color:color-mix(in srgb,var(--mc) 30%,var(--side-3));color:var(--side-fg)}
+  .painel-marca #btnTema,.painel-marca #btnTrocaLoja{display:none}
+  .painel-marca .btn.pausa{grid-column:1/-1;grid-row:2;width:100%;min-height:40px;border-radius:12px;justify-content:center;font-size:14px}
+
+  /* abas: barra fixa embaixo, com ícone e nome, rolando de lado */
+  .painel-marca .side-nav{position:fixed;left:0;right:0;bottom:0;z-index:25;order:0;width:auto;display:flex;flex-direction:row;gap:0;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;scrollbar-width:none;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+    background:rgba(14,11,9,.94);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+    border-top:1px solid color-mix(in srgb,var(--mc) 28%,transparent);box-shadow:0 -14px 30px -18px rgba(0,0,0,.9)}
+  .painel-marca .side-nav::-webkit-scrollbar{display:none}
+  .painel-marca .side-nav button{flex:0 0 auto;min-width:74px;flex-direction:column;justify-content:center;gap:3px;padding:6px 6px;min-height:56px;border-radius:12px;
+    font-size:11px;font-weight:600;color:var(--side-muted);scroll-snap-align:start;white-space:nowrap}
+  .painel-marca .side-nav button svg{display:block;width:22px;height:22px}
+  .painel-marca .side-nav button span{flex:none;max-width:84px;overflow:hidden;text-overflow:ellipsis}
+  .painel-marca .side-nav button[aria-current="page"]{background:color-mix(in srgb,var(--mc) 16%,transparent);color:#fff}
+  .painel-marca .side-nav button[aria-current="page"] svg{color:var(--mc)}
+  .painel-marca .side-nav button em,.painel-marca .side-nav button .wa-badge{position:absolute;top:4px;left:calc(50% + 6px);margin:0;font-size:10.5px;padding:0 6px;min-width:18px;line-height:17px;border-radius:99px}
+  .painel-marca .main{padding:0 16px calc(96px + env(safe-area-inset-bottom,0px))}
+  .painel-marca .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+
+  /* topo da página: título e ações em grade alinhada */
+  .painel-marca .faixa-demo{margin:0 -16px;font-size:12.5px;line-height:1.4;padding:8px 16px}
+  .painel-marca .topo{padding:20px 0 16px;gap:14px}
+  .painel-marca .topo>div:first-child{width:100%}
+  .painel-marca .topo h1{font-size:30px}
+  .painel-marca .topo-acoes{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+  .painel-marca .topo-acoes .seg-tema{grid-column:1;display:flex}
+  .painel-marca .topo-acoes .seg-tema button{flex:1;min-height:40px;padding:8px 6px}
+  .painel-marca .topo-acoes .ao-vivo{grid-column:2;justify-self:end;padding:0}
+  .painel-marca .topo-acoes .btn{width:100%;min-height:44px;padding:8px 10px;border-radius:12px}
+  .painel-marca .topo-acoes .btn:only-of-type{grid-column:1/-1}
+
+  /* números: cartões iguais, valor numa linha só */
+  .painel-marca .kpis{gap:10px}
+  .painel-marca .kpi{padding:14px 14px 44px;min-height:132px;border-radius:16px;gap:4px}
+  .painel-marca .kpi:not(.com-spark){padding-bottom:14px}
+  .painel-marca .kpi .lbl{font-size:10.5px;letter-spacing:.1em}
+  .painel-marca .kpi .val{font-size:clamp(19px,6vw,26px);white-space:nowrap;letter-spacing:-.01em}
+  .painel-marca .kpi .sub{font-size:12.5px;line-height:1.35;color:var(--muted)}
+  .painel-marca .kpi .spark{height:34px}
+  .painel-marca .box{border-radius:16px}
+  .painel-marca .pp-lista li{grid-template-columns:auto 1fr;align-items:start;padding:12px 14px;gap:4px 12px}
+  .painel-marca .pp-lista li>div{grid-column:2}
+  .painel-marca .pp-lista li .pp-acoes,.painel-marca .pp-lista li>.btn,.painel-marca .pp-lista li .pp-ok{grid-column:2;justify-self:start;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .painel-marca .pp-lista li:hover{transform:none}
+}
+@media (max-width:380px){.painel-marca .side-acoes .btn{padding:4px 10px}.painel-marca .side-brand .loja-nome{font-size:16px}.painel-marca .kpi .val{font-size:18px}}
