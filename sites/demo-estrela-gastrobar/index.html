@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rkjljiqmAANmUVuLEYdEsd1cIQL+8j3RUzO5fHlsJOk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KHPPEYrvzaODGKhuUmhejZRH0yul/SyVGDFwQSkrDog='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Estrela Gastrobar | Ponta Grossa</title>
@@ -625,9 +625,9 @@ body::before{opacity:.09}
 .he-linha svg{color:#e3c27a}
 .he-linha:hover{background:rgba(210,168,91,.12)}
 .he-topo-btn{padding:12px 24px;font-size:.98rem}
-.hero.he{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;align-items:stretch;background:#0e0909}
-.hero.he::before{background:linear-gradient(0deg,#0e0909 0%,transparent 20%)}
-.he-foto{position:absolute;z-index:0;top:136px;bottom:176px;right:3vw;width:min(60vw,980px);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
+.hero.he{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;align-items:stretch;background:radial-gradient(ellipse 55% 50% at 28% 42%,rgba(210,168,91,.07),transparent 70%),linear-gradient(180deg,#0e0909 0%,#0e0909 72%,rgba(14,9,9,0) 100%)}
+.hero.he::before{display:none}
+.he-foto{position:absolute;z-index:0;top:136px;bottom:176px;left:calc(50% - 170px);right:max(2vw,calc(50% - 720px));width:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
 .he-foto img{width:100%;height:100%;object-fit:cover;object-position:70% 55%}
 .he-wrap{position:relative;z-index:2;max-width:1320px;padding-block:20px 40px!important}
 .he-txt{max-width:720px;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -660,10 +660,8 @@ body::before{opacity:.09}
 @media (max-width:1100px){.menu-topo{display:none}}
 @media (max-width:860px){
   .hero.he{padding-top:96px;justify-content:flex-start}
-  .he-foto{position:relative;top:auto;bottom:auto;right:auto;width:min(74%,380px);margin:4px auto 0;height:auto;aspect-ratio:4/3;order:2}
+  .he-foto{position:relative;top:auto;bottom:auto;right:auto;left:auto;width:calc(100% + 32px);max-width:560px;margin:0 -16px;align-self:center;height:auto;aspect-ratio:4/3;order:2}
   .he-foto img{object-position:62% 50%}
-  .hero.he::before{background:linear-gradient(180deg,#0e0909 0%,transparent 12%),linear-gradient(0deg,#0e0909 0%,transparent 22%)}
-  .he-foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0e0909 0%,transparent 28%,transparent 75%,#0e0909 100%)}
   .he-wrap{order:1}.he-faixa{order:3;margin-top:0}.he-rolar{order:4}
   .hero .he-wrap>div{max-width:none}
   .he-wrap{padding-inline:18px!important}
@@ -719,7 +717,7 @@ body::before{opacity:.09}
       <a href="#galeria">Galeria</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="he-btn he-linha he-topo-btn" href="#reserva"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Reservar mesa</span></a>
+    <a class="he-btn he-linha he-topo-btn" href="/l/estrela-gastrobar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6M17 21V3c-2.2 1.4-3 3.6-3 6.5V13h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Peça online</span></a>
   </div>
 </header>
 
@@ -733,7 +731,7 @@ body::before{opacity:.09}
       <p class="he-sub"><i></i><span>SABORES INESQUECÍVEIS<br>EM UM SÓ LUGAR</span><i></i></p>
       <p class="he-lede">Uma experiência gastronômica única, <br>com pratos que encantam e momentos que permanecem.</p>
       <div class="he-acoes">
-        <a class="he-btn he-ouro" href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6M17 21V3c-2.2 1.4-3 3.6-3 6.5V13h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ver Cardápio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="he-btn he-ouro" href="/l/estrela-gastrobar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6M17 21V3c-2.2 1.4-3 3.6-3 6.5V13h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Peça online</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="he-btn he-linha" href="#reserva"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Reservar Mesa</span></a>
       </div>
     </div>
@@ -809,7 +807,7 @@ body::before{opacity:.09}
 <section class="categoria" id="bebidas" style="padding-bottom:110px"><div class="wrap">
   <div class="titulo"><h2 class="divide"><span><em>Bebidas</em></span></h2><p>Geladas, para acompanhar</p></div>
   <ul class="bebidas rv"><li><span>Cervejas geladas</span></li><li><span>Drinks e caipirinhas</span></li><li><span>Vinhos</span></li><li><span>Sucos naturais</span></li><li><span>Limonada suíça</span></li><li><span>Refrigerantes</span></li><li><span>Água com e sem gás</span></li></ul>
-  <div class="pedir-online rv"><p><b>Happy hour</b> de terça a sexta, das 17h às 19h30, e música ao vivo. Garanta a sua mesa pelo WhatsApp.</p><a class="btn btn-ouro magnetico" href="#reserva">Reservar mesa</a></div>
+  <div class="pedir-online rv"><p><b>Happy hour</b> de terça a sexta, das 17h às 19h30, e música ao vivo. Peça online para retirar ou garanta a sua mesa.</p><a class="btn btn-ouro magnetico" href="/l/estrela-gastrobar">Peça online</a><a class="btn btn-linha magnetico" href="#reserva">Reservar mesa</a></div>
 </div></section>
 
 <svg class="arco" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#d2a85b" stop-opacity="0"/><stop offset=".5" stop-color="#f0d49a"/><stop offset="1" stop-color="#d2a85b" stop-opacity="0"/></linearGradient></defs><path d="M0 6 Q720 56 1440 6" fill="none" stroke="url(#ga)" stroke-width="1.5"/></svg>
@@ -966,7 +964,7 @@ if(c&&!REDUZ){const x=c.getContext('2d'),hero=document.body,dpr=Math.min(2,devic
 
 if(!REDUZ){
   const bg=document.getElementById('hero-bg');let mx=0,my=0;
-  function pos(){const s=Math.min(scrollY,1000);bg.style.translate=`${-mx*20}px ${-my*14 + s*.25}px`;const fx=document.querySelector('.hero-fx');if(fx)fx.style.translate=bg.style.translate}
+  function pos(){const s=Math.min(scrollY,1000);bg.style.translate=`${-mx*20}px ${-my*14 - s*.06}px`;const fx=document.querySelector('.hero-fx');if(fx)fx.style.translate=bg.style.translate}
   if(FINO)document.querySelector('.hero').addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5);raf(pos)});
   addEventListener('scroll',()=>raf(pos),{passive:true});
   const jan=document.getElementById('janela-img');

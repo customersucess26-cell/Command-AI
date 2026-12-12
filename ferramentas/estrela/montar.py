@@ -107,7 +107,7 @@ CARDAPIO = f'''<nav class="nav-cardapio" aria-label="Cardápio">
 <section class="categoria" id="bebidas" style="padding-bottom:110px"><div class="wrap">
   <div class="titulo"><h2 class="divide"><span><em>Bebidas</em></span></h2><p>Geladas, para acompanhar</p></div>
   <ul class="bebidas rv">{beb}</ul>
-  <div class="pedir-online rv"><p><b>Happy hour</b> de terça a sexta, das 17h às 19h30, e música ao vivo. Garanta a sua mesa pelo WhatsApp.</p><a class="btn btn-ouro magnetico" href="#reserva">Reservar mesa</a></div>
+  <div class="pedir-online rv"><p><b>Happy hour</b> de terça a sexta, das 17h às 19h30, e música ao vivo. Peça online para retirar ou garanta a sua mesa.</p><a class="btn btn-ouro magnetico" href="/l/estrela-gastrobar">Peça online</a><a class="btn btn-linha magnetico" href="#reserva">Reservar mesa</a></div>
 </div></section>
 
 '''
@@ -137,7 +137,7 @@ troca('aria-label="Risoto de cogumelos em prato de cerâmica"><img src="img/prat
 troca('<a href="#vinhos">Vinhos</a>', '<a href="#bebidas">Bebidas</a>')
 troca('<a href="#entradas">Cardápio</a>', '<a href="#almoco">Cardápio</a>')
 sub(r'<p class="lede">.*?</p>', '<p class="lede">Buffet por quilo no almoço e, à noite, à la carte com carnes, camarões, massas, risotos e porções. Happy hour de terça a sexta e música ao vivo, no bairro Estrela, em Ponta Grossa.</p>')
-troca('<a class="btn btn-ouro magnetico" href="#menu">Ver o menu da noite</a>', '<a class="btn btn-ouro magnetico" href="#menu">Ver o cardápio</a>')
+troca('<a class="btn btn-ouro magnetico" href="#menu">Ver o menu da noite</a>', '<a class="btn btn-ouro magnetico" href="/l/estrela-gastrobar">Peça online</a>')
 troca('MENU DA NOITE<i></i>', 'À LA CARTE<i></i>')
 troca('Dez pratos que assinam a nossa <em>cozinha</em>', 'Destaques da <em>noite</em>')
 troca('UMA JORNADA GASTRONÔMICA<br>EM UM AMBIENTE REQUINTADO', 'HAPPY HOUR DE TERÇA A SEXTA<br>E MÚSICA AO VIVO')
@@ -258,7 +258,7 @@ HERO = f'''<section class="hero he" id="inicio">
       <p class="he-sub"><i></i><span>SABORES INESQUECÍVEIS<br>EM UM SÓ LUGAR</span><i></i></p>
       <p class="he-lede">Uma experiência gastronômica única, <br>com pratos que encantam e momentos que permanecem.</p>
       <div class="he-acoes">
-        <a class="he-btn he-ouro" href="#menu">{IC['talher']}<span>Ver Cardápio</span>{IC['seta']}</a>
+        <a class="he-btn he-ouro" href="/l/estrela-gastrobar">{IC['talher']}<span>Peça online</span>{IC['seta']}</a>
         <a class="he-btn he-linha" href="#reserva">{IC['agenda']}<span>Reservar Mesa</span></a>
       </div>
     </div>
@@ -281,7 +281,7 @@ sub(r'<nav class="menu-topo" aria-label="Principal">.*?</nav>\s*<a class="btn bt
       <a href="#bebidas">Bebidas</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="he-btn he-linha he-topo-btn" href="#reserva">{IC['agenda']}<span>Reservar mesa</span></a>''')
+    <a class="he-btn he-linha he-topo-btn" href="/l/estrela-gastrobar">{IC['talher']}<span>Peça online</span></a>''')
 css += '''
 /* ===== topo no padrão da referência ===== */
 .topo{background:linear-gradient(180deg,rgba(10,6,6,.92),rgba(10,6,6,.55));border-bottom:1px solid rgba(210,168,91,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -304,9 +304,9 @@ css += '''
 .he-linha svg{color:#e3c27a}
 .he-linha:hover{background:rgba(210,168,91,.12)}
 .he-topo-btn{padding:12px 24px;font-size:.98rem}
-.hero.he{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;align-items:stretch;background:#0e0909}
-.hero.he::before{background:linear-gradient(0deg,#0e0909 0%,transparent 20%)}
-.he-foto{position:absolute;z-index:0;top:136px;bottom:176px;right:3vw;width:min(60vw,980px);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
+.hero.he{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;align-items:stretch;background:radial-gradient(ellipse 55% 50% at 28% 42%,rgba(210,168,91,.07),transparent 70%),linear-gradient(180deg,#0e0909 0%,#0e0909 72%,rgba(14,9,9,0) 100%)}
+.hero.he::before{display:none}
+.he-foto{position:absolute;z-index:0;top:136px;bottom:176px;left:calc(50% - 170px);right:max(2vw,calc(50% - 720px));width:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
 .he-foto img{width:100%;height:100%;object-fit:cover;object-position:70% 55%}
 .he-wrap{position:relative;z-index:2;max-width:1320px;padding-block:20px 40px!important}
 .he-txt{max-width:720px;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -339,10 +339,8 @@ css += '''
 @media (max-width:1100px){.menu-topo{display:none}}
 @media (max-width:860px){
   .hero.he{padding-top:96px;justify-content:flex-start}
-  .he-foto{position:relative;top:auto;bottom:auto;right:auto;width:min(74%,380px);margin:4px auto 0;height:auto;aspect-ratio:4/3;order:2}
+  .he-foto{position:relative;top:auto;bottom:auto;right:auto;left:auto;width:calc(100% + 32px);max-width:560px;margin:0 -16px;align-self:center;height:auto;aspect-ratio:4/3;order:2}
   .he-foto img{object-position:62% 50%}
-  .hero.he::before{background:linear-gradient(180deg,#0e0909 0%,transparent 12%),linear-gradient(0deg,#0e0909 0%,transparent 22%)}
-  .he-foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0e0909 0%,transparent 28%,transparent 75%,#0e0909 100%)}
   .he-wrap{order:1}.he-faixa{order:3;margin-top:0}.he-rolar{order:4}
   .hero .he-wrap>div{max-width:none}
   .he-wrap{padding-inline:18px!important}
@@ -393,6 +391,8 @@ GALERIA = f'''<section class="secao galeria-sec" id="galeria" hidden><div class=
 troca('<section class="secao" id="reserva"', GALERIA + '<section class="secao" id="reserva"')
 troca('      <a href="#bebidas">Bebidas</a>\n      <a href="#contato">Contato</a>', '      <a href="#bebidas">Bebidas</a>\n      <a href="#galeria">Galeria</a>\n      <a href="#contato">Contato</a>')
 # só mostra as fotos que existem, sempre em número par; sem fotos, a seção não aparece
+# foto do topo não desce sobre a faixa ao rolar
+s = s.replace('${-my*14 + s*.25}px', '${-my*14 - s*.06}px')
 s = s.replace('/* voltar ao topo com anel */', '''/* galeria: só as fotos que carregaram, sempre em par */
 (function(){const sec=document.getElementById('galeria');if(!sec)return;const its=[...sec.querySelectorAll('.gal-item')];let fim=0;
   const pronto=()=>{if(++fim<its.length)return;const ok=its.filter(f=>f.dataset.ok);const passo=ok.length>=4?4:2;while(ok.length%passo)ok.pop().dataset.ok='';

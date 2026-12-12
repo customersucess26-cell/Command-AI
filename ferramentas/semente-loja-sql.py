@@ -39,7 +39,7 @@ begin
     instagram = {q(L.get('instagram', ''))}, cor = {q(L.get('cor') or '#B0703F')},
     logo_url = {q(L.get('logo_url', ''))}, capa_url = {q(L.get('capa_url', ''))},
     delivery_fee = {float(L.get('delivery_fee', 0))}, min_order = {float(L.get('min_order', 0))},
-    accept_orders = true, faz_entrega = true, faz_retirada = true, pagamentos = {pag}, status = 'ativa',
+    accept_orders = {'true' if L.get('accept_orders', True) else 'false'}, faz_entrega = {'true' if L.get('faz_entrega', True) else 'false'}, faz_retirada = {'true' if L.get('faz_retirada', True) else 'false'}, pagamentos = {pag}, status = 'ativa',
     extra = coalesce(extra, '{{}}'::jsonb) || {q(extra)}::jsonb
   where id = v_loja;
 
