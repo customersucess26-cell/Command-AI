@@ -808,3 +808,23 @@ body{background:var(--marfim)}
 .rodape-in a.marca-rodape{display:inline-flex;padding:0}
 .sobre-linha.sobre-esq{font:400 20px/1 var(--serif);letter-spacing:.02em;text-transform:none;margin-bottom:16px}
 .sobre-linha.sobre-esq::after{display:none}
+
+/* categorias sem moldura: modelos recortadas, com brilho suave e sombra no chão */
+.categorias .cat-lista{gap:clamp(6px,1.2vw,18px);max-width:1240px}
+.cat{gap:6px;position:relative}
+.cat .foto{aspect-ratio:270/857;background:none;overflow:visible;border-radius:0;box-shadow:none;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cat .foto::before{content:"";position:absolute;left:-12%;right:-12%;top:8%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(233,211,186,.95),rgba(242,228,212,.55) 55%,rgba(248,241,233,0) 100%);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s;z-index:0}
+.cat .foto::after{content:"";position:absolute;left:14%;right:14%;bottom:-1.2%;height:3.2%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,45,28,.32),rgba(70,45,28,0));z-index:0;transition:transform .6s,opacity .6s}
+.cat .foto>img.principal{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 18px rgba(60,35,20,.12))}
+.cat .foto .ilus::after{display:none}
+.cat:hover .foto{transform:translateY(-10px);box-shadow:none}
+.cat:hover .foto::before{transform:scale(1.08)}
+.cat:hover .foto::after{transform:translateY(10px) scaleX(.85);opacity:.6}
+.cat:hover .foto>img{transform:none}
+.cat-nome{font:400 19px/1.1 var(--serif)!important;letter-spacing:.01em!important;text-transform:none!important;margin-top:14px}
+.cat-ver{font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mocha);opacity:0;transform:translateY(-4px);transition:opacity .35s,transform .35s}
+.cat:hover .cat-ver,.cat:focus-visible .cat-ver{opacity:1;transform:none}
+@media (max-width:900px){
+  .cat-lista{grid-template-columns:repeat(6,minmax(140px,1fr))}
+  .cat-ver{opacity:1;transform:none}
+}

@@ -141,8 +141,9 @@
   /* ---------- categorias ---------- */
   CATS.forEach(function (c) {
     var a = el('a', { class: 'cat revela', href: '#vitrine', 'data-filtro': c.id }, [
-      foto(el('div', { class: 'foto' }), 'img/categorias/' + c.id + '.jpg', c.forma, c.nome),
-      el('span', { text: c.nome })
+      foto(el('div', { class: 'foto', 'data-enquadre': 'inteiro' }), 'img/categorias/' + c.id + '.webp', c.forma, c.nome),
+      el('span', { class: 'cat-nome', text: c.nome }),
+      el('small', { class: 'cat-ver', text: 'Ver peças →' })
     ]);
     $('#categorias').appendChild(a);
   });
