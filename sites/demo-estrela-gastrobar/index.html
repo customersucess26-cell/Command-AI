@@ -773,7 +773,7 @@ body::before{opacity:.09}
   .categoria .grade .prato p{font-size:.82rem!important}
 }
 /* ===== Sobre o Estrela: a logo no lugar da foto ===== */
-#janela-img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;transform:none!important}
+#janela-img{display:block;width:100%;height:auto;aspect-ratio:1;transform:none!important}
 .janela{align-self:center}
 
 </style>
@@ -910,7 +910,23 @@ body::before{opacity:.09}
     <div class="numeros rv"><div><b data-conta="7">7</b><span>dias por semana</span></div><div><b data-conta="2">2</b><span>cardápios: buffet e à la carte</span></div><div><b data-conta="4">4</b><span>dias de happy hour</span></div></div>
     <a class="btn btn-linha magnetico rv" href="#reserva">Reservar uma mesa</a>
   </div>
-  <div class="janela rv"><div><img id="janela-img" src="img/logo-grande.jpg" alt="Logo do Estrela Gastrobar" width="600" height="600" loading="lazy"></div></div>
+  <div class="janela rv"><div><svg id="janela-img" viewBox="0 0 600 600" role="img" aria-label="Logo do Estrela Gastrobar" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="lg-fundo" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="#9a1424"/><stop offset=".55" stop-color="#6a0814"/><stop offset="1" stop-color="#3c0309"/></radialGradient>
+<linearGradient id="lg-ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dca0"/><stop offset=".5" stop-color="#c8923f"/><stop offset="1" stop-color="#f0cf8a"/></linearGradient>
+<linearGradient id="lg-escudo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0242c"/><stop offset=".45" stop-color="#5a0c12"/><stop offset="1" stop-color="#140406"/></linearGradient>
+</defs>
+<circle cx="300" cy="300" r="300" fill="url(#lg-fundo)"/>
+<circle cx="300" cy="300" r="282" fill="none" stroke="url(#lg-ouro)" stroke-width="3"/>
+<g fill="none" stroke="url(#lg-ouro)" stroke-width="5" stroke-linecap="round">
+<path d="M236 300c-30-8-44-30-36-52 6-16 24-18 30-6 5 10-4 18-11 14"/><path d="M226 270c-18-10-20-34-6-44 10-7 22 0 19 10"/>
+<path d="M364 300c30-8 44-30 36-52-6-16-24-18-30-6-5 10 4 18 11 14"/><path d="M374 270c18-10 20-34 6-44-10-7-22 0-19 10"/>
+</g>
+<path d="M238 166q31-4 62-20q31 16 62 20v84q0 50-62 72q-62-22-62-72z" fill="url(#lg-escudo)" stroke="url(#lg-ouro)" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="300.0,196.0 309.4,223.1 338.0,223.6 315.2,240.9 323.5,268.4 300.0,252.0 276.5,268.4 284.8,240.9 262.0,223.6 290.6,223.1" fill="url(#lg-ouro)"/>
+<text x="300" y="418" text-anchor="middle" font-family="Cormorant,Georgia,serif" font-weight="700" font-size="124" fill="#f8ecd4">Estrela</text>
+<text x="303" y="478" text-anchor="middle" font-family="Jost,system-ui,sans-serif" font-weight="500" font-size="36" letter-spacing="9" fill="#f0e2c8">GASTROBAR</text>
+</svg></div></div>
 </div></section>
 
 <section class="secao galeria-sec" id="galeria" hidden><div class="wrap">
