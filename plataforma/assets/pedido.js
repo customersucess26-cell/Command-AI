@@ -9,6 +9,17 @@
   /* link curto /p/<código> (reescrito pelo .htaccess), ?c=<código> ou, nos links antigos, #<código longo> */
   var token = ((location.pathname.match(/^\/p\/([a-f0-9]{16})\/?$/) || [])[1] || new URLSearchParams(location.search).get("c") || (location.hash || "").replace(/^#(t=)?/, "")).trim();
   var demo = token === "demo";
+  var paletas = {};   /* slug -> paleta da vitrine ("premium" = fundo escuro e dourado, igual à loja) */
+  function buscaPaleta(slug) {
+    if (!slug || slug in paletas || demo || !BC.supabaseUrl) return;
+    paletas[slug] = "";
+    fetch(BC.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/lojas?select=extra&status=eq.ativa&slug=eq." + encodeURIComponent(slug), {
+      headers: { apikey: BC.supabaseKey, Authorization: "Bearer " + BC.supabaseKey }, referrerPolicy: "no-referrer"
+    }).then(function (r) { return r.ok ? r.json() : []; }).then(function (l) {
+      var x = l && l[0] && l[0].extra; paletas[slug] = (x && x.paleta) || "";
+      if (paletas[slug] === "premium" && ultimo) mostra(ultimo);
+    }).catch(function () {});
+  }
   var timer = null, ultimo = null, demoInicio = Date.now(), demoPasso = null;
 
   var TEMAS = { padaria: "grid", doceria: "grid", cafeteria: "cafe", hamburgueria: "burger", pizzaria: "burger", restaurante: "plates", outro: "plates" };
@@ -38,7 +49,8 @@
     var d = String(f || "").replace(/\D/g, ""); if (d.length > 11 && d.slice(0, 2) === "55") d = d.slice(2);
     return d.length === 11 ? "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7) : d.length === 10 ? "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6) : "";
   }
-  function foto(u) { return /^(\/assets\/|https:\/\/)/.test(u || "") ? u : ""; }
+  /* imagem do mesmo site (/assets/..., /pasta-do-cliente/img/...) ou https */
+  function foto(u) { u = String(u || "").trim(); return /^https:\/\/[^\s"'<>]+$/i.test(u) || /^\/[^\/\s"'<>][^\s"'<>]*$/.test(u) ? u : ""; }
   function css(u) { return "url('" + String(u).replace(/['"\\()\s]/g, encodeURIComponent) + "')"; }
 
   function passos(p) {
@@ -68,11 +80,13 @@
     if (!p) { $("erro").hidden = false; $("pedido").hidden = true; return; }
     $("erro").hidden = true; $("pedido").hidden = false;
 
-    var tema = TEMAS[p.modelo] || "plates";
+    buscaPaleta(p.slug);
+    var premium = paletas[p.slug] === "premium";
+    var tema = premium ? "premium" : TEMAS[p.modelo] || "plates";
     document.body.className = "lm-" + tema;
     var cl = String(p.cor || ""), st = document.body.style;
     ["--cor", "--on", "--bar", "--on-ink", "--bar-ink", "--hdr", "--hdr-ink"].forEach(function (k) { st.removeProperty(k); });
-    if (/^#[0-9a-f]{6}$/i.test(cl)) {
+    if (!premium && /^#[0-9a-f]{6}$/i.test(cl)) {
       var n = parseInt(cl.slice(1), 16), lu = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
       if (lu > 0.6) cl = "#141414";   /* cor muito clara (ex.: cinza da logo) some no fundo claro: usa preto */
       var tinta = "#FFFFFF";

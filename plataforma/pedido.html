@@ -14,6 +14,8 @@
 body.lm-grid{--fundo:#F3ECE2;--cartao:#FBF7F1;--tinta:#2B1D14;--suave:#7A6A5C;--linha:#E8DED1;--cor:#A8693D;--on:#2B1A10;--on-ink:#F7EEE2;--bar:#231710;--bar-ink:#F7EEE2;--f-titulo:Fraunces,Georgia,serif}
 body.lm-cafe{--hdr:#1B100A;--hdr-ink:#F3E3CC;--fundo:#2A1A12;--cartao:#3A261B;--tinta:#F3E3CC;--suave:#BFA98C;--linha:#5A3E2C;--cor:#D9A85B;--on:#D9A85B;--on-ink:#2A1A12;--bar:#D9A85B;--bar-ink:#2A1A12;--f-titulo:Fraunces,Georgia,serif}
 body.lm-burger{--hdr:#0A0A0A;--hdr-ink:#F2F2F2;--fundo:#121212;--cartao:#1C1C1C;--tinta:#F2F2F2;--suave:#9A9A9A;--linha:#2C2C2C;--cor:#F2B640;--on:#D83A2E;--on-ink:#FFFFFF;--bar:#F2B640;--bar-ink:#121212;--f-titulo:Oswald,"Arial Narrow",sans-serif}
+body.lm-premium{--hdr:#140C0C;--hdr-ink:#F0D49A;--fundo:#0E0909;--cartao:#1A1212;--tinta:#F3E9D8;--suave:#B5A38B;--linha:#35261F;--cor:#D2A85B;--on:#D2A85B;--on-ink:#1A1010;--bar:#D2A85B;--bar-ink:#1A1010;--f-titulo:Fraunces,Georgia,serif}
+body.lm-premium .faixa{border:1px solid rgba(210,168,91,.45);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 body.lm-plates{--fundo:#FBF8F3;--cartao:#FFFFFF;--tinta:#2B211A;--suave:#7A6E64;--linha:#EDE6DC;--cor:#6B3F2A;--on:#6B3F2A;--on-ink:#FFF7EE;--bar:#6B3F2A;--bar-ink:#FFF7EE;--f-titulo:Fraunces,Georgia,serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -55,7 +57,7 @@ h1{margin:6px 0 0;font:700 clamp(28px,6vw,38px)/1.08 var(--f-titulo);letter-spac
 .tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;white-space:nowrap}
 .tag svg{font-size:15px}
 .feito .tag{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
-body.lm-cafe .feito .tag,body.lm-burger .feito .tag{color:#7FD6A2}
+body.lm-cafe .feito .tag,body.lm-burger .feito .tag,body.lm-premium .feito .tag{color:#7FD6A2}
 .atual .tag{background:color-mix(in srgb,var(--cor) 28%,transparent);color:color-mix(in srgb,var(--cor) 70%,var(--tinta))}
 .pendente .tag{background:color-mix(in srgb,var(--suave) 18%,transparent);color:var(--suave);font-weight:600}
 .hst{display:flex;padding:18px 12px 8px;border-bottom:1px solid var(--linha)}
@@ -165,6 +167,6 @@ body.lm-cafe .feito .tag,body.lm-burger .feito .tag{color:#7FD6A2}
   </div>
 </main>
 <script src="/assets/config.js"></script>
-<script src="/assets/pedido.js?v=20261211b"></script>
+<script src="/assets/pedido.js?v=20261212a"></script>
 </body>
 </html>
