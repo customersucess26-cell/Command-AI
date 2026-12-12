@@ -14,6 +14,8 @@ function marcaLogo(){const u=imgUrl(settings.logo_url);document.querySelectorAll
     const a=$('#auth');a.classList.add('entrada-loja');if(l.extra&&l.extra.paleta==='premium')a.classList.add('entrada-premium');
     const sub=a.querySelector('.auth-brand small');if(sub)sub.textContent='Painel do restaurante';
     const pe=a.querySelector('#fLogin .fino.centro');if(pe)pe.textContent='Acesso da equipe do '+(l.store_name||'restaurante')+'.';
+    const sl=$('#semLoja');if(sl){const t=sl.querySelector('h1'),m=sl.querySelector('.muted'),bt=sl.querySelector('a.btn');
+      if(t)t.textContent='Acesso ainda não liberado';if(m)m.textContent='Esta conta entrou, mas ainda não faz parte da equipe do '+(l.store_name||'restaurante')+'. Peça para o responsável pelo painel liberar o seu acesso.';if(bt)bt.hidden=true}
   }).catch(()=>{})})();
 
 /* ================= tema ================= */""")
