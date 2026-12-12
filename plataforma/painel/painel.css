@@ -795,23 +795,62 @@ details.mais[open]>summary{margin-bottom:14px}
 .painel-marca .auth-card input{background:#110F0D;border-color:#2E2720}
 @media (max-width:860px){.painel-marca .side{background:linear-gradient(180deg,#110F0D,#16130F)}.painel-marca .side-nav{background:rgba(17,15,13,.95)}.painel-marca #titulo{font-size:36px}.painel-marca .kpi .val{font-size:clamp(24px,7.4vw,32px)}}
 
-/* ===== entrada padrão: cartão no meio, foto do topo do site ao fundo, inteira ===== */
-#auth.com-fundo{position:relative;isolation:isolate;background:#0D0B09;overflow:hidden}
-#auth.com-fundo::before{content:"";position:fixed;z-index:-2;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:min(100vw,calc(100vh / var(--fundo-rd,.6)));height:min(calc(100vw * var(--fundo-rd,.6)),100vh);
+/* ===== entrada padrão: foto do topo do site à esquerda, nome da loja sobre a foto, cartão de vidro à direita ===== */
+#auth.com-fundo{position:relative;isolation:isolate;background:#0C0D0B;overflow:hidden;display:grid;place-items:center end;padding:5vh max(6vw,40px)}
+#auth.com-fundo::before{content:"";position:fixed;z-index:-2;left:0;top:50%;transform:translateY(-50%);
+  width:min(calc(100vh / var(--fundo-rd,.8)),74vw);height:min(100vh,calc(74vw * var(--fundo-rd,.8)));
   background:var(--fundo-d) center/100% 100% no-repeat;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
-#auth.com-fundo::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 34% 60% at 50% 50%,rgba(10,8,6,.5),rgba(10,8,6,.12) 100%)}
-#auth.com-fundo .auth-card{background:rgba(22,18,15,.86);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
-  border-color:rgba(232,191,122,.28);box-shadow:0 40px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.35)}
-#auth.com-fundo .auth-pe{border-top-color:rgba(232,191,122,.16)}
-#auth .auth-esqueci{justify-self:center;font-size:13px}
-@media (max-width:700px){
-  #auth.com-fundo{display:block;min-height:100vh;padding:calc(100vw * var(--fundo-rc,.8) - 56px) 14px 28px}
+  -webkit-mask-image:linear-gradient(90deg,#000 80%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,#000 80%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+#auth.com-fundo::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,9,7,.05),rgba(8,9,7,0) 45%,rgba(8,9,7,.45) 72%,rgba(8,9,7,.7)),radial-gradient(900px 600px at 80% 20%,rgba(201,138,62,.06),transparent 60%)}
+/* nome da loja sobre a foto */
+.auth-marca-foto{display:none}
+#auth.com-fundo .auth-marca-foto{display:block;position:fixed;left:max(5vw,40px);bottom:9vh;z-index:0;pointer-events:none;max-width:44vw}
+.auth-marca-foto b{display:block;font:italic 600 clamp(64px,7vw,112px)/1 'Cormorant',Georgia,serif;letter-spacing:.01em;padding:0 .1em .12em 0;
+  background:linear-gradient(100deg,#A8662C 0%,#F5D79C 35%,#C98A3E 62%,#F2D394 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
+.auth-marca-foto.script b{font:400 clamp(96px,10.5vw,170px)/.95 'Pinyon Script',cursive;padding:.05em .15em .1em 0}
+.auth-marca-foto i{display:block;width:min(360px,80%);height:1px;margin:6px 0 14px;background:linear-gradient(90deg,transparent,#C98A3E 20%,#F5D79C 60%,transparent);position:relative}
+.auth-marca-foto i::after{content:"";position:absolute;left:60%;top:-2.5px;width:6px;height:6px;border-radius:50%;background:#E8BF7A}
+.auth-marca-foto small{display:block;font:500 15px/1.4 'Jost',system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#D9C7A6;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.auth-marca-foto.sem-sub i,.auth-marca-foto.sem-sub small{display:none}
+/* cartão de vidro */
+#auth.com-fundo .auth-card{position:relative;z-index:1;max-width:430px;padding:34px 34px 0;gap:16px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(24,24,20,.86),rgba(15,15,13,.9));-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  border:1px solid rgba(232,191,122,.32);box-shadow:0 50px 100px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,236,200,.06),0 0 40px -20px rgba(232,191,122,.25)}
+#auth.com-fundo .auth-brand{flex-direction:column;align-items:center;text-align:center;gap:10px;padding-bottom:16px;position:relative}
+#auth.com-fundo .auth-brand::after{content:"";position:absolute;bottom:0;left:50%;width:46px;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#E8BF7A,transparent)}
+#auth.com-fundo .auth-brand .marca-ico.com-logo{width:72px;height:72px;box-shadow:0 0 0 1px rgba(232,191,122,.6),0 0 0 5px rgba(0,0,0,.35),0 0 26px -6px #C98A3E}
+#auth.com-fundo .auth-brand .loja-nome{font:italic 600 27px/1.1 'Cormorant',Georgia,serif;color:#F5D79C}
+#auth.com-fundo .auth-brand small{font:500 10.5px 'Jost',system-ui,sans-serif;letter-spacing:.28em;color:#C9B48F;margin-top:4px}
+#auth.com-fundo .auth-card h1{font:500 31px/1.15 'Cormorant',Georgia,serif;color:#F1E8DA;-webkit-text-fill-color:#F1E8DA;background:none;font-style:normal;margin-top:6px}
+#auth.com-fundo .auth-card h1::after{content:"";display:block;width:40px;height:1.5px;margin-top:10px;background:#C98A3E}
+#auth.com-fundo .auth-card form{gap:12px}
+#auth.com-fundo .auth-card label{font:500 13px 'Jost',system-ui,sans-serif;color:#D8CDBB;gap:7px}
+#auth.com-fundo .campo-ic{position:relative;display:block}
+#auth.com-fundo .campo-ic>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#9C8B70;pointer-events:none}
+#auth.com-fundo .auth-card input{min-height:46px;border-radius:8px;background:rgba(8,8,7,.55);border:1px solid rgba(232,191,122,.18);color:#F1E8DA;font:400 15px 'Jost',system-ui,sans-serif}
+#auth.com-fundo .campo-ic input{padding-left:40px}#auth.com-fundo .campo-ic.olho input{padding-right:44px}
+#auth.com-fundo .auth-card input::placeholder{color:#7D7262}
+#auth.com-fundo .auth-card input:focus{border-color:#E8BF7A;box-shadow:0 0 0 3px rgba(232,191,122,.14)}
+#auth.com-fundo .ver-senha{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;color:#9C8B70;cursor:pointer;display:grid;place-items:center;border-radius:8px}
+#auth.com-fundo .ver-senha:hover{color:#E8BF7A}#auth.com-fundo .ver-senha svg{width:18px;height:18px}
+#auth.com-fundo .auth-card .btn.primary{min-height:48px;border-radius:8px;margin-top:6px;background:linear-gradient(180deg,#EDC889,#C98A3E);border:0;color:#1A120A;font:600 15px 'Jost',system-ui,sans-serif;letter-spacing:.03em;box-shadow:0 12px 28px -14px rgba(201,138,62,.9)}
+#auth.com-fundo .auth-esqueci{color:#E8BF7A;text-decoration:underline;text-underline-offset:3px;font:400 13.5px 'Jost',system-ui,sans-serif;padding-bottom:14px;border-bottom:1px solid rgba(232,191,122,.14);border-radius:0;width:100%;justify-content:center}
+#auth.com-fundo #fLogin .fino.centro{font:400 13.5px 'Jost',system-ui,sans-serif;color:#C9BBA4}
+#auth.com-fundo .auth-pe{margin:4px -34px 0;padding:16px 34px 20px;border-top:1px solid rgba(232,191,122,.14);background:rgba(0,0,0,.18);border-radius:0 0 18px 18px;color:#B3A693;font:400 12.5px/1.6 'Jost',system-ui,sans-serif}
+#auth.com-fundo .auth-pe::before{content:"";display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px;background:#C9B48F;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:1100px) and (min-width:901px){#auth.com-fundo .auth-marca-foto{max-width:38vw}.auth-marca-foto.script b{font-size:clamp(80px,9vw,120px)}}
+/* celular: foto inteira em cima, nome da loja sobre ela, cartão logo abaixo */
+@media (max-width:900px){
+  #auth.com-fundo{display:block;min-height:100vh;padding:calc(100vw * var(--fundo-rc,.8) - 26px) 14px 28px}
   #auth.com-fundo::before{position:absolute;left:0;top:0;transform:none;width:100%;height:calc(100vw * var(--fundo-rc,.8));
-    background:var(--fundo-c) top/100% auto no-repeat;
-    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent);-webkit-mask-composite:source-over;mask-composite:add}
-  #auth.com-fundo::after{position:absolute;background:linear-gradient(180deg,rgba(10,8,6,.25),transparent 30%)}
-  #auth.com-fundo .auth-card{max-width:none;padding:26px 20px;background:rgba(22,18,15,.94)}
+    background:var(--fundo-c) top/100% auto no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent);-webkit-mask-composite:source-over;mask-composite:add}
+  #auth.com-fundo::after{position:absolute;inset:0 0 auto;height:calc(100vw * var(--fundo-rc,.8));background:linear-gradient(180deg,transparent 45%,rgba(8,9,7,.55))}
+  #auth.com-fundo .auth-marca-foto{position:absolute;left:20px;right:20px;bottom:auto;top:calc(100vw * var(--fundo-rc,.8) - 150px);max-width:none}
+  .auth-marca-foto b{font-size:44px}.auth-marca-foto.script b{font-size:76px}
+  .auth-marca-foto small{font-size:11.5px;letter-spacing:.28em}.auth-marca-foto i{margin:2px 0 8px;width:220px}
+  #auth.com-fundo .auth-card{max-width:none;padding:28px 22px 0;background:linear-gradient(180deg,rgba(22,22,19,.96),rgba(14,14,12,.98))}
+  #auth.com-fundo .auth-pe{margin:4px -22px 0;padding:14px 22px 18px}
 }

@@ -12,23 +12,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="painel.css?v=20261212e">
+<link rel="stylesheet" href="painel.css?v=20261212h">
 <script src="../assets/config.js"></script>
 <script src="../assets/vendor/supabase-2.45.4.js"></script>
-<script src="../assets/exemplo.js?v=20261212e" defer></script>
+<script src="../assets/exemplo.js?v=20261212h" defer></script>
 <script src="../assets/vendor/qrcode-generator-2.0.4.js" defer></script>
-<script src="painel.js?v=20261212e" defer></script>
+<script src="painel.js?v=20261212h" defer></script>
 </head>
 <body>
 
 <!-- ================= ENTRADA ================= -->
 <main class="auth" id="auth" hidden>
+  <div class="auth-marca-foto" id="authMarcaFoto" aria-hidden="true" hidden><b></b><i></i><small></small></div>
   <div class="auth-card">
     <div class="auth-brand"><span class="marca-ico" aria-hidden="true"></span><div><b class="loja-nome">Minha loja</b><small>Bistrô Connect</small></div></div>
     <form id="fLogin" novalidate>
       <h1>Entrar no painel</h1>
-      <label>E-mail<input id="lgEmail" type="email" autocomplete="username" maxlength="190" required></label>
-      <label>Senha<input id="lgSenha" type="password" autocomplete="current-password" maxlength="200" required></label>
+      <label>E-mail<span class="campo-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="lgEmail" placeholder="seu@email.com" type="email" autocomplete="username" maxlength="190" required></span></label>
+      <label>Senha<span class="campo-ic olho"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="lgSenha" type="password" placeholder="••••••••" autocomplete="current-password" maxlength="200" required><button class="ver-senha" type="button" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
       <button class="btn primary big" type="submit">Entrar</button>
       <a class="btn link auth-esqueci" href="../entrar.html">Esqueci a senha</a>
       <p class="muted fino centro">Ainda não tem loja? <a href="../index.html#contato">Peça sua vaga</a></p>
