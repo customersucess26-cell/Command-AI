@@ -107,7 +107,7 @@ CARDAPIO = f'''<nav class="nav-cardapio" aria-label="Cardápio">
 <section class="categoria" id="bebidas" style="padding-bottom:110px"><div class="wrap">
   <div class="titulo"><h2 class="divide"><span><em>Bebidas</em></span></h2><p>Geladas, para acompanhar</p></div>
   <ul class="bebidas rv">{beb}</ul>
-  <div class="pedir-online rv"><p><b>Happy hour</b> de terça a sexta, das 17h às 19h30, e música ao vivo. Garanta a sua mesa pelo WhatsApp.</p><a class="btn btn-ouro magnetico" href="#reserva">Reservar mesa</a></div>
+  <div class="pedir-online rv"><p><b>Happy hour</b> de terça a sexta, das 17h às 19h30, e música ao vivo. Peça online para retirar ou garanta a sua mesa.</p><a class="btn btn-ouro magnetico" href="/l/estrela-gastrobar">Peça online</a><a class="btn btn-linha magnetico" href="#reserva">Reservar mesa</a></div>
 </div></section>
 
 '''
@@ -137,7 +137,7 @@ troca('aria-label="Risoto de cogumelos em prato de cerâmica"><img src="img/prat
 troca('<a href="#vinhos">Vinhos</a>', '<a href="#bebidas">Bebidas</a>')
 troca('<a href="#entradas">Cardápio</a>', '<a href="#almoco">Cardápio</a>')
 sub(r'<p class="lede">.*?</p>', '<p class="lede">Buffet por quilo no almoço e, à noite, à la carte com carnes, camarões, massas, risotos e porções. Happy hour de terça a sexta e música ao vivo, no bairro Estrela, em Ponta Grossa.</p>')
-troca('<a class="btn btn-ouro magnetico" href="#menu">Ver o menu da noite</a>', '<a class="btn btn-ouro magnetico" href="#menu">Ver o cardápio</a>')
+troca('<a class="btn btn-ouro magnetico" href="#menu">Ver o menu da noite</a>', '<a class="btn btn-ouro magnetico" href="/l/estrela-gastrobar">Peça online</a>')
 troca('MENU DA NOITE<i></i>', 'À LA CARTE<i></i>')
 troca('Dez pratos que assinam a nossa <em>cozinha</em>', 'Destaques da <em>noite</em>')
 troca('UMA JORNADA GASTRONÔMICA<br>EM UM AMBIENTE REQUINTADO', 'HAPPY HOUR DE TERÇA A SEXTA<br>E MÚSICA AO VIVO')
@@ -258,7 +258,7 @@ HERO = f'''<section class="hero he" id="inicio">
       <p class="he-sub"><i></i><span>SABORES INESQUECÍVEIS<br>EM UM SÓ LUGAR</span><i></i></p>
       <p class="he-lede">Uma experiência gastronômica única, <br>com pratos que encantam e momentos que permanecem.</p>
       <div class="he-acoes">
-        <a class="he-btn he-ouro" href="#menu">{IC['talher']}<span>Ver Cardápio</span>{IC['seta']}</a>
+        <a class="he-btn he-ouro" href="/l/estrela-gastrobar">{IC['talher']}<span>Peça online</span>{IC['seta']}</a>
         <a class="he-btn he-linha" href="#reserva">{IC['agenda']}<span>Reservar Mesa</span></a>
       </div>
     </div>
@@ -281,7 +281,7 @@ sub(r'<nav class="menu-topo" aria-label="Principal">.*?</nav>\s*<a class="btn bt
       <a href="#bebidas">Bebidas</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="he-btn he-linha he-topo-btn" href="#reserva">{IC['agenda']}<span>Reservar mesa</span></a>''')
+    <a class="he-btn he-linha he-topo-btn" href="/l/estrela-gastrobar">{IC['talher']}<span>Peça online</span></a>''')
 css += '''
 /* ===== topo no padrão da referência ===== */
 .topo{background:linear-gradient(180deg,rgba(10,6,6,.92),rgba(10,6,6,.55));border-bottom:1px solid rgba(210,168,91,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
