@@ -434,10 +434,13 @@
       }
     }
     var cls = emGrade() ? "m-grid" : layout === "plates" ? "m-plates" : "m-rows";
-    var l = el("div", cls); itens.forEach(function (p) { l.appendChild(cartao(p)); });
+    /* lojas com grade própria de 2 em 2 (extra.grade, ex.: Luï) não usam a grade de 3 colunas */
+    var l = el("div", cls + (loja.extra && loja.extra.grade === true ? "" : colunas(itens.length))); itens.forEach(function (p) { l.appendChild(cartao(p)); });
     box.appendChild(l);
     return box;
   }
+  /* 6 ou 9 itens: 3 por linha no computador, para a última linha não ficar pela metade */
+  function colunas(n) { return n % 4 && n % 3 === 0 ? " col3" : ""; }
   function desenhaMenu() {
     var menu = $("menu"), trilho = $("abasTrilho");
     menu.textContent = ""; trilho.textContent = "";
@@ -456,6 +459,7 @@
       trilho.appendChild(b);
     });
     $("abas").hidden = lista.length < 2;
+    trilho.className = "abas-trilho" + colunas(lista.length);
     menu.appendChild(blocoCategoria(atual, lista[0].id === atual.id));
     desenhaSecoes();
     if (window.BCEfeitos) { window.BCEfeitos.revelar(menu); window.BCEfeitos.revelar($("secoes")); }

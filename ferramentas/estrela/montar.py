@@ -44,13 +44,8 @@ im = Image.open(f'{EB}/pratos/file-vinho.jpg').convert('RGB'); w, h = im.size; q
 im.crop(((w - q) // 2, (h - q) // 2, (w - q) // 2 + q, (h - q) // 2 + q)).resize((900, 900), Image.LANCZOS).save(f'{DEST}/img/pratos/hero.jpg', quality=86, optimize=True, progressive=True)
 shutil.copy(f'{EB}/ambiente.jpg', f'{DEST}/img/ambiente.jpg')
 Image.open(f'{AQUI}/logo.png').convert('RGB').resize((320, 320), Image.LANCZOS).save(f'{DEST}/img/logo.png', optimize=True)
-# foto do topo: o prato da referência aprovada (sem os textos dela); a borda esquerda escurece para o texto do site
-ref = Image.open(f'{AQUI}/referencia-topo.webp').convert('RGB').crop((800, 122, 1672, 752))
-ref = ref.resize((ref.width * 2, ref.height * 2), Image.LANCZOS)
-fundo = Image.new('RGB', ref.size, (14, 9, 9)); m = Image.new('L', ref.size, 255); faixa = 300
-for xx in range(faixa):
-    m.paste(int(255 * (xx / faixa) ** 1.6), (xx, 0, xx + 1, ref.height))
-Image.composite(ref, fundo, m).save(f'{DEST}/img/topo.jpg', quality=86, optimize=True, progressive=True)
+# foto do topo: risoto com camarões (lado esquerdo escuro, onde fica o título)
+Image.open(f'{AQUI}/topo-camarao.webp').convert('RGB').crop((600, 0, 2000, 844)).save(f'{DEST}/img/topo.jpg', quality=86, optimize=True, progressive=True)  # corta o vazio da esquerda: prato maior
 
 # ---------- cardápio (sem preço até o cliente mandar o dele) ----------
 P = {
@@ -250,10 +245,11 @@ IC = {
  'mouse': '<svg viewBox="0 0 24 40" aria-hidden="true"><rect x="2" y="2" width="20" height="30" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 9v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m7 35 5 4 5-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
 }
 HERO = f'''<section class="hero he" id="inicio">
-  <div class="he-foto" id="hero-bg" role="img" aria-label="Prato servido em cumbuca escura, com taça de vinho ao fundo"><img src="img/topo.jpg" alt=""></div>
+  <div class="he-foto" id="hero-bg" role="img" aria-label="Prato servido em cumbuca escura, com taça de vinho ao fundo"><img src="img/topo.jpg?v=20261212b" alt=""></div>
   <div class="wrap he-wrap">
     <div class="he-txt">
       <div class="he-div"><i></i>{IC['estrela']}<i></i></div>
+      <p class="he-bv">Bem-vindo ao</p>
       <h1 class="he-nome"><span>ESTRELA</span><b>GASTROBAR</b></h1>
       <p class="he-sub"><i></i><span>SABORES INESQUECÍVEIS<br>EM UM SÓ LUGAR</span><i></i></p>
       <p class="he-lede">Uma experiência gastronômica única, <br>com pratos que encantam e momentos que permanecem.</p>
@@ -306,8 +302,10 @@ css += '''
 .he-topo-btn{padding:12px 24px;font-size:.98rem}
 .hero.he{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;align-items:stretch;background:radial-gradient(ellipse 55% 50% at 28% 42%,rgba(210,168,91,.07),transparent 70%),linear-gradient(180deg,#0e0909 0%,#0e0909 72%,rgba(14,9,9,0) 100%)}
 .hero.he::before{display:none}
-.he-foto{position:absolute;z-index:0;top:136px;bottom:176px;left:calc(50% - 170px);right:max(2vw,calc(50% - 720px));width:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 18%,rgba(0,0,0,.35) 38%,#000 62%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
-.he-foto img{width:100%;height:100%;object-fit:cover;object-position:70% 55%}
+.he-foto{position:absolute;z-index:0;top:47%;left:calc(50% - 260px);right:auto;bottom:auto;width:min(calc(min(640px,66vh) * 1.659),calc(50vw + 260px));aspect-ratio:1400/844;transform:translateY(-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 9%,#000 20%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 9%,#000 20%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);mask-composite:intersect}
+@media (min-width:861px) and (max-width:1200px){.he-foto{left:auto;right:0;width:calc(100vw - 500px)}}
+.he-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.he-bv{margin:6px 0 14px;font:italic 400 clamp(1.5rem,2.4vw,2.2rem)/1 var(--serif);color:var(--ambar-2,#f0d49a);letter-spacing:.04em;text-align:center}
 .he-wrap{position:relative;z-index:2;max-width:1320px;padding-block:20px 40px!important}
 .he-txt{max-width:720px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .he-div{display:flex;align-items:center;gap:18px;width:min(470px,100%)}
@@ -339,8 +337,8 @@ css += '''
 @media (max-width:1100px){.menu-topo{display:none}}
 @media (max-width:860px){
   .hero.he{padding-top:96px;justify-content:flex-start}
-  .he-foto{position:relative;top:auto;bottom:auto;right:auto;left:auto;width:calc(100% + 32px);max-width:560px;margin:0 -16px;align-self:center;height:auto;aspect-ratio:4/3;order:2}
-  .he-foto img{object-position:62% 50%}
+  .he-foto{position:relative;transform:none;top:auto;bottom:auto;right:auto;left:auto;width:calc(100% + 32px);max-width:560px;margin:0 -16px;align-self:center;height:auto;aspect-ratio:4/3;order:2}
+  .he-foto img{object-position:14% 50%}
   .he-wrap{order:1}.he-faixa{order:3;margin-top:0}.he-rolar{order:4}
   .hero .he-wrap>div{max-width:none}
   .he-wrap{padding-inline:18px!important}
@@ -402,6 +400,14 @@ s = s.replace('/* voltar ao topo com anel */', '''/* galeria: só as fotos que c
     const ok=()=>{f.dataset.ok='1';pronto()},erro=()=>{pronto()};
     if(i.complete&&i.naturalWidth)ok();else if(i.complete)erro();else{i.addEventListener('load',ok);i.addEventListener('error',erro)}})})();
 /* voltar ao topo com anel */''', 1)
+css += """
+/* ===== destaques: fundo na paleta da foto do topo (ardósia escura, quase preta) ===== */
+.quadro{background:radial-gradient(800px 500px at 50% 0%,rgba(210,168,91,.06),transparent 60%),
+  radial-gradient(600px 600px at 100% 100%,rgba(142,28,34,.10),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300' preserveAspectRatio='none'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .085 0 0 0 0 .065 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E") center/100% 100% no-repeat,
+  linear-gradient(160deg,#0f120e,#070806 55%,#0b0d09)}
+.prato .foto,.cf-card .foto{background:radial-gradient(circle at 34% 28%,#2c3027,#11140e 56%,#050604)}
+"""
 css += '''
 /* ===== galeria (fotos inteiras, sem corte) ===== */
 .galeria-sec{padding-top:40px}

@@ -421,3 +421,10 @@ body.pal-premium .m-plate{flex:0 0 calc((100% - 54px)/4);min-width:0}
   body.pal-premium .m-plates{gap:12px}
   body.pal-premium .m-plate{flex-basis:calc((100% - 12px)/2)}
 }
+/* premium: com 6 itens (ou 6 categorias) ficam 3 por linha no computador, linhas sempre completas */
+@media (min-width:761px){
+  body.pal-premium .m-plates.col3{max-width:820px;margin-left:auto;margin-right:auto}
+  body.pal-premium .m-plates.col3 .m-plate{flex-basis:calc((100% - 36px)/3)}
+  body.pal-premium .abas-trilho.col3{max-width:820px}
+  body.pal-premium .abas-trilho.col3 .aba{flex-basis:calc((100% - 28px)/3)}
+}

@@ -28,16 +28,16 @@
     "sobre": {
      "titulo": "Sabores inesquecíveis em um só lugar",
      "texto": "À noite, cardápio à la carte com carnes, camarões, massas, risotos e porções.\nPeça aqui e acompanhe o seu pedido até a sua porta.",
-     "foto": "/estrelagastrobar/img/pratos/tabua.jpg"
+     "foto": "/estrelagastrobar/img/cardapio/tabua.jpg"
     },
     "galeria": {
      "fotos": [
-      "/estrelagastrobar/img/pratos/mignon.jpg",
-      "/estrelagastrobar/img/pratos/camarao.jpg",
-      "/estrelagastrobar/img/pratos/trufado.jpg",
-      "/estrelagastrobar/img/pratos/tabua.jpg",
-      "/estrelagastrobar/img/pratos/salmao.jpg",
-      "/estrelagastrobar/img/pratos/fondant.jpg"
+      "/estrelagastrobar/img/cardapio/mignon.jpg",
+      "/estrelagastrobar/img/cardapio/camarao.jpg",
+      "/estrelagastrobar/img/cardapio/trufado.jpg",
+      "/estrelagastrobar/img/cardapio/tabua.jpg",
+      "/estrelagastrobar/img/cardapio/salmao.jpg",
+      "/estrelagastrobar/img/cardapio/fondant.jpg"
      ]
     }
    }
@@ -52,7 +52,7 @@
      "desc": "Medalhão grelhado no ponto, com molho de vinho tinto.",
      "preco": 89.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/mignon.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/mignon.jpg",
      "destaque": true,
      "selo": "Mais pedido",
      "opcoes": [
@@ -105,68 +105,11 @@
      ]
     },
     {
-     "nome": "Chateaubriand",
-     "desc": "Miolo do filé alto e suculento, com batatas e molho da casa.",
-     "preco": 99.9,
-     "unid": "",
-     "foto": "/assets/img/exemplo/chateaubriand.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": [
-      {
-       "id": "h1",
-       "nome": "Ponto da carne",
-       "min": 1,
-       "max": 1,
-       "itens": [
-        {
-         "id": "h11",
-         "nome": "Mal passado",
-         "preco": 0
-        },
-        {
-         "id": "h12",
-         "nome": "Ao ponto",
-         "preco": 0
-        },
-        {
-         "id": "h13",
-         "nome": "Bem passado",
-         "preco": 0
-        }
-       ]
-      },
-      {
-       "id": "h2",
-       "nome": "Acompanhamento",
-       "min": 1,
-       "max": 1,
-       "itens": [
-        {
-         "id": "h21",
-         "nome": "Arroz e batata frita",
-         "preco": 0
-        },
-        {
-         "id": "h22",
-         "nome": "Risoto de parmesão",
-         "preco": 12
-        },
-        {
-         "id": "h23",
-         "nome": "Legumes salteados",
-         "preco": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
      "nome": "Corte grelhado na tábua",
      "desc": "Carne nobre fatiada, servida na tábua com acompanhamentos.",
      "preco": 129.9,
      "unid": "serve 2",
-     "foto": "/estrelagastrobar/img/pratos/corte.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/corte.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": [
@@ -196,21 +139,11 @@
      ]
     },
     {
-     "nome": "Frango ao vinho",
-     "desc": "Sobrecoxa cozida lentamente no vinho tinto, com cebolinhas e cogumelos.",
-     "preco": 64.9,
-     "unid": "",
-     "foto": "/assets/img/exemplo/coq-au-vin.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": []
-    },
-    {
      "nome": "Camarões",
      "desc": "Camarões salteados, servidos com limão e ervas.",
      "preco": 84.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/camarao.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/camarao.jpg",
      "destaque": true,
      "selo": "",
      "opcoes": [
@@ -244,7 +177,7 @@
      "desc": "Posta de salmão com legumes salteados.",
      "preco": 74.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/salmao.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/salmao.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": [
@@ -274,21 +207,21 @@
      ]
     },
     {
-     "nome": "Salmão em papillote",
-     "desc": "Salmão assado no papel com ervas, limão e legumes.",
-     "preco": 79.9,
+     "nome": "Polvo grelhado",
+     "desc": "Tentáculo grelhado no ponto, sobre creme de páprica defumada.",
+     "preco": 98.9,
      "unid": "",
-     "foto": "/assets/img/exemplo/papillote.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/polvo.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
     },
     {
-     "nome": "Steak tartare",
-     "desc": "Carne picada na ponta da faca, temperada, com gema e torradas.",
-     "preco": 54.9,
+     "nome": "Vieiras na manteiga",
+     "desc": "Vieiras seladas na manteiga noisette, com ervas frescas.",
+     "preco": 89.9,
      "unid": "",
-     "foto": "/assets/img/exemplo/tartare.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/vieiras.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -303,7 +236,7 @@
      "desc": "Arroz arbóreo cremoso com mix de cogumelos.",
      "preco": 64.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/risoto.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/risoto.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -313,7 +246,7 @@
      "desc": "Risoto cremoso finalizado com azeite trufado e parmesão.",
      "preco": 72.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/trufado.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/trufado.jpg",
      "destaque": true,
      "selo": "Da casa",
      "opcoes": []
@@ -323,7 +256,7 @@
      "desc": "Massa fresca recheada, com molho da estação.",
      "preco": 59.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/ravioli.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/ravioli.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -333,203 +266,10 @@
      "desc": "Massa fresca na manteiga com ervas.",
      "preco": 56.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/agnolotti.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/agnolotti.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
-    }
-   ]
-  },
-  {
-   "nome": "Lanches",
-   "itens": [
-    {
-     "nome": "Burger clássico",
-     "desc": "Blend 180 g, cheddar, bacon e maionese da casa no pão brioche.",
-     "preco": 39.9,
-     "unid": "",
-     "foto": "/assets/img/exemplo/classico.jpg",
-     "destaque": true,
-     "selo": "",
-     "opcoes": [
-      {
-       "id": "l1",
-       "nome": "Adicionais",
-       "min": 0,
-       "max": 3,
-       "itens": [
-        {
-         "id": "l11",
-         "nome": "Bacon",
-         "preco": 6
-        },
-        {
-         "id": "l12",
-         "nome": "Cheddar",
-         "preco": 5
-        },
-        {
-         "id": "l13",
-         "nome": "Ovo",
-         "preco": 4
-        }
-       ]
-      },
-      {
-       "id": "l2",
-       "nome": "Quer batata frita?",
-       "min": 0,
-       "max": 1,
-       "itens": [
-        {
-         "id": "l21",
-         "nome": "Com batata frita",
-         "preco": 12
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "nome": "Burger barbecue",
-     "desc": "Blend 180 g, cheddar, onion rings e molho barbecue.",
-     "preco": 42.9,
-     "unid": "",
-     "foto": "/assets/img/exemplo/barbecue.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": [
-      {
-       "id": "l3",
-       "nome": "Adicionais",
-       "min": 0,
-       "max": 3,
-       "itens": [
-        {
-         "id": "l31",
-         "nome": "Bacon",
-         "preco": 6
-        },
-        {
-         "id": "l32",
-         "nome": "Cheddar",
-         "preco": 5
-        },
-        {
-         "id": "l33",
-         "nome": "Ovo",
-         "preco": 4
-        }
-       ]
-      },
-      {
-       "id": "l4",
-       "nome": "Quer batata frita?",
-       "min": 0,
-       "max": 1,
-       "itens": [
-        {
-         "id": "l41",
-         "nome": "Com batata frita",
-         "preco": 12
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "nome": "Burger mexicano",
-     "desc": "Blend 180 g, cheddar, jalapeño, guacamole e nachos.",
-     "preco": 42.9,
-     "unid": "",
-     "foto": "/assets/img/exemplo/mexicano.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": [
-      {
-       "id": "l5",
-       "nome": "Adicionais",
-       "min": 0,
-       "max": 3,
-       "itens": [
-        {
-         "id": "l51",
-         "nome": "Bacon",
-         "preco": 6
-        },
-        {
-         "id": "l52",
-         "nome": "Cheddar",
-         "preco": 5
-        },
-        {
-         "id": "l53",
-         "nome": "Ovo",
-         "preco": 4
-        }
-       ]
-      },
-      {
-       "id": "l6",
-       "nome": "Quer batata frita?",
-       "min": 0,
-       "max": 1,
-       "itens": [
-        {
-         "id": "l61",
-         "nome": "Com batata frita",
-         "preco": 12
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "nome": "Chicken crispy",
-     "desc": "Frango empanado crocante, alface, tomate e maionese.",
-     "preco": 36.9,
-     "unid": "",
-     "foto": "/assets/img/exemplo/crispy.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": [
-      {
-       "id": "l7",
-       "nome": "Adicionais",
-       "min": 0,
-       "max": 3,
-       "itens": [
-        {
-         "id": "l71",
-         "nome": "Bacon",
-         "preco": 6
-        },
-        {
-         "id": "l72",
-         "nome": "Cheddar",
-         "preco": 5
-        },
-        {
-         "id": "l73",
-         "nome": "Ovo",
-         "preco": 4
-        }
-       ]
-      },
-      {
-       "id": "l8",
-       "nome": "Quer batata frita?",
-       "min": 0,
-       "max": 1,
-       "itens": [
-        {
-         "id": "l81",
-         "nome": "Com batata frita",
-         "preco": 12
-        }
-       ]
-      }
-     ]
     }
    ]
   },
@@ -541,7 +281,7 @@
      "desc": "Pão tostado com tomate, manjericão e azeite.",
      "preco": 32.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/bruschetta.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/bruschetta.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -551,17 +291,27 @@
      "desc": "Lâminas finas de carne com rúcula, alcaparras e parmesão.",
      "preco": 46.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/carpaccio.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/carpaccio.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Burrata com tomates",
+     "desc": "Burrata cremosa sobre tomates confitados, azeite e manjericão.",
+     "preco": 54.9,
+     "unid": "",
+     "foto": "/estrelagastrobar/img/cardapio/burrata.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
     },
     {
      "nome": "Salada com burrata",
-     "desc": "Folhas, tomates, pesto e burrata cremosa.",
-     "preco": 52.9,
+     "desc": "Folhas, legumes grelhados, pesto e burrata.",
+     "preco": 49.9,
      "unid": "",
-     "foto": "/assets/img/exemplo/salada-burrata.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/salada.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -571,7 +321,7 @@
      "desc": "Frios, queijos, castanhas e torradas para dividir.",
      "preco": 89.9,
      "unid": "serve 2 a 3",
-     "foto": "/estrelagastrobar/img/pratos/tabua.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/tabua.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -581,7 +331,7 @@
      "desc": "Porção crocante, ideal para acompanhar a cerveja.",
      "preco": 29.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/fritas.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/fritas.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": [
@@ -610,7 +360,7 @@
      "desc": "Batata frita coberta com cheddar e bacon.",
      "preco": 39.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/batata.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/batata.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": [
@@ -639,17 +389,7 @@
      "desc": "Anéis de cebola empanados com molho barbecue.",
      "preco": 34.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/onion.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": []
-    },
-    {
-     "nome": "Combo de mini burgers",
-     "desc": "Três mini burgers com batata frita para dividir.",
-     "preco": 89.9,
-     "unid": "serve 2",
-     "foto": "/assets/img/exemplo/combo.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/onion.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -664,7 +404,7 @@
      "desc": "Bolo de chocolate com o centro cremoso.",
      "preco": 32.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/fondant.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/fondant.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -674,7 +414,7 @@
      "desc": "Camadas de café, mascarpone e cacau.",
      "preco": 29.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/tiramisu.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/tiramisu.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -684,7 +424,7 @@
      "desc": "Torta cremosa de queijo com calda.",
      "preco": 27.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/cheesecake.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/cheesecake.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -694,27 +434,7 @@
      "desc": "Creme de limão com merengue tostado.",
      "preco": 24.9,
      "unid": "",
-     "foto": "/estrelagastrobar/img/pratos/torta.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": []
-    },
-    {
-     "nome": "Crème brûlée",
-     "desc": "Creme de baunilha com casquinha de açúcar caramelizado.",
-     "preco": 28.9,
-     "unid": "",
-     "foto": "/assets/img/exemplo/creme-brulee.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": []
-    },
-    {
-     "nome": "Pavlova",
-     "desc": "Suspiro crocante com chantilly e frutas vermelhas.",
-     "preco": 29.9,
-     "unid": "",
-     "foto": "/assets/img/exemplo/pavlova.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/torta.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
@@ -722,14 +442,14 @@
    ]
   },
   {
-   "nome": "Bebidas",
+   "nome": "Cervejas e refrigerantes",
    "itens": [
     {
      "nome": "Cerveja long neck",
      "desc": "Bem gelada.",
      "preco": 13.9,
      "unid": "",
-     "foto": "/assets/img/exemplo/fornalha/beb-cerveja.jpg",
+     "foto": "/estrelagastrobar/img/cardapio/beb-cerveja.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": [
@@ -759,71 +479,27 @@
      ]
     },
     {
-     "nome": "Refrigerante lata",
-     "desc": "350 ml.",
-     "preco": 7.0,
+     "nome": "Água mineral",
+     "desc": "500 ml.",
+     "preco": 6.0,
      "unid": "",
-     "foto": "/assets/img/exemplo/fornalha/lata-coca-cola.webp",
+     "foto": "/estrelagastrobar/img/cardapio/beb-agua.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": [
       {
        "id": "b2",
-       "nome": "Sabor",
-       "min": 1,
-       "max": 1,
-       "itens": [
-        {
-         "id": "b21",
-         "nome": "Coca-Cola",
-         "preco": 0
-        },
-        {
-         "id": "b22",
-         "nome": "Coca-Cola Zero",
-         "preco": 0
-        },
-        {
-         "id": "b23",
-         "nome": "Guaraná",
-         "preco": 0
-        },
-        {
-         "id": "b24",
-         "nome": "Fanta Laranja",
-         "preco": 0
-        },
-        {
-         "id": "b25",
-         "nome": "Sprite",
-         "preco": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "nome": "Água mineral",
-     "desc": "500 ml.",
-     "preco": 6.0,
-     "unid": "",
-     "foto": "/assets/img/exemplo/fornalha/beb-agua.jpg",
-     "destaque": false,
-     "selo": "",
-     "opcoes": [
-      {
-       "id": "b3",
        "nome": "Escolha",
        "min": 1,
        "max": 1,
        "itens": [
         {
-         "id": "b31",
+         "id": "b21",
          "nome": "Sem gás",
          "preco": 0
         },
         {
-         "id": "b32",
+         "id": "b22",
          "nome": "Com gás",
          "preco": 0
         }
@@ -832,31 +508,146 @@
      ]
     },
     {
-     "nome": "Vinho tinto (taça)",
-     "desc": "Taça do vinho tinto da semana.",
-     "preco": 26.9,
+     "nome": "Coca-Cola",
+     "desc": "Lata 350 ml.",
+     "preco": 7.0,
      "unid": "",
-     "foto": "/assets/img/exemplo/fornalha/adega-tinto.jpg",
+     "foto": "/assets/img/exemplo/bebidas/coca-cola-lata.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
     },
     {
-     "nome": "Vinho branco (taça)",
-     "desc": "Taça do vinho branco da semana.",
-     "preco": 26.9,
+     "nome": "Coca-Cola Zero",
+     "desc": "Lata 350 ml.",
+     "preco": 7.0,
      "unid": "",
-     "foto": "/assets/img/exemplo/fornalha/adega-branco.jpg",
+     "foto": "/assets/img/exemplo/bebidas/coca-zero-lata.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
     },
     {
-     "nome": "Espumante Chandon Brut",
-     "desc": "Garrafa 750 ml.",
+     "nome": "Fanta Guaraná",
+     "desc": "Lata 350 ml.",
+     "preco": 7.0,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/fanta-guarana-lata.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Fanta Laranja",
+     "desc": "Lata 350 ml.",
+     "preco": 7.0,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/fanta-laranja-lata.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Sprite",
+     "desc": "Lata 350 ml.",
+     "preco": 7.0,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/sprite-lata.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Schweppes Citrus",
+     "desc": "Lata 350 ml.",
+     "preco": 7.0,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/schweppes-lata.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    }
+   ]
+  },
+  {
+   "nome": "Vinhos e espumantes",
+   "itens": [
+    {
+     "nome": "Chandon Brut",
+     "desc": "Espumante · garrafa 750 ml.",
      "preco": 189.0,
      "unid": "",
      "foto": "/assets/img/exemplo/bebidas/espumante-chandon.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Salton Brut",
+     "desc": "Espumante · garrafa 750 ml.",
+     "preco": 99.0,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/espumante-salton.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Casillero del Diablo",
+     "desc": "Cabernet Sauvignon · Chile · 750 ml.",
+     "preco": 119.0,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/vinho-casillero.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Malbec",
+     "desc": "Tinto argentino · 750 ml.",
+     "preco": 129.0,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/vinho-malbec.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Cabernet Sauvignon",
+     "desc": "Tinto · 750 ml.",
+     "preco": 119.0,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/vinho-cabernet.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Carménère",
+     "desc": "Tinto chileno · 750 ml.",
+     "preco": 109.0,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/vinho-carmenere.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Chianti Classico",
+     "desc": "Tinto italiano · 750 ml.",
+     "preco": 159.0,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/vinho-chianti.jpg",
+     "destaque": false,
+     "selo": "",
+     "opcoes": []
+    },
+    {
+     "nome": "Pinot Noir",
+     "desc": "Tinto · 750 ml.",
+     "preco": 139.0,
+     "unid": "",
+     "foto": "/assets/img/exemplo/bebidas/vinho-pinot-noir.jpg",
      "destaque": false,
      "selo": "",
      "opcoes": []
