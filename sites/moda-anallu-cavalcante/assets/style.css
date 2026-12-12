@@ -828,3 +828,84 @@ body{background:var(--marfim)}
   .cat-lista{grid-template-columns:repeat(6,minmax(140px,1fr))}
   .cat-ver{opacity:1;transform:none}
 }
+
+/* =====================================================================
+   VISUAL 4: refinamento (mais leve, moderno e elegante)
+   ===================================================================== */
+:root{--marfim:#FAF6F1;--linho:#F3EBE1;--ouro:#B48A55;--cafe:#3B2619}
+body{background:var(--marfim);letter-spacing:.005em}
+::selection{background:#E8D6C0}
+
+/* topo de vidro, mais fino */
+.topo{background:rgba(250,246,241,.82);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid transparent}
+.topo.rolou{border-color:rgba(59,38,25,.08);box-shadow:0 10px 30px -26px rgba(59,38,25,.5)}
+.menu a{font-size:13px;color:#3E322B}
+.menu a::after{height:1px;bottom:2px;background:var(--ouro)}
+.faixa{background:var(--cafe);color:#EADBC8;border:0;height:36px}
+.faixa b{color:#fff}
+.faixa span+span{border-left-color:rgba(234,219,200,.25)}
+
+/* hero: entrada suave */
+@keyframes sobe{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes aparece{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.hero-texto>*{animation:sobe 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-texto>*:nth-child(2){animation-delay:.12s}
+.hero-texto>*:nth-child(3){animation-delay:.24s}
+.hero-texto>*:nth-child(4){animation-delay:.36s}
+.hero-foto{animation:aparece 1.4s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{letter-spacing:-.02em}
+.hero h1 em{color:var(--mocha)}
+.hero .btn{border-radius:999px;padding:0 30px;min-height:52px}
+
+/* botões em pílula */
+.btn{border-radius:999px;letter-spacing:.16em}
+.btn-ouro{border-radius:999px}
+.news-form input{border-radius:999px 0 0 999px;padding-left:22px}
+.news-form .btn{border-radius:0 999px 999px 0}
+
+/* títulos com detalhe dourado */
+.titulo-linha::before,.titulo-linha::after{background:linear-gradient(90deg,transparent,rgba(180,138,85,.55))}
+.titulo-linha::after{background:linear-gradient(90deg,rgba(180,138,85,.55),transparent)}
+
+/* cartões: foto de estúdio, informação limpa */
+.grade{gap:clamp(18px,2.4vw,34px) clamp(14px,1.8vw,26px)}
+.card-foto{border-radius:14px;background:#EEE3D6}
+.card-foto>img.fundo{display:none}
+.card-foto>img.principal{object-fit:cover}
+.card:hover .card-foto>img.principal{transform:scale(1.045)}
+.card-foto::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(59,38,25,.05);pointer-events:none;z-index:2}
+.card-selo{border-radius:999px;background:rgba(255,253,249,.92);padding:6px 11px;backdrop-filter:blur(6px)}
+.card-selo.off{background:var(--cafe)}
+.fav{background:rgba(255,253,249,.85);backdrop-filter:blur(6px)}
+.card-nome{font:500 19px/1.2 var(--serif);letter-spacing:.005em;color:var(--texto)}
+.card-info{gap:3px;padding-top:16px}
+.por{font:500 15.5px/1.2 var(--sans);letter-spacing:.02em}
+.pix{font-size:12px;color:#5E7A55}
+.card .parc{display:none}
+.bolinhas{margin-top:6px}
+.btn-add{margin-top:14px;min-height:42px;border-radius:999px;background:transparent;color:var(--cafe);border:1px solid rgba(59,38,25,.35);font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s}
+.btn-add:hover{background:var(--cafe);color:#fff;border-color:var(--cafe)}
+
+/* filtros */
+.vitrine .chip{border-radius:999px;height:38px;padding:0 18px}
+.vitrine .chip:hover{background:var(--linho)}
+
+/* blocos com cantos suaves */
+.look-foto,.monte-foto{border-radius:18px}
+.look{border-radius:0}
+.look-pecas>*{border-radius:12px}
+.monte-quadro{border-radius:16px;background:#fff;box-shadow:0 20px 40px -34px rgba(59,38,25,.45)}
+.opcao-look .foto,.slot .foto{border-radius:10px}
+.banner-in{border-radius:28px}
+.dep{border-radius:16px;border-color:rgba(59,38,25,.07);box-shadow:0 18px 40px -34px rgba(59,38,25,.5)}
+.insta-grade{gap:12px}
+.insta-grade a{border-radius:14px}
+.beneficios{background:var(--linho)}
+.rodape{background:#2F1E14}
+@media (max-width:640px){
+  .card-nome{font-size:16px}
+  .btn-add{min-height:38px;font-size:10.5px;letter-spacing:.1em}
+  .grade{gap:22px 12px}
+}
+@media (prefers-reduced-motion:reduce){.hero-texto>*,.hero-foto{animation:none}}
+.look-foto>img.fundo{display:none}.look-foto>img.principal{object-fit:cover;object-position:center 30%}
