@@ -704,13 +704,13 @@ body::before{opacity:.09}
 @media (max-width:860px){.gal-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal-item{border-radius:10px}.gal-pe .he-btn{font-size:.9rem;padding:12px 18px}}
 
 /* ===== fachada no fim do site: foto inteira que nasce e some no fundo escuro ===== */
-.fachada{position:relative;margin:30px 0 0;padding:0}
-.fach-foto{margin:0;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+.fachada{position:relative;margin:30px auto 0;padding:0 max(24px,env(safe-area-inset-left));max-width:1040px}
+.fach-foto{margin:0;--fv:linear-gradient(transparent,#000 12%,#000 82%,transparent);--fh:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:var(--fv),var(--fh);-webkit-mask-composite:source-in;mask-image:var(--fv),var(--fh);mask-composite:intersect}
 .fach-foto img{display:block;width:100%;height:auto}
 .fach-txt{position:relative;text-align:center;margin:-34px auto 0;padding:0 16px 54px;color:var(--suave,#b9ab95)}
 .fach-txt p{margin:0}
 .fach-tit{font:italic 400 clamp(1.6rem,3vw,2.4rem)/1.1 var(--serif);color:var(--ambar-2,#f0d49a);margin-bottom:8px!important}
-@media (max-width:860px){.fach-txt{margin-top:-10px;padding-bottom:40px}}
+@media (max-width:860px){.fachada{padding:0 16px}.fach-txt{margin-top:-6px;padding-bottom:40px}}
 
 /* ===== quadro "Destaques da noite" (modelo aprovado) ===== */
 .quadro{max-width:1180px}
@@ -772,6 +772,11 @@ body::before{opacity:.09}
   .categoria .grade .prato h4{font-size:.9rem!important;letter-spacing:.14em!important}
   .categoria .grade .prato p{font-size:.82rem!important}
 }
+/* ===== ajustes de celular: nomes sem hífen quebrado, botões com respiro ===== */
+.categoria .grade .prato h4,.quadro-grade .prato h4{overflow-wrap:normal!important;hyphens:none!important;-webkit-hyphens:none!important;word-break:normal!important}
+.pedir-online{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px}
+.pedir-online p{flex-basis:100%}
+@media (max-width:420px){.categoria .grade .prato h4,.quadro-grade .prato h4{font-size:.8rem!important;letter-spacing:.1em!important}}
 /* ===== Sobre o Estrela: a logo no lugar da foto ===== */
 #janela-img{display:block;width:100%;height:auto;aspect-ratio:1;transform:none!important}
 .janela{align-self:center}
