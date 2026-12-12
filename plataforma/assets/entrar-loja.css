@@ -46,3 +46,45 @@ body.entrada-loja{--cl:var(--cor-loja,#C98A3E);--cl-tinta:#15100c;background:#0e
   .entrada-loja .caixa.vidro{background:#17120f;border:0;border-top:1px solid color-mix(in srgb,var(--cl) 30%,transparent);box-shadow:0 -24px 40px -30px rgba(0,0,0,.9)}
 }
 .entrada-loja .caixa h2:focus{outline:none}
+
+/* foto da entrada inteira (extra.capaEntrada): sem corte, no alto do lado esquerdo, sumindo no escuro nas bordas */
+.entrada-loja .lado.foto-inteira .lado-foto{background-color:#0e0b09;background-repeat:no-repeat;background-size:var(--foto-w,100%) var(--foto-h,auto);background-position:center top;filter:none;transform:none;animation:none}
+.entrada-loja .lado.foto-inteira::before{display:none}
+.entrada-loja .lado.foto-inteira::after{background:radial-gradient(600px 380px at 0% 100%,color-mix(in srgb,var(--cl) 22%,transparent),transparent 60%)}
+.entrada-loja .lado.foto-inteira h1,.entrada-loja .lado.foto-inteira p{text-shadow:0 2px 18px rgba(0,0,0,.75)}
+.entrada-loja .lado.foto-inteira .logo-da-loja{width:112px;height:112px;margin-bottom:18px}
+@media (min-width:901px){
+  .entrada-loja .lado.foto-inteira{justify-content:flex-start}
+  .entrada-loja .lado.foto-inteira>div:has(h1){margin-top:max(0px,calc(var(--foto-h,50vh) - 190px))}
+  .entrada-loja .lado.foto-inteira .voltar{margin-top:auto}
+}
+@media (max-width:900px){
+  .entrada-loja .lado.foto-inteira{padding-top:calc(var(--foto-h,70vw) - 36px);gap:0}
+  .entrada-loja .lado.foto-inteira .marca{position:absolute;top:max(18px,env(safe-area-inset-top));left:20px;z-index:1}
+  .entrada-loja .lado.foto-inteira .logo-da-loja{width:92px;height:92px}
+}
+
+/* visual do site da loja (extra.painelMarca, hoje a Luï): carvão, champanhe, Cormorant e Jost */
+body.entrada-luxo{--cl:#C98A3E;--cl-tinta:#1A120A;background:#110F0D;color:#F1E8DA;font-family:'Jost',system-ui,sans-serif}
+.entrada-luxo .lado,.entrada-luxo .lado.foto-inteira .lado-foto{background-color:#110F0D}
+.entrada-luxo .lado h1{font-family:'Cormorant',Georgia,serif;font-weight:600;font-size:clamp(40px,4.4vw,60px);line-height:1;letter-spacing:0}
+.entrada-luxo .lado h1 em{font-style:italic;background:linear-gradient(100deg,#A8662C 0%,#F5D79C 32%,#C98A3E 60%,#F5D79C 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.08em}
+.entrada-luxo .lado p{font-weight:300;font-size:17px;color:rgba(241,232,218,.82)}
+.entrada-luxo .painel-form{background:radial-gradient(900px 600px at 100% 0%,rgba(201,138,62,.1),transparent 60%),#110F0D}
+.entrada-luxo .painel-form::before,.entrada-luxo .painel-form::after{opacity:.18}
+.entrada-luxo .caixa.vidro{background:#1A1713;border-color:rgba(232,191,122,.2);border-radius:22px}
+.entrada-luxo .caixa h2{font-family:'Cormorant',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(34px,3.4vw,42px);color:#F5D79C}
+.entrada-luxo .caixa h2::after{background:linear-gradient(90deg,#E8BF7A,transparent);height:1px;width:64px}
+.entrada-luxo .caixa .dica{font-weight:300;color:#B3A693}
+.entrada-luxo .campo.f input{background:#110F0D;border-color:#2E2720;font-family:'Jost',system-ui,sans-serif}
+.entrada-luxo .campo.f input:focus{border-color:#E8BF7A;box-shadow:0 0 0 4px rgba(232,191,122,.12)}
+.entrada-luxo .campo.f label{font-weight:400;color:#B3A693}
+.entrada-luxo .btn-tomate{background:linear-gradient(180deg,#E8BF7A,#C98A3E);color:#1A120A;font-family:'Jost',system-ui,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px;
+  box-shadow:0 14px 34px -16px rgba(201,138,62,.8)}
+.entrada-luxo .btn-tomate:hover{background:linear-gradient(180deg,#F0CD8E,#D29546);color:#1A120A}
+.entrada-luxo .link,.entrada-luxo .caixa a:not(.btn){color:#E8BF7A;font-weight:500}
+.entrada-luxo .logo-da-loja{border-color:rgba(232,191,122,.55);box-shadow:0 0 0 8px rgba(0,0,0,.3),0 0 0 9px rgba(232,191,122,.18),0 0 50px -10px #C98A3E}
+@media (max-width:900px){.entrada-luxo .caixa.vidro{background:#17140F;border-top:1px solid rgba(232,191,122,.22)}.entrada-luxo .painel-form{background:#110F0D}}
+body.entrada-luxo{--fundo-foto:#110F0D}
+.entrada-luxo .lado.foto-inteira::after{background:radial-gradient(520px 340px at 0% 100%,rgba(201,138,62,.12),transparent 60%)}
+@media (max-width:900px){.entrada-luxo .lado.foto-inteira::after{display:none}}

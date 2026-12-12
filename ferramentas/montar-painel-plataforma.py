@@ -374,6 +374,8 @@ exec(open("ferramentas/painel-mesas.pyfrag", encoding="utf-8").read())
 exec(open("ferramentas/painel-visual.pyfrag", encoding="utf-8").read())
 # entrada do painel com a marca da loja (?loja=<slug>)
 exec(open("ferramentas/painel-entrada-loja.pyfrag", encoding="utf-8").read())
+# visual do site da loja (Luï) com extra.painelMarca
+exec(open("ferramentas/painel-luxo.pyfrag", encoding="utf-8").read())
 open(f"{DEST}/painel.js", "w", encoding="utf-8").write(j)
 open(f"{DEST}/painel.css", "a", encoding="utf-8").write(css)
 # versão nos arquivos do painel: o navegador baixa de novo quando mudar (troque a data a cada atualização)

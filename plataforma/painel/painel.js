@@ -957,10 +957,10 @@ let marcaAtual='';
 function aplicaMarcaLoja(m){const chave=JSON.stringify(m||{});if(chave===marcaAtual)return;marcaAtual=chave;
   const r=document.documentElement,logo=urlImgMarca(m&&m.logo),on=!!(m&&m.tema),c=/^#[0-9a-f]{6}$/i.test((m&&m.cor)||'')?m.cor:'';
   document.querySelectorAll('.marca-ico').forEach(e=>{e.classList.toggle('com-logo',!!logo);e.style.backgroundImage=logo?'url("'+logo+'")':''});
-  r.classList.toggle('painel-marca',on);
+  r.classList.toggle('painel-marca',on);if(on)fontesLuxo();
   if(on&&c)r.style.setProperty('--mc',c);else r.style.removeProperty('--mc');
   if(on&&lsGet('lj-tema',null)==null)aplicaTema('dark')}
-function guardaMarca(s){if(!s||!s.slug)return;const m={logo:s.logo_url||'',cor:s.cor||'',tema:!!((s.extra||{}).painelMarca)};
+function guardaMarca(s){if(!s||!s.slug)return;const m={logo:s.logo_url||'',cor:((s.extra||{}).painelCor)||s.cor||'',tema:!!((s.extra||{}).painelMarca)};
   aplicaMarcaLoja(m);lsSet('bc-marca-'+s.slug,m)}
 /* antes do login: a marca da loja do link (?loja=slug), primeiro a guardada e depois a do banco */
 if(LOJA_URL){const g=lsGet('bc-marca-'+LOJA_URL,null);if(g)aplicaMarcaLoja(g);
@@ -968,5 +968,8 @@ if(LOJA_URL){const g=lsGet('bc-marca-'+LOJA_URL,null);if(g)aplicaMarcaLoja(g);
     {headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(r=>{const l=r&&r[0];if(!l||started)return;
       document.querySelectorAll('#auth .loja-nome').forEach(e=>e.textContent=String(l.store_name||'').slice(0,60));guardaMarca(l);
       const sl=$('#semLoja');if(sl){const t=sl.querySelector('h1'),m=sl.querySelector('.muted'),bt=sl.querySelector('a.btn');
-        if(t)t.textContent='Acesso ainda não liberado';if(m)m.textContent='Esta conta entrou, mas ainda não faz parte da equipe do '+(l.store_name||'restaurante')+'. Peça para o responsável pelo painel liberar o seu acesso.';if(bt)bt.hidden=true}}).catch(()=>{})}
+        if(t)t.textContent='Acesso ainda não liberado';if(m)m.textContent='Esta conta entrou, mas ainda não faz parte da equipe do '+(l.store_name||'restaurante')+'. Peça para o responsável pelo painel liberar o seu acesso.';if(bt)bt.hidden=true};
+      const sub=$('#auth .auth-brand small');if(sub)sub.textContent='Painel do restaurante';const pe=$('#fLogin .fino.centro');if(pe)pe.textContent='Acesso da equipe do '+(l.store_name||'restaurante')+'.'}).catch(()=>{})}
+function fontesLuxo(){if(document.getElementById('fontesLuxo'))return;const l=document.createElement('link');l.id='fontesLuxo';l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap';document.head.appendChild(l)}
 })();
