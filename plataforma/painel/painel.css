@@ -764,6 +764,37 @@ details.mais[open]>summary{margin-bottom:14px}
 }
 @media (max-width:380px){.painel-marca .side-acoes .btn{padding:4px 10px}.painel-marca .side-brand .loja-nome{font-size:16px}.painel-marca .kpi .val{font-size:18px}}
 
+/* ===== entrada com foto da loja (extra.painelFoto) ===== */
+.auth.com-foto{position:relative;overflow:hidden;background:#080907;grid-template-columns:minmax(0,1.35fr) minmax(360px,440px);gap:0 4vw;padding:32px max(24px,5vw);place-items:center end}
+.auth-foto{position:absolute;inset:0 auto 0 0;width:68%;background:#080907 left center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.auth.com-foto .auth-card{position:relative;grid-column:2;z-index:1;max-width:440px;padding:34px 36px 26px;gap:16px;
+  background:linear-gradient(180deg,rgba(26,23,19,.92),rgba(14,12,10,.94));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(232,191,122,.28);border-radius:20px;box-shadow:0 40px 90px -30px #000,0 0 0 1px rgba(232,191,122,.05) inset}
+.auth.com-foto .auth-card::before{content:"";position:absolute;left:14%;right:14%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#F5D79C,transparent);box-shadow:0 0 18px 2px rgba(232,191,122,.35)}
+.auth.com-foto .auth-brand{flex-direction:column;text-align:center;gap:10px}
+.auth.com-foto .auth-brand .marca-ico.com-logo{width:76px;height:76px;box-shadow:0 0 0 1.5px rgba(232,191,122,.75),0 0 26px -4px rgba(232,191,122,.45)}
+.auth.com-foto .auth-brand small{margin-top:4px}
+.auth.com-foto .auth-brand>div::after{content:"";display:block;width:26px;height:1px;margin:12px auto 0;background:#E8BF7A}
+.auth.com-foto .auth-card h1{font-style:normal;font-weight:500;font-size:30px;text-align:left;-webkit-text-fill-color:#F1E8DA;color:#F1E8DA;background:none}
+.auth.com-foto .auth-card h1::after{content:"";display:block;width:34px;height:1px;margin-top:10px;background:#E8BF7A}
+.auth.com-foto #fLogin label{position:relative}
+.auth.com-foto #lgEmail,.auth.com-foto #lgSenha{padding-left:42px;background:#0d0b09 no-repeat 14px center/17px;border-color:rgba(232,191,122,.2)}
+.auth.com-foto #lgEmail{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B3A693' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='M3.5 7l8.5 6 8.5-6'/%3E%3C/svg%3E")}
+.auth.com-foto #lgSenha{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B3A693' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='11' width='15' height='10' rx='2.5'/%3E%3Cpath d='M8 11V7.5a4 4 0 0 1 8 0V11'/%3E%3C/svg%3E")}
+.auth.com-foto #lgEmail:focus,.auth.com-foto #lgSenha:focus{border-color:#E8BF7A;outline:2px solid rgba(232,191,122,.2)}
+.auth.com-foto .olho{position:absolute;right:8px;bottom:6px;width:34px;height:34px;display:grid;place-items:center;border:0;background:none;color:#B3A693;cursor:pointer;border-radius:8px}
+.auth.com-foto .olho svg{width:18px;height:18px}
+.auth.com-foto .olho[aria-pressed="true"]{color:#E8BF7A}
+.auth.com-foto #fLogin .fino.centro{border-top:1px solid rgba(232,191,122,.14);padding-top:16px;margin-top:4px}
+.auth.com-foto .auth-pe{border-color:rgba(232,191,122,.14)}
+@media (max-width:900px){
+  .auth.com-foto{grid-template-columns:minmax(0,1fr);place-items:start center;padding:0 16px 28px;align-content:start}
+  .auth-foto{position:relative;inset:auto;width:calc(100% + 32px);margin:0 -16px;height:auto;aspect-ratio:1180/857;background-size:100% auto;background-position:center top;
+    -webkit-mask-image:linear-gradient(180deg,#000 84%,transparent);mask-image:linear-gradient(180deg,#000 84%,transparent)}
+  .auth.com-foto .auth-card{grid-column:1;margin-top:-10px;padding:26px 22px 22px}
+}
+
 /* ===== visual do site da loja (Luï): carvão, champanhe, Cormorant e Jost ===== */
 :root.painel-marca{--mc:#C98A3E;--ouro-claro:#E8BF7A;--f-display:'Cormorant',Georgia,'Times New Roman',serif;--f-body:'Jost','Segoe UI',Arial,sans-serif;
   --side:#110F0D;--side-2:#1A1713;--side-3:#2A241D;--side-fg:#F1E8DA;--side-muted:#B3A693;--gold:#E8BF7A}

@@ -551,6 +551,8 @@ troca('· <a href="admin/" rel="nofollow" style="display:none"></a></div>',
 css += """
 .aviso .area-rest{color:var(--ambar-2,#f0d49a);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 """
+# foto da entrada do painel (extra.painelFoto)
+shutil.copy(f'{AQUI}/entrada-painel.jpg', f'{DEST}/img/entrada-painel.jpg')
 s = s.replace('\n</style>\n</head>', css + '\n</style>\n</head>', 1)
 open(p, 'w').write(s)
 
