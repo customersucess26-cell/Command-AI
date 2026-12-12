@@ -68,42 +68,73 @@
   }
 
   /* ---------- carregar ---------- */
+  var CAMPOS_CAT = "id,name,position", CAMPOS_PROD = "id,category_id,name,description,price,unit,image_url,featured,badge,position,opcoes,extra";
+  function aplicaCardapio(c, p) {
+    cats = c || []; prods = p || []; porId = {};
+    prods.forEach(function (x) { x.price = Number(x.price) || 0; x.opcoes = Array.isArray(x.opcoes) ? x.opcoes : []; porId[x.id] = x; });
+    var mudou = false;
+    Object.keys(carrinho).forEach(function (k) { if (!linhaCarrinho(k, 1)) { delete carrinho[k]; mudou = true; } });
+    if (mudou) salvaCarrinho();
+    return mudou;
+  }
   function carregaCardapio() {
     return Promise.all([
-      api("categories?select=id,name,position&loja_id=eq." + loja.id + "&active=eq.true&order=position.asc,name.asc"),
-      api("products?select=id,category_id,name,description,price,unit,image_url,featured,badge,position,opcoes,extra&loja_id=eq." + loja.id + "&active=eq.true&order=position.asc,name.asc")
-    ]).then(function (r) {
-      cats = r[0] || []; prods = r[1] || []; porId = {};
-      prods.forEach(function (p) { p.price = Number(p.price) || 0; p.opcoes = Array.isArray(p.opcoes) ? p.opcoes : []; porId[p.id] = p; });
-      var mudou = false;
-      Object.keys(carrinho).forEach(function (k) { if (!linhaCarrinho(k, 1)) { delete carrinho[k]; mudou = true; } });
-      if (mudou) salvaCarrinho();
-      return mudou;
-    });
+      api("categories?select=" + CAMPOS_CAT + "&loja_id=eq." + loja.id + "&active=eq.true&order=position.asc,name.asc"),
+      api("products?select=" + CAMPOS_PROD + "&loja_id=eq." + loja.id + "&active=eq.true&order=position.asc,name.asc")
+    ]).then(function (r) { return aplicaCardapio(r[0], r[1]); });
+  }
+
+  /* loja, categorias e produtos numa busca só; a última versão fica guardada no aparelho
+     para o cardápio abrir na hora na próxima visita (e se atualizar logo em seguida) */
+  function buscaTudo() {
+    return api("lojas?select=" + COLUNAS_LOJA + ",categories(" + CAMPOS_CAT + "),products(" + CAMPOS_PROD + ")" +
+      "&categories.active=eq.true&categories.order=position.asc,name.asc&products.active=eq.true&products.order=position.asc,name.asc" +
+      "&slug=eq." + encodeURIComponent(slug) + "&limit=1").then(function (r) { return (r && r[0]) || null; });
+  }
+  function aplicaLoja(row) {
+    var c = row.categories, p = row.products, l = {};
+    Object.keys(row).forEach(function (k) { if (k !== "categories" && k !== "products") l[k] = row[k]; });
+    loja = l;
+    loja.delivery_fee = Number(loja.delivery_fee) || 0; loja.min_order = Number(loja.min_order) || 0;
+    loja.bairros = ((loja.extra && Array.isArray(loja.extra.bairros)) ? loja.extra.bairros : []).filter(function (b) { return b && typeof b.n === "string" && b.n.trim().length >= 2 && isFinite(Number(b.t)); }).map(function (b) { return { n: b.n.trim(), t: Number(b.t) }; });
+    /* pedido na mesa: o QR da mesa abre o cardápio com ?mesa=N (guardado na aba enquanto o cliente está sentado) */
+    loja.mesa = "";
+    try {
+      var cfgMesa = loja.extra && loja.extra.mesas, mq = (new URLSearchParams(location.search).get("mesa") || "").replace(/\D/g, "").slice(0, 3);
+      if (mq) sessionStorage.setItem("bc-mesa-" + slug, mq); else mq = sessionStorage.getItem("bc-mesa-" + slug) || "";
+      if (cfgMesa && cfgMesa.ativo && mq && +mq >= 1 && +mq <= +cfgMesa.qtd) loja.mesa = String(+mq);
+    } catch (e) {}
+    loja.pagamentos = Array.isArray(loja.pagamentos) && loja.pagamentos.length ? loja.pagamentos : ["Pix", "Cartão", "Dinheiro"];
+    aplicaCardapio(c, p);
   }
 
   function inicia() {
     if (!slug) { estado("Endereço de loja inválido.", true); return; }
     if (!API || !CHAVE) { estado("A plataforma ainda não está configurada.", true); return; }
-    api("lojas?select=" + COLUNAS_LOJA + "&slug=eq." + encodeURIComponent(slug) + "&limit=1")
-      .then(function (r) {
-        loja = r && r[0];
-        if (!loja) { estado("Não encontramos esta loja. Confira o endereço.", true); document.title = "Loja não encontrada"; return null; }
-        loja.delivery_fee = Number(loja.delivery_fee) || 0; loja.min_order = Number(loja.min_order) || 0;
-        loja.bairros = ((loja.extra && Array.isArray(loja.extra.bairros)) ? loja.extra.bairros : []).filter(function (b) { return b && typeof b.n === "string" && b.n.trim().length >= 2 && isFinite(Number(b.t)); }).map(function (b) { return { n: b.n.trim(), t: Number(b.t) }; });
-        /* pedido na mesa: o QR da mesa abre o cardápio com ?mesa=N (guardado na aba enquanto o cliente está sentado) */
-        loja.mesa = "";
-        try {
-          var cfgMesa = loja.extra && loja.extra.mesas, mq = (new URLSearchParams(location.search).get("mesa") || "").replace(/\D/g, "").slice(0, 3);
-          if (mq) sessionStorage.setItem("bc-mesa-" + slug, mq); else mq = sessionStorage.getItem("bc-mesa-" + slug) || "";
-          if (cfgMesa && cfgMesa.ativo && mq && +mq >= 1 && +mq <= +cfgMesa.qtd) loja.mesa = String(+mq);
-        } catch (e) {}
-        loja.pagamentos = Array.isArray(loja.pagamentos) && loja.pagamentos.length ? loja.pagamentos : ["Pix", "Cartão", "Dinheiro"];
-        carrinho = lsGet("bc-carrinho-" + slug) || {};
-        if (typeof carrinho !== "object" || Array.isArray(carrinho)) carrinho = {};
-        return carregaCardapio().then(function () { montaLoja(); desenhaMenu(); atualizaBarra(); });
+    carrinho = lsGet("bc-carrinho-" + slug) || {};
+    if (typeof carrinho !== "object" || Array.isArray(carrinho)) carrinho = {};
+    var chaveSnap = "bc-snap-" + slug, snap = lsGet(chaveSnap), desenhada = false;
+    if (snap && snap.r && snap.r.id && Date.now() - (+snap.t || 0) < 7 * 864e5) {
+      try { aplicaLoja(snap.r); montaLoja(); desenhaMenu(); atualizaBarra(); desenhada = true; } catch (e) { desenhada = false; }
+    }
+    buscaTudo()
+      .then(function (row) {
+        if (!row) { if (!desenhada) { estado("Não encontramos esta loja. Confira o endereço.", true); document.title = "Loja não encontrada"; } return null; }
+        var novo = JSON.stringify(row), igual = !!(snap && JSON.stringify(snap.r) === novo);
+        try { localStorage.setItem(chaveSnap, JSON.stringify({ t: Date.now(), r: row })); } catch (e) {}
+        if (desenhada && igual) return null;
+        if (desenhada) {
+          /* já estava na tela com a versão guardada: troca os dados e redesenha o cardápio */
+          var antes = loja && loja.id === row.id ? JSON.stringify(Object.assign({}, snap.r, { categories: 0, products: 0 })) : "";
+          aplicaLoja(row);
+          if (antes && antes === JSON.stringify(Object.assign({}, row, { categories: 0, products: 0 }))) { desenhaMenu(); atualizaBarra(); }
+          else location.reload();
+          return null;
+        }
+        aplicaLoja(row); montaLoja(); desenhaMenu(); atualizaBarra();
+        return null;
       })
-      .catch(function () { estado("Não conseguimos abrir o cardápio agora. Confira a internet e tente de novo.", false); $("estadoBtn").hidden = true; setTimeout(inicia, 6000); });
+      .catch(function () { if (desenhada) return; estado("Não conseguimos abrir o cardápio agora. Confira a internet e tente de novo.", false); $("estadoBtn").hidden = true; setTimeout(inicia, 6000); });
   }
 
   /* ---------- tema e cabeçalho ---------- */
