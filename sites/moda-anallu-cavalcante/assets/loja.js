@@ -113,8 +113,8 @@ window.VITRINE = [
 ];
 
 window.LOOK = {
-  titulo: 'Uma ocasião, um look',
-  subtitulo: 'Camisa sálvia, pantalona creme e bolsa caramelo: elegância leve do escritório ao happy hour.',
+  titulo: 'O look já vem montado',
+  subtitulo: 'Camisa sálvia, pantalona creme e bolsa caramelo. Serve do escritório ao happy hour.',
   pecas: ['ai-camisa-salvia', 'ai-pantalona-creme', 'bolsa-caramelo']
 };
 
@@ -131,6 +131,9 @@ window.MONTE = {
   ]
 };
 
+/* ATENÇÃO: os depoimentos abaixo são EXEMPLOS de layout. Antes de publicar, troque por
+   depoimentos reais de clientes (com autorização) ou apague a lista: depoimento inventado
+   é propaganda enganosa (CDC, art. 37). */
 window.DEPOIMENTOS = [
   { nome: 'Juliana M.', cidade: 'Recife, PE', texto: 'O blazer veste perfeitamente, tecido de qualidade e chegou super bem embalado. Já quero o próximo!' },
   { nome: 'Camila R.', cidade: 'São Paulo, SP', texto: 'Atendimento pelo WhatsApp impecável, me ajudaram com o tamanho e acertaram em cheio.' },

@@ -42,3 +42,12 @@ FOTOS ATUAIS
 - Recortadas de prints do Instagram da loja (baixa resolução, ampliadas). Para ficar
   nítido, troque pelos arquivos originais das fotos, mantendo os mesmos nomes.
 - Os preços do catálogo são de exemplo: confira com a loja.
+
+ANTES DE PUBLICAR (textos que precisam ser verdade)
+- Depoimentos (assets/loja.js, DEPOIMENTOS): são exemplos de layout. Troque por depoimentos
+  reais de clientes, com autorização, ou apague a lista. Não há nota média nem contagem de
+  avaliações no site: só coloque de volta se vierem de avaliações reais.
+- "Mais vendidos" (VITRINE): coloque as peças que realmente mais vendem.
+- Confirme com a loja as promessas usadas nos textos: postagem no mesmo dia útil (pagos até 14h),
+  primeira troca grátis em até 7 dias, embalagem de presente sem custo, ajuda com tamanho pelo
+  WhatsApp, frete grátis acima de R$ 299, 6x sem juros, 5% off no PIX e cupom de 10%.

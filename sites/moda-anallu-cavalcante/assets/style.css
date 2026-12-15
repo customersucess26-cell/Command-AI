@@ -1415,3 +1415,8 @@ h1,h2,h3,blockquote,.vit-aba{font-variant-numeric:lining-nums}
   .banner-foto{position:relative;right:auto;bottom:auto;width:auto;height:clamp(300px,80vw,380px);max-width:none;justify-self:center;margin:26px auto 4px;-webkit-mask-image:none;mask-image:none}
 }
 @media (min-width:1500px){.boasvindas{grid-template-columns:minmax(0,1fr) minmax(0,min(52%,1000px))}}
+/* título do topo em duas linhas */
+.hero-texto>h1{max-width:720px}
+.hero-lead,.bv-texto p,.banner p,.news-txt p,.mom p{text-wrap:pretty}
+.news h2 .num{font-family:var(--sans);font-weight:500;font-size:.86em;letter-spacing:-.01em}
+@media (max-width:640px){.hero .sobre-linha{letter-spacing:.16em!important;font-size:11px!important}.hero .sobre-linha span{white-space:nowrap}}

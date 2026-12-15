@@ -292,7 +292,7 @@
     });
   })();
   var parteAtiva = partes[0].id;
-  $('#monteLead').textContent = 'Escolha com calma, sem pressa: cada peça que você toca aparece no seu look. Com ' + M.minimoDesconto + ' peças ou mais, ganhe ' + L.descontoLook + '% off no look.';
+  $('#monteLead').textContent = 'Toque nas peças para vestir o look aqui na tela. Com ' + M.minimoDesconto + ' peças ou mais, o look inteiro sai com ' + L.descontoLook + '% off.';
 
   function slotMonte(pt, grande) {
     var it = escolha[pt.id], p = it && porId[it.id];
@@ -444,7 +444,6 @@
     foto(box, p.img, p.forma, p.nome);
     $('#mpCat').textContent = nomeCat(p.categoria);
     $('#mpNome').textContent = p.nome;
-    $('#mpAval').textContent = '4,9 · ' + (40 + (id.charCodeAt(2) * 7) % 90) + ' avaliações';
     var pc = parcelas(p.preco), pb = $('#mpPreco'); pb.textContent = '';
     pb.appendChild(el('div', { class: 'precos' }, [p.precoDe ? el('span', { class: 'de', text: brl(p.precoDe) }) : null, el('span', { class: 'por', text: brl(p.preco) })]));
     pb.appendChild(el('span', { class: 'pix', text: brl(precoPix(p.preco)) + ' no PIX (' + L.descontoPix + '% off)' }));
