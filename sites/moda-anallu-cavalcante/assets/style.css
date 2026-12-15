@@ -155,19 +155,17 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .sec-topo h2 { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.1; }
 
 /* =========================================================================
-   CAPA: a manchete em Bodoni preto, grande, ao lado da foto mais bonita
-   da loja. A foto vai até a borda direita da tela; o texto alinha com o
-   resto do site.
+   CAPA: a manchete em Bodoni preto, grande, ao lado de duas fotos feitas
+   na loja, de duas mulheres diferentes, desencontradas na altura como numa
+   página de revista. As fotos ficam no tamanho em que saem nítidas.
    ========================================================================= */
 .inicio > .hero {
-  max-width: none;
-  padding: 0 0 0 max(var(--borda), calc((100% - var(--max)) / 2 + var(--borda)));
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: clamp(24px, 4vw, 72px);
   min-height: clamp(560px, calc(100svh - 150px), 860px);
 }
-.hero-texto { align-self: center; padding: 56px clamp(28px, 4vw, 72px) 56px 0; }
+.hero-texto { padding: 48px 0; }
 .hero-titulo {
-  font-size: clamp(46px, 6.3vw, 112px); line-height: .92; letter-spacing: -.035em;
+  font-size: clamp(46px, 5.9vw, 104px); line-height: .92; letter-spacing: -.035em;
   animation: entra 1s var(--ease) both;
 }
 .hero-titulo span { display: block; }
@@ -181,8 +179,14 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   animation: entra 1s var(--ease) both; animation-delay: .35s;
 }
 .hero-nota { margin-top: 18px; font-size: 12.5px; color: var(--cinza); animation: entra 1s var(--ease) both; animation-delay: .4s; }
-.hero-foto { min-height: 100%; }
-.hero-foto img.principal { object-position: 50% 0%; animation: aproxima 1.8s var(--ease) both; }
+.hero-fotos {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.4vw, 20px); align-items: start;
+  width: 100%; max-width: 640px; justify-self: end; padding: 40px 0 calc(40px + clamp(40px, 5vw, 80px));
+}
+.hero-foto { aspect-ratio: 3 / 4; }
+.hero-foto + .hero-foto { margin-top: clamp(40px, 5vw, 80px); }
+.hero-foto img.principal { animation: aproxima 1.8s var(--ease) both; }
+.hero-foto + .hero-foto img.principal { animation-delay: .15s; }
 @keyframes aproxima { from { opacity: 0; transform: scale(1.035); } to { opacity: 1; transform: none; } }
 @keyframes entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
@@ -680,14 +684,14 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .cat { flex: 0 0 62vw; scroll-snap-align: start; }
   .cat-nome { margin-top: 12px; }
   /* celular: a manchete em branco sobre a foto, o resto logo abaixo */
-  .inicio > .hero { grid-template-columns: 1fr; grid-template-areas: "foto" "lead" "acoes" "nota"; padding: 0; min-height: 0; }
+  .inicio > .hero { grid-template-columns: 1fr; grid-template-areas: "titulo" "fotos" "lead" "acoes" "nota"; min-height: 0; }
   .hero-texto { display: contents; }
-  .hero-foto { grid-area: foto; aspect-ratio: 4 / 5; }
-  .hero-foto::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .66)); }
-  .hero-titulo { grid-area: foto; align-self: end; z-index: 2; padding: 0 var(--borda) 26px; color: var(--branco); font-size: 12.6vw; }
-  .hero-lead { grid-area: lead; margin: 0; padding: 24px var(--borda) 0; font-size: 16px; }
-  .hero-acoes { grid-area: acoes; margin: 0; padding: 24px var(--borda) 0; gap: 16px 24px; }
-  .hero-nota { grid-area: nota; margin: 0; padding: 16px var(--borda) 8px; }
+  .hero-titulo { grid-area: titulo; padding-top: 32px; font-size: 13.4vw; }
+  .hero-fotos { grid-area: fotos; max-width: none; gap: 10px; padding: 24px 0 0; }
+  .hero-foto + .hero-foto { margin-top: 36px; }
+  .hero-lead { grid-area: lead; margin: 0; padding-top: 24px; font-size: 16px; }
+  .hero-acoes { grid-area: acoes; margin: 0; padding-top: 24px; gap: 16px 24px; }
+  .hero-nota { grid-area: nota; margin: 0; padding: 16px 0 8px; }
 
   .sec-topo { flex-direction: column; align-items: flex-start; gap: 14px; }
   .vit-abas { gap: 4px 22px; }

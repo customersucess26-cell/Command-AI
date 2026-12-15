@@ -2,8 +2,9 @@ LOJA ANALLU CAVALCANTE: site de moda feminina (HTML, CSS e JS puro, sem build)
 
 O QUE TEM
 - Página inicial enxuta, em preto e branco: o topo é a manchete "Impossível passar
-  despercebida." em letras grandes, ao lado da foto da modelo de vestido floral (img/hero.jpg).
-  No celular a manchete fica por cima da foto. Depois: vitrine com 3 abas (Destaques,
+  despercebida." em letras grandes, ao lado de duas fotos feitas na loja, de duas mulheres
+  diferentes (img/capa-1.jpg e img/capa-2.jpg). No celular a manchete vem em cima e as fotos
+  logo abaixo. Depois: vitrine com 3 abas (Destaques,
   Lançamentos, Mais vendidos, cada aba misturando mulheres diferentes), "Compre pelo
   estilo" com cinco fotos feitas na loja, cada uma com uma mulher e um look (cada foto abre a
   sua seleção), look pronto, Monte seu look e atendimento
@@ -26,7 +27,8 @@ O QUE TROCAR ANTES DE PUBLICAR (assets/loja.js)
 - freteGratisAcima, descontoPix, parcelasSemJuros, cupom
 
 FOTOS (sem foto aparece uma ilustração, nunca imagem quebrada)
-- img/hero.jpg (capa, ~1200x1120) e img/look.jpg
+- img/capa-1.jpg e img/capa-2.jpg (capa, 3:4, 561x750; a capa-1 também aparece quando o link
+  do site é compartilhado no WhatsApp) e img/look.jpg
   (look pronto, vertical). boasvindas.jpg, banner.jpg e colecao.webp não aparecem mais na página.
 - img/produtos/<id>.jpg (3:4, 900x1200): o nome é o id da peça em assets/loja.js
 - img/estilos/<id>.jpg: as cinco fotos de "Compre pelo estilo" (3:4, 561x750), feitas na loja,

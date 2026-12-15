@@ -27,7 +27,8 @@ window.LOJA = {
   /* Fotos: coloque os arquivos na pasta img/ com o nome indicado em cada item.
      Sem a foto, o site mostra uma ilustração no lugar (nunca uma imagem quebrada). */
   fotos: {
-    hero: 'img/hero.jpg',
+    hero: 'img/capa-1.jpg',
+    hero2: 'img/capa-2.jpg',
     look: 'img/look.jpg',
     banner: 'img/banner.jpg',
     monte: 'img/monte.jpg',
@@ -110,9 +111,9 @@ window.PRODUTOS = [
 /* Vitrine da página inicial: só três seleções, uma fileira cada.
    O resto do catálogo abre pelo menu ou pelas categorias. */
 window.VITRINE = [
-  { id: 'destaques',   nome: 'Destaques',     ids: ['longo-azul', 'conjunto-laranja', 'ai-vestido-azul', 'conjunto-vermelho', 'vestido-verde', 'vestido-offwhite', 'ai-camisa-laco', 'vestido-vermelho-curto'] },
+  { id: 'destaques',   nome: 'Destaques',     ids: ['longo-azul', 'vestido-rosa', 'ai-vestido-azul', 'conjunto-vermelho', 'vestido-verde', 'vestido-offwhite', 'ai-camisa-laco', 'vestido-vermelho-curto'] },
   { id: 'lancamentos', nome: 'Lançamentos',   ids: ['farm-floral', 'casaco-pelo', 'ai-chemise', 'trico-menta', 'camisa-couro', 'ai-macacao-vermelho', 'trench-caramelo', 'bota-western'] },
-  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-vermelho', 'jaqueta-couro', 'bolsa-caramelo', 'vestido-rosa', 'conjunto-amarelo', 'ai-calca-caramelo', 'vestido-onca', 'sandalia'] }
+  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-vermelho', 'jaqueta-couro', 'bolsa-caramelo', 'conjunto-laranja', 'conjunto-amarelo', 'ai-calca-caramelo', 'vestido-onca', 'sandalia'] }
 ];
 
 window.LOOK = {
