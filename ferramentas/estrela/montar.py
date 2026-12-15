@@ -25,15 +25,16 @@ os.makedirs(f'{DEST}/img/pratos', exist_ok=True)
 
 # ---------- fotos (quadradas, centralizadas) ----------
 FONTES = {
-    'mignon': f'{EB}/pratos/file-vinho.jpg', 'corte': f'{EB}/chateaubriand.jpg', 'camarao': f'{EB}/frutos-mar.jpg',
+    'mignon': f'{EB}/pratos/file-vinho.jpg', 'corte': f'{AQUI}/carnes/corte.jpg', 'camarao': f'{EB}/frutos-mar.jpg',
     'salmao': f'{EB}/pratos/salmao.jpg', 'risoto': f'{EB}/pratos/risoto.jpg', 'trufado': f'{EB}/risoto-trufas.jpg',
     'ravioli': f'{EB}/pratos/ravioli.jpg', 'agnolotti': f'{EB}/pratos/agnolotti.jpg', 'tabua': f'{EB}/tabua.jpg',
     'bruschetta': f'{EB}/bruschetta.jpg', 'carpaccio': f'{EB}/carpaccio.jpg', 'fritas': f'{BR}/fritas.jpg',
     'batata': f'{BR}/batata.jpg', 'onion': f'{BR}/acomp-onion-rings.jpg', 'fondant': f'{EB}/pratos/fondant.jpg',
     'tiramisu': f'{EB}/tiramisu.jpg', 'cheesecake': f'{EB}/cheesecake.jpg', 'torta': f'{EB}/torta-limao.jpg',
     'buf-massa': f'{EB}/pratos/agnolotti.jpg', 'buf-risoto': f'{EB}/pratos/risoto-topo.jpg',
-    'buf-carne': f'{EB}/bourguignon.jpg', 'buf-salada': f'{EB}/salada-burrata.jpg',
-    'burrata': f'{EB}/pratos/burrata.jpg', 'tartare': f'{AQUI}/carnes/tartare.jpg',
+    'buf-carne': f'{EB}/bourguignon.jpg', 'buf-salada': f'{EB}/legumes.jpg',
+    'burrata': f'{EB}/pratos/burrata.jpg', 'tartare': f'{AQUI}/carnes/tartare.jpg', 'salada': f'{EB}/salada-burrata.jpg',
+    'chateaubriand': f'{AQUI}/carnes/chateaubriand.jpg', 'frango-vinho': f'{AQUI}/carnes/frango-vinho.jpg', 'papillote': f'{AQUI}/carnes/papillote.jpg',
 }
 IMG = {}
 for k, f in FONTES.items():
@@ -63,6 +64,10 @@ P = {
  'tabua': ['tabua', 'Tábua de frios', 'Frios, queijos, castanhas e torradas para dividir.'],
  'bruschetta': ['bruschetta', 'Bruschetta', 'Pão tostado com tomate, manjericão e azeite.'],
  'carpaccio': ['carpaccio', 'Carpaccio', 'Lâminas finas de carne com rúcula, alcaparras e parmesão.'],
+ 'chateaubriand': ['chateaubriand', 'Chateaubriand', 'Miolo do filé alto e suculento, com batatas e molho especial.'],
+ 'frango-vinho': ['frango-vinho', 'Frango ao vinho', 'Sobrecoxa cozida lentamente no vinho tinto, com cebolinhas e cogumelos.'],
+ 'papillote': ['papillote', 'Salmão em papillote', 'Salmão assado no papel com ervas, limão e legumes.'],
+ 'salada': ['salada', 'Salada com burrata', 'Folhas, legumes grelhados, pesto e burrata.'],
  'burrata': ['burrata', 'Burrata com tomates', 'Burrata cremosa sobre tomates confitados, azeite e manjericão.'],
  'tartare': ['tartare', 'Steak tartare', 'Carne picada na ponta da faca, temperada, com gema e torradas.'],
  'fritas': ['fritas', 'Batata frita', 'Porção crocante, ideal para acompanhar a cerveja.'],
@@ -78,9 +83,9 @@ PRATOS = {
  'noite': L('mignon', 'camarao', 'trufado', 'tabua', 'corte', 'salmao', 'risoto', 'onion', 'ravioli', 'fondant'),
  'almoco': [['buf-massa', 'Massas', 'Massas do dia no buffet por quilo.', ''], ['buf-risoto', 'Risotos', 'Risotos cremosos, preparados para o almoço.', ''],
             ['buf-carne', 'Carnes', 'Carnes assadas e ao molho, todos os dias.', ''], ['buf-salada', 'Saladas', 'Folhas, legumes e saladas variadas.', '']],
- 'carnes': L('mignon', 'corte', 'camarao', 'salmao'),
+ 'carnes': L('mignon', 'chateaubriand', 'corte', 'frango-vinho', 'camarao', 'salmao', 'papillote', 'tartare'),
  'massas': L('risoto', 'trufado', 'ravioli', 'agnolotti'),
- 'porcoes': L('burrata', 'carpaccio', 'tartare', 'bruschetta', 'tabua', 'fritas', 'batata', 'onion'),
+ 'porcoes': L('bruschetta', 'carpaccio', 'burrata', 'salada', 'tabua', 'fritas', 'batata', 'onion'),
  'sobremesas': L('fondant', 'tiramisu', 'cheesecake', 'torta'),
 }
 # quadro "Destaques da noite": 6 pratos em grade 3 x 2 (modelo aprovado pelo cliente)

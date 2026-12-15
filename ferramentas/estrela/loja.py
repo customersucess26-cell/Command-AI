@@ -82,7 +82,7 @@ categorias = [
  {'nome': 'Entradas e porções', 'itens': [
    item('bruschetta', 32.9), item('carpaccio', 46.9),
    item('burrata', 54.9, nome='Burrata com tomates', desc='Burrata cremosa sobre tomates confitados, azeite e manjericão.'),
-   item('salada', 49.9, nome='Salada com burrata', desc='Folhas, legumes grelhados, pesto e burrata.', src=f'{SITE}/pratos/buf-salada.jpg'),
+   item('salada', 49.9, nome='Salada com burrata', desc='Folhas, legumes grelhados, pesto e burrata.', src=f'{SITE}/pratos/salada.jpg'),
    item('tabua', 89.9, unid='serve 2 a 3'),
    item('fritas', 29.9, opcoes=[TAM('p1')]), item('batata', 39.9, opcoes=[TAM('p2')]), item('onion', 34.9)]},
  {'nome': 'Sobremesas', 'itens': [
