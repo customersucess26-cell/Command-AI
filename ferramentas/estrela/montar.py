@@ -33,6 +33,7 @@ FONTES = {
     'tiramisu': f'{EB}/tiramisu.jpg', 'cheesecake': f'{EB}/cheesecake.jpg', 'torta': f'{EB}/torta-limao.jpg',
     'buf-massa': f'{EB}/pratos/agnolotti.jpg', 'buf-risoto': f'{EB}/pratos/risoto-topo.jpg',
     'buf-carne': f'{EB}/bourguignon.jpg', 'buf-salada': f'{EB}/salada-burrata.jpg',
+    'burrata': f'{EB}/pratos/burrata.jpg', 'tartare': f'{AQUI}/carnes/tartare.jpg',
 }
 IMG = {}
 for k, f in FONTES.items():
@@ -62,6 +63,8 @@ P = {
  'tabua': ['tabua', 'Tábua de frios', 'Frios, queijos, castanhas e torradas para dividir.'],
  'bruschetta': ['bruschetta', 'Bruschetta', 'Pão tostado com tomate, manjericão e azeite.'],
  'carpaccio': ['carpaccio', 'Carpaccio', 'Lâminas finas de carne com rúcula, alcaparras e parmesão.'],
+ 'burrata': ['burrata', 'Burrata com tomates', 'Burrata cremosa sobre tomates confitados, azeite e manjericão.'],
+ 'tartare': ['tartare', 'Steak tartare', 'Carne picada na ponta da faca, temperada, com gema e torradas.'],
  'fritas': ['fritas', 'Batata frita', 'Porção crocante, ideal para acompanhar a cerveja.'],
  'batata': ['batata', 'Batata especial', 'Batata frita coberta com cheddar e bacon.'],
  'onion': ['onion', 'Onion rings', 'Anéis de cebola empanados com molho barbecue.'],
@@ -77,7 +80,7 @@ PRATOS = {
             ['buf-carne', 'Carnes', 'Carnes assadas e ao molho, todos os dias.', ''], ['buf-salada', 'Saladas', 'Folhas, legumes e saladas variadas.', '']],
  'carnes': L('mignon', 'corte', 'camarao', 'salmao'),
  'massas': L('risoto', 'trufado', 'ravioli', 'agnolotti'),
- 'porcoes': L('fritas', 'batata', 'onion', 'tabua', 'bruschetta', 'carpaccio'),
+ 'porcoes': L('burrata', 'carpaccio', 'tartare', 'bruschetta', 'tabua', 'fritas', 'batata', 'onion'),
  'sobremesas': L('fondant', 'tiramisu', 'cheesecake', 'torta'),
 }
 # quadro "Destaques da noite": 6 pratos em grade 3 x 2 (modelo aprovado pelo cliente)
@@ -86,7 +89,7 @@ SECOES = [
  ('almoco', 'Buffet do <em>almoço</em>', 'Buffet por quilo, todos os dias'),
  ('carnes', 'Carnes e <em>camarões</em>', 'À la carte, à noite'),
  ('massas', 'Massas e <em>risotos</em>', 'Preparados na hora'),
- ('porcoes', 'Porções e <em>petiscos</em>', 'Para dividir na mesa'),
+ ('porcoes', 'Entradas e <em>porções</em>', 'Para começar e para dividir'),
  ('sobremesas', '<em>Sobremesas</em>', 'Para fechar a noite'),
 ]
 BEBIDAS = ['Cervejas geladas', 'Drinks e caipirinhas', 'Vinhos', 'Sucos naturais', 'Limonada suíça', 'Refrigerantes', 'Água com e sem gás']

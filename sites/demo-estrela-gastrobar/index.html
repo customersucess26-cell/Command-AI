@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-W1xqTgH3beQwNFv/l5G9aOwTSCxaRRr9X7C4n5Ll0v4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-boefxdgZ80p08y58V9/uimV8JAnuzCS78nPV2LBLuu8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Estrela Gastrobar | Ponta Grossa</title>
@@ -870,7 +870,7 @@ body::before{opacity:.09}
     <a href="#almoco">Buffet do almoço</a>
     <a href="#carnes">Carnes e camarões</a>
     <a href="#massas">Massas e risotos</a>
-    <a href="#porcoes">Porções e petiscos</a>
+    <a href="#porcoes">Entradas e porções</a>
     <a href="#sobremesas">Sobremesas</a>
     <a href="#bebidas">Bebidas</a>
   </div>
@@ -892,7 +892,7 @@ body::before{opacity:.09}
 </div></section>
 
 <section class="categoria" id="porcoes"><div class="wrap">
-  <div class="titulo"><h2 class="divide"><span>Porções e <em>petiscos</em></span></h2><p>Para dividir na mesa</p></div>
+  <div class="titulo"><h2 class="divide"><span>Entradas e <em>porções</em></span></h2><p>Para começar e para dividir</p></div>
   <div class="grade" data-cat="porcoes"></div>
 </div></section>
 
@@ -1018,13 +1018,13 @@ body::before{opacity:.09}
     if(n.length<12){e.preventDefault();av.textContent='O WhatsApp do restaurante ainda não foi configurado.';return}
     av.textContent='Abrimos o WhatsApp com a sua mensagem. É só enviar.'});
 })();
-const IMG={"mignon": "img/pratos/mignon.jpg", "corte": "img/pratos/corte.jpg", "camarao": "img/pratos/camarao.jpg", "salmao": "img/pratos/salmao.jpg", "risoto": "img/pratos/risoto.jpg", "trufado": "img/pratos/trufado.jpg", "ravioli": "img/pratos/ravioli.jpg", "agnolotti": "img/pratos/agnolotti.jpg", "tabua": "img/pratos/tabua.jpg", "bruschetta": "img/pratos/bruschetta.jpg", "carpaccio": "img/pratos/carpaccio.jpg", "fritas": "img/pratos/fritas.jpg", "batata": "img/pratos/batata.jpg", "onion": "img/pratos/onion.jpg", "fondant": "img/pratos/fondant.jpg", "tiramisu": "img/pratos/tiramisu.jpg", "cheesecake": "img/pratos/cheesecake.jpg", "torta": "img/pratos/torta.jpg", "buf-massa": "img/pratos/buf-massa.jpg", "buf-risoto": "img/pratos/buf-risoto.jpg", "buf-carne": "img/pratos/buf-carne.jpg", "buf-salada": "img/pratos/buf-salada.jpg"};const IMGV={};
+const IMG={"mignon": "img/pratos/mignon.jpg", "corte": "img/pratos/corte.jpg", "camarao": "img/pratos/camarao.jpg", "salmao": "img/pratos/salmao.jpg", "risoto": "img/pratos/risoto.jpg", "trufado": "img/pratos/trufado.jpg", "ravioli": "img/pratos/ravioli.jpg", "agnolotti": "img/pratos/agnolotti.jpg", "tabua": "img/pratos/tabua.jpg", "bruschetta": "img/pratos/bruschetta.jpg", "carpaccio": "img/pratos/carpaccio.jpg", "fritas": "img/pratos/fritas.jpg", "batata": "img/pratos/batata.jpg", "onion": "img/pratos/onion.jpg", "fondant": "img/pratos/fondant.jpg", "tiramisu": "img/pratos/tiramisu.jpg", "cheesecake": "img/pratos/cheesecake.jpg", "torta": "img/pratos/torta.jpg", "buf-massa": "img/pratos/buf-massa.jpg", "buf-risoto": "img/pratos/buf-risoto.jpg", "buf-carne": "img/pratos/buf-carne.jpg", "buf-salada": "img/pratos/buf-salada.jpg", "burrata": "img/pratos/burrata.jpg", "tartare": "img/pratos/tartare.jpg"};const IMGV={};
 const PRATOS={
   noite:[["mignon", "Filé mignon ao molho de vinho", "Medalhão grelhado no ponto, com molho de vinho tinto.", ""], ["camarao", "Camarões", "Camarões salteados, servidos com limão e ervas.", ""], ["trufado", "Risoto trufado", "Risoto cremoso finalizado com azeite trufado e parmesão.", ""], ["tabua", "Tábua de frios", "Frios, queijos, castanhas e torradas para dividir.", ""], ["corte", "Corte grelhado na tábua", "Carne nobre fatiada, servida na tábua com acompanhamentos.", ""], ["salmao", "Salmão grelhado", "Posta de salmão com legumes salteados.", ""], ["risoto", "Risoto de cogumelos", "Arroz arbóreo cremoso com mix de cogumelos.", ""], ["onion", "Onion rings", "Anéis de cebola empanados com molho barbecue.", ""], ["ravioli", "Ravióli artesanal", "Massa fresca recheada, com molho da estação.", ""], ["fondant", "Petit gâteau", "Bolo de chocolate com o centro cremoso.", ""]],
   almoco:[["buf-massa", "Massas", "Massas do dia no buffet por quilo.", ""], ["buf-risoto", "Risotos", "Risotos cremosos, preparados para o almoço.", ""], ["buf-carne", "Carnes", "Carnes assadas e ao molho, todos os dias.", ""], ["buf-salada", "Saladas", "Folhas, legumes e saladas variadas.", ""]],
   carnes:[["mignon", "Filé mignon ao molho de vinho", "Medalhão grelhado no ponto, com molho de vinho tinto.", ""], ["corte", "Corte grelhado na tábua", "Carne nobre fatiada, servida na tábua com acompanhamentos.", ""], ["camarao", "Camarões", "Camarões salteados, servidos com limão e ervas.", ""], ["salmao", "Salmão grelhado", "Posta de salmão com legumes salteados.", ""]],
   massas:[["risoto", "Risoto de cogumelos", "Arroz arbóreo cremoso com mix de cogumelos.", ""], ["trufado", "Risoto trufado", "Risoto cremoso finalizado com azeite trufado e parmesão.", ""], ["ravioli", "Ravióli artesanal", "Massa fresca recheada, com molho da estação.", ""], ["agnolotti", "Massa recheada na manteiga", "Massa fresca na manteiga com ervas.", ""]],
-  porcoes:[["fritas", "Batata frita", "Porção crocante, ideal para acompanhar a cerveja.", ""], ["batata", "Batata especial", "Batata frita coberta com cheddar e bacon.", ""], ["onion", "Onion rings", "Anéis de cebola empanados com molho barbecue.", ""], ["tabua", "Tábua de frios", "Frios, queijos, castanhas e torradas para dividir.", ""], ["bruschetta", "Bruschetta", "Pão tostado com tomate, manjericão e azeite.", ""], ["carpaccio", "Carpaccio", "Lâminas finas de carne com rúcula, alcaparras e parmesão.", ""]],
+  porcoes:[["burrata", "Burrata com tomates", "Burrata cremosa sobre tomates confitados, azeite e manjericão.", ""], ["carpaccio", "Carpaccio", "Lâminas finas de carne com rúcula, alcaparras e parmesão.", ""], ["tartare", "Steak tartare", "Carne picada na ponta da faca, temperada, com gema e torradas.", ""], ["bruschetta", "Bruschetta", "Pão tostado com tomate, manjericão e azeite.", ""], ["tabua", "Tábua de frios", "Frios, queijos, castanhas e torradas para dividir.", ""], ["fritas", "Batata frita", "Porção crocante, ideal para acompanhar a cerveja.", ""], ["batata", "Batata especial", "Batata frita coberta com cheddar e bacon.", ""], ["onion", "Onion rings", "Anéis de cebola empanados com molho barbecue.", ""]],
   sobremesas:[["fondant", "Petit gâteau", "Bolo de chocolate com o centro cremoso.", ""], ["tiramisu", "Tiramisù", "Camadas de café, mascarpone e cacau.", ""], ["cheesecake", "Cheesecake", "Torta cremosa de queijo com calda.", ""], ["torta", "Torta de limão", "Creme de limão com merengue tostado.", ""]],
   destaques:[["mignon", "Filé mignon ao molho de vinho", "Medalhão grelhado no ponto, com molho de vinho tinto.", ""], ["camarao", "Camarões", "Camarões salteados, servidos com limão e ervas.", ""], ["trufado", "Risoto trufado", "Risoto cremoso finalizado com azeite trufado e parmesão.", ""], ["tabua", "Tábua de frios", "Frios, queijos, castanhas e torradas para dividir.", ""], ["corte", "Corte grelhado na tábua", "Carne nobre fatiada, servida na tábua com acompanhamentos.", ""], ["salmao", "Salmão grelhado", "Posta de salmão com legumes salteados.", ""]]
 };
