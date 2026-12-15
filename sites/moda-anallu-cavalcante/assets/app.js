@@ -86,9 +86,10 @@
   $('#ano').textContent = new Date().getFullYear();
   var urlInsta = 'https://www.instagram.com/' + encodeURIComponent(L.instagram) + '/';
   if ($('#linkInsta')) { $('#linkInsta').textContent = '@' + L.instagram; $('#linkInsta').href = urlInsta; }
-  $('#rodapeInsta').href = urlInsta; $('#redeInsta').href = urlInsta; $('#rodapeInsta span').textContent = '@' + L.instagram;
+  if ($('#rodapeInsta')) { $('#rodapeInsta').href = urlInsta; $('#rodapeInsta span').textContent = '@' + L.instagram; }
+  if ($('#redeInsta')) $('#redeInsta').href = urlInsta;
   $('#rodapeEmail').appendChild(document.createTextNode(L.email)); $('#rodapeEmail').href = 'mailto:' + L.email;
-  $('#pixTxt').textContent = L.descontoPix + '% de desconto · aprovação na hora';
+  $('#pixTxt').textContent = L.descontoPix + '% de desconto, aprovado na hora';
   $('#cartaoTxt').textContent = 'Em até ' + L.parcelasSemJuros + 'x sem juros';
 
   $$('.foto[data-foto]').forEach(function (f) {
@@ -126,25 +127,20 @@
     var info = el('div', { class: 'card-info' }, [
       nome,
       el('div', { class: 'precos' }, [p.precoDe ? el('span', { class: 'de', text: brl(p.precoDe) }) : null, el('span', { class: 'por', text: brl(p.preco) })]),
-      el('span', { class: 'pix', text: brl(precoPix(p.preco)) + ' no PIX' }),
-      el('span', { class: 'parc', text: 'ou ' + pc.n + 'x de ' + brl(pc.valor) + ' sem juros' }),
+      el('span', { class: 'parc', text: pc.n + 'x de ' + brl(pc.valor) + ' sem juros' }),
       el('div', { class: 'bolinhas', 'aria-label': 'Cores: ' + p.cores.map(function (c) { return c[0]; }).join(', ') },
         p.cores.map(function (c) { return el('i', { style: 'background:' + c[1], title: c[0] }); }))
     ]);
-    var add = el('button', { type: 'button', class: 'btn btn-add', 'aria-label': 'Ver ' + p.nome });
-    add.appendChild(document.createTextNode('Ver peça'));
-    add.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
-    add.addEventListener('click', function () { abrirProduto(p.id); });
-    return el('article', { class: 'card' }, [box, info, add]);
+    return el('article', { class: 'card' }, [box, info]);
   }
 
   /* ---------- categorias ---------- */
   var ATALHOS = window.ATALHOS || [];
-  ATALHOS.forEach(function (c) {
-    var a = el('a', { class: 'cat', href: '#loja/' + c.id }, [
+  /* O line-up do topo: cada look de corpo inteiro leva à sua categoria */
+  ATALHOS.forEach(function (c, k) {
+    var a = el('a', { class: 'cat', href: '#loja/' + c.id, style: '--i:' + k }, [
       foto(el('div', { class: 'foto', 'data-enquadre': 'inteiro' }), 'img/categorias/' + c.img + '.webp', c.forma, c.nome),
-      el('span', { class: 'cat-nome', text: c.nome }),
-      el('small', { class: 'cat-ver', text: 'Ver peças' })
+      el('span', { class: 'cat-nome', text: c.curto || c.nome })
     ]);
     $('#categorias').appendChild(a);
   });
@@ -301,7 +297,7 @@
     if (p) foto(f, p.img, p.forma, p.nome); else { f.appendChild(ilustracao(pt.forma)); f.appendChild(el('span', { class: 'slot-mais', text: '+' })); }
     b.appendChild(f);
     b.appendChild(el('span', { class: 'slot-nome', text: p ? p.nome : pt.nome }));
-    b.appendChild(el('span', { class: 'slot-cor', text: p ? it.cor + ' · ' + brl(p.preco) : pt.dica }));
+    b.appendChild(el('span', { class: 'slot-cor', text: p ? it.cor + ', ' + brl(p.preco) : pt.dica }));
     b.addEventListener('click', function () { parteAtiva = pt.id; desenhaMonte(); if (window.innerWidth < 900) $('#monteEscolha').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     var wrap = el('div', { class: 'slot-wrap' }, [b]);
     if (p) {
@@ -351,8 +347,8 @@
     var soma = ids.reduce(function (s, it) { return s + porId[it.id].preco; }, 0);
     var ganha = ids.length >= M.minimoDesconto;
     $('#monteDe').textContent = ganha ? brl(soma) : '';
-    $('#montePor').textContent = brl(ganha ? soma * (1 - L.descontoLook / 100) : soma);
-    $('#monteNota').textContent = !ids.length ? 'Toque numa peça para começar · com ' + M.minimoDesconto + ' peças, ' + L.descontoLook + '% off' : ganha ? L.descontoLook + '% off no look com ' + ids.length + ' peças' : 'Falta' + (M.minimoDesconto - ids.length > 1 ? 'm ' : ' ') + (M.minimoDesconto - ids.length) + ' peça' + (M.minimoDesconto - ids.length > 1 ? 's' : '') + ' para ganhar ' + L.descontoLook + '% off';
+    $('#montePor').textContent = ids.length ? brl(ganha ? soma * (1 - L.descontoLook / 100) : soma) : '';
+    $('#monteNota').textContent = !ids.length ? 'Com ' + M.minimoDesconto + ' peças ou mais, o look sai com ' + L.descontoLook + '% off' : ganha ? L.descontoLook + '% off no look com ' + ids.length + ' peças' : 'Falta' + (M.minimoDesconto - ids.length > 1 ? 'm ' : ' ') + (M.minimoDesconto - ids.length) + ' peça' + (M.minimoDesconto - ids.length > 1 ? 's' : '') + ' para ganhar ' + L.descontoLook + '% off';
     $('#monteAdd').disabled = !ids.length;
     $('#monteLimpar').hidden = !ids.length;
     var msg = 'Olá! Montei este look no site, o que acham?\n\n' + ids.map(function (it) { var p = porId[it.id]; return '• ' + p.nome + ' (' + it.cor + ') ' + brl(p.preco); }).join('\n') + (ids.length ? '\n\nTotal: ' + brl(ganha ? soma * (1 - L.descontoLook / 100) : soma) : '');
@@ -368,7 +364,7 @@
   desenhaMonte();
 
   /* ---------- depoimentos ---------- */
-  window.DEPOIMENTOS.forEach(function (d) {
+  if ($('#depoimentos')) window.DEPOIMENTOS.forEach(function (d) {
     var verif = el('span', { class: 'verif' }); verif.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>';
     verif.appendChild(document.createTextNode('Compra verificada'));
     $('#depoimentos').appendChild(el('article', { class: 'dep' }, [
@@ -568,7 +564,7 @@
         foto(el('div', { class: 'foto' }), p.img, p.forma, p.nome),
         el('div', null, [
           el('p', { class: 'item-nome', text: p.nome }),
-          el('p', { class: 'item-var', text: 'Cor: ' + i.cor + ' · Tam.: ' + i.tam }),
+          el('p', { class: 'item-var', text: i.cor + ', tamanho ' + i.tam }),
           el('div', { class: 'item-linha' }, [el('div', { class: 'qtd' }, [menos, el('output', { text: String(i.qtd) }), mais]), el('b', { text: brl(p.preco * i.qtd) })]),
           rem
         ])

@@ -52,11 +52,11 @@ window.CATEGORIAS = [
    está vestindo na foto, e o clique mostra as peças daquele estilo. */
 window.ATALHOS = [
   { id: 'a-vestidos',  img: 'vestidos',  nome: 'Vestidos',             forma: 'vestido',  categoria: 'vestidos' },
-  { id: 'a-macacoes',  img: 'conjuntos', nome: 'Macacões e conjuntos', forma: 'conjunto', categoria: 'conjuntos', formas: ['conjunto'] },
-  { id: 'a-chemises',  img: 'casacos',   nome: 'Chemises e midis',     forma: 'vestido',  ids: ['ai-chemise', 'ai-vestido-azul', 'vestido-verde', 'farm-floral'] },
-  { id: 'a-camisas',   img: 'blusas',    nome: 'Camisas e blusas',     forma: 'blusa',    categoria: 'blusas' },
+  { id: 'a-macacoes',  img: 'conjuntos', nome: 'Macacões e conjuntos', curto: 'Macacões', forma: 'conjunto', categoria: 'conjuntos', formas: ['conjunto'] },
+  { id: 'a-chemises',  img: 'casacos',   nome: 'Chemises e midis', curto: 'Chemises', forma: 'vestido',  ids: ['ai-chemise', 'ai-vestido-azul', 'vestido-verde', 'farm-floral'] },
+  { id: 'a-camisas',   img: 'blusas',    nome: 'Camisas e blusas', curto: 'Camisas', forma: 'blusa',    categoria: 'blusas' },
   { id: 'a-alfaiataria', img: 'calcados', nome: 'Alfaiataria',         forma: 'calca',    ids: ['ai-camisa-laco', 'ai-pantalona-preta', 'ai-pantalona-creme', 'ai-calca-caramelo', 'ai-camisa-salvia', 'conjunto-amarelo', 'trench-caramelo'] },
-  { id: 'a-calcas',    img: 'bolsas',    nome: 'Calças e pantalonas',  forma: 'calca',    formas: ['calca'], ids: ['conjunto-amarelo'] }
+  { id: 'a-calcas',    img: 'bolsas',    nome: 'Calças e pantalonas', curto: 'Calças', forma: 'calca',    formas: ['calca'], ids: ['conjunto-amarelo'] }
 ];
 
 function P(id, nome, categoria, forma, preco, extra) {
@@ -107,7 +107,7 @@ window.PRODUTOS = [
 /* Vitrine da página inicial: só três seleções, uma fileira cada.
    O resto do catálogo abre pelo menu ou pelas categorias. */
 window.VITRINE = [
-  { id: 'destaques',   nome: 'Destaques',     ids: ['ai-vestido-azul', 'ai-camisa-salvia', 'ai-macacao-vermelho', 'ai-chemise', 'ai-camisa-laco', 'ai-calca-caramelo', 'ai-trico-preto', 'ai-pantalona-creme'] },
+  { id: 'destaques',   nome: 'Destaques',     ids: ['ai-vestido-azul', 'ai-camisa-salvia', 'ai-macacao-vermelho', 'ai-chemise', 'ai-camisa-laco', 'ai-calca-caramelo', 'vestido-offwhite', 'longo-palmeira'] },
   { id: 'lancamentos', nome: 'Lançamentos',   ids: ['farm-floral', 'trench-caramelo', 'ai-pantalona-preta', 'conjunto-vermelho', 'casaco-trico', 'vestido-verde', 'longo-amarelo', 'bota-western'] },
   { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-azul', 'jaqueta-couro', 'bolsa-caramelo', 'vestido-vermelho-curto', 'conjunto-amarelo', 'longo-vermelho', 'vestido-onca', 'sandalia'] }
 ];

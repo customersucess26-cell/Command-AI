@@ -1,8 +1,11 @@
 LOJA ANALLU CAVALCANTE: site de moda feminina (HTML, CSS e JS puro, sem build)
 
 O QUE TEM
-- Página inicial enxuta: vitrine com 3 abas (Destaques, Lançamentos, Mais vendidos),
-  compre por estilo, para cada momento, look pronto e Monte seu look
+- Página inicial enxuta, em preto e branco: o topo é um "line-up" com seis looks de corpo
+  inteiro (cada um abre a sua seleção), vitrine com 3 abas (Destaques, Lançamentos,
+  Mais vendidos), ocasião especial, look pronto, Monte seu look e atendimento
+- Tipografia: Bodoni Moda nos títulos e no nome da loja, Jost no resto (fontes na pasta
+  assets/fonts, sem depender de servidor externo)
 - Catálogo completo em página própria: abre só pelo menu, pelas categorias ou por
   "Ver todas as peças" (endereços #loja/vestidos, #loja/sale...), com filtros e ordenação
 - Compra rápida, favoritos, busca
@@ -20,13 +23,15 @@ O QUE TROCAR ANTES DE PUBLICAR (assets/loja.js)
 - freteGratisAcima, descontoPix, parcelasSemJuros, cupom
 
 FOTOS (sem foto aparece uma ilustração, nunca imagem quebrada)
-- img/hero.jpg (topo, ~1200x1120), img/boasvindas.jpg ("Que bom ter você aqui", horizontal),
-  img/look.jpg (look pronto, vertical), img/colecao.webp (faixa escura "Elegância em todos os detalhes":
-  três looks de corpo inteiro, fundo transparente). img/banner.jpg é a foto original da bolsa usada em boasvindas.jpg
+- img/hero.jpg (bloco "Casamento, formatura, aniversário", ~1200x1120) e img/look.jpg
+  (look pronto, vertical). boasvindas.jpg, banner.jpg e colecao.webp não aparecem mais na página.
 - img/produtos/<id>.jpg (3:4, 900x1200): o nome é o id da peça em assets/loja.js
-- img/categorias/<nome>.webp: modelos recortadas (fundo transparente) de "Compre por estilo"
-- "Para cada momento" e "Siga a gente" usam as fotos das peças da Coleção Assinatura
-  (a pasta img/instagram não é mais usada)
+- img/categorias/<nome>.webp: as seis modelos recortadas (fundo transparente, 596x1714) do
+  line-up do topo. Para trocar, use a mesma pessoa, de corpo inteiro, cabeça e pés à mostra,
+  com folga dos lados (as bordas onde a foto original cortou a roupa foram esfumadas)
+- O fundo de estúdio das fotos (#F7F0E8 a #E9DCCC) é o mesmo atrás de todas as fotos do site:
+  fotos novas com esse fundo se fundem à página
+- A pasta img/instagram não é mais usada
 
 SEGURANÇA
 - Política de segurança de conteúdo (CSP), HTTPS obrigatório e cabeçalhos no .htaccess
