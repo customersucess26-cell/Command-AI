@@ -136,10 +136,10 @@
 
   /* ---------- categorias ---------- */
   var ATALHOS = window.ATALHOS || [];
-  /* O line-up do topo: cada look de corpo inteiro leva à sua categoria */
+  /* "Compre pelo estilo": cada foto feita na loja leva às peças daquele estilo */
   ATALHOS.forEach(function (c, k) {
     var a = el('a', { class: 'cat', href: '#loja/' + c.id, style: '--i:' + k }, [
-      foto(el('div', { class: 'foto', 'data-enquadre': 'inteiro' }), 'img/categorias/' + c.img + '.webp', c.forma, c.nome),
+      foto(el('div', { class: 'foto' }), c.foto, c.forma, c.nome),
       el('span', { class: 'cat-nome', text: c.curto || c.nome })
     ]);
     $('#categorias').appendChild(a);

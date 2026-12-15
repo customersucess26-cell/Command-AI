@@ -187,51 +187,32 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 @keyframes entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* =========================================================================
-   COMPRE PELO ESTILO: as seis modelos de corpo inteiro no fundo de
-   estúdio em que foram fotografadas. Cada uma leva à sua seleção.
+   COMPRE PELO ESTILO: fotos feitas na loja, cada uma com uma mulher e um
+   look. Ficam inteiras (cabeça e pés) no formato 3:4 em que foram feitas.
    ========================================================================= */
 .inicio > .estilos {
-  --alt: clamp(360px, calc(100svh - 280px), 600px);   /* altura de cada modelo */
   max-width: none; margin-top: var(--sec);
-  padding: 0 max(var(--borda), calc((100% - var(--max)) / 2 + var(--borda)));
-  display: grid; grid-template-columns: minmax(250px, 3fr) minmax(0, 9fr); align-items: end; column-gap: 32px;
-  background: var(--palco); position: relative; overflow: hidden;
+  padding: clamp(56px, 6vw, 96px) max(var(--borda), calc((100% - var(--max)) / 2 + var(--borda)));
+  background: var(--palco);
 }
-/* o chão do estúdio */
-.estilos::before {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
-  background: linear-gradient(180deg, rgba(233, 220, 204, 0) 0%, rgba(222, 207, 189, .55) 100%);
-  pointer-events: none;
-}
-.estilos-texto { position: relative; z-index: 2; align-self: center; padding: 64px 0; }
+.estilos-texto { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 48px; flex-wrap: wrap; }
 .estilos h2 { font-size: clamp(32px, 3.2vw, 48px); line-height: 1.06; }
-.estilos-texto p { margin-top: 16px; max-width: 20em; font: 300 16px/1.65 var(--sans); color: #3D3833; }
+.estilos-texto p { max-width: 27em; font: 300 16px/1.65 var(--sans); color: #3D3833; }
 
-.lineup { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; padding-top: 44px; }
-.cat {
-  position: relative; flex: 0 1 auto; width: calc(var(--alt) * .348); min-width: 0;
-  display: flex; flex-direction: column; align-items: center;
-  margin: 0 calc(var(--alt) * -.032);
-  transition: opacity .35s var(--ease);
-}
-.cat .foto { width: 100%; aspect-ratio: 596 / 1714; background: none; overflow: visible; }
-/* sombra de chão sob cada modelo */
-.cat .foto::after {
-  content: ''; position: absolute; left: 18%; right: 18%; bottom: 1.2%; height: 3.2%;
-  background: radial-gradient(closest-side, rgba(70, 52, 34, .28), rgba(70, 52, 34, 0));
-  z-index: -1;
-}
+.lineup { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); margin-top: clamp(28px, 3vw, 44px); }
+.cat { display: block; min-width: 0; }
+.cat .foto { aspect-ratio: 3 / 4; background: #E4DDD4; }
+.cat .foto img.principal { transition: transform .9s var(--ease); }
+.cat:hover .foto img.principal, .cat:focus-visible .foto img.principal { transform: scale(1.035); }
 .cat .ilus { color: #BFAF9C; }
 .cat-nome {
-  display: block; padding: 14px 0 24px; white-space: nowrap;
-  font: 400 13px/1 var(--sans); letter-spacing: .03em;
+  display: inline-block; margin-top: 14px;
+  font: 400 14px/1.3 var(--sans); letter-spacing: .02em;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
   text-decoration-color: transparent; transition: text-decoration-color .25s;
 }
-.lineup:hover .cat { opacity: .42; }
-.lineup .cat:hover, .lineup .cat:focus-visible { opacity: 1; }
 .cat:hover .cat-nome, .cat:focus-visible .cat-nome { text-decoration-color: currentColor; }
-.cat:focus-visible { outline-offset: -2px; }
+.cat:focus-visible { outline-offset: 4px; }
 
 /* =========================================================================
    VITRINE
@@ -648,9 +629,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 
 @media (max-width: 1024px) {
-  .inicio > .estilos { --alt: clamp(320px, min(58vw, calc(100svh - 300px)), 560px); grid-template-columns: 1fr; }
-  .estilos-texto { padding: 56px 0 0; }
-  .estilos-texto p { max-width: 30em; }
   .monte-corpo, .monte-cab { grid-template-columns: 1fr; }
   .monte-lado { position: static; }
 }
@@ -692,16 +670,15 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 @media (max-width: 720px) {
   body { font-size: 15px; }
-  /* o line-up rola de lado no celular */
+  /* as fotos dos estilos rolam de lado no celular */
   .lineup {
-    justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain;
-    margin: 0 calc(var(--borda) * -1); padding: 28px var(--borda) 0;
-    scroll-snap-type: x proximity; scrollbar-width: none;
+    display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+    margin: 24px calc(var(--borda) * -1) 0; padding: 0 var(--borda);
+    scroll-padding-inline: var(--borda); scroll-snap-type: x mandatory; scrollbar-width: none;
   }
   .lineup::-webkit-scrollbar { display: none; }
-  .cat { flex: 0 0 122px; width: 122px; margin: 0 -6px; scroll-snap-align: center; }
-  .cat-nome { padding: 12px 0 18px; font-size: 12.5px; }
-  .lineup:hover .cat { opacity: 1; }
+  .cat { flex: 0 0 62vw; scroll-snap-align: start; }
+  .cat-nome { margin-top: 12px; }
   /* celular: a manchete em branco sobre a foto, o resto logo abaixo */
   .inicio > .hero { grid-template-columns: 1fr; grid-template-areas: "foto" "lead" "acoes" "nota"; padding: 0; min-height: 0; }
   .hero-texto { display: contents; }

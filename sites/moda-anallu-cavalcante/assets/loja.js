@@ -48,15 +48,18 @@ window.CATEGORIAS = [
   { id: 'bolsas',    nome: 'Bolsas',            forma: 'bolsa' }
 ];
 
-/* Atalhos da seção "Compre por categoria": a legenda descreve o que a modelo
-   está vestindo na foto, e o clique mostra as peças daquele estilo. */
+/* Atalhos da seção "Compre pelo estilo": fotos feitas na loja, cada uma com
+   uma mulher e um look diferente. A legenda descreve o que ela está vestindo,
+   e o clique mostra as peças daquele estilo (a da foto sempre entre elas). */
 window.ATALHOS = [
-  { id: 'a-vestidos',  img: 'vestidos',  nome: 'Vestidos',             forma: 'vestido',  categoria: 'vestidos' },
-  { id: 'a-macacoes',  img: 'conjuntos', nome: 'Macacões e conjuntos', curto: 'Macacões', forma: 'conjunto', categoria: 'conjuntos', formas: ['conjunto'] },
-  { id: 'a-chemises',  img: 'casacos',   nome: 'Chemises e midis', curto: 'Chemises', forma: 'vestido',  ids: ['ai-chemise', 'ai-vestido-azul', 'vestido-verde', 'farm-floral'] },
-  { id: 'a-camisas',   img: 'blusas',    nome: 'Camisas e blusas', curto: 'Camisas', forma: 'blusa',    categoria: 'blusas' },
-  { id: 'a-alfaiataria', img: 'calcados', nome: 'Alfaiataria',         forma: 'calca',    ids: ['ai-camisa-laco', 'ai-pantalona-preta', 'ai-pantalona-creme', 'ai-calca-caramelo', 'ai-camisa-salvia', 'conjunto-amarelo', 'trench-caramelo'] },
-  { id: 'a-calcas',    img: 'bolsas',    nome: 'Calças e pantalonas', curto: 'Calças', forma: 'calca',    formas: ['calca'], ids: ['conjunto-amarelo'] }
+  { id: 'a-florais',   foto: 'img/estilos/longo-amarelo.jpg',    nome: 'Florais e estampados', curto: 'Florais', forma: 'vestido-longo',
+    ids: ['longo-amarelo', 'farm-floral', 'ai-vestido-azul', 'vestido-verde', 'longo-azul', 'conjunto-laranja', 'conjunto-vermelho', 'ai-macacao-vermelho'] },
+  { id: 'a-casacos',   foto: 'img/estilos/trench-caramelo.jpg',  nome: 'Casacos', forma: 'blazer', categoria: 'casacos' },
+  { id: 'a-festa',     foto: 'img/estilos/longo-vermelho.jpg',   nome: 'Para a festa', curto: 'Festa', forma: 'vestido-longo',
+    ids: ['longo-vermelho', 'vestido-vermelho-curto', 'vestido-rosa', 'vestido-offwhite', 'farm-floral', 'longo-azul', 'ai-macacao-vermelho', 'macacao-lima'] },
+  { id: 'a-alfaiataria', foto: 'img/estilos/conjunto-amarelo.jpg', nome: 'Alfaiataria', forma: 'calca',
+    ids: ['conjunto-amarelo', 'ai-camisa-laco', 'ai-pantalona-preta', 'ai-pantalona-creme', 'ai-calca-caramelo', 'ai-camisa-salvia', 'trench-caramelo'] },
+  { id: 'a-longos',    foto: 'img/estilos/vestido-onca.jpg',     nome: 'Vestidos longos', curto: 'Longos', forma: 'vestido-longo', categoria: 'vestidos', formas: ['vestido-longo'] }
 ];
 
 function P(id, nome, categoria, forma, preco, extra) {
@@ -107,9 +110,9 @@ window.PRODUTOS = [
 /* Vitrine da página inicial: só três seleções, uma fileira cada.
    O resto do catálogo abre pelo menu ou pelas categorias. */
 window.VITRINE = [
-  { id: 'destaques',   nome: 'Destaques',     ids: ['ai-vestido-azul', 'ai-camisa-salvia', 'ai-macacao-vermelho', 'ai-chemise', 'ai-camisa-laco', 'ai-calca-caramelo', 'vestido-offwhite', 'longo-palmeira'] },
-  { id: 'lancamentos', nome: 'Lançamentos',   ids: ['farm-floral', 'trench-caramelo', 'ai-pantalona-preta', 'conjunto-vermelho', 'casaco-trico', 'vestido-verde', 'longo-amarelo', 'bota-western'] },
-  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-azul', 'jaqueta-couro', 'bolsa-caramelo', 'vestido-vermelho-curto', 'conjunto-amarelo', 'longo-vermelho', 'vestido-onca', 'sandalia'] }
+  { id: 'destaques',   nome: 'Destaques',     ids: ['longo-azul', 'conjunto-laranja', 'ai-vestido-azul', 'conjunto-vermelho', 'vestido-verde', 'vestido-offwhite', 'ai-camisa-laco', 'vestido-vermelho-curto'] },
+  { id: 'lancamentos', nome: 'Lançamentos',   ids: ['farm-floral', 'casaco-pelo', 'ai-chemise', 'trico-menta', 'camisa-couro', 'ai-macacao-vermelho', 'trench-caramelo', 'bota-western'] },
+  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-vermelho', 'jaqueta-couro', 'bolsa-caramelo', 'vestido-rosa', 'conjunto-amarelo', 'ai-calca-caramelo', 'vestido-onca', 'sandalia'] }
 ];
 
 window.LOOK = {
