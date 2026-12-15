@@ -1,7 +1,11 @@
 LOJA ANALLU CAVALCANTE: site de moda feminina (HTML, CSS e JS puro, sem build)
 
 O QUE TEM
-- Faixa de vantagens, menu, vitrine com filtros, compra rápida, favoritos, busca
+- Página inicial enxuta: vitrine com 3 abas (Destaques, Lançamentos, Mais vendidos),
+  compre por estilo, para cada momento, look pronto e Monte seu look
+- Catálogo completo em página própria: abre só pelo menu, pelas categorias ou por
+  "Ver todas as peças" (endereços #loja/vestidos, #loja/sale...), com filtros e ordenação
+- Compra rápida, favoritos, busca
 - Preço "de/por", preço no PIX e parcelas sem juros em cada peça
 - "1 ocasião, 1 look" com desconto ao levar o look completo
 - Sacola com barra de frete grátis, cupom de 1ª compra (BEMVINDA10)
@@ -12,13 +16,16 @@ O QUE TROCAR ANTES DE PUBLICAR (assets/loja.js)
 - whatsapp: número com 55 + DDD
 - email, cnpj
 - produtos: nome, preço, cores, tamanhos
+- VITRINE: quais peças aparecem em Destaques, Lançamentos e Mais vendidos (ids)
 - freteGratisAcima, descontoPix, parcelasSemJuros, cupom
 
 FOTOS (sem foto aparece uma ilustração, nunca imagem quebrada)
-- img/hero.jpg (topo, foto quase quadrada ~1200x1120), img/look.jpg (Compre o look, vertical), img/monte.jpg (Monte seu look, ~700x770), img/banner.jpg (faixa escura, horizontal ~1300x510)
+- img/hero.jpg (topo, ~1200x1120), img/boasvindas.jpg ("Que bom ter você aqui", horizontal),
+  img/look.jpg (look pronto, vertical), img/banner.jpg (faixa da bolsa, horizontal ~1300x510)
 - img/produtos/<id>.jpg (3:4, 900x1200): o nome é o id da peça em assets/loja.js
-- img/categorias/vestidos.jpg, conjuntos.jpg, alfaiataria.jpg, saias.jpg, blusas.jpg, acessorios.jpg (quadradas)
-- img/instagram/1.jpg ... 6.jpg                   (quadradas, fotos do feed)
+- img/categorias/<nome>.webp: modelos recortadas (fundo transparente) de "Compre por estilo"
+- "Para cada momento" e "Siga a gente" usam as fotos das peças da Coleção Assinatura
+  (a pasta img/instagram não é mais usada)
 
 SEGURANÇA
 - Política de segurança de conteúdo (CSP), HTTPS obrigatório e cabeçalhos no .htaccess

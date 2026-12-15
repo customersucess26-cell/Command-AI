@@ -30,7 +30,8 @@ window.LOJA = {
     hero: 'img/hero.jpg',
     look: 'img/look.jpg',
     banner: 'img/banner.jpg',
-    monte: 'img/monte.jpg'
+    monte: 'img/monte.jpg',
+    boasvindas: 'img/boasvindas.jpg'
   }
 };
 
@@ -56,11 +57,6 @@ window.ATALHOS = [
   { id: 'a-alfaiataria', img: 'calcados', nome: 'Alfaiataria',         forma: 'calca',    ids: ['ai-camisa-laco', 'ai-pantalona-preta', 'ai-pantalona-creme', 'ai-calca-caramelo', 'ai-camisa-salvia', 'conjunto-amarelo', 'trench-caramelo'] },
   { id: 'a-calcas',    img: 'bolsas',    nome: 'Calças e pantalonas',  forma: 'calca',    formas: ['calca'], ids: ['conjunto-amarelo'] }
 ];
-
-/* Rádio Anallu: coloque arquivos .mp3 LICENCIADOS na pasta assets/radio/
-   e liste aqui (ex.: { arquivo: 'assets/radio/01.mp3', titulo: 'Nome', artista: 'Artista' }).
-   Com a lista vazia, a rádio toca uma bossa instrumental suave criada pelo próprio site. */
-window.RADIO = [];
 
 function P(id, nome, categoria, forma, preco, extra) {
   var p = { id: id, nome: nome, categoria: categoria, forma: forma, preco: preco, img: 'img/produtos/' + id + '.jpg' };
@@ -107,8 +103,16 @@ window.PRODUTOS = [
 ];
 
 /* "1 ocasião, 1 look": peças que formam o look da vitrine */
+/* Vitrine da página inicial: só três seleções, uma fileira cada.
+   O resto do catálogo abre pelo menu ou pelas categorias. */
+window.VITRINE = [
+  { id: 'destaques',   nome: 'Destaques',     ids: ['ai-vestido-azul', 'ai-camisa-salvia', 'ai-macacao-vermelho', 'ai-chemise', 'ai-camisa-laco', 'ai-calca-caramelo', 'ai-trico-preto', 'ai-pantalona-creme'] },
+  { id: 'lancamentos', nome: 'Lançamentos',   ids: ['farm-floral', 'trench-caramelo', 'ai-pantalona-preta', 'conjunto-vermelho', 'casaco-trico', 'vestido-verde', 'longo-amarelo', 'bota-western'] },
+  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-azul', 'jaqueta-couro', 'bolsa-caramelo', 'vestido-vermelho-curto', 'conjunto-amarelo', 'longo-vermelho', 'vestido-onca', 'sandalia'] }
+];
+
 window.LOOK = {
-  titulo: '1 ocasião, 1 look',
+  titulo: 'Uma ocasião, um look',
   subtitulo: 'Camisa sálvia, pantalona creme e bolsa caramelo: elegância leve do escritório ao happy hour.',
   pecas: ['ai-camisa-salvia', 'ai-pantalona-creme', 'bolsa-caramelo']
 };

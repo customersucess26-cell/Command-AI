@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self'; font-src 'self'; media-src 'self'; script-src 'self'; connect-src 'self' https://viacep.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://viacep.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Anallu Cavalcante | Moda Feminina</title>
 <meta name="description" content="Moda feminina elegante: alfaiataria, vestidos, conjuntos e acessórios. Frete grátis acima de R$ 299, 6x sem juros e 5% off no PIX.">
@@ -13,7 +13,7 @@
 <meta property="og:description" content="Peças atemporais, feitas para você. Compre online com frete grátis acima de R$ 299.">
 <meta property="og:image" content="img/hero.jpg">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/cormorant-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bodoni-moda-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
@@ -26,7 +26,8 @@
 <div class="faixa" role="region" aria-label="Vantagens">
   <span><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h3.5l2.5 3v3h-6"/><circle cx="6.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg>Frete grátis acima de&nbsp;<b data-txt="freteGratis"></b></span>
   <span><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Compra segura</span>
-  <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Até&nbsp;<b data-txt="parcelas"></b>&nbsp;sem juros ·&nbsp;<b data-txt="pix"></b>&nbsp;off no PIX</span>
+  <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Até&nbsp;<b data-txt="parcelas"></b>&nbsp;sem juros</span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 3l8 9-8 9-8-9 8-9z"/><path d="M9 12h6"/></svg><b data-txt="pix"></b>&nbsp;off no PIX</span>
 </div>
 
 <header class="topo" id="topo">
@@ -41,14 +42,14 @@
     </a>
     <nav class="menu" id="menu" aria-label="Categorias">
       <button class="ico fechar-menu so-mobile" id="fecharMenu" aria-label="Fechar menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <a href="#vitrine" data-filtro="novidades">Novidades</a>
-      <a href="#vitrine" data-filtro="vestidos">Vestidos</a>
-      <a href="#vitrine" data-filtro="conjuntos">Conjuntos</a>
-      <a href="#vitrine" data-filtro="casacos">Casacos</a>
-      <a href="#vitrine" data-filtro="blusas">Tricôs</a>
-      <a href="#vitrine" data-filtro="calcados">Calçados</a>
-      <a href="#vitrine" data-filtro="bolsas">Bolsas</a>
-      <a href="#vitrine" data-filtro="sale" class="sale">Sale</a>
+      <a href="#loja/novidades">Novidades</a>
+      <a href="#loja/vestidos">Vestidos</a>
+      <a href="#loja/conjuntos">Conjuntos</a>
+      <a href="#loja/casacos">Casacos</a>
+      <a href="#loja/blusas">Tricôs</a>
+      <a href="#loja/calcados">Calçados</a>
+      <a href="#loja/bolsas">Bolsas</a>
+      <a href="#loja/sale" class="sale">Sale</a>
     </nav>
     <div class="acoes">
       <button class="ico" id="abrirBusca" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
@@ -60,6 +61,8 @@
 
 <main id="conteudo">
 
+ <div class="inicio" id="inicio">
+
   <!-- HERO -->
   <section class="hero">
     <div class="hero-foto foto" data-foto="hero" data-forma="vestido-longo" data-enquadre="inteiro"></div>
@@ -68,40 +71,41 @@
       <h1>Crie o seu<br><em>look</em> completo</h1>
       <p class="hero-lead">Estilo, elegância e conforto em uma só escolha. Curadoria com marcas como FARM Rio, do dia a dia à ocasião especial.</p>
       <div class="hero-botoes">
-        <a class="btn" href="#vitrine">Ver novidades <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-linha" href="#monte">Monte seu look</a>
+        <a class="btn" href="#loja/novidades">Ver novidades <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-linha" href="#monte">Monte seu look <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </section>
 
-  <!-- BOAS-VINDAS -->
-  <section class="bloco boasvindas" aria-labelledby="tBoas">
-    <div class="bv-in">
-      <p class="sobre-linha"><span>Bem-vinda</span></p>
-      <h2 id="tBoas">Que bom ter você <em>aqui</em></h2>
-      <p class="bv-lead">Pega um café, coloca uma música e fica à vontade. Aqui ninguém tem pressa.</p>
-      <p>Cada peça desta loja foi escolhida pensando em mulheres reais, com rotinas reais: a reunião de segunda, o almoço de domingo, a viagem tão esperada, o jantar que merece um vestido novo. Mais do que vender roupa, a gente quer que você se olhe no espelho e se reconheça, bonita do seu jeito.</p>
-      <p>Bateu dúvida de tamanho, tecido ou combinação? Chama a gente no WhatsApp. Ajudar a montar o seu look é a parte que a gente mais gosta.</p>
-      <p class="bv-assinatura">Com carinho,<span>Anallu</span></p>
-      <a class="btn btn-linha link-whats" href="#" data-whats="Oi, Anallu! Vim pelo site e queria uma ajudinha para escolher.">Conversar com a gente</a>
+  <!-- QUE BOM TER VOCÊ AQUI -->
+  <section class="boasvindas" aria-labelledby="tBoas">
+    <div class="bv-texto">
+      <h2 id="tBoas">Que bom ter você aqui</h2>
+      <p>Aqui você encontra moda feminina com estilo, qualidade e muito carinho. Fica à vontade: ninguém tem pressa.</p>
+      <a class="link-seta link-whats" href="#" data-whats="Oi, Anallu! Vim pelo site e queria uma ajudinha para escolher.">Conversar com a gente <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
+    <div class="bv-foto foto" data-foto="boasvindas" data-forma="vestido" data-enquadre="inteiro"></div>
   </section>
 
-  <!-- VITRINE -->
-  <section class="bloco vitrine" id="vitrine" aria-labelledby="tVit">
-    <h2 class="titulo-linha" id="tVit"><span>Destaques da semana</span></h2>
-    <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar produtos"></div>
-    <div class="grade" id="grade" aria-live="polite"></div>
+  <!-- DESTAQUES, LANÇAMENTOS E MAIS VENDIDOS -->
+  <section class="bloco vitrine" id="vitrine" aria-label="Vitrine">
+    <div class="vit-topo">
+      <div class="vit-abas" id="vitAbas" role="tablist" aria-label="Seleções da vitrine"></div>
+    </div>
+    <div class="vit-corpo">
+      <button class="ico seta seta-ant" id="vitAnt" type="button" aria-label="Peças anteriores"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="vit-trilho" id="vitTrilho" role="tabpanel"></div>
+      <button class="ico seta seta-prox" id="vitProx" type="button" aria-label="Próximas peças"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="vit-tudo"><a class="link-seta" href="#loja/todos">Ver todas as peças <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </section>
 
   <!-- FRASE -->
   <section class="frase" aria-label="Nosso jeito de ver a moda">
-    <svg class="frase-aspas" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 7 2 19 0l2 5C13 8 10 13 10 19h9v17H0zm27 0V22C27 9 34 2 46 0l2 5c-8 3-11 8-11 14h9v17H27z"/></svg>
-    <blockquote>Vestir-se bem não é seguir regras.<br>É se olhar no espelho e <em>sorrir</em>.</blockquote>
-    <p>Nosso jeito de ver a moda</p>
+    <blockquote>Vestir-se bem não é seguir regras.<br>É se olhar no espelho e sorrir.</blockquote>
   </section>
 
-  <!-- CATEGORIAS -->
+  <!-- COMPRE POR ESTILO -->
   <section class="bloco categorias" aria-labelledby="tCat">
     <div class="cab">
       <p class="sobre">Compre por estilo</p>
@@ -110,80 +114,77 @@
     <div class="cat-lista" id="categorias"></div>
   </section>
 
-
-
   <!-- PARA CADA MOMENTO -->
   <section class="bloco momentos" aria-labelledby="tMom">
     <div class="cab">
       <p class="sobre">Para cada momento</p>
-      <h2 id="tMom">A roupa certa para a sua <em>vida</em></h2>
+      <h2 id="tMom">A roupa certa para a sua vida</h2>
     </div>
     <div class="mom-lista">
-      <a class="mom" href="#vitrine" data-filtro="blusas"><i>01</i><h3>Dia de trabalho</h3><p>Do café da manhã à reunião das quatro: peças que passam segurança sem abrir mão do conforto.</p><span>Ver sugestões →</span></a>
-      <a class="mom" href="#vitrine" data-filtro="conjuntos"><i>02</i><h3>Fim de semana</h3><p>Leveza para o almoço em família, a feirinha e aquele passeio sem hora para voltar.</p><span>Ver sugestões →</span></a>
-      <a class="mom" href="#vitrine" data-filtro="vestidos"><i>03</i><h3>Ocasião especial</h3><p>Para o dia em que você quer chegar, ser notada e ficar na memória de todo mundo.</p><span>Ver sugestões →</span></a>
-      <a class="mom" href="#vitrine" data-filtro="novidades"><i>04</i><h3>Malas prontas</h3><p>Peças que combinam entre si e cabem na mala, para você aproveitar cada lugar.</p><span>Ver sugestões →</span></a>
+      <a class="mom" href="#loja/a-alfaiataria"><span class="mom-foto foto" data-produto="ai-camisa-laco"></span><h3>Dia de trabalho</h3><p>Com estilo e poder.</p><span class="mom-link">Ver sugestões</span></a>
+      <a class="mom" href="#loja/a-camisas"><span class="mom-foto foto" data-produto="ai-camisa-salvia"></span><h3>Fim de semana</h3><p>Conforto e leveza.</p><span class="mom-link">Ver sugestões</span></a>
+      <a class="mom" href="#loja/vestidos"><span class="mom-foto foto" data-produto="ai-macacao-vermelho"></span><h3>Ocasião especial</h3><p>Brilhe ainda mais.</p><span class="mom-link">Ver sugestões</span></a>
+      <a class="mom" href="#loja/a-calcas"><span class="mom-foto foto" data-produto="ai-calca-caramelo"></span><h3>Malas prontas</h3><p>Para novas histórias.</p><span class="mom-link">Ver sugestões</span></a>
     </div>
   </section>
 
-  <!-- COMPRE O LOOK -->
-  <section class="bloco look" id="look" aria-labelledby="tLook">
-    <div class="look-info">
-      <p class="sobre">Compre o look</p>
-      <h2 id="tLook" data-txt="lookTitulo"></h2>
-      <p class="look-sub" data-txt="lookSub"></p>
-      <div class="look-pecas" id="lookPecas"></div>
-      <div class="look-total">
-        <div>
-          <span class="look-de" id="lookDe"></span>
-          <strong id="lookPor"></strong>
-          <small id="lookNota"></small>
-        </div>
-        <button class="btn" id="levarLook">Levar o look completo <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </div>
-    </div>
-    <figure class="look-foto foto" data-foto="look" data-forma="conjunto"></figure>
-  </section>
-
-  <!-- MONTE SEU LOOK -->
-  <section class="bloco monte" id="monte" aria-labelledby="tMonte">
-    <figure class="monte-foto foto" data-foto="monte" data-forma="vestido-longo"></figure>
-    <div class="monte-lado">
-      <p class="sobre-linha sobre-esq"><span>Monte seu look</span></p>
-      <h2 id="tMonte">Crie o seu <em>look</em> completo</h2>
-      <p class="monte-lead" id="monteLead"></p>
-      <div class="monte-escolha" id="monteEscolha" aria-live="polite">
-        <div class="monte-abas" id="monteAbas" role="tablist" aria-label="Partes do look"></div>
-        <p class="monte-dica">Escolha: <b id="monteParteNome"></b> <span id="monteParteDica"></span></p>
-        <div class="monte-opcoes" id="monteOpcoes"></div>
-      </div>
-      <div class="monte-quadro" aria-label="Seu look">
-        <p class="monte-titulo">Seu look</p>
-        <div class="monte-principal" id="monteGrande"></div>
-        <div class="monte-grade" id="monteGrade"></div>
-      </div>
-      <div class="monte-total">
-        <div>
-          <span class="look-de" id="monteDe"></span>
-          <p class="monte-soma">Total: <strong id="montePor"></strong></p>
-          <small id="monteNota"></small>
+  <!-- 1 OCASIÃO, 1 LOOK + MONTE SEU LOOK -->
+  <div class="dupla">
+    <section class="look" id="look" aria-labelledby="tLook">
+      <div class="look-info">
+        <h2 id="tLook" data-txt="lookTitulo"></h2>
+        <p class="look-sub" data-txt="lookSub"></p>
+        <div class="look-pecas" id="lookPecas"></div>
+        <div class="look-total">
+          <div>
+            <span class="look-de" id="lookDe"></span>
+            <strong id="lookPor"></strong>
+            <small id="lookNota"></small>
+          </div>
+          <button class="btn" id="levarLook">Levar o look completo <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
-      <div class="monte-botoes">
-        <button class="btn btn-linha btn-p" id="monteLimpar" type="button">Limpar</button>
-        <a class="btn btn-linha" id="monteWhats" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico-whats" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>Pedir opinião no WhatsApp</a>
-        <button class="btn" id="monteAdd" type="button"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>Adicionar look à sacola</button>
-      </div>
-    </div>
-  </section>
+      <figure class="look-foto foto" data-foto="look" data-forma="conjunto" data-enquadre="inteiro"></figure>
+    </section>
 
-  <!-- EDITORIAL -->
+    <section class="monte" id="monte" aria-labelledby="tMonte">
+      <div class="monte-lado">
+        <p class="sobre">Monte seu look</p>
+        <h2 id="tMonte">Crie o seu <em>look</em> completo</h2>
+        <p class="monte-lead" id="monteLead"></p>
+        <div class="monte-escolha" id="monteEscolha" aria-live="polite">
+          <div class="monte-abas" id="monteAbas" role="tablist" aria-label="Partes do look"></div>
+          <p class="monte-dica">Escolha: <b id="monteParteNome"></b> <span id="monteParteDica"></span></p>
+          <div class="monte-opcoes" id="monteOpcoes"></div>
+        </div>
+        <div class="monte-quadro" aria-label="Seu look">
+          <p class="monte-titulo">Seu look</p>
+          <div class="monte-principal" id="monteGrande"></div>
+          <div class="monte-grade" id="monteGrade"></div>
+        </div>
+        <div class="monte-total">
+          <div>
+            <span class="look-de" id="monteDe"></span>
+            <p class="monte-soma">Total: <strong id="montePor"></strong></p>
+            <small id="monteNota"></small>
+          </div>
+        </div>
+        <div class="monte-botoes">
+          <button class="btn btn-linha btn-p" id="monteLimpar" type="button">Limpar</button>
+          <a class="btn btn-linha" id="monteWhats" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico-whats" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>Pedir opinião no WhatsApp</a>
+          <button class="btn" id="monteAdd" type="button"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>Adicionar look à sacola</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOLSA -->
   <section class="banner" aria-label="Coleção">
     <div class="banner-in">
       <div class="banner-texto">
         <h2>Elegância em<br>todos os detalhes</h2>
         <p>Porque você merece se sentir ainda mais linda.</p>
-        <a class="btn btn-ouro" href="#vitrine">Conheça nossa coleção <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ouro" href="#loja/todos">Conheça nossa coleção <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="banner-foto foto" data-foto="banner" data-forma="bolsa" data-enquadre="inteiro"></div>
     </div>
@@ -193,20 +194,19 @@
   <section class="bloco jeito" aria-labelledby="tJeito">
     <div class="cab">
       <p class="sobre">Nosso jeito</p>
-      <h2 id="tJeito">Comprar aqui é como ir à loja de uma <em>amiga</em></h2>
+      <h2 id="tJeito">Comprar aqui é como ir à loja de uma amiga.</h2>
     </div>
-    <div class="jeito-lista">
-      <div><svg viewBox="0 0 24 24"><path d="M5 19l1.3-3.9A7.5 7.5 0 1 1 9 18.2L5 19z"/></svg><h3>Atendimento de verdade</h3><p>Do outro lado do WhatsApp tem gente, não robô. A gente ajuda com medidas, combinações e até com a dúvida entre duas peças.</p></div>
-      <div><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4z"/><path d="M12 9v11M4 13h16M8.5 9C6 9 6 5 8.5 5S12 9 12 9s1-4 3.5-4S18 9 15.5 9"/></svg><h3>Embalado com carinho</h3><p>Cada pedido sai daqui caprichado, com aquele cheirinho de presente, mesmo quando o presente é para você.</p></div>
-      <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><h3>Troca sem drama</h3><p>Não serviu ou não era bem o que você imaginou? A gente resolve rapidinho, sem burocracia.</p></div>
-    </div>
+    <ul class="jeito-lista">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l3 5-9 11L3 9l3-5z"/><path d="M3 9h18M9 4l3 16 3-16"/></svg>Atendimento de verdade</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4z"/><path d="M12 9v11M4 13h16M8.5 9C6 9 6 5 8.5 5S12 9 12 9s1-4 3.5-4S18 9 15.5 9"/></svg>Embalado com carinho</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Troca sem drama</li>
+    </ul>
   </section>
 
   <!-- DEPOIMENTOS -->
   <section class="bloco depoimentos" aria-labelledby="tDep">
     <div class="cab">
       <h2 id="tDep">Quem veste, aprova</h2>
-      <p class="dep-sub">Amada por milhares de clientes</p>
       <p class="nota-geral"><span class="estrelas" aria-hidden="true">★★★★★</span> <b>4,9/5</b></p>
     </div>
     <div class="dep-lista" id="depoimentos"></div>
@@ -214,13 +214,37 @@
 
   <!-- INSTAGRAM -->
   <section class="bloco insta" aria-labelledby="tInsta">
+    <svg class="folha folha-e" viewBox="0 0 120 160" aria-hidden="true"><path d="M20 150C40 110 60 70 100 20"/><path d="M38 116c-14-6-22-18-22-30 14 4 22 14 22 30zM50 94c-12-8-18-20-16-32 12 6 18 18 16 32zM62 72c-10-9-14-21-10-32 10 8 14 20 10 32zM74 52c-8-9-10-20-5-30 8 8 10 19 5 30zM48 104c14-2 26 4 32 14-14 2-26-4-32-14zM60 82c13-3 25 2 32 11-13 3-25-2-32-11zM72 60c12-4 23 0 30 8-12 4-23 0-30-8z"/></svg>
+    <svg class="folha folha-d" viewBox="0 0 120 160" aria-hidden="true"><path d="M20 150C40 110 60 70 100 20"/><path d="M38 116c-14-6-22-18-22-30 14 4 22 14 22 30zM50 94c-12-8-18-20-16-32 12 6 18 18 16 32zM62 72c-10-9-14-21-10-32 10 8 14 20 10 32zM74 52c-8-9-10-20-5-30 8 8 10 19 5 30zM48 104c14-2 26 4 32 14-14 2-26-4-32-14zM60 82c13-3 25 2 32 11-13 3-25-2-32-11zM72 60c12-4 23 0 30 8-12 4-23 0-30-8z"/></svg>
     <div class="cab">
       <h2 id="tInsta">Siga a gente<br><a id="linkInsta" target="_blank" rel="noopener noreferrer"></a></h2>
     </div>
     <div class="insta-grade" id="instaGrade"></div>
   </section>
 
-    <!-- BENEFÍCIOS -->
+ </div>
+
+  <!-- CATÁLOGO: só aparece quando a cliente escolhe uma categoria no menu -->
+  <section class="catalogo" id="catalogo" aria-labelledby="tCatalogo" hidden>
+    <nav class="migalha" aria-label="Você está em"><a href="#">Início</a><span aria-hidden="true">/</span><span id="catMigalha"></span></nav>
+    <div class="catalogo-topo">
+      <div>
+        <h1 id="tCatalogo" tabindex="-1"></h1>
+        <p class="catalogo-qtd" id="catQtd"></p>
+      </div>
+      <label class="ordenar"><span>Ordenar por</span>
+        <select id="catOrdem">
+          <option value="rel">Mais relevantes</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+        </select>
+      </label>
+    </div>
+    <nav class="filtros" id="filtros" aria-label="Categorias"></nav>
+    <div class="grade" id="grade" aria-live="polite"></div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
   <section class="beneficios" aria-label="Benefícios">
     <div><svg viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9l3-5z"/><path d="M3 9h18M9 4l3 16 3-16"/></svg><b>Qualidade garantida</b></div>
     <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h3.5l2.5 3v3h-6"/><circle cx="6.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg><b>Entrega rápida</b></div>
@@ -271,11 +295,11 @@
     </div>
     <div>
       <h3>Navegação</h3>
-      <a href="#vitrine" data-filtro="novidades">Novidades</a>
-      <a href="#vitrine" data-filtro="vestidos">Vestidos</a>
-      <a href="#vitrine" data-filtro="conjuntos">Conjuntos</a>
-      <a href="#vitrine" data-filtro="casacos">Casacos</a>
-      <a href="#vitrine" data-filtro="blusas">Tricôs</a>
+      <a href="#loja/novidades">Novidades</a>
+      <a href="#loja/vestidos">Vestidos</a>
+      <a href="#loja/conjuntos">Conjuntos</a>
+      <a href="#loja/casacos">Casacos</a>
+      <a href="#loja/blusas">Tricôs</a>
     </div>
     <div>
       <h3>Suporte</h3>
@@ -301,18 +325,6 @@
     <div class="ssl"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Compra segura</div>
   </div>
 </footer>
-
-<!-- Rádio Anallu -->
-<div class="musica" id="musica">
-  <span class="musica-dica" id="musicaDica" hidden>Rádio Anallu: navegue ouvindo boa música ♪</span>
-  <div class="radio">
-    <button class="musica-btn" id="musicaBtn" type="button" aria-pressed="false" aria-label="Ligar a Rádio Anallu">
-      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="musica-txt"><b>Rádio Anallu</b><small id="radioFaixa">Navegue ouvindo boa música</small></span>
-    </button>
-    <button class="radio-prox" id="radioProx" type="button" aria-label="Próxima música" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM16 6h2v12h-2z"/></svg></button>
-  </div>
-</div>
 
 <!-- WhatsApp flutuante -->
 <a class="whats-flut link-whats" href="#" data-whats="Olá! Vim pelo site e gostaria de ajuda para escolher uma peça." aria-label="Falar no WhatsApp">
@@ -454,6 +466,5 @@
 <script src="assets/loja.js"></script>
 <script src="assets/ilustracoes.js"></script>
 <script src="assets/app.js"></script>
-<script src="assets/musica.js"></script>
 </body>
 </html>
