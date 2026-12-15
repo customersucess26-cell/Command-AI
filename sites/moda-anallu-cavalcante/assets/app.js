@@ -228,13 +228,13 @@
     var estavaNaLoja = !$('#catalogo').hidden;
     fecharMenu();
     if (naLoja) {
-      $('#inicio').hidden = true; $('#catalogo').hidden = false;
+      $('#inicio').hidden = true; $('#catalogo').hidden = false; document.body.classList.remove('inicio-on');
       desenhaCatalogo(h.slice(5) || 'todos');
       document.title = selAtual.titulo + ' | ' + L.nome;
       window.scrollTo({ top: 0, behavior: 'instant' });
       $('#tCatalogo').focus({ preventScroll: true });
     } else {
-      $('#inicio').hidden = false; $('#catalogo').hidden = true;
+      $('#inicio').hidden = false; $('#catalogo').hidden = true; document.body.classList.add('inicio-on');
       document.title = tituloPagina;
       $$('#menu a[aria-current]').forEach(function (c) { c.removeAttribute('aria-current'); });
       if (!estavaNaLoja) return;

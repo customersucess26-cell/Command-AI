@@ -1,8 +1,9 @@
 LOJA ANALLU CAVALCANTE: site de moda feminina (HTML, CSS e JS puro, sem build)
 
 O QUE TEM
-- Página inicial enxuta, em preto e branco: o topo é um "line-up" com seis looks de corpo
-  inteiro (cada um abre a sua seleção), vitrine com 3 abas (Destaques, Lançamentos,
+- Página inicial enxuta, em preto e branco: o topo é uma capa preta de desfile, com a manchete
+  "Impossível passar despercebida." atrás das seis modelos de corpo inteiro (cada uma abre a
+  sua seleção). Depois: vitrine com 3 abas (Destaques, Lançamentos,
   Mais vendidos), ocasião especial, look pronto, Monte seu look e atendimento
 - Tipografia: Bodoni Moda nos títulos e no nome da loja, Jost no resto (fontes na pasta
   assets/fonts, sem depender de servidor externo)
