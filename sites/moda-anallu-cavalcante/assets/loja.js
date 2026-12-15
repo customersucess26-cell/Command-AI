@@ -31,7 +31,8 @@ window.LOJA = {
     look: 'img/look.jpg',
     banner: 'img/banner.jpg',
     monte: 'img/monte.jpg',
-    boasvindas: 'img/boasvindas.jpg'
+    boasvindas: 'img/boasvindas.jpg',
+    colecao: 'img/colecao.webp'
   }
 };
 

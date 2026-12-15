@@ -21,7 +21,8 @@ O QUE TROCAR ANTES DE PUBLICAR (assets/loja.js)
 
 FOTOS (sem foto aparece uma ilustração, nunca imagem quebrada)
 - img/hero.jpg (topo, ~1200x1120), img/boasvindas.jpg ("Que bom ter você aqui", horizontal),
-  img/look.jpg (look pronto, vertical), img/banner.jpg (faixa da bolsa, horizontal ~1300x510)
+  img/look.jpg (look pronto, vertical), img/colecao.webp (faixa escura "Elegância em todos os detalhes":
+  três looks de corpo inteiro, fundo transparente). img/banner.jpg é a foto original da bolsa usada em boasvindas.jpg
 - img/produtos/<id>.jpg (3:4, 900x1200): o nome é o id da peça em assets/loja.js
 - img/categorias/<nome>.webp: modelos recortadas (fundo transparente) de "Compre por estilo"
 - "Para cada momento" e "Siga a gente" usam as fotos das peças da Coleção Assinatura
