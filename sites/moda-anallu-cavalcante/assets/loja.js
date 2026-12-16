@@ -27,8 +27,7 @@ window.LOJA = {
   /* Fotos: coloque os arquivos na pasta img/ com o nome indicado em cada item.
      Sem a foto, o site mostra uma ilustração no lugar (nunca uma imagem quebrada). */
   fotos: {
-    hero: 'img/capa-1.jpg',
-    hero2: 'img/capa-2.jpg',
+    hero: 'img/look.jpg',   /* capa: a foto inteira, de 900x1180 ou maior */
     look: 'img/look.jpg',
     banner: 'img/banner.jpg',
     monte: 'img/monte.jpg',
@@ -49,18 +48,17 @@ window.CATEGORIAS = [
   { id: 'bolsas',    nome: 'Bolsas',            forma: 'bolsa' }
 ];
 
-/* Atalhos da seção "Compre pelo estilo": fotos feitas na loja, cada uma com
-   uma mulher e um look diferente. A legenda descreve o que ela está vestindo,
-   e o clique mostra as peças daquele estilo (a da foto sempre entre elas). */
+/* Atalhos de estilo: listas prontas que abrem como uma categoria
+   (ex.: #loja/a-festa). Servem para links do Instagram e do WhatsApp. */
 window.ATALHOS = [
-  { id: 'a-florais',   foto: 'img/estilos/longo-amarelo.jpg',    nome: 'Florais e estampados', curto: 'Florais', forma: 'vestido-longo',
+  { id: 'a-florais',   nome: 'Florais e estampados', curto: 'Florais', forma: 'vestido-longo',
     ids: ['longo-amarelo', 'farm-floral', 'ai-vestido-azul', 'vestido-verde', 'longo-azul', 'conjunto-laranja', 'conjunto-vermelho', 'ai-macacao-vermelho'] },
-  { id: 'a-casacos',   foto: 'img/estilos/trench-caramelo.jpg',  nome: 'Casacos', forma: 'blazer', categoria: 'casacos' },
-  { id: 'a-festa',     foto: 'img/estilos/longo-vermelho.jpg',   nome: 'Para a festa', curto: 'Festa', forma: 'vestido-longo',
+  { id: 'a-casacos',   nome: 'Casacos', forma: 'blazer', categoria: 'casacos' },
+  { id: 'a-festa',     nome: 'Para a festa', curto: 'Festa', forma: 'vestido-longo',
     ids: ['longo-vermelho', 'vestido-vermelho-curto', 'vestido-rosa', 'vestido-offwhite', 'farm-floral', 'longo-azul', 'ai-macacao-vermelho', 'macacao-lima'] },
-  { id: 'a-alfaiataria', foto: 'img/estilos/conjunto-amarelo.jpg', nome: 'Alfaiataria', forma: 'calca',
+  { id: 'a-alfaiataria', nome: 'Alfaiataria', forma: 'calca',
     ids: ['conjunto-amarelo', 'ai-camisa-laco', 'ai-pantalona-preta', 'ai-pantalona-creme', 'ai-calca-caramelo', 'ai-camisa-salvia', 'trench-caramelo'] },
-  { id: 'a-longos',    foto: 'img/estilos/vestido-onca.jpg',     nome: 'Vestidos longos', curto: 'Longos', forma: 'vestido-longo', categoria: 'vestidos', formas: ['vestido-longo'] }
+  { id: 'a-longos',    nome: 'Vestidos longos', curto: 'Longos', forma: 'vestido-longo', categoria: 'vestidos', formas: ['vestido-longo'] }
 ];
 
 function P(id, nome, categoria, forma, preco, extra) {
@@ -107,13 +105,12 @@ window.PRODUTOS = [
   P('sandalia', 'Papete Couro com Fivelas', 'calcados', 'scarpin', 299.9, { cores: [['Caramelo', '#7A4A2A']], tamanhos: PES })
 ];
 
-/* "1 ocasião, 1 look": peças que formam o look da vitrine */
 /* Vitrine da página inicial: só três seleções, uma fileira cada.
    O resto do catálogo abre pelo menu ou pelas categorias. */
 window.VITRINE = [
-  { id: 'destaques',   nome: 'Destaques',     ids: ['longo-azul', 'vestido-rosa', 'ai-vestido-azul', 'conjunto-vermelho', 'vestido-verde', 'vestido-offwhite', 'ai-camisa-laco', 'vestido-vermelho-curto'] },
-  { id: 'lancamentos', nome: 'Lançamentos',   ids: ['farm-floral', 'casaco-pelo', 'ai-chemise', 'trico-menta', 'camisa-couro', 'ai-macacao-vermelho', 'trench-caramelo', 'bota-western'] },
-  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-vermelho', 'jaqueta-couro', 'bolsa-caramelo', 'conjunto-laranja', 'conjunto-amarelo', 'ai-calca-caramelo', 'vestido-onca', 'sandalia'] }
+  { id: 'destaques',   nome: 'Destaques',     ids: ['ai-vestido-azul', 'longo-azul', 'ai-macacao-vermelho', 'conjunto-vermelho', 'ai-chemise', 'vestido-verde', 'ai-camisa-laco', 'vestido-vermelho-curto'] },
+  { id: 'lancamentos', nome: 'Lançamentos',   ids: ['jaqueta-couro', 'ai-calca-caramelo', 'trico-menta', 'camisa-couro', 'casaco-trico', 'conjunto-laranja', 'sueter-saia', 'bota-preta'] },
+  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-vermelho', 'ai-pantalona-preta', 'bolsa-caramelo', 'camisa-marrom', 'ai-trico-preto', 'trench-caramelo', 'sandalia', 'bota-western'] }
 ];
 
 window.LOOK = {
@@ -126,6 +123,8 @@ window.LOOK = {
    A primeira parte aparece grande, à esquerda. */
 window.MONTE = {
   minimoDesconto: 3, /* peças para ganhar o desconto (usa descontoLook) */
+  /* look que já aparece montado na primeira visita (o botão Limpar esvazia) */
+  sugestao: { principal: { id: 'ai-vestido-azul' }, calcado: { id: 'sandalia' }, bolsa: { id: 'bolsa-caramelo' } },
   partes: [
     { id: 'principal', nome: 'Peça principal', dica: 'Vestido, conjunto ou macacão', categorias: ['vestidos', 'conjuntos'], forma: 'vestido-longo' },
     { id: 'cima',      nome: 'Blusa ou tricô', dica: 'Para compor ou sobrepor', categorias: ['blusas'], forma: 'blusa' },

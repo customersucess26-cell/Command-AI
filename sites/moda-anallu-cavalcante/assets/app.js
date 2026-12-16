@@ -131,18 +131,21 @@
       el('div', { class: 'bolinhas', 'aria-label': 'Cores: ' + p.cores.map(function (c) { return c[0]; }).join(', ') },
         p.cores.map(function (c) { return el('i', { style: 'background:' + c[1], title: c[0] }); }))
     ]);
+    var comprar = el('button', { type: 'button', class: 'card-btn', text: 'Comprar', 'aria-label': 'Comprar ' + p.nome });
+    comprar.addEventListener('click', function () { abrirProduto(p.id); });
+    info.appendChild(comprar);
     return el('article', { class: 'card' }, [box, info]);
   }
 
   /* ---------- categorias ---------- */
   var ATALHOS = window.ATALHOS || [];
-  /* "Compre pelo estilo": cada foto feita na loja leva às peças daquele estilo */
-  ATALHOS.forEach(function (c, k) {
-    var a = el('a', { class: 'cat', href: '#loja/' + c.id, style: '--i:' + k }, [
-      foto(el('div', { class: 'foto' }), c.foto, c.forma, c.nome),
-      el('span', { class: 'cat-nome', text: c.curto || c.nome })
-    ]);
-    $('#categorias').appendChild(a);
+  /* etiquetas da capa: nome curto e preço da peça que aparece na foto */
+  $$('.hero-tag[data-produto]').forEach(function (t) {
+    var p = porId[t.getAttribute('data-produto')];
+    if (!p) { t.remove(); return; }
+    t.appendChild(el('div', null, [el('b', { text: t.getAttribute('data-rotulo') || p.nome }), el('span', { text: brl(p.preco) })]));
+    t.setAttribute('aria-label', 'Ver ' + p.nome + ', ' + brl(p.preco));
+    t.addEventListener('click', function () { abrirProduto(p.id); });
   });
 
   /* ---------- vitrine da home: Destaques, Lançamentos, Mais vendidos ---------- */
@@ -244,9 +247,9 @@
   }
 
   /* ---------- compre o look ---------- */
-  var lookPecas = window.LOOK.pecas.filter(function (id) { return porId[id]; });
+  var lookPecas = $('#lookPecas') ? window.LOOK.pecas.filter(function (id) { return porId[id]; }) : [];
   var somaLook = lookPecas.reduce(function (s, id) { return s + porId[id].preco; }, 0);
-  lookPecas.forEach(function (id) {
+  if ($('#lookPecas')) lookPecas.forEach(function (id) {
     var p = porId[id];
     var b = el('button', { class: 'peca' }, [
       foto(el('div', { class: 'foto' }), p.img, p.forma, p.nome),
@@ -255,12 +258,14 @@
     b.addEventListener('click', function () { abrirProduto(id); });
     $('#lookPecas').appendChild(b);
   });
-  $('#lookDe').textContent = brl(somaLook);
-  $('#lookPor').textContent = brl(somaLook * (1 - L.descontoLook / 100));
-  $('#lookNota').textContent = L.descontoLook + '% off levando todas as peças';
-  $('#levarLook').addEventListener('click', function () {
-    iniciarFila(lookPecas.map(function (id) { return { id: id }; }));
-  });
+  if ($('#lookPecas')) {
+    $('#lookDe').textContent = brl(somaLook);
+    $('#lookPor').textContent = brl(somaLook * (1 - L.descontoLook / 100));
+    $('#lookNota').textContent = L.descontoLook + '% off levando todas as peças';
+    $('#levarLook').addEventListener('click', function () {
+      iniciarFila(lookPecas.map(function (id) { return { id: id }; }));
+    });
+  }
 
   /* Coloca várias peças na sacola: as de tamanho único entram direto,
      as outras abrem uma a uma para a cliente escolher o tamanho. */
@@ -281,7 +286,8 @@
   var M = window.MONTE, partes = M.partes;
   var escolha = {}; /* parte -> { id, cor } */
   (function () {
-    var salvo = ler('ac_monte', {}) || {};
+    var salvo = ler('ac_monte', null);
+    if (salvo === null) salvo = M.sugestao || {};
     partes.forEach(function (pt) {
       var it = salvo[pt.id], p = it && porId[it.id];
       if (p && pt.categorias.indexOf(p.categoria) > -1) escolha[pt.id] = { id: p.id, cor: p.cores.some(function (c) { return c[0] === it.cor; }) ? it.cor : p.cores[0][0] };

@@ -1,20 +1,21 @@
 LOJA ANALLU CAVALCANTE: site de moda feminina (HTML, CSS e JS puro, sem build)
 
 O QUE TEM
-- Página inicial enxuta, em preto e branco: o topo é a manchete "Impossível passar
-  despercebida." em letras grandes, ao lado de duas fotos feitas na loja, de duas mulheres
-  diferentes (img/capa-1.jpg e img/capa-2.jpg). No celular a manchete vem em cima e as fotos
-  logo abaixo. Depois: vitrine com 3 abas (Destaques,
-  Lançamentos, Mais vendidos, cada aba misturando mulheres diferentes), "Compre pelo
-  estilo" com cinco fotos feitas na loja, cada uma com uma mulher e um look (cada foto abre a
-  sua seleção), look pronto, Monte seu look e atendimento
+- Cores: marfim (#FBF7F1), areia (#F1E7DA) e café (#2A1D15), os mesmos tons do fundo de
+  estúdio das fotos. Faixa do topo e rodapé em café
+- Página inicial enxuta: a capa é a manchete "Impossível passar despercebida." ao lado de uma
+  foto grande (img/look.jpg) num fundo que continua o da foto, com duas etiquetas que abrem as
+  peças dela (camisa e pantalona). No celular a manchete vem em cima e a foto logo abaixo.
+  Depois: vitrine com 3 abas (Destaques, Lançamentos, Mais vendidos, sem fotos de selfie ou
+  com celular na mão), cada peça com botão Comprar; Monte seu look (na primeira visita já vem
+  com um look sugerido de 3 peças); atendimento e cupom de primeira compra
 - Tipografia: Bodoni Moda nos títulos e no nome da loja, Jost no resto (fontes na pasta
   assets/fonts, sem depender de servidor externo)
 - Catálogo completo em página própria: abre só pelo menu, pelas categorias ou por
   "Ver todas as peças" (endereços #loja/vestidos, #loja/sale...), com filtros e ordenação
 - Compra rápida, favoritos, busca
 - Preço "de/por", preço no PIX e parcelas sem juros em cada peça
-- "1 ocasião, 1 look" com desconto ao levar o look completo
+- Desconto ao levar o look completo no "Monte seu look"
 - Sacola com barra de frete grátis, cupom de 1ª compra (BEMVINDA10)
 - Checkout com CEP automático (ViaCEP) que envia o pedido pronto pelo WhatsApp
 - Tabela de medidas, trocas, entrega, pagamento, privacidade (LGPD), aviso de cookies
@@ -27,14 +28,13 @@ O QUE TROCAR ANTES DE PUBLICAR (assets/loja.js)
 - freteGratisAcima, descontoPix, parcelasSemJuros, cupom
 
 FOTOS (sem foto aparece uma ilustração, nunca imagem quebrada)
-- img/capa-1.jpg e img/capa-2.jpg (capa, 3:4, 561x750; a capa-1 também aparece quando o link
-  do site é compartilhado no WhatsApp) e img/look.jpg
-  (look pronto, vertical). boasvindas.jpg, banner.jpg e colecao.webp não aparecem mais na página.
+- img/look.jpg: a foto da capa (vertical, 900x1180 ou maior, corpo inteiro no fundo de
+  estúdio). Também aparece quando o link do site é compartilhado no WhatsApp. Se trocar a foto,
+  confira no index.html as etiquetas da capa (data-produto e data-lugar) para apontarem para as
+  peças certas. boasvindas.jpg, banner.jpg e colecao.webp não aparecem na página.
 - img/produtos/<id>.jpg (3:4, 900x1200): o nome é o id da peça em assets/loja.js
-- img/estilos/<id>.jpg: as cinco fotos de "Compre pelo estilo" (3:4, 561x750), feitas na loja,
-  de corpo inteiro. Cada uma é uma peça do catálogo (o nome é o id em assets/loja.js, lista
-  ATALHOS). Para trocar, use foto 3:4 com cabeça e pés à mostra e, de preferência, de outra
-  mulher, para a página não repetir o mesmo rosto
+- Para a página não repetir o mesmo rosto, as próximas fotos de modelo devem ser de mulheres
+  diferentes, de corpo inteiro (cabeça e pés à mostra), no mesmo fundo de estúdio
 - O fundo de estúdio das fotos (#F7F0E8 a #E9DCCC) é o mesmo atrás de todas as fotos do site:
   fotos novas com esse fundo se fundem à página
 - A pasta img/instagram não é mais usada
