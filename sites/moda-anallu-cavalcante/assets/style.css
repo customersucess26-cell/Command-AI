@@ -2,7 +2,7 @@
    Anallu Cavalcante: folha de estilo
    Marfim, areia e café: os tons do fundo de estúdio das fotos viram a
    paleta da loja inteira, para que as fotos se fundam com a página.
-   Bodoni Moda nos títulos e Jost no resto. Sem cantos arredondados.
+   Playfair Display nos títulos e Jost no resto.
    ========================================================================= */
 
 :root {
@@ -19,7 +19,8 @@
   --palco-3: #E9DCCC;    /* até o chão */
   --erro: #A3261B;
 
-  --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --serif: 'Playfair Display', 'Didot', Georgia, serif;
+  --ouro: #B8915A;       /* filetes do chapéu da capa */
   --sans: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
 
   --borda: clamp(20px, 4vw, 56px);  /* margem lateral */
@@ -44,7 +45,7 @@ img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
-h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -.005em; text-wrap: balance; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 ul { margin: 0; padding: 0; list-style: none; }
 figure { margin: 0; }
@@ -64,7 +65,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* ---------- botões e links ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 52px; padding: 0 34px;
+  min-height: 52px; padding: 0 34px; border-radius: 4px;
   background: var(--tinta); color: var(--branco); border: 1px solid var(--tinta);
   font: 500 13px/1 var(--sans); letter-spacing: .06em;
   transition: background-color .25s var(--ease), color .25s var(--ease);
@@ -98,19 +99,24 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .foto.tem-foto .ilus { display: none; }
 
 /* ---------- faixa ---------- */
-.faixa { background: var(--tinta); color: var(--branco); }
+.faixa { position: relative; z-index: 31; background: var(--areia); color: var(--tinta); transition: background-color .3s; }
 .faixa p {
-  display: flex; justify-content: center; gap: clamp(24px, 4vw, 64px);
+  display: flex; justify-content: center; align-items: center;
   max-width: var(--max); margin: 0 auto; padding: 9px var(--borda);
-  font: 400 12px/1.4 var(--sans); letter-spacing: .04em;
+  font: 400 13.5px/1.4 var(--sans); letter-spacing: .01em;
 }
+.faixa span { display: inline-block; padding: 0 clamp(14px, 1.8vw, 26px); white-space: nowrap; }
+.faixa span + span { border-left: 1px solid rgba(42, 29, 21, .25); }
+.faixa svg { display: inline-block; width: 19px; height: 19px; margin-right: 8px; vertical-align: -4px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
 .faixa b { font-weight: 500; }
+body.inicio-on .faixa { background: rgba(244, 235, 224, .55); }
 
 /* ---------- topo ---------- */
 .topo {
   position: sticky; top: 0; z-index: 30; background: var(--branco);
-  border-bottom: 1px solid transparent; transition: border-color .3s;
+  border-bottom: 1px solid transparent; transition: border-color .3s, background-color .3s;
 }
+body.inicio-on .topo:not(.rolou) { background: transparent; }
 .topo.rolou { border-bottom-color: var(--linha); }
 /* o menu do celular mora dentro do topo: com ele aberto, o topo sobe acima do véu */
 .topo:has(.menu.aberto) { z-index: 55; }
@@ -121,22 +127,25 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .topo-esq { display: flex; align-items: center; margin-left: -12px; }
 .acoes { display: flex; justify-content: flex-end; margin-right: -12px; }
 .marca { display: inline-flex; align-items: center; gap: 14px; }
-.logo-ac { width: 46px; height: 46px; flex: none; }
+.logo-ac { width: 54px; height: 54px; flex: none; }
 .logo-ac circle { fill: var(--tinta); }
 .logo-ac text { fill: var(--branco); }
 .logo-ac-ini { font: 500 34px var(--serif); letter-spacing: -.02em; }
 .logo-ac-nome { font: 400 6.6px var(--sans); letter-spacing: .02em; }
+.marca-txt { display: grid; justify-items: center; gap: 5px; }
 .marca-nome {
-  font: 500 19px/1 var(--serif); letter-spacing: .2em; text-transform: uppercase;
-  margin-right: -.2em; /* o espaçamento da última letra não desloca o centro */
+  font: 500 21px/1 var(--serif); letter-spacing: .14em; text-transform: uppercase;
+  margin-right: -.14em; /* o espaçamento da última letra não desloca o centro */
 }
+.marca-assin { font: 500 11.5px/1 var(--serif); letter-spacing: .42em; text-transform: uppercase; margin-right: -.42em; }
 .menu {
-  display: flex; justify-content: center; gap: clamp(20px, 2.6vw, 40px);
+  display: flex; justify-content: center; gap: clamp(18px, 2.1vw, 34px);
   max-width: var(--max); margin: 0 auto; padding: 6px var(--borda) 14px;
 }
 .menu a {
-  position: relative; padding: 6px 0; font: 400 13.5px/1.2 var(--sans); letter-spacing: .03em;
+  position: relative; padding: 6px 0; font: 400 14px/1.2 var(--sans); letter-spacing: .01em;
 }
+.menu a[href="#loja/sale"] { color: #8A6640; }
 .menu a::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
   transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
@@ -156,63 +165,58 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .sec-topo h2 { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.1; }
 
 /* =========================================================================
-   CAPA: uma faixa no tom do estúdio, de ponta a ponta. A manchete fica à
-   esquerda e a foto à direita, com a mesma altura da faixa: o fundo da
-   foto continua no fundo da página, sem moldura. Duas etiquetas na foto
-   levam às peças que ela está usando.
+   CAPA: a foto ocupa a tela inteira e passa por trás da faixa e do topo
+   (que ficam transparentes enquanto a capa está à mostra). O texto fica
+   no lado esquerdo, que na foto é liso, e os selos de confiança no rodapé
+   da capa.
    ========================================================================= */
 .inicio > .hero {
-  max-width: none; background: var(--palco);
-  padding: 0 max(var(--borda), calc((100% - var(--max)) / 2 + var(--borda)));
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; column-gap: clamp(24px, 4vw, 72px);
-  height: clamp(600px, calc(100svh - 150px), 820px);
+  position: relative; isolation: isolate; max-width: none;
+  margin-top: calc(-1 * var(--sobre, 152px));
+  min-height: clamp(640px, 56.25vw, 100svh);
+  padding: calc(var(--sobre, 152px) + 24px) max(var(--borda), calc((100% - var(--max)) / 2 + var(--borda))) clamp(24px, 3vw, 44px);
+  display: grid; grid-template-rows: 1fr auto; align-items: center;
 }
-.hero-texto { align-self: center; padding: 48px 0; }
-.hero-titulo {
-  font-size: clamp(46px, 6.2vw, 108px); line-height: .92; letter-spacing: -.035em;
+.hero-fundo { position: absolute; inset: 0; z-index: -1; background: #EFE3D3; }
+/* em telas mais estreitas que a foto, a sobra sai da esquerda (lisa) e a modelo fica inteira à direita */
+.hero-fundo img.principal { object-position: 10% 30%; animation: aproxima 1.8s var(--ease) both; }
+.hero-texto { margin-left: clamp(0px, 4.8vw, 80px); padding: 24px 0 40px; }
+.hero-chapeu {
+  display: flex; align-items: center; gap: 28px; width: max-content;
+  font: 400 clamp(13px, 1.1vw, 17px)/1 var(--serif); letter-spacing: .42em; text-transform: uppercase;
   animation: entra 1s var(--ease) both;
 }
+.hero-chapeu::before, .hero-chapeu::after { content: ''; width: clamp(60px, 7vw, 116px); height: 1px; background: var(--ouro); }
+.hero-titulo {
+  margin-top: clamp(18px, 1.8vw, 30px);
+  font-size: clamp(48px, 6.9vw, 124px); font-weight: 400; line-height: 1.02; letter-spacing: -.01em;
+  animation: entra 1s var(--ease) both; animation-delay: .1s;
+}
 .hero-titulo span { display: block; }
+.hero-titulo em { font-style: italic; }
 .hero-lead {
-  max-width: 27em; margin-top: clamp(24px, 2.4vw, 36px);
-  font: 400 17px/1.65 var(--sans); color: var(--texto);
+  margin-top: clamp(18px, 1.8vw, 30px);
+  font: 400 clamp(19px, 1.85vw, 32px)/1.22 var(--serif); color: var(--tinta);
   animation: entra 1s var(--ease) both; animation-delay: .25s;
 }
+.hero-lead span { display: block; }
 .hero-acoes {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 34px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; margin-top: clamp(26px, 2.6vw, 42px);
   animation: entra 1s var(--ease) both; animation-delay: .35s;
 }
-.hero-acoes .btn-linha { border-color: rgba(42, 29, 21, .35); }
-.hero-acoes .btn-linha:hover { border-color: var(--tinta); }
-.hero-nota { margin-top: 18px; font-size: 12.5px; color: var(--cinza); animation: entra 1s var(--ease) both; animation-delay: .4s; }
-.hero-palco { position: relative; height: 100%; aspect-ratio: 900 / 1180; justify-self: end; }
-.hero-foto {
-  position: absolute; inset: 0; background: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+.hero-acoes .btn { min-height: 56px; padding: 0 30px; gap: 14px; font: 400 15.5px/1 var(--sans); letter-spacing: .005em; }
+.hero-acoes .btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.hero-acoes .btn-linha { border-color: var(--tinta); background: rgba(251, 247, 241, .35); }
+.hero-acoes .btn-linha:hover { background: var(--tinta); color: var(--branco); }
+.hero-selos {
+  display: flex; flex-wrap: wrap; align-items: center; row-gap: 12px;
+  animation: entra 1s var(--ease) both; animation-delay: .5s;
 }
-.hero-foto img.principal { animation: aproxima 1.8s var(--ease) both; }
-.hero-tag {
-  position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px;
-  padding: 8px 14px 8px 10px; background: rgba(251, 247, 241, .94); color: var(--tinta);
-  font: 400 12.5px/1.3 var(--sans); text-align: left; white-space: nowrap;
-  box-shadow: 0 6px 18px -10px rgba(42, 29, 21, .35);
-  animation: entra .8s var(--ease) both; animation-delay: 1.1s;
-  transition: background-color .25s, color .25s;
-}
-.hero-tag::before {
-  content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%;
-  background: var(--tinta); box-shadow: 0 0 0 4px rgba(42, 29, 21, .16);
-}
-.hero-tag b { display: block; font-weight: 500; }
-.hero-tag span { display: block; color: var(--cinza); transition: color .25s; }
-.hero-tag:hover { background: var(--tinta); color: var(--branco); }
-.hero-tag:hover::before { background: var(--branco); box-shadow: 0 0 0 4px rgba(251, 247, 241, .25); }
-.hero-tag:hover span { color: #D8CBBD; }
-.hero-tag + .hero-tag { animation-delay: 1.25s; }
-.hero-tag[data-lugar="cima"] { left: 60%; top: 27%; }
-.hero-tag[data-lugar="baixo"] { left: 57%; top: 64%; }
-@keyframes aproxima { from { opacity: 0; transform: scale(1.035); } to { opacity: 1; transform: none; } }
+.hero-selos li { display: inline-flex; align-items: center; gap: 12px; padding: 0 clamp(14px, 1.6vw, 24px); font-size: 14px; }
+.hero-selos li:first-child { padding-left: 0; }
+.hero-selos li + li { border-left: 1px solid rgba(42, 29, 21, .4); }
+.hero-selos svg { width: 28px; height: 28px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linejoin: round; }
+@keyframes aproxima { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
 @keyframes entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* =========================================================================
@@ -259,7 +263,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .bolinhas i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); }
 .card-btn {
   display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; margin-top: 14px;
-  border: 1px solid rgba(42, 29, 21, .3); font: 500 12px/1 var(--sans); letter-spacing: .08em;
+  border: 1px solid rgba(42, 29, 21, .3); border-radius: 4px; font: 500 12px/1 var(--sans); letter-spacing: .08em;
   transition: background-color .25s, color .25s, border-color .25s;
 }
 .card-btn:hover, .card-btn:focus-visible { background: var(--tinta); border-color: var(--tinta); color: var(--branco); }
@@ -608,6 +612,13 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* =========================================================================
    TELAS MENORES
    ========================================================================= */
+@media (max-width: 1320px) {
+  /* notebook e tablet: os selos da capa em duas colunas, longe da bolsa da modelo */
+  .hero-selos { display: grid; grid-template-columns: repeat(2, max-content); gap: 14px 32px; }
+  .hero-selos li, .hero-selos li:first-child { padding: 0; }
+  .hero-selos li + li { border: 0; }
+}
+
 @media (max-width: 1180px) {
   .vit-trilho, .grade { grid-template-columns: repeat(3, 1fr); }
   .vit-trilho > :nth-child(n+7) { display: none; }
@@ -626,12 +637,16 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   html { scroll-padding-top: 80px; }
   .so-mobile { display: inline-grid !important; }
   .so-desktop { display: none !important; }
-  .faixa p { justify-content: center; }
+  .faixa p { justify-content: center; padding-left: 8px; padding-right: 8px; font-size: 12px; }
+  .faixa span { padding: 0 12px; }
+  .faixa svg { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; }
   .faixa p span:nth-child(n+3) { display: none; }
   .topo-in { padding: 10px var(--borda); }
   .logo-ac { width: 38px; height: 38px; }
   .marca { gap: 10px; }
-  .marca-nome { font-size: 15px; letter-spacing: .16em; margin-right: -.16em; }
+  .marca-nome { font-size: 15.5px; letter-spacing: .12em; margin-right: -.12em; }
+  .marca-txt { gap: 4px; }
+  .marca-assin { font-size: 9px; }
   /* menu vira gaveta */
   .menu {
     position: fixed; top: 0; left: 0; bottom: 0; z-index: 50; width: min(360px, 86vw); color: var(--tinta);
@@ -656,24 +671,31 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 @media (max-width: 720px) {
   body { font-size: 15px; }
-  /* celular: a manchete em cima, a foto inteira logo abaixo, depois o resto */
-  .inicio > .hero { grid-template-columns: 1fr; grid-template-areas: "titulo" "foto" "lead" "acoes" "nota"; height: auto; padding-bottom: 36px; }
-  .hero-texto { display: contents; }
-  .hero-titulo { grid-area: titulo; padding-top: 32px; font-size: 13.4vw; }
-  .hero-palco { grid-area: foto; justify-self: center; width: min(100%, 420px); height: auto; margin-top: 8px; }
-  .hero-foto {
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    -webkit-mask-composite: source-in; mask-composite: intersect;
+  /* celular: a foto em cima (a modelo inteira à vista), clareando até o marfim, e o texto por baixo */
+  body.inicio-on .faixa { background: var(--areia); }
+  body.inicio-on .topo:not(.rolou) { background: var(--branco); }
+  .inicio > .hero {
+    min-height: 0; display: block; background: var(--branco);
+    margin-top: 0; padding-top: 100vw; padding-bottom: 40px;
   }
-  .hero-tag { gap: 8px; padding: 6px 10px 6px 8px; font-size: 11.5px; }
-  .hero-tag::before { width: 7px; height: 7px; box-shadow: 0 0 0 3px rgba(42, 29, 21, .16); }
-  .hero-tag[data-lugar="cima"] { left: 58%; }
-  .hero-tag[data-lugar="baixo"] { left: 55%; }
-  .hero-lead { grid-area: lead; margin: 0; padding-top: 20px; font-size: 16px; }
-  .hero-acoes { grid-area: acoes; margin: 0; padding-top: 24px; gap: 10px; }
-  .hero-acoes .btn { flex: 1 1 150px; padding: 0 18px; }
-  .hero-nota { grid-area: nota; margin: 0; padding: 14px 0 0; }
+  .hero-fundo { bottom: auto; height: 124vw; }
+  .hero-fundo img.principal { object-position: 86% 0; }
+  .hero-fundo::after {
+    content: ''; position: absolute; inset: auto 0 0 0; height: 38%; z-index: 1;
+    background: linear-gradient(180deg, rgba(251, 247, 241, 0), var(--branco) 92%);
+  }
+  .hero-texto { margin: 0; padding: 0; }
+  .hero-chapeu { gap: 16px; font-size: 12px; letter-spacing: .36em; }
+  .hero-chapeu::before, .hero-chapeu::after { width: 40px; }
+  .hero-titulo { margin-top: 14px; font-size: 13.2vw; }
+  .hero-lead { margin-top: 14px; font-size: 19px; }
+  .hero-lead span { display: inline; }
+  .hero-acoes { display: grid; gap: 10px; margin-top: 26px; }
+  .hero-acoes .btn { width: 100%; }
+  .hero-selos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--linha); }
+  .hero-selos li, .hero-selos li:first-child { padding: 0; border: 0; gap: 10px; font-size: 13px; line-height: 1.3; }
+  .hero-selos li + li { border: 0; }
+  .hero-selos svg { width: 24px; height: 24px; }
   .card-btn { min-height: 40px; margin-top: 10px; }
 
   .sec-topo { flex-direction: column; align-items: flex-start; gap: 14px; }

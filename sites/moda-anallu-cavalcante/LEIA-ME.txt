@@ -2,15 +2,22 @@ LOJA ANALLU CAVALCANTE: site de moda feminina (HTML, CSS e JS puro, sem build)
 
 O QUE TEM
 - Cores: marfim (#FBF7F1), areia (#F1E7DA) e café (#2A1D15), os mesmos tons do fundo de
-  estúdio das fotos. Faixa do topo e rodapé em café
-- Página inicial enxuta: a capa é a manchete "Impossível passar despercebida." ao lado de uma
-  foto grande (img/look.jpg) num fundo que continua o da foto, com duas etiquetas que abrem as
-  peças dela (camisa e pantalona). No celular a manchete vem em cima e a foto logo abaixo.
-  Depois: vitrine com 3 abas (Destaques, Lançamentos, Mais vendidos, sem fotos de selfie ou
-  com celular na mão), cada peça com botão Comprar; Monte seu look (na primeira visita já vem
-  com um look sugerido de 3 peças); atendimento e cupom de primeira compra
-- Tipografia: Bodoni Moda nos títulos e no nome da loja, Jost no resto (fontes na pasta
+  estúdio das fotos, com detalhes em dourado (#B8915A). Rodapé em café
+- Capa igual ao modelo aprovado: foto inteira (img/capa.jpg) de ponta a ponta, com a faixa de
+  vantagens clarinha e o topo (logo, menu, busca, favoritos, sacola) transparentes por cima da
+  foto. Ao rolar a página o topo ganha fundo. Manchete "Elegância em cada detalhe", os botões
+  "Ver a coleção completa" e "Montar meu look" e os 4 selos (Qualidade Garantida, Entrega
+  Rápida, Atendimento Especializado, Pagamento Seguro). No celular a foto vem em cima e o
+  texto logo abaixo, com o topo em fundo claro para o nome da loja não ficar sobre o rosto
+- Sem pontinhos nem setas de carrossel na capa: só existe uma foto de capa. Com mais fotos no
+  mesmo estilo dá para fazer um carrossel de verdade
+- Depois da capa: vitrine com 3 abas (Destaques, Lançamentos, Mais vendidos, sem fotos de
+  selfie ou com celular na mão), cada peça com botão Comprar; Monte seu look (na primeira
+  visita já vem com um look sugerido de 3 peças); atendimento e cupom de primeira compra
+- Tipografia: Playfair Display nos títulos e no nome da loja, Jost no resto (fontes na pasta
   assets/fonts, sem depender de servidor externo)
+- A faixa do topo diz "Até 6x sem juros" porque vem de parcelasSemJuros em assets/loja.js.
+  Se a loja parcela em 12x, troque para 12 lá e o site todo acompanha
 - Catálogo completo em página própria: abre só pelo menu, pelas categorias ou por
   "Ver todas as peças" (endereços #loja/vestidos, #loja/sale...), com filtros e ordenação
 - Compra rápida, favoritos, busca
@@ -28,10 +35,11 @@ O QUE TROCAR ANTES DE PUBLICAR (assets/loja.js)
 - freteGratisAcima, descontoPix, parcelasSemJuros, cupom
 
 FOTOS (sem foto aparece uma ilustração, nunca imagem quebrada)
-- img/look.jpg: a foto da capa (vertical, 900x1180 ou maior, corpo inteiro no fundo de
-  estúdio). Também aparece quando o link do site é compartilhado no WhatsApp. Se trocar a foto,
-  confira no index.html as etiquetas da capa (data-produto e data-lugar) para apontarem para as
-  peças certas. boasvindas.jpg, banner.jpg e colecao.webp não aparecem na página.
+- img/capa.jpg: a foto da capa (deitada, 16:9, 1672x941 ou maior). A modelo fica do meio para
+  a direita e o lado esquerdo fica livre e claro para o texto. Também aparece quando o link do
+  site é compartilhado no WhatsApp. No celular a foto é cortada no lado da modelo, então ela
+  precisa estar inteira na metade direita. look.jpg, boasvindas.jpg, banner.jpg e colecao.webp
+  não aparecem na página.
 - img/produtos/<id>.jpg (3:4, 900x1200): o nome é o id da peça em assets/loja.js
 - Para a página não repetir o mesmo rosto, as próximas fotos de modelo devem ser de mulheres
   diferentes, de corpo inteiro (cabeça e pés à mostra), no mesmo fundo de estúdio

@@ -139,14 +139,6 @@
 
   /* ---------- categorias ---------- */
   var ATALHOS = window.ATALHOS || [];
-  /* etiquetas da capa: nome curto e preço da peça que aparece na foto */
-  $$('.hero-tag[data-produto]').forEach(function (t) {
-    var p = porId[t.getAttribute('data-produto')];
-    if (!p) { t.remove(); return; }
-    t.appendChild(el('div', null, [el('b', { text: t.getAttribute('data-rotulo') || p.nome }), el('span', { text: brl(p.preco) })]));
-    t.setAttribute('aria-label', 'Ver ' + p.nome + ', ' + brl(p.preco));
-    t.addEventListener('click', function () { abrirProduto(p.id); });
-  });
 
   /* ---------- vitrine da home: Destaques, Lançamentos, Mais vendidos ---------- */
   var VIT = (window.VITRINE || []).filter(function (v) { return v.ids && v.ids.length; });
@@ -726,6 +718,14 @@
   /* ---------- efeitos de rolagem ---------- */
   var topo = $('#topo');
   window.addEventListener('scroll', function () { topo.classList.toggle('rolou', window.scrollY > 10); }, { passive: true });
+  /* a capa sobe por trás da faixa e do topo: a altura deles vai para a variável --sobre */
+  function medeSobre() {
+    var f = $('.faixa');
+    document.documentElement.style.setProperty('--sobre', ((f ? f.offsetHeight : 0) + topo.offsetHeight) + 'px');
+  }
+  medeSobre();
+  window.addEventListener('resize', medeSobre);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(medeSobre);
   /* navegação entre a página inicial e o catálogo */
   window.addEventListener('hashchange', rota);
   rota();

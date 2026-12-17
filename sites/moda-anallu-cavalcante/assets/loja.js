@@ -27,7 +27,7 @@ window.LOJA = {
   /* Fotos: coloque os arquivos na pasta img/ com o nome indicado em cada item.
      Sem a foto, o site mostra uma ilustração no lugar (nunca uma imagem quebrada). */
   fotos: {
-    hero: 'img/look.jpg',   /* capa: a foto inteira, de 900x1180 ou maior */
+    hero: 'img/capa.jpg',   /* capa: foto deitada (16:9), a modelo à direita e o lado esquerdo livre para o texto */
     look: 'img/look.jpg',
     banner: 'img/banner.jpg',
     monte: 'img/monte.jpg',
