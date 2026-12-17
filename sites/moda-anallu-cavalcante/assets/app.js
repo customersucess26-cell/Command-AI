@@ -217,8 +217,10 @@
   $('#catOrdem').addEventListener('change', function () { if (selAtual) desenhaCatalogo(selAtual.f); });
 
   var tituloPagina = document.title;
-  function rota() {
-    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+  /* destino: vem do clique num link interno; sem ele, a rota sai do endereço (#...) */
+  function rota(e, destino) {
+    var doClique = typeof destino === 'string';
+    var h = doClique ? destino : decodeURIComponent(location.hash.replace(/^#/, ''));
     var naLoja = h === 'loja' || h.indexOf('loja/') === 0;
     var estavaNaLoja = !$('#catalogo').hidden;
     fecharMenu();
@@ -232,11 +234,28 @@
       $('#inicio').hidden = false; $('#catalogo').hidden = true; document.body.classList.add('inicio-on');
       document.title = tituloPagina;
       $$('#menu a[aria-current]').forEach(function (c) { c.removeAttribute('aria-current'); });
-      if (!estavaNaLoja) return;
+      if (!estavaNaLoja && !doClique) return;
+      var jeito = estavaNaLoja || semMovimento.matches ? 'instant' : 'smooth';
       var alvo = h && document.getElementById(h);
-      if (alvo) alvo.scrollIntoView({ behavior: 'instant' }); else window.scrollTo({ top: 0, behavior: 'instant' });
+      if (alvo) alvo.scrollIntoView({ behavior: jeito }); else window.scrollTo({ top: 0, behavior: jeito });
+      if (alvo && alvo.hasAttribute('tabindex')) alvo.focus({ preventScroll: true });
     }
   }
+  var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Links internos (#loja/vestidos, #monte, # do logo) tratados aqui, sem depender do endereço:
+     assim o menu funciona também quando o site é aberto dentro de outra página ou de um visualizador */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || a.hasAttribute('data-abrir') || a.hasAttribute('data-whats') || a.target) return;
+    e.preventDefault();
+    var h = decodeURIComponent(a.getAttribute('href').slice(1));
+    try {
+      if (decodeURIComponent(location.hash.slice(1)) !== h) history.pushState(null, '', h ? '#' + h : location.pathname + location.search);
+    } catch (x) { /* visualizador que não deixa mudar o endereço: a página troca do mesmo jeito */ }
+    rota(null, h);
+  });
 
   /* ---------- compre o look ---------- */
   var lookPecas = $('#lookPecas') ? window.LOOK.pecas.filter(function (id) { return porId[id]; }) : [];
@@ -722,6 +741,7 @@
   function medeSobre() {
     var f = $('.faixa');
     document.documentElement.style.setProperty('--sobre', ((f ? f.offsetHeight : 0) + topo.offsetHeight) + 'px');
+    document.documentElement.style.setProperty('--topo', topo.offsetHeight + 'px');
   }
   medeSobre();
   window.addEventListener('resize', medeSobre);
