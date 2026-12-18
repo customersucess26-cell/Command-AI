@@ -11,10 +11,24 @@ window.LOJA = {
   /* Brinde: sacola personalizada nas compras acima deste valor (0 = sem brinde) */
   brindeAcima: 799,
   instagram: 'anallucavalcante',
-  /* WhatsApp com DDI e DDD, só números. Ex.: 5581999998888 */
+
+  /* DEMONSTRAÇÃO: true enquanto o site é apresentado sem os dados reais da loja.
+     - os botões de WhatsApp mostram, numa janela, a mensagem que chegaria para a loja
+       (o pedido completo, a dúvida sobre a peça, o look montado);
+     - os depoimentos de exemplo aparecem, com o aviso de que são exemplo.
+     Para publicar: preencha whatsapp, email e cnpj e troque para false. */
+  demonstracao: true,
+
+  /* WhatsApp com DDI e DDD, só números. Ex.: 5581999998888
+     Enquanto estiver com zeros, os botões de WhatsApp mostram a mensagem numa janela. */
   whatsapp: '5500000000000',
-  email: 'contato@seudominio.com.br',
-  cnpj: '00.000.000/0001-00',
+  email: '',               /* ex.: contato@anallucavalcante.com.br (vazio = não aparece) */
+  cnpj: '',                /* ex.: 12.345.678/0001-90 (vazio = não aparece no rodapé) */
+
+  /* Medição de visitas e anúncios. Vazio = desligado.
+     Só carregam depois que a cliente aceita no aviso de cookies (LGPD). */
+  metaPixel: '',           /* ID do Pixel da Meta, só números. Ex.: '123456789012345' */
+  googleAnalytics: '',     /* ID do Google Analytics 4. Ex.: 'G-ABC123XYZ' */
   cidade: 'Brasil',
 
   freteGratisAcima: 299,   /* R$ */
@@ -106,11 +120,13 @@ window.PRODUTOS = [
 ];
 
 /* Vitrine da página inicial: só três seleções, uma fileira cada.
-   O resto do catálogo abre pelo menu ou pelas categorias. */
+   O resto do catálogo abre pelo menu ou pelas categorias.
+   Na vitrine só entram peças com foto no fundo bege de estúdio. Ainda sem essa foto (precisam
+   de foto nova): trench-caramelo, vestido-onca, bota-western, sandalia. */
 window.VITRINE = [
   { id: 'destaques',   nome: 'Destaques',     ids: ['ai-vestido-azul', 'longo-azul', 'ai-macacao-vermelho', 'conjunto-vermelho', 'ai-chemise', 'vestido-verde', 'ai-camisa-laco', 'vestido-vermelho-curto'] },
   { id: 'lancamentos', nome: 'Lançamentos',   ids: ['jaqueta-couro', 'ai-calca-caramelo', 'trico-menta', 'camisa-couro', 'casaco-trico', 'conjunto-laranja', 'sueter-saia', 'bota-preta'] },
-  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-vermelho', 'ai-pantalona-preta', 'bolsa-caramelo', 'camisa-marrom', 'ai-trico-preto', 'trench-caramelo', 'sandalia', 'bota-western'] }
+  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-vermelho', 'ai-pantalona-preta', 'bolsa-caramelo', 'camisa-marrom', 'vestido-rosa', 'ai-trico-preto', 'macacao-lima', 'bota-preta'] }
 ];
 
 window.LOOK = {
@@ -134,12 +150,17 @@ window.MONTE = {
   ]
 };
 
-/* ATENÇÃO: os depoimentos abaixo são EXEMPLOS de layout. Antes de publicar, troque por
-   depoimentos reais de clientes (com autorização) ou apague a lista: depoimento inventado
-   é propaganda enganosa (CDC, art. 37). */
+/* DEPOIMENTOS
+   Os 3 abaixo são EXEMPLOS para a apresentação (exemplo: true): só aparecem com
+   demonstracao: true, e com o aviso de que são exemplo. Antes de publicar, troque por
+   depoimentos reais de clientes (com autorização delas) e apague o exemplo: true.
+   Depoimento inventado é propaganda enganosa (CDC, art. 37).
+   peca: id da peça que a cliente comprou (aparece com foto e link). */
 window.DEPOIMENTOS = [
-  { nome: 'Juliana M.', cidade: 'Recife, PE', texto: 'O blazer veste perfeitamente, tecido de qualidade e chegou super bem embalado. Já quero o próximo!' },
-  { nome: 'Camila R.', cidade: 'São Paulo, SP', texto: 'Atendimento pelo WhatsApp impecável, me ajudaram com o tamanho e acertaram em cheio.' },
-  { nome: 'Fernanda L.', cidade: 'Fortaleza, CE', texto: 'Peças elegantes, que eu não encontro em loja nenhuma. A troca foi rápida e sem burocracia.' },
-  { nome: 'Patrícia S.', cidade: 'Brasília, DF', texto: 'Comprei o conjunto de linho para uma viagem e recebi elogios o tempo todo. Amei!' }
+  { exemplo: true, nome: 'Juliana M.', cidade: 'Recife, PE', peca: 'ai-vestido-azul',
+    texto: 'Usei no batizado da minha sobrinha e não parei de receber elogio. O tamanho veio certinho, do jeito que me indicaram pelo WhatsApp.' },
+  { exemplo: true, nome: 'Camila R.', cidade: 'Caruaru, PE', peca: 'ai-calca-caramelo',
+    texto: 'A calça tem um caimento lindo e quase não amassa. Uso no trabalho e no fim de semana. Já pedi a preta também.' },
+  { exemplo: true, nome: 'Fernanda L.', cidade: 'João Pessoa, PB', peca: 'bolsa-caramelo',
+    texto: 'Chegou rápido e numa embalagem caprichada, parecia presente. A bolsa é ainda mais bonita pessoalmente.' }
 ];

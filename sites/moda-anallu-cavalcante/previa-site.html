@@ -52,7 +52,7 @@
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 140px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--topo, 100px) + 12px); }
 body {
   margin: 0; background: var(--branco); color: var(--tinta);
   font: 400 15px/1.6 var(--sans); letter-spacing: .005em;
@@ -117,8 +117,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .ilus svg { width: 58%; height: 78%; fill: none; stroke: currentColor; stroke-width: 1.2; }
 .foto.tem-foto .ilus { display: none; }
 
-/* o topo fica preso no alto: quem pula para uma seção para logo abaixo dele */
-main [id] { scroll-margin-top: var(--topo, 96px); }
 main:focus { outline: none; }
 
 /* ---------- faixa ---------- */
@@ -177,7 +175,7 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
 .so-mobile { display: none !important; }
 
 /* ---------- seções: medidas comuns ---------- */
-.inicio > section, .catalogo, .atendimento, .news {
+.inicio > section, .catalogo, .peca, .atendimento, .news {
   max-width: var(--max); margin-left: auto; margin-right: auto;
   padding-left: var(--borda); padding-right: var(--borda);
 }
@@ -277,7 +275,8 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
 .card:hover .fav, .fav:focus-visible, .fav[aria-pressed="true"] { opacity: 1; }
 @media (hover: none) { .fav { opacity: 1; } }
 .card-info { display: grid; gap: 3px; padding-top: 14px; }
-.card-nome { font: 400 14px/1.4 var(--sans); letter-spacing: .01em; cursor: pointer; text-wrap: pretty; }
+.card-nome { font: 400 14px/1.4 var(--sans); letter-spacing: .01em; text-wrap: pretty; }
+.card-nome a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .precos { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
 .precos .de { color: var(--cinza); text-decoration: line-through; text-decoration-thickness: 1px; }
 .precos .por { font-weight: 500; }
@@ -399,6 +398,62 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
 .grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 52px clamp(16px, 2vw, 28px); }
 .vazio { grid-column: 1 / -1; padding: 60px 0; color: var(--cinza); }
 .vazio a { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
+
+/* =========================================================================
+   DEPOIMENTOS: faixa café entre a vitrine e o Monte seu look
+   ========================================================================= */
+.inicio > .depo {
+  max-width: none; margin-top: var(--sec); background: var(--tinta); color: var(--branco);
+  padding: clamp(56px, 6vw, 96px) max(var(--borda), calc((100% - var(--max)) / 2 + var(--borda)));
+}
+.inicio > .depo + .monte { margin-top: 0; }
+.depo-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 48px; margin-bottom: clamp(36px, 4vw, 60px); }
+.depo-cab h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.08; }
+.depo-nota { max-width: 30em; font-size: 12.5px; line-height: 1.5; color: rgba(251, 247, 241, .6); }
+.depo-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.depo-item { display: flex; flex-direction: column; gap: 22px; padding: 0 clamp(20px, 3vw, 48px); border-left: 1px solid rgba(251, 247, 241, .16); }
+.depo-item:first-child { padding-left: 0; border-left: 0; }
+.depo-item:last-child { padding-right: 0; }
+.depo-item blockquote { position: relative; margin: 0; padding-top: 40px; }
+.depo-item blockquote::before { content: '\201C'; position: absolute; left: -3px; top: -8px; font: 400 76px/1 var(--serif); color: var(--ouro); }
+.depo-item blockquote p { font: italic 400 clamp(18px, 1.4vw, 21px)/1.5 var(--serif); }
+.depo-item figcaption { display: grid; gap: 2px; margin-top: auto; font-size: 13px; }
+.depo-item figcaption b { font-weight: 500; }
+.depo-item figcaption span { color: rgba(251, 247, 241, .6); }
+.depo-peca { display: flex; align-items: center; gap: 14px; padding-top: 18px; border-top: 1px solid rgba(251, 247, 241, .16); font-size: 13px; line-height: 1.4; }
+.depo-foto { flex: none; width: 50px; aspect-ratio: 3 / 4; }
+.depo-peca small { display: block; font-size: 11.5px; color: rgba(251, 247, 241, .6); }
+.depo-peca:hover > span > span { text-decoration: underline; text-underline-offset: 3px; }
+.depo :focus-visible { outline-color: var(--branco); }
+
+/* =========================================================================
+   PÁGINA DA PEÇA
+   ========================================================================= */
+.peca { padding-top: clamp(28px, 3vw, 44px); }
+/* a foto cabe inteira na tela (cabeça e pés à mostra) e acompanha a rolagem; foto e compra ficam centralizadas */
+.pg {
+  display: grid; justify-content: center; align-items: start; gap: clamp(32px, 5vw, 88px);
+  grid-template-columns: min(54%, calc((100svh - var(--sobre, 160px) - 72px) * .75)) minmax(0, 540px);
+}
+.pg-foto { position: sticky; top: calc(var(--topo, 100px) + 24px); width: 100%; aspect-ratio: 3 / 4; }
+.pg-info { padding-top: 4px; }
+.pg-info h1 { margin-top: 18px; font-size: clamp(32px, 3.2vw, 48px); line-height: 1.06; }
+.pg-info .preco-bloco .precos { font-size: 20px; }
+.pg-info > .erro { margin-top: 12px; }
+.pg-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.pg-acoes .btn { min-height: 48px; padding: 0 18px; font-size: 12.5px; }
+.pg-acoes .link-whats { flex: 1 1 100%; }
+.pg-acoes .pg-ico { flex: 1 1 0; gap: 8px; }
+.pg-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.pg-ico[aria-pressed="true"] svg { fill: currentColor; }
+.pg-detalhes { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--linha); }
+.pg-detalhes h2 { font-size: 22px; }
+.pg-detalhes p { margin-top: 10px; max-width: 34em; font-size: 14.5px; line-height: 1.65; color: var(--texto); }
+.pg-detalhes dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 9px 28px; margin: 20px 0 0; font-size: 13.5px; }
+.pg-detalhes dt { color: var(--cinza); }
+.pg-detalhes dd { margin: 0; }
+.pg-bloco { margin-top: clamp(72px, 8vw, 120px); }
+.mp-pagina { align-self: center; margin-top: 16px; font-size: 13px; }
 
 /* =========================================================================
    ATENDIMENTO
@@ -625,6 +680,27 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
 }
 .cookies a { text-decoration: underline; text-underline-offset: 3px; }
 .cookies .btn { justify-self: start; min-height: 40px; padding: 0 22px; }
+.cookies-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* janela do WhatsApp: no modo demonstração mostra a mensagem que chegaria para a loja */
+.modal-zap { width: min(500px, calc(100vw - 32px)); height: auto; max-height: calc(100svh - 48px); top: max(24px, 5vh); bottom: auto; }
+.zap { display: grid; gap: 12px; padding: 40px 28px 28px; }
+.zap h2 { padding-right: 32px; font-size: 26px; line-height: 1.15; }
+.zap-sub { font-size: 13.5px; line-height: 1.55; color: var(--texto); }
+.zap-tela { margin: 8px 0 6px; border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; }
+.zap-cab { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #F0F2F5; }
+.zap-cab .logo-ac { width: 36px; height: 36px; }
+.zap-cab p { display: grid; font-size: 14px; line-height: 1.25; }
+.zap-cab b { font-weight: 500; }
+.zap-cab small { font-size: 11.5px; color: #667781; }
+.zap-conversa { display: flex; justify-content: flex-end; max-height: 44vh; overflow-y: auto; padding: 18px 14px; background: #EFEAE2; }
+.zap-balao {
+  position: relative; max-width: 90%; padding: 8px 10px 22px; border-radius: 8px 0 8px 8px;
+  background: #D9FDD3; color: #111B21; box-shadow: 0 1px .5px rgba(11, 20, 26, .13);
+  font: 400 13.5px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow-wrap: anywhere;
+}
+.zap-balao b { font-weight: 600; }
+.zap-hora { position: absolute; right: 9px; bottom: 4px; font-size: 11px; color: #667781; }
 .toast {
   position: fixed; left: 50%; bottom: 28px; z-index: 60; transform: translate(-50%, 20px);
   max-width: calc(100vw - 40px); padding: 14px 22px; background: var(--tinta); color: var(--branco);
@@ -758,6 +834,24 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
   .news-form .btn { margin: 0; }
 }
 
+/* página da peça e depoimentos em telas menores */
+@media (max-width: 1180px) {
+  .pg-bloco .grade > :nth-child(n+4) { display: none; }
+}
+@media (max-width: 900px) {
+  .pg { grid-template-columns: 1fr; gap: 28px; }
+  .pg-foto { position: relative; top: auto; width: min(100%, 520px); justify-self: center; }
+  .depo-lista { grid-template-columns: 1fr; }
+  .depo-item, .depo-item:first-child, .depo-item:last-child { padding: 30px 0; border-left: 0; border-top: 1px solid rgba(251, 247, 241, .16); }
+  .depo-item:first-child { padding-top: 0; border-top: 0; }
+}
+@media (max-width: 720px) {
+  .pg-bloco .grade > :nth-child(n+4) { display: block; }
+  .pg-info h1 { font-size: 32px; }
+  .zap { padding: 40px 20px 22px; }
+  .zap h2 { font-size: 23px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
@@ -845,6 +939,15 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
     </div>
   </section>
 
+  <!-- Depoimentos (assets/loja.js, DEPOIMENTOS): os de exemplo só aparecem no modo demonstração -->
+  <section class="depo" id="depo" aria-labelledby="tDepo" hidden>
+    <div class="depo-cab">
+      <h2 id="tDepo">O que dizem as clientes</h2>
+      <p class="depo-nota" id="depoNota" hidden>Depoimentos de exemplo: aqui entram as avaliações reais das clientes, com a autorização delas.</p>
+    </div>
+    <div class="depo-lista" id="depoLista"></div>
+  </section>
+
   <!-- Monte seu look -->
   <section class="monte" id="monte" aria-labelledby="tMonte">
     <div class="monte-cab">
@@ -895,6 +998,61 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
     </div>
     <nav class="filtros" id="filtros" aria-label="Categorias"></nav>
     <div class="grade" id="grade" aria-live="polite"></div>
+  </section>
+
+  <!-- Página da peça: abre pelo cartão ou por um link direto (#peca/<id>) -->
+  <section class="peca" id="peca" aria-labelledby="pgNome" hidden>
+    <div class="pg">
+      <figure class="pg-foto foto" id="pgFoto" data-enquadre="inteiro"></figure>
+      <div class="pg-info">
+        <nav class="migalha" aria-label="Você está em"><a href="#">Início</a><span aria-hidden="true">/</span><a id="pgMigCat" href="#loja/todos"></a><span aria-hidden="true">/</span><span id="pgMigNome"></span></nav>
+        <h1 id="pgNome" tabindex="-1"></h1>
+        <div class="preco-bloco" id="pgPreco"></div>
+        <div class="escolha">
+          <p>Cor <b id="pgCorNome"></b></p>
+          <div class="cores" id="pgCores" role="radiogroup" aria-label="Cor"></div>
+        </div>
+        <div class="escolha">
+          <p>Tamanho <button class="link" type="button" data-abrir="medidas">Tabela de medidas</button></p>
+          <div class="tamanhos" id="pgTam" role="radiogroup" aria-label="Tamanho"></div>
+        </div>
+        <p class="erro" id="pgErro" role="alert"></p>
+        <div class="mp-acoes">
+          <div class="qtd" aria-label="Quantidade">
+            <button type="button" id="pgMenos" aria-label="Diminuir">−</button>
+            <output id="pgQtd">1</output>
+            <button type="button" id="pgMais" aria-label="Aumentar">+</button>
+          </div>
+          <button class="btn btn-bloco" id="pgAdd" type="button">Adicionar à sacola</button>
+        </div>
+        <div class="pg-acoes">
+          <a class="btn btn-linha link-whats" id="pgWhats" href="#">Tirar dúvida no WhatsApp</a>
+          <button class="btn btn-linha pg-ico" id="pgFav" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Favoritar</span></button>
+          <button class="btn btn-linha pg-ico" id="pgCompartilhar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span>Compartilhar</span></button>
+        </div>
+        <div class="pg-detalhes">
+          <h2>Detalhes</h2>
+          <p id="pgDesc"></p>
+          <dl id="pgFicha"></dl>
+        </div>
+        <ul class="mp-lista">
+          <li>Postado no mesmo dia útil, para pagamentos aprovados até 14h</li>
+          <li>Primeira troca grátis em até 7 dias</li>
+          <li>Embalagem de presente sem custo</li>
+        </ul>
+      </div>
+    </div>
+    <section class="pg-bloco" aria-labelledby="tPgLook">
+      <div class="sec-topo">
+        <h2 id="tPgLook">Complete o look</h2>
+        <a class="link" id="pgMontar" href="#monte">Montar um look com esta peça</a>
+      </div>
+      <div class="grade" id="pgLook"></div>
+    </section>
+    <section class="pg-bloco" aria-labelledby="tPgMais">
+      <div class="sec-topo"><h2 id="tPgMais">Você também pode gostar</h2></div>
+      <div class="grade" id="pgParecidas"></div>
+    </section>
   </section>
 
   <!-- Atendimento -->
@@ -977,7 +1135,7 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
     </div>
   </div>
   <div class="rodape-pag">
-    <p class="legal">© <span id="ano"></span> <span data-txt="nome"></span> <span data-txt="assinatura"></span>. CNPJ <span data-txt="cnpj"></span></p>
+    <p class="legal">© <span id="ano"></span> <span data-txt="nome"></span> <span data-txt="assinatura"></span><span id="rodapeCnpj">. CNPJ <span data-txt="cnpj"></span></span></p>
     <p class="pag-lista" aria-label="Formas de pagamento"><span>Visa</span><span>Mastercard</span><span>Elo</span><span>Amex</span><span>PIX</span></p>
   </div>
 </footer>
@@ -1081,6 +1239,7 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
         <button class="btn btn-bloco" id="mpAdd">Adicionar à sacola</button>
       </div>
       <a class="btn btn-linha btn-bloco link-whats" id="mpWhats" href="#">Tirar dúvida no WhatsApp</a>
+      <a class="link mp-pagina" id="mpPagina" href="#">Ver todos os detalhes da peça</a>
       <ul class="mp-lista">
         <li>Postado no mesmo dia útil, para pagamentos aprovados até 14h</li>
         <li>Primeira troca grátis em até 7 dias</li>
@@ -1106,10 +1265,30 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
   <div class="info" id="infoCorpo"></div>
 </div>
 
-<!-- Aviso de cookies (LGPD) -->
+<!-- Demonstração: sem o WhatsApp da loja, mostra a mensagem que chegaria para ela -->
+<div class="modal modal-zap" id="modalWhats" role="dialog" aria-modal="true" aria-labelledby="tZap" tabindex="-1" hidden>
+  <button class="ico modal-x" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="zap">
+    <h2 id="tZap"></h2>
+    <p class="zap-sub" id="zapSub"></p>
+    <div class="zap-tela">
+      <div class="zap-cab">
+        <svg class="logo-ac" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><text x="50" y="58" text-anchor="middle" class="logo-ac-ini">AC</text><text x="50" y="75" text-anchor="middle" class="logo-ac-nome">Anallu Cavalcante</text></svg>
+        <p><b data-txt="nome"></b><small>WhatsApp da loja</small></p>
+      </div>
+      <div class="zap-conversa"><div class="zap-balao" id="zapBalao"></div></div>
+    </div>
+    <button class="btn btn-bloco" type="button" data-fechar>Entendi</button>
+  </div>
+</div>
+
+<!-- Aviso de cookies (LGPD): com Pixel ou Analytics configurados, a cliente escolhe -->
 <div class="cookies" id="cookies" hidden>
-  <p>Usamos cookies essenciais para guardar sua sacola. Saiba mais na <a href="#" data-abrir="privacidade">Política de Privacidade</a>.</p>
-  <button class="btn btn-linha" id="aceitarCookies">Entendi</button>
+  <p><span id="cookiesTxt">Usamos cookies essenciais para guardar sua sacola.</span> Saiba mais na <a href="#" data-abrir="privacidade">Política de Privacidade</a>.</p>
+  <div class="cookies-botoes">
+    <button class="btn" id="aceitarTodos" type="button" hidden>Aceitar todos</button>
+    <button class="btn btn-linha" id="aceitarCookies" type="button">Entendi</button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1128,10 +1307,24 @@ window.LOJA = {
   /* Brinde: sacola personalizada nas compras acima deste valor (0 = sem brinde) */
   brindeAcima: 799,
   instagram: 'anallucavalcante',
-  /* WhatsApp com DDI e DDD, só números. Ex.: 5581999998888 */
+
+  /* DEMONSTRAÇÃO: true enquanto o site é apresentado sem os dados reais da loja.
+     - os botões de WhatsApp mostram, numa janela, a mensagem que chegaria para a loja
+       (o pedido completo, a dúvida sobre a peça, o look montado);
+     - os depoimentos de exemplo aparecem, com o aviso de que são exemplo.
+     Para publicar: preencha whatsapp, email e cnpj e troque para false. */
+  demonstracao: true,
+
+  /* WhatsApp com DDI e DDD, só números. Ex.: 5581999998888
+     Enquanto estiver com zeros, os botões de WhatsApp mostram a mensagem numa janela. */
   whatsapp: '5500000000000',
-  email: 'contato@seudominio.com.br',
-  cnpj: '00.000.000/0001-00',
+  email: '',               /* ex.: contato@anallucavalcante.com.br (vazio = não aparece) */
+  cnpj: '',                /* ex.: 12.345.678/0001-90 (vazio = não aparece no rodapé) */
+
+  /* Medição de visitas e anúncios. Vazio = desligado.
+     Só carregam depois que a cliente aceita no aviso de cookies (LGPD). */
+  metaPixel: '',           /* ID do Pixel da Meta, só números. Ex.: '123456789012345' */
+  googleAnalytics: '',     /* ID do Google Analytics 4. Ex.: 'G-ABC123XYZ' */
   cidade: 'Brasil',
 
   freteGratisAcima: 299,   /* R$ */
@@ -1223,11 +1416,13 @@ window.PRODUTOS = [
 ];
 
 /* Vitrine da página inicial: só três seleções, uma fileira cada.
-   O resto do catálogo abre pelo menu ou pelas categorias. */
+   O resto do catálogo abre pelo menu ou pelas categorias.
+   Na vitrine só entram peças com foto no fundo bege de estúdio. Ainda sem essa foto (precisam
+   de foto nova): trench-caramelo, vestido-onca, bota-western, sandalia. */
 window.VITRINE = [
   { id: 'destaques',   nome: 'Destaques',     ids: ['ai-vestido-azul', 'longo-azul', 'ai-macacao-vermelho', 'conjunto-vermelho', 'ai-chemise', 'vestido-verde', 'ai-camisa-laco', 'vestido-vermelho-curto'] },
   { id: 'lancamentos', nome: 'Lançamentos',   ids: ['jaqueta-couro', 'ai-calca-caramelo', 'trico-menta', 'camisa-couro', 'casaco-trico', 'conjunto-laranja', 'sueter-saia', 'bota-preta'] },
-  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-vermelho', 'ai-pantalona-preta', 'bolsa-caramelo', 'camisa-marrom', 'ai-trico-preto', 'trench-caramelo', 'sandalia', 'bota-western'] }
+  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-vermelho', 'ai-pantalona-preta', 'bolsa-caramelo', 'camisa-marrom', 'vestido-rosa', 'ai-trico-preto', 'macacao-lima', 'bota-preta'] }
 ];
 
 window.LOOK = {
@@ -1251,14 +1446,19 @@ window.MONTE = {
   ]
 };
 
-/* ATENÇÃO: os depoimentos abaixo são EXEMPLOS de layout. Antes de publicar, troque por
-   depoimentos reais de clientes (com autorização) ou apague a lista: depoimento inventado
-   é propaganda enganosa (CDC, art. 37). */
+/* DEPOIMENTOS
+   Os 3 abaixo são EXEMPLOS para a apresentação (exemplo: true): só aparecem com
+   demonstracao: true, e com o aviso de que são exemplo. Antes de publicar, troque por
+   depoimentos reais de clientes (com autorização delas) e apague o exemplo: true.
+   Depoimento inventado é propaganda enganosa (CDC, art. 37).
+   peca: id da peça que a cliente comprou (aparece com foto e link). */
 window.DEPOIMENTOS = [
-  { nome: 'Juliana M.', cidade: 'Recife, PE', texto: 'O blazer veste perfeitamente, tecido de qualidade e chegou super bem embalado. Já quero o próximo!' },
-  { nome: 'Camila R.', cidade: 'São Paulo, SP', texto: 'Atendimento pelo WhatsApp impecável, me ajudaram com o tamanho e acertaram em cheio.' },
-  { nome: 'Fernanda L.', cidade: 'Fortaleza, CE', texto: 'Peças elegantes, que eu não encontro em loja nenhuma. A troca foi rápida e sem burocracia.' },
-  { nome: 'Patrícia S.', cidade: 'Brasília, DF', texto: 'Comprei o conjunto de linho para uma viagem e recebi elogios o tempo todo. Amei!' }
+  { exemplo: true, nome: 'Juliana M.', cidade: 'Recife, PE', peca: 'ai-vestido-azul',
+    texto: 'Usei no batizado da minha sobrinha e não parei de receber elogio. O tamanho veio certinho, do jeito que me indicaram pelo WhatsApp.' },
+  { exemplo: true, nome: 'Camila R.', cidade: 'Caruaru, PE', peca: 'ai-calca-caramelo',
+    texto: 'A calça tem um caimento lindo e quase não amassa. Uso no trabalho e no fim de semana. Já pedi a preta também.' },
+  { exemplo: true, nome: 'Fernanda L.', cidade: 'João Pessoa, PB', peca: 'bolsa-caramelo',
+    texto: 'Chegou rápido e numa embalagem caprichada, parecia presente. A bolsa é ainda mais bonita pessoalmente.' }
 ];
 </script>
 <script>/* Ilustrações em traço fino, mostradas enquanto a peça não tem foto.
@@ -1337,6 +1537,13 @@ window.ILUSTRACOES = {
   var ILUS = window.ILUSTRACOES;
   var porId = {};
   PRODUTOS.forEach(function (p) { porId[p.id] = p; });
+  /* endereço da página de cada peça, a partir do nome: #peca/vestido-midi-floral-azul */
+  var porSlug = {};
+  PRODUTOS.forEach(function (p) {
+    var sl = normal(p.nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (porSlug[sl]) sl += '-' + p.id;
+    p.slug = sl; porSlug[sl] = p;
+  });
 
   /* ---------- utilidades ---------- */
   function $(s, r) { return (r || document).querySelector(s); }
@@ -1362,7 +1569,64 @@ window.ILUSTRACOES = {
   function nomeCat(id) { var c = CATS.filter(function (c) { return c.id === id; })[0]; return c ? c.nome : ''; }
   function ler(chave, padrao) { try { var v = JSON.parse(localStorage.getItem(chave)); return v == null ? padrao : v; } catch (e) { return padrao; } }
   function gravar(chave, v) { try { localStorage.setItem(chave, JSON.stringify(v)); } catch (e) { /* modo privado */ } }
+  /* dado da loja ainda não preenchido (vazio ou de exemplo) não aparece no site */
+  function dadoReal(v) { return !!v && !/seudominio|^00\.000\.000/.test(String(v)); }
+  var numWhats = String(L.whatsapp || '').replace(/\D/g, '');
+  var semWhats = numWhats.length < 12 || /^55?0+$/.test(numWhats);
   function linkWhats(msg) { return 'https://wa.me/' + String(L.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg); }
+
+  /* ---------- medição: Pixel da Meta e Google Analytics 4 ----------
+     Só carregam com o ID preenchido em loja.js E depois que a cliente aceita no aviso de cookies. */
+  var temMedicao = !!(L.metaPixel || L.googleAnalytics), medindo = false;
+  function carrega(src) { var sc = document.createElement('script'); sc.async = true; sc.src = src; document.head.appendChild(sc); }
+  function ligaMedicao() {
+    if (medindo || !temMedicao) return;
+    medindo = true;
+    if (L.metaPixel) {
+      var f = window.fbq = function () { if (f.callMethod) f.callMethod.apply(f, arguments); else f.queue.push(arguments); };
+      if (!window._fbq) window._fbq = f;
+      f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+      carrega('https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', String(L.metaPixel).replace(/\D/g, ''));
+      window.fbq('track', 'PageView');
+    }
+    if (L.googleAnalytics) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      carrega('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(L.googleAnalytics));
+      window.gtag('js', new Date());
+      window.gtag('config', String(L.googleAnalytics));
+    }
+  }
+  /* evento: ver, sacola, checkout, pedido, contato. itens: [{ p: peça, qtd }]
+     O pedido é enviado pelo WhatsApp e pago lá: "Purchase" conta pedidos enviados. */
+  function mede(evento, itens, valor, codigo) {
+    if (!medindo) return;
+    var mapa = { ver: ['ViewContent', 'view_item'], sacola: ['AddToCart', 'add_to_cart'], checkout: ['InitiateCheckout', 'begin_checkout'], pedido: ['Purchase', 'purchase'], contato: ['Contact', 'generate_lead'] }[evento];
+    if (!mapa) return;
+    itens = itens || [];
+    var total = valor != null ? valor : itens.reduce(function (t, i) { return t + i.p.preco * i.qtd; }, 0);
+    total = Math.round(total * 100) / 100;
+    if (window.fbq && L.metaPixel) {
+      window.fbq('track', mapa[0], evento === 'contato' ? {} : { content_ids: itens.map(function (i) { return i.p.id; }), content_type: 'product', value: total, currency: 'BRL' });
+    }
+    if (window.gtag && L.googleAnalytics) {
+      var dados = evento === 'contato' ? { method: 'WhatsApp' } : {
+        currency: 'BRL', value: total,
+        items: itens.map(function (i) { return { item_id: i.p.id, item_name: i.p.nome, item_category: nomeCat(i.p.categoria), price: i.p.preco, quantity: i.qtd }; })
+      };
+      if (codigo) dados.transaction_id = codigo;
+      window.gtag('event', mapa[1], dados);
+    }
+  }
+
+  /* Envio de formulário: tratado também no clique do botão, porque dentro de alguns
+     visualizadores (moldura sem permissão de formulário) o evento submit nem acontece.
+     Com Enter num campo, o navegador clica no botão e cai aqui do mesmo jeito. */
+  function aoEnviar(form, fn) {
+    form.addEventListener('submit', fn);
+    $$('button[type=submit]', form).forEach(function (bt) { bt.addEventListener('click', function (e) { e.preventDefault(); fn.call(form, e); }); });
+  }
 
   var toastT;
   function toast(msg) {
@@ -1414,7 +1678,9 @@ window.ILUSTRACOES = {
   if ($('#linkInsta')) { $('#linkInsta').textContent = '@' + L.instagram; $('#linkInsta').href = urlInsta; }
   if ($('#rodapeInsta')) { $('#rodapeInsta').href = urlInsta; $('#rodapeInsta span').textContent = '@' + L.instagram; }
   if ($('#redeInsta')) $('#redeInsta').href = urlInsta;
-  $('#rodapeEmail').appendChild(document.createTextNode(L.email)); $('#rodapeEmail').href = 'mailto:' + L.email;
+  if (dadoReal(L.email)) { $('#rodapeEmail').appendChild(document.createTextNode(L.email)); $('#rodapeEmail').href = 'mailto:' + L.email; }
+  else $('#rodapeEmail').hidden = true;
+  if (!dadoReal(L.cnpj)) $('#rodapeCnpj').hidden = true;
   $('#pixTxt').textContent = L.descontoPix + '% de desconto, aprovado na hora';
   $('#cartaoTxt').textContent = 'Em até ' + L.parcelasSemJuros + 'x sem juros';
 
@@ -1427,6 +1693,8 @@ window.ILUSTRACOES = {
   function atualizaFavs() {
     var b = $('#qtdFav'); b.textContent = favs.length; b.hidden = !favs.length;
     $$('.fav').forEach(function (f) { f.setAttribute('aria-pressed', favs.indexOf(f.dataset.id) > -1 ? 'true' : 'false'); });
+    var pf = $('#pgFav');
+    if (pf && pg && pg.id) { var on = favs.indexOf(pg.id) > -1; pf.setAttribute('aria-pressed', on ? 'true' : 'false'); pf.lastChild.textContent = on ? 'Nos favoritos' : 'Favoritar'; }
   }
   function alternaFav(id) {
     var i = favs.indexOf(id);
@@ -1444,12 +1712,11 @@ window.ILUSTRACOES = {
     fav.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
     fav.addEventListener('click', function (e) { e.stopPropagation(); alternaFav(p.id); });
     box.appendChild(fav);
-    box.addEventListener('click', function () { abrirProduto(p.id); });
-    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') abrirProduto(p.id); });
+    box.addEventListener('click', function () { irPara('peca/' + p.slug); });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') irPara('peca/' + p.slug); });
 
     var pc = parcelas(p.preco);
-    var nome = el('h3', { class: 'card-nome', text: p.nome });
-    nome.addEventListener('click', function () { abrirProduto(p.id); });
+    var nome = el('h3', { class: 'card-nome' }, [el('a', { href: '#peca/' + p.slug, text: p.nome })]);
     var info = el('div', { class: 'card-info' }, [
       nome,
       el('div', { class: 'precos' }, [p.precoDe ? el('span', { class: 'de', text: brl(p.precoDe) }) : null, el('span', { class: 'por', text: brl(p.preco) })]),
@@ -1543,25 +1810,41 @@ window.ILUSTRACOES = {
   $('#catOrdem').addEventListener('change', function () { if (selAtual) desenhaCatalogo(selAtual.f); });
 
   var tituloPagina = document.title;
-  /* destino: vem do clique num link interno; sem ele, a rota sai do endereço (#...) */
+  /* destino: vem do clique num link interno; sem ele, a rota sai do endereço (#...).
+     posicoes: onde a cliente estava em cada página, para o Voltar devolver ao mesmo ponto */
+  var hAtual = null, posicoes = {};
   function rota(e, destino) {
     var doClique = typeof destino === 'string';
     var h = doClique ? destino : decodeURIComponent(location.hash.replace(/^#/, ''));
+    var peca = h.indexOf('peca/') === 0 ? porSlug[h.slice(5)] || porId[h.slice(5)] || null : null;
+    if (h.indexOf('peca/') === 0 && !peca) h = 'loja/todos'; /* peça que saiu do catálogo */
     var naLoja = h === 'loja' || h.indexOf('loja/') === 0;
-    var estavaNaLoja = !$('#catalogo').hidden;
+    var estavaFora = !$('#catalogo').hidden || !$('#peca').hidden;
+    if (hAtual !== null) posicoes[hAtual] = window.scrollY;
+    var volta = !doClique && posicoes[h] != null ? posicoes[h] : null;
+    hAtual = h;
     fecharMenu();
+    if (aberto && (naLoja || peca)) fecharPainel();
+    $('#inicio').hidden = naLoja || !!peca; $('#catalogo').hidden = !naLoja; $('#peca').hidden = !peca;
+    document.body.classList.toggle('inicio-on', !naLoja && !peca);
+    if (!peca) tiraDadosPeca();
     if (naLoja) {
-      $('#inicio').hidden = true; $('#catalogo').hidden = false; document.body.classList.remove('inicio-on');
       desenhaCatalogo(h.slice(5) || 'todos');
       document.title = selAtual.titulo + ' | ' + L.nome;
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: volta || 0, behavior: 'instant' });
       $('#tCatalogo').focus({ preventScroll: true });
+    } else if (peca) {
+      $$('#menu a').forEach(function (c) { if (c.getAttribute('href') === '#loja/' + peca.categoria) c.setAttribute('aria-current', 'page'); else c.removeAttribute('aria-current'); });
+      desenhaPeca(peca);
+      document.title = peca.nome + ' | ' + L.nome;
+      window.scrollTo({ top: volta || 0, behavior: 'instant' });
+      $('#pgNome').focus({ preventScroll: true });
     } else {
-      $('#inicio').hidden = false; $('#catalogo').hidden = true; document.body.classList.add('inicio-on');
       document.title = tituloPagina;
       $$('#menu a[aria-current]').forEach(function (c) { c.removeAttribute('aria-current'); });
-      if (!estavaNaLoja && !doClique) return;
-      var jeito = estavaNaLoja || semMovimento.matches ? 'instant' : 'smooth';
+      if (volta != null && estavaFora) { window.scrollTo({ top: volta, behavior: 'instant' }); return; }
+      if (!estavaFora && !doClique) return;
+      var jeito = estavaFora || semMovimento.matches ? 'instant' : 'smooth';
       var alvo = h && document.getElementById(h);
       if (alvo) alvo.scrollIntoView({ behavior: jeito }); else window.scrollTo({ top: 0, behavior: jeito });
       if (alvo && alvo.hasAttribute('tabindex')) alvo.focus({ preventScroll: true });
@@ -1569,18 +1852,21 @@ window.ILUSTRACOES = {
   }
   var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* Links internos (#loja/vestidos, #monte, # do logo) tratados aqui, sem depender do endereço:
-     assim o menu funciona também quando o site é aberto dentro de outra página ou de um visualizador */
+  /* Vai para outra página do site (h sem o #) e guarda no endereço quando o navegador deixa */
+  function irPara(h) {
+    try {
+      if (decodeURIComponent(location.hash.slice(1)) !== h) history.pushState(null, '', h ? '#' + h : location.pathname + location.search);
+    } catch (x) { /* visualizador que não deixa mudar o endereço: a página troca do mesmo jeito */ }
+    rota(null, h);
+  }
+  /* Links internos (#loja/vestidos, #peca/..., #monte, # do logo) tratados aqui, sem depender do
+     endereço: assim o menu funciona também dentro de outra página ou de um visualizador */
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest('a[href^="#"]');
     if (!a || a.hasAttribute('data-abrir') || a.hasAttribute('data-whats') || a.target) return;
     e.preventDefault();
-    var h = decodeURIComponent(a.getAttribute('href').slice(1));
-    try {
-      if (decodeURIComponent(location.hash.slice(1)) !== h) history.pushState(null, '', h ? '#' + h : location.pathname + location.search);
-    } catch (x) { /* visualizador que não deixa mudar o endereço: a página troca do mesmo jeito */ }
-    rota(null, h);
+    irPara(decodeURIComponent(a.getAttribute('href').slice(1)));
   });
 
   /* ---------- compre o look ---------- */
@@ -1706,17 +1992,25 @@ window.ILUSTRACOES = {
   });
   desenhaMonte();
 
-  /* ---------- depoimentos ---------- */
-  if ($('#depoimentos')) window.DEPOIMENTOS.forEach(function (d) {
-    var verif = el('span', { class: 'verif' }); verif.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>';
-    verif.appendChild(document.createTextNode('Compra verificada'));
-    $('#depoimentos').appendChild(el('article', { class: 'dep' }, [
-      el('span', { class: 'estrelas', 'aria-label': '5 estrelas', text: '★★★★★' }),
-      el('p', { text: '“' + d.texto + '”' }),
-      el('footer', null, [el('span', { class: 'inicial', text: d.nome.charAt(0) }), el('div', null, [el('b', { text: d.nome }), el('span', { text: d.cidade })])]),
-      verif
-    ]));
-  });
+  /* ---------- depoimentos: os de exemplo só aparecem no modo demonstração ---------- */
+  (function () {
+    var lista = (window.DEPOIMENTOS || []).filter(function (d) { return d && d.texto && (!d.exemplo || L.demonstracao); });
+    if (!lista.length || !$('#depo')) return;
+    $('#depoNota').hidden = !lista.some(function (d) { return d.exemplo; });
+    lista.forEach(function (d) {
+      var p = porId[d.peca];
+      var fig = el('figure', { class: 'depo-item' }, [
+        el('blockquote', null, [el('p', { text: d.texto })]),
+        el('figcaption', null, [el('b', { text: d.nome }), d.cidade ? el('span', { text: d.cidade }) : null])
+      ]);
+      if (p) {
+        var mini = foto(el('span', { class: 'foto depo-foto', 'data-enquadre': 'inteiro' }), p.img, p.forma, '');
+        fig.appendChild(el('a', { class: 'depo-peca', href: '#peca/' + p.slug }, [mini, el('span', null, [el('small', { text: 'Comprou' }), el('span', { text: p.nome })])]));
+      }
+      $('#depoLista').appendChild(fig);
+    });
+    $('#depo').hidden = false;
+  })();
 
   /* ---------- fotos dos momentos e do Instagram ---------- */
   $$('.mom-foto[data-produto]').forEach(function (f) {
@@ -1783,30 +2077,138 @@ window.ILUSTRACOES = {
     foto(box, p.img, p.forma, p.nome);
     $('#mpCat').textContent = nomeCat(p.categoria);
     $('#mpNome').textContent = p.nome;
-    var pc = parcelas(p.preco), pb = $('#mpPreco'); pb.textContent = '';
-    pb.appendChild(el('div', { class: 'precos' }, [p.precoDe ? el('span', { class: 'de', text: brl(p.precoDe) }) : null, el('span', { class: 'por', text: brl(p.preco) })]));
-    pb.appendChild(el('span', { class: 'pix', text: brl(precoPix(p.preco)) + ' no PIX (' + L.descontoPix + '% off)' }));
-    pb.appendChild(el('span', { class: 'parc', text: 'ou ' + pc.n + 'x de ' + brl(pc.valor) + ' sem juros' }));
-
-    var cs = $('#mpCores'); cs.textContent = '';
-    p.cores.forEach(function (c) {
-      var b = el('button', { role: 'radio', 'aria-checked': c[0] === mp.cor ? 'true' : 'false', 'aria-label': c[0], style: 'background:' + c[1] });
-      b.addEventListener('click', function () { mp.cor = c[0]; $('#mpCorNome').textContent = c[0]; $$('button', cs).forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); }); });
-      cs.appendChild(b);
-    });
-    $('#mpCorNome').textContent = mp.cor;
-    var ts = $('#mpTam'); ts.textContent = '';
-    p.tamanhos.forEach(function (t) {
-      var b = el('button', { role: 'radio', 'aria-checked': t === mp.tam ? 'true' : 'false', text: t });
-      b.addEventListener('click', function () { mp.tam = t; $('#mpErro').textContent = ''; $$('button', ts).forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); }); });
-      ts.appendChild(b);
-    });
+    blocoPreco($('#mpPreco'), p);
+    escolhas(p, mp, $('#mpCores'), $('#mpCorNome'), $('#mpTam'), $('#mpErro'));
     $('#mpQtd').textContent = '1'; $('#mpErro').textContent = '';
     $('#mpAdd').textContent = mp.fila ? (mp.fila.length ? 'Adicionar e ir para a próxima peça' : 'Adicionar e ver a sacola') : 'Adicionar à sacola';
     $('#mpWhats').href = linkWhats('Olá! Tenho uma dúvida sobre a peça "' + p.nome + '" que vi no site.');
     $('#mpWhats').target = '_blank'; $('#mpWhats').rel = 'noopener noreferrer';
+    $('#mpPagina').href = '#peca/' + p.slug;
     abrir('modalProduto');
+    mede('ver', [{ p: p, qtd: 1 }]);
   }
+  /* preço, PIX e parcelas de uma peça */
+  function blocoPreco(pb, p) {
+    var pc = parcelas(p.preco); pb.textContent = '';
+    pb.appendChild(el('div', { class: 'precos' }, [p.precoDe ? el('span', { class: 'de', text: brl(p.precoDe) }) : null, el('span', { class: 'por', text: brl(p.preco) })]));
+    pb.appendChild(el('span', { class: 'pix', text: brl(precoPix(p.preco)) + ' no PIX (' + L.descontoPix + '% off)' }));
+    pb.appendChild(el('span', { class: 'parc', text: 'ou ' + pc.n + 'x de ' + brl(pc.valor) + ' sem juros' }));
+  }
+  /* bolinhas de cor e botões de tamanho; a escolha fica em est (cor, tam) */
+  function escolhas(p, est, cs, corNome, ts, erro) {
+    cs.textContent = ''; ts.textContent = '';
+    p.cores.forEach(function (c) {
+      var b = el('button', { type: 'button', role: 'radio', 'aria-checked': c[0] === est.cor ? 'true' : 'false', 'aria-label': c[0], style: 'background:' + c[1] });
+      b.addEventListener('click', function () { est.cor = c[0]; corNome.textContent = c[0]; $$('button', cs).forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); }); });
+      cs.appendChild(b);
+    });
+    corNome.textContent = est.cor;
+    p.tamanhos.forEach(function (t) {
+      var b = el('button', { type: 'button', role: 'radio', 'aria-checked': t === est.tam ? 'true' : 'false', text: t });
+      b.addEventListener('click', function () { est.tam = t; erro.textContent = ''; $$('button', ts).forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); }); });
+      ts.appendChild(b);
+    });
+  }
+
+  /* ---------- página da peça (#peca/<nome-da-peca>) ---------- */
+  var DICAS = {
+    vestidos: 'Vestido que resolve o look sozinho: com papete ou sandália durante o dia, com bota e casaco quando esfria.',
+    conjuntos: 'Fica bonito com blusa lisa e calçado neutro no dia a dia, e com salto e bolsa estruturada à noite.',
+    casacos: 'Vai por cima de vestido ou de alfaiataria e deixa qualquer look mais arrumado.',
+    blusas: 'Combina com calça de alfaiataria, jeans ou saia, do trabalho ao fim de semana.',
+    calcados: 'Fecha o look com vestido, com calça e com saia.',
+    bolsas: 'Acompanha o dia inteiro e combina com looks claros e escuros.'
+  };
+  var COMBINA = { vestidos: ['calcados', 'bolsas', 'casacos'], conjuntos: ['blusas', 'calcados', 'bolsas'], casacos: ['vestidos', 'conjuntos', 'calcados'], blusas: ['conjuntos', 'calcados', 'bolsas'], calcados: ['vestidos', 'conjuntos', 'bolsas'], bolsas: ['vestidos', 'conjuntos', 'calcados'] };
+  /* peças com foto de estúdio (as da vitrine) aparecem primeiro nas sugestões */
+  var naVitrine = {};
+  VIT.forEach(function (v) { v.ids.forEach(function (id) { naVitrine[id] = 1; }); });
+  function sugestoes(cats, fora, quantas, giro) {
+    var listas = cats.map(function (c) {
+      var l = PRODUTOS.filter(function (x) { return x.categoria === c && fora.indexOf(x.id) < 0; });
+      var boas = l.filter(function (x) { return naVitrine[x.id]; }), resto = l.filter(function (x) { return !naVitrine[x.id]; });
+      boas = boas.slice(giro % (boas.length || 1)).concat(boas.slice(0, giro % (boas.length || 1)));
+      return boas.concat(resto);
+    });
+    var out = [];
+    for (var r = 0; out.length < quantas && r < 12; r++) listas.forEach(function (l) { if (l[r] && out.length < quantas && out.indexOf(l[r]) < 0) out.push(l[r]); });
+    return out;
+  }
+  var pg = { id: null, cor: null, tam: null, qtd: 1 };
+  function desenhaPeca(p) {
+    pg = { id: p.id, cor: p.cores[0][0], tam: p.tamanhos.length === 1 ? p.tamanhos[0] : null, qtd: 1 };
+    var giro = PRODUTOS.indexOf(p);
+    var box = $('#pgFoto'); box.textContent = ''; box.classList.remove('tem-foto');
+    foto(box, p.img, p.forma, p.nome);
+    if (p.selo && p.selo !== 'Coleção Assinatura') box.appendChild(el('span', { class: 'card-selo', text: p.selo }));
+    if (p.precoDe) box.appendChild(el('span', { class: 'card-selo off', text: '-' + Math.round((1 - p.preco / p.precoDe) * 100) + '%' }));
+    $('#pgMigCat').textContent = nomeCat(p.categoria); $('#pgMigCat').href = '#loja/' + p.categoria;
+    $('#pgMigNome').textContent = p.nome;
+    $('#pgNome').textContent = p.nome;
+    blocoPreco($('#pgPreco'), p);
+    escolhas(p, pg, $('#pgCores'), $('#pgCorNome'), $('#pgTam'), $('#pgErro'));
+    $('#pgQtd').textContent = '1'; $('#pgErro').textContent = '';
+    $('#pgWhats').href = linkWhats('Olá! Tenho uma dúvida sobre a peça "' + p.nome + '" que vi no site.');
+    $('#pgWhats').target = '_blank'; $('#pgWhats').rel = 'noopener noreferrer';
+    $('#pgDesc').textContent = p.descricao || DICAS[p.categoria] || '';
+    var pc = parcelas(p.preco), ficha = $('#pgFicha'); ficha.textContent = '';
+    [['Cor', p.cores.map(function (c) { return c[0]; }).join(', ')],
+     ['Tamanhos', p.tamanhos.join(', ')],
+     ['Pagamento', brl(precoPix(p.preco)) + ' no PIX ou ' + pc.n + 'x de ' + brl(pc.valor) + ' sem juros'],
+     ['Frete', p.preco >= L.freteGratisAcima ? 'Grátis para todo o Brasil' : 'Grátis nas compras acima de ' + brl(L.freteGratisAcima)]
+    ].forEach(function (x) { ficha.appendChild(el('dt', { text: x[0] })); ficha.appendChild(el('dd', { text: x[1] })); });
+    $('#pgMontar').hidden = !partes.some(function (x) { return x.categorias.indexOf(p.categoria) > -1; });
+    var cats = p.categoria === 'conjuntos' && p.forma !== 'calca' ? ['calcados', 'bolsas', 'casacos'] : COMBINA[p.categoria] || [];
+    var gl = $('#pgLook'); gl.textContent = '';
+    sugestoes(cats, [p.id], 4, giro).forEach(function (x) { gl.appendChild(cardProduto(x)); });
+    var gm = $('#pgParecidas'); gm.textContent = '';
+    sugestoes([p.categoria], [p.id], 4, giro).forEach(function (x) { gm.appendChild(cardProduto(x)); });
+    gm.parentNode.hidden = !gm.children.length;
+    atualizaFavs();
+    /* dados da peça para o Google (preço, foto, disponibilidade) */
+    tiraDadosPeca();
+    try {
+      var ld = el('script', { type: 'application/ld+json', id: 'pgLd' });
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'Product', name: p.nome,
+        image: new URL(p.img, location.href).href, category: nomeCat(p.categoria),
+        brand: { '@type': 'Brand', name: L.nome },
+        offers: { '@type': 'Offer', url: new URL('#peca/' + p.slug, location.href).href, priceCurrency: 'BRL', price: p.preco.toFixed(2), availability: 'https://schema.org/InStock' }
+      });
+      document.head.appendChild(ld);
+    } catch (x) { /* página aberta sem endereço próprio (visualizador) */ }
+    mede('ver', [{ p: p, qtd: 1 }]);
+  }
+  function tiraDadosPeca() { var ld = $('#pgLd'); if (ld) ld.remove(); }
+  $('#pgMenos').addEventListener('click', function () { pg.qtd = Math.max(1, pg.qtd - 1); $('#pgQtd').textContent = pg.qtd; });
+  $('#pgMais').addEventListener('click', function () { pg.qtd = Math.min(10, pg.qtd + 1); $('#pgQtd').textContent = pg.qtd; });
+  $('#pgAdd').addEventListener('click', function () {
+    if (!pg.tam) {
+      $('#pgErro').textContent = 'Escolha o tamanho para continuar.';
+      $('#pgTam').scrollIntoView({ block: 'center', behavior: semMovimento.matches ? 'instant' : 'smooth' });
+      return;
+    }
+    adicionar(pg.id, pg.cor, pg.tam, pg.qtd);
+    abrirSacola();
+  });
+  $('#pgFav').addEventListener('click', function () { if (pg.id) alternaFav(pg.id); });
+  $('#pgCompartilhar').addEventListener('click', function () {
+    var p = porId[pg.id]; if (!p) return;
+    var url = location.href.split('#')[0] + '#peca/' + p.slug;
+    if (navigator.share && /^https?:/.test(url)) { navigator.share({ title: p.nome, text: p.nome + ' na ' + L.nome, url: url }).catch(function () {}); return; }
+    if (navigator.clipboard && /^https?:/.test(url)) navigator.clipboard.writeText(url).then(function () { toast('Link da peça copiado'); }, function () { toast(url); });
+    else toast('No site publicado, este botão copia o link da peça para mandar no WhatsApp e nos stories');
+  });
+  /* "Montar um look com esta peça": a peça entra no Monte seu look e a página desce até ele */
+  $('#pgMontar').addEventListener('click', function () {
+    var p = porId[pg.id]; if (!p) return;
+    var pt = partes.filter(function (x) { return x.categorias.indexOf(p.categoria) > -1; })[0]; if (!pt) return;
+    escolha[pt.id] = { id: p.id, cor: pg.cor };
+    var prox = partes.filter(function (x) { return !escolha[x.id]; })[0];
+    parteAtiva = prox ? prox.id : pt.id;
+    salvaMonte();
+    toast(p.nome + ' no seu look');
+  });
   $('#mpMenos').addEventListener('click', function () { mp.qtd = Math.max(1, mp.qtd - 1); $('#mpQtd').textContent = mp.qtd; });
   $('#mpMais').addEventListener('click', function () { mp.qtd = Math.min(10, mp.qtd + 1); $('#mpQtd').textContent = mp.qtd; });
   $('#mpAdd').addEventListener('click', function () {
@@ -1837,6 +2239,7 @@ window.ILUSTRACOES = {
     var ex = sacola.filter(function (i) { return i.id === id && i.cor === cor && i.tam === tam; })[0];
     if (ex) ex.qtd = Math.min(10, ex.qtd + qtd); else sacola.push({ id: id, cor: cor, tam: tam, qtd: qtd });
     salvaSacola();
+    mede('sacola', [{ p: porId[id], qtd: qtd }]);
   }
   function salvaSacola() { gravar('ac_sacola', sacola); desenhaSacola(); }
 
@@ -1921,7 +2324,7 @@ window.ILUSTRACOES = {
   $('#abrirSacola').addEventListener('click', abrirSacola);
   $('#voltarSacola').addEventListener('click', abrirSacola);
 
-  $('#cupomForm').addEventListener('submit', function (e) {
+  aoEnviar($('#cupomForm'), function (e) {
     e.preventDefault();
     var c = $('#cupomCampo').value.trim().toUpperCase(), m = $('#cupomMsg');
     if (c === L.cupomBoasVindas.codigo) { cupom = c; gravar('ac_cupom', c); m.className = 'cupom-msg ok'; m.textContent = 'Cupom aplicado: ' + L.cupomBoasVindas.desconto + '% off.'; desenhaSacola(); }
@@ -1956,7 +2359,11 @@ window.ILUSTRACOES = {
   ['nome', 'fone', 'cep', 'numero', 'rua', 'comp', 'bairro', 'cidade'].forEach(function (k) { if (typeof dadosSalvos[k] === 'string') fc.elements[k].value = dadosSalvos[k].slice(0, 120); });
   function pagEscolhido() { return fc.elements.pag.value; }
   function desenhaResumoCheckout() { linhasResumo($('#resumoCheckout'), totais(pagEscolhido()), pagEscolhido() === 'PIX'); }
-  $('#irCheckout').addEventListener('click', function () { if (!sacola.length) return; abrir('checkout'); desenhaResumoCheckout(); });
+  $('#irCheckout').addEventListener('click', function () {
+    if (!sacola.length) return;
+    abrir('checkout'); desenhaResumoCheckout();
+    mede('checkout', sacola.map(function (i) { return { p: porId[i.id], qtd: i.qtd }; }));
+  });
   $$('input[name=pag]', fc).forEach(function (r) { r.addEventListener('change', desenhaResumoCheckout); });
 
   fc.elements.fone.addEventListener('input', function () {
@@ -1982,7 +2389,7 @@ window.ILUSTRACOES = {
       .catch(function () { msg.textContent = 'Não foi possível buscar o CEP agora. Preencha manualmente.'; });
   }
 
-  fc.addEventListener('submit', function (e) {
+  aoEnviar(fc, function (e) {
     e.preventDefault();
     var err = $('#erroCheckout'); err.textContent = '';
     var obrig = ['nome', 'fone', 'cep', 'numero', 'rua', 'bairro', 'cidade'], ok = true;
@@ -2010,8 +2417,36 @@ window.ILUSTRACOES = {
     linhas.push('Frete: ' + (t.freteGratis ? 'Grátis' : 'a calcular'));
     linhas.push('*Total: ' + brl(pag === 'PIX' ? t.total : t.parcial) + '*');
     linhas.push('Pagamento: ' + pag, '', '*Entrega*', d.nome + ' · ' + d.fone, d.rua + ', ' + d.numero + (d.comp ? ' - ' + d.comp : ''), d.bairro + ' · ' + d.cidade + ' · CEP ' + d.cep);
+    mede('pedido', sacola.map(function (i) { return { p: porId[i.id], qtd: i.qtd }; }), pag === 'PIX' ? t.total : t.parcial, codigo);
+    if (semWhats) {
+      mostraWhats(linhas.join('\n'), 'Pedido ' + codigo + ' pronto',
+        'No site publicado, o pedido abre no WhatsApp da ' + L.nome + ' já escrito, assim. A loja confirma e manda a chave PIX ou o link de pagamento.');
+      return;
+    }
     window.open(linkWhats(linhas.join('\n')), '_blank', 'noopener');
     toast('Pedido ' + codigo + ' enviado! Finalize o pagamento no WhatsApp.');
+  });
+
+  /* Sem o número da loja (modo demonstração), a mensagem aparece numa janela do jeito que
+     chegaria no WhatsApp: serve para apresentar o site antes de publicar */
+  function mostraWhats(msg, titulo, sub) {
+    $('#tZap').textContent = titulo || 'É esta mensagem que chega no WhatsApp da loja';
+    $('#zapSub').textContent = sub || 'No site publicado, este botão abre o WhatsApp da ' + L.nome + ' com a mensagem já escrita. A cliente só aperta enviar.';
+    var b = $('#zapBalao'); b.textContent = '';
+    String(msg).split('\n').forEach(function (linha, i) {
+      if (i) b.appendChild(el('br'));
+      linha.split('*').forEach(function (parte, k) { if (parte) b.appendChild(k % 2 ? el('b', { text: parte }) : document.createTextNode(parte)); });
+    });
+    b.appendChild(el('span', { class: 'zap-hora', text: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) }));
+    abrir('modalWhats');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="https://wa.me/"]'); if (!a) return;
+    mede('contato');
+    if (!semWhats) return;
+    e.preventDefault();
+    var txt = ''; try { txt = new URL(a.href).searchParams.get('text') || ''; } catch (x) { /* link sem texto */ }
+    mostraWhats(txt);
   });
 
   /* links de WhatsApp gerais */
@@ -2020,7 +2455,7 @@ window.ILUSTRACOES = {
   });
 
   /* ---------- newsletter ---------- */
-  $('#newsForm').addEventListener('submit', function (e) {
+  aoEnviar($('#newsForm'), function (e) {
     e.preventDefault();
     var v = $('#newsEmail').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { $('#newsEmail').classList.add('invalido'); $('#newsEmail').focus(); return; }
@@ -2038,7 +2473,7 @@ window.ILUSTRACOES = {
     entrega: ['Prazos de entrega', [['p', 'Pedidos com pagamento aprovado até 14h são postados no mesmo dia útil. Envio por Correios ou transportadora, com código de rastreio pelo WhatsApp.'], ['p', 'Frete grátis para compras acima de ' + brl(L.freteGratisAcima) + '.']]],
     pagamento: ['Formas de pagamento', [['p', 'PIX com ' + L.descontoPix + '% de desconto, cartão de crédito em até ' + L.parcelasSemJuros + 'x sem juros (parcela mínima de ' + brl(L.parcelaMinima) + ') e boleto.'], ['h3', 'Segurança'], ['p', 'Nenhum dado de cartão é digitado neste site. O pagamento é feito por link seguro do processador de pagamentos ou por PIX, enviado pelo nosso atendimento.']]],
     sobre: ['Sobre a marca', [['p', L.nome + ' nasceu da vontade de vestir mulheres reais com elegância, conforto e personalidade. Cada peça é escolhida a dedo, pensando em caimento, tecido e versatilidade.']]],
-    privacidade: ['Política de privacidade', [['p', 'Tratamos seus dados conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).'], ['h3', 'O que coletamos'], ['p', 'Nome, telefone e endereço informados no pedido, usados só para entregar sua compra e falar com você sobre ela.'], ['h3', 'Onde fica'], ['p', 'Sua sacola e seus dados de entrega ficam salvos apenas no seu próprio navegador, para agilizar a próxima compra. Você pode apagá-los limpando os dados do site.'], ['h3', 'Seus direitos'], ['p', 'Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelo e-mail ' + L.email + '.']]],
+    privacidade: ['Política de privacidade', [['p', 'Tratamos seus dados conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).'], ['h3', 'O que coletamos'], ['p', 'Nome, telefone e endereço informados no pedido, usados só para entregar sua compra e falar com você sobre ela.'], ['h3', 'Onde fica'], ['p', 'Sua sacola e seus dados de entrega ficam salvos apenas no seu próprio navegador, para agilizar a próxima compra. Você pode apagá-los limpando os dados do site.'], ['h3', 'Seus direitos'], ['p', 'Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento ' + (dadoReal(L.email) ? 'pelo e-mail ' + L.email : 'pelo WhatsApp da loja') + '.']].concat(temMedicao ? [['h3', 'Cookies de medição'], ['p', 'Com a sua permissão no aviso de cookies, usamos o Pixel da Meta e o Google Analytics para contar as visitas e mostrar nossas ofertas no Instagram e no Google. Sem a permissão, eles não são carregados.']] : [])],
     termos: ['Termos de uso', [['p', 'Preços e condições podem mudar sem aviso e valem os do momento do pedido. As imagens são ilustrativas; cores podem variar conforme a tela. Pedidos são confirmados após a aprovação do pagamento.']]]
   };
   document.addEventListener('click', function (e) {
@@ -2057,8 +2492,15 @@ window.ILUSTRACOES = {
   });
 
   /* ---------- cookies ---------- */
-  if (!ler('ac_cookies', false)) $('#cookies').hidden = false;
-  $('#aceitarCookies').addEventListener('click', function () { gravar('ac_cookies', true); $('#cookies').hidden = true; });
+  var consentimento = ler('ac_cookies', false); /* true (antigo) | 'essenciais' | 'todos' */
+  if (temMedicao) {
+    $('#cookiesTxt').textContent = 'Usamos cookies para guardar sua sacola e, se você permitir, para contar as visitas e mostrar nossas ofertas no Instagram e no Google.';
+    $('#aceitarTodos').hidden = false; $('#aceitarCookies').textContent = 'Só os essenciais';
+  }
+  if (consentimento === 'todos') ligaMedicao();
+  if (!consentimento || (temMedicao && consentimento === true)) $('#cookies').hidden = false;
+  $('#aceitarTodos').addEventListener('click', function () { gravar('ac_cookies', 'todos'); $('#cookies').hidden = true; ligaMedicao(); });
+  $('#aceitarCookies').addEventListener('click', function () { gravar('ac_cookies', temMedicao ? 'essenciais' : true); $('#cookies').hidden = true; });
 
   /* ---------- efeitos de rolagem ---------- */
   var topo = $('#topo');

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://viacep.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self'; font-src 'self'; script-src 'self' https://connect.facebook.net https://www.googletagmanager.com; connect-src 'self' https://viacep.com.br https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.g.doubleclick.net; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Anallu Cavalcante | Moda Feminina</title>
 <meta name="description" content="Moda feminina: vestidos, alfaiataria, conjuntos, tricôs e bolsas. Frete grátis acima de R$ 299, 6x sem juros e 5% off no PIX.">
@@ -100,6 +100,15 @@
     </div>
   </section>
 
+  <!-- Depoimentos (assets/loja.js, DEPOIMENTOS): os de exemplo só aparecem no modo demonstração -->
+  <section class="depo" id="depo" aria-labelledby="tDepo" hidden>
+    <div class="depo-cab">
+      <h2 id="tDepo">O que dizem as clientes</h2>
+      <p class="depo-nota" id="depoNota" hidden>Depoimentos de exemplo: aqui entram as avaliações reais das clientes, com a autorização delas.</p>
+    </div>
+    <div class="depo-lista" id="depoLista"></div>
+  </section>
+
   <!-- Monte seu look -->
   <section class="monte" id="monte" aria-labelledby="tMonte">
     <div class="monte-cab">
@@ -150,6 +159,61 @@
     </div>
     <nav class="filtros" id="filtros" aria-label="Categorias"></nav>
     <div class="grade" id="grade" aria-live="polite"></div>
+  </section>
+
+  <!-- Página da peça: abre pelo cartão ou por um link direto (#peca/<id>) -->
+  <section class="peca" id="peca" aria-labelledby="pgNome" hidden>
+    <div class="pg">
+      <figure class="pg-foto foto" id="pgFoto" data-enquadre="inteiro"></figure>
+      <div class="pg-info">
+        <nav class="migalha" aria-label="Você está em"><a href="#">Início</a><span aria-hidden="true">/</span><a id="pgMigCat" href="#loja/todos"></a><span aria-hidden="true">/</span><span id="pgMigNome"></span></nav>
+        <h1 id="pgNome" tabindex="-1"></h1>
+        <div class="preco-bloco" id="pgPreco"></div>
+        <div class="escolha">
+          <p>Cor <b id="pgCorNome"></b></p>
+          <div class="cores" id="pgCores" role="radiogroup" aria-label="Cor"></div>
+        </div>
+        <div class="escolha">
+          <p>Tamanho <button class="link" type="button" data-abrir="medidas">Tabela de medidas</button></p>
+          <div class="tamanhos" id="pgTam" role="radiogroup" aria-label="Tamanho"></div>
+        </div>
+        <p class="erro" id="pgErro" role="alert"></p>
+        <div class="mp-acoes">
+          <div class="qtd" aria-label="Quantidade">
+            <button type="button" id="pgMenos" aria-label="Diminuir">−</button>
+            <output id="pgQtd">1</output>
+            <button type="button" id="pgMais" aria-label="Aumentar">+</button>
+          </div>
+          <button class="btn btn-bloco" id="pgAdd" type="button">Adicionar à sacola</button>
+        </div>
+        <div class="pg-acoes">
+          <a class="btn btn-linha link-whats" id="pgWhats" href="#">Tirar dúvida no WhatsApp</a>
+          <button class="btn btn-linha pg-ico" id="pgFav" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Favoritar</span></button>
+          <button class="btn btn-linha pg-ico" id="pgCompartilhar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span>Compartilhar</span></button>
+        </div>
+        <div class="pg-detalhes">
+          <h2>Detalhes</h2>
+          <p id="pgDesc"></p>
+          <dl id="pgFicha"></dl>
+        </div>
+        <ul class="mp-lista">
+          <li>Postado no mesmo dia útil, para pagamentos aprovados até 14h</li>
+          <li>Primeira troca grátis em até 7 dias</li>
+          <li>Embalagem de presente sem custo</li>
+        </ul>
+      </div>
+    </div>
+    <section class="pg-bloco" aria-labelledby="tPgLook">
+      <div class="sec-topo">
+        <h2 id="tPgLook">Complete o look</h2>
+        <a class="link" id="pgMontar" href="#monte">Montar um look com esta peça</a>
+      </div>
+      <div class="grade" id="pgLook"></div>
+    </section>
+    <section class="pg-bloco" aria-labelledby="tPgMais">
+      <div class="sec-topo"><h2 id="tPgMais">Você também pode gostar</h2></div>
+      <div class="grade" id="pgParecidas"></div>
+    </section>
   </section>
 
   <!-- Atendimento -->
@@ -232,7 +296,7 @@
     </div>
   </div>
   <div class="rodape-pag">
-    <p class="legal">© <span id="ano"></span> <span data-txt="nome"></span> <span data-txt="assinatura"></span>. CNPJ <span data-txt="cnpj"></span></p>
+    <p class="legal">© <span id="ano"></span> <span data-txt="nome"></span> <span data-txt="assinatura"></span><span id="rodapeCnpj">. CNPJ <span data-txt="cnpj"></span></span></p>
     <p class="pag-lista" aria-label="Formas de pagamento"><span>Visa</span><span>Mastercard</span><span>Elo</span><span>Amex</span><span>PIX</span></p>
   </div>
 </footer>
@@ -336,6 +400,7 @@
         <button class="btn btn-bloco" id="mpAdd">Adicionar à sacola</button>
       </div>
       <a class="btn btn-linha btn-bloco link-whats" id="mpWhats" href="#">Tirar dúvida no WhatsApp</a>
+      <a class="link mp-pagina" id="mpPagina" href="#">Ver todos os detalhes da peça</a>
       <ul class="mp-lista">
         <li>Postado no mesmo dia útil, para pagamentos aprovados até 14h</li>
         <li>Primeira troca grátis em até 7 dias</li>
@@ -361,10 +426,30 @@
   <div class="info" id="infoCorpo"></div>
 </div>
 
-<!-- Aviso de cookies (LGPD) -->
+<!-- Demonstração: sem o WhatsApp da loja, mostra a mensagem que chegaria para ela -->
+<div class="modal modal-zap" id="modalWhats" role="dialog" aria-modal="true" aria-labelledby="tZap" tabindex="-1" hidden>
+  <button class="ico modal-x" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="zap">
+    <h2 id="tZap"></h2>
+    <p class="zap-sub" id="zapSub"></p>
+    <div class="zap-tela">
+      <div class="zap-cab">
+        <svg class="logo-ac" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><text x="50" y="58" text-anchor="middle" class="logo-ac-ini">AC</text><text x="50" y="75" text-anchor="middle" class="logo-ac-nome">Anallu Cavalcante</text></svg>
+        <p><b data-txt="nome"></b><small>WhatsApp da loja</small></p>
+      </div>
+      <div class="zap-conversa"><div class="zap-balao" id="zapBalao"></div></div>
+    </div>
+    <button class="btn btn-bloco" type="button" data-fechar>Entendi</button>
+  </div>
+</div>
+
+<!-- Aviso de cookies (LGPD): com Pixel ou Analytics configurados, a cliente escolhe -->
 <div class="cookies" id="cookies" hidden>
-  <p>Usamos cookies essenciais para guardar sua sacola. Saiba mais na <a href="#" data-abrir="privacidade">Política de Privacidade</a>.</p>
-  <button class="btn btn-linha" id="aceitarCookies">Entendi</button>
+  <p><span id="cookiesTxt">Usamos cookies essenciais para guardar sua sacola.</span> Saiba mais na <a href="#" data-abrir="privacidade">Política de Privacidade</a>.</p>
+  <div class="cookies-botoes">
+    <button class="btn" id="aceitarTodos" type="button" hidden>Aceitar todos</button>
+    <button class="btn btn-linha" id="aceitarCookies" type="button">Entendi</button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

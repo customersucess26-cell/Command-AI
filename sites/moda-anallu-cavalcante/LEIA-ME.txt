@@ -18,6 +18,19 @@ O QUE TEM
   assets/fonts, sem depender de servidor externo)
 - A faixa do topo diz "Até 6x sem juros" porque vem de parcelasSemJuros em assets/loja.js.
   Se a loja parcela em 12x, troque para 12 lá e o site todo acompanha
+- Página própria para cada peça, com endereço legível (ex.: #peca/vestido-midi-floral-azul):
+  foto inteira, preço, PIX e parcelas, cor, tamanho, sacola, favoritar, compartilhar,
+  "Complete o look" (calçado, bolsa e casaco que combinam), "Você também pode gostar" e o botão
+  "Montar um look com esta peça". O link pode ir nos stories, nos anúncios e no WhatsApp.
+  A foto e o nome do cartão abrem a página; o botão "Comprar" continua com a compra rápida
+- Depoimentos de clientes numa faixa café entre a vitrine e o Monte seu look
+- Modo demonstração (demonstracao: true em assets/loja.js), para apresentar antes de ter os
+  dados da loja: os botões de WhatsApp mostram numa janela a mensagem que chegaria para a loja
+  (o pedido completo, a dúvida sobre a peça, o look montado); e-mail e CNPJ vazios não aparecem
+- Pixel da Meta e Google Analytics 4 prontos: basta colar os IDs em assets/loja.js. Só
+  carregam depois que a cliente aceita no aviso de cookies (LGPD). Eventos enviados: peça vista,
+  sacola, início do checkout e pedido enviado (com valor e código do pedido)
+- O botão Voltar do navegador devolve a cliente ao mesmo ponto da vitrine ou do catálogo
 - Catálogo completo em página própria: abre só pelo menu, pelas categorias ou por
   "Ver todas as peças" (endereços #loja/vestidos, #loja/sale...), com filtros e ordenação
 - Compra rápida, favoritos, busca
@@ -28,8 +41,11 @@ O QUE TEM
 - Tabela de medidas, trocas, entrega, pagamento, privacidade (LGPD), aviso de cookies
 
 O QUE TROCAR ANTES DE PUBLICAR (assets/loja.js)
-- whatsapp: número com 55 + DDD
-- email, cnpj
+- demonstracao: false
+- whatsapp: número com 55 + DDD (com o número certo, os botões abrem o WhatsApp de verdade)
+- email, cnpj (vazios não aparecem no site)
+- metaPixel e googleAnalytics: os IDs da conta da loja (vazios = desligados)
+- DEPOIMENTOS: depoimentos reais, com autorização das clientes, sem o exemplo: true
 - produtos: nome, preço, cores, tamanhos
 - VITRINE: quais peças aparecem em Destaques, Lançamentos e Mais vendidos (ids)
 - freteGratisAcima, descontoPix, parcelasSemJuros, cupom
@@ -46,6 +62,12 @@ FOTOS (sem foto aparece uma ilustração, nunca imagem quebrada)
 - O fundo de estúdio das fotos (#F7F0E8 a #E9DCCC) é o mesmo atrás de todas as fotos do site:
   fotos novas com esse fundo se fundem à página
 - A pasta img/instagram não é mais usada
+- Precisam de foto nova no fundo bege (hoje estão com fundo de loja ou de rua, por isso ficam
+  fora da vitrine da página inicial): trench-caramelo, vestido-onca, bota-western, sandalia.
+  O recorte automático foi testado e não ficou bom (o sofá vinha junto e a bota deformava)
+- Carrossel na capa: precisa de 2 ou 3 fotos deitadas no mesmo estilo da capa (ambiente
+  claro, modelo à direita, lado esquerdo livre para o texto) e de modelos diferentes. As fotos
+  de estúdio atuais foram testadas e deixavam a capa com cara de catálogo, com o mesmo rosto
 
 SEGURANÇA
 - Política de segurança de conteúdo (CSP), HTTPS obrigatório e cabeçalhos no .htaccess
@@ -63,10 +85,32 @@ FOTOS ATUAIS
 - Os preços do catálogo são de exemplo: confira com a loja.
 
 ANTES DE PUBLICAR (textos que precisam ser verdade)
-- Depoimentos (assets/loja.js, DEPOIMENTOS): são exemplos de layout. Troque por depoimentos
-  reais de clientes, com autorização, ou apague a lista. Não há nota média nem contagem de
-  avaliações no site: só coloque de volta se vierem de avaliações reais.
+- Depoimentos (assets/loja.js, DEPOIMENTOS): os 3 atuais são exemplos e só aparecem no modo
+  demonstração, com o aviso "Depoimentos de exemplo". Troque por depoimentos reais de clientes,
+  com autorização, ou apague a lista (sem nenhum, a faixa some). Não há estrelas, nota média
+  nem "compra verificada": só coloque se vierem de avaliações reais.
 - "Mais vendidos" (VITRINE): coloque as peças que realmente mais vendem.
 - Confirme com a loja as promessas usadas nos textos: postagem no mesmo dia útil (pagos até 14h),
   primeira troca grátis em até 7 dias, embalagem de presente sem custo, ajuda com tamanho pelo
   WhatsApp, frete grátis acima de R$ 299, 6x sem juros, 5% off no PIX e cupom de 10%.
+
+PUBLICAR NO DOMÍNIO PRÓPRIO (ex.: anallucavalcante.com.br)
+1. Domínio: registre no Registro.br (registro.br), no CPF ou no CNPJ da loja.
+2. Hospedagem, um destes caminhos:
+   a) Hospedagem com Apache (Hostinger, Locaweb, HostGator): envie o conteúdo desta pasta para
+      a pasta public_html pelo gerenciador de arquivos. O .htaccess já força HTTPS e liga os
+      cabeçalhos de segurança.
+   b) Netlify ou Cloudflare Pages (têm plano gratuito): arraste esta pasta no painel. O arquivo
+      _headers faz o papel do .htaccess.
+   Não precisa enviar: LEIA-ME.txt, previa-site.html e previa-imagem.jpg (são só para você).
+3. DNS: no Registro.br, em "DNS", coloque os servidores ou o apontamento que a hospedagem
+   informar. Pode levar algumas horas para valer.
+4. Cadeado (HTTPS): ative o certificado gratuito (Let's Encrypt) no painel da hospedagem.
+   Na Netlify e na Cloudflare ele vem sozinho.
+5. Teste no celular: abra o endereço com https, monte um look, faça um pedido de teste e veja
+   se ele chega no WhatsApp da loja.
+6. Google e Meta: cadastre o domínio no Google Search Console (para aparecer nas buscas) e
+   verifique o domínio no Gerenciador de Negócios da Meta (para o Pixel e os anúncios).
+- As páginas das peças usam endereços com # (#peca/...): servem para compartilhar e para
+  anúncios. Para cada peça aparecer como página separada no Google, o passo seguinte é gerar um
+  arquivo por peça na hora de publicar.
