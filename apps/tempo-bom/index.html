@@ -91,18 +91,23 @@ body.show .welcome{min-height:0;flex:1;overflow:auto}
 .chev{width:20px;height:20px;color:var(--mute);flex:none}
 
 /* boas-vindas */
-.welcome{display:flex;flex-direction:column;min-height:100vh;background:linear-gradient(180deg,light-dark(#e4e5ff,#1c1f4a) 0%,var(--bg) 62%)}
-.welcome .wt{padding:22px 24px 0}
-.logo{width:50px;height:50px;border-radius:15px;background:var(--card);display:grid;place-items:center;box-shadow:var(--sh)}
+.welcome{position:relative;display:flex;flex-direction:column;min-height:100vh;background:#1c1b30;color:#fff;overflow:hidden}
+.welcome>*{position:relative;z-index:1}
+.welcome img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;z-index:0}
+.welcome::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(18,18,38,.62) 0%,rgba(18,18,38,.15) 36%,rgba(18,18,38,0) 55%,rgba(14,14,30,.55) 80%,rgba(14,14,30,.9) 100%)}
+.welcome .wt{padding:calc(26px + env(safe-area-inset-top,0px)) 24px 0}
+.logo{width:50px;height:50px;border-radius:15px;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .logo svg{width:28px;height:28px}
-.welcome h1{margin:22px 0 10px}
-.welcome h1 span{color:var(--pri)}
-.welcome .l{color:var(--mute);font-size:14.5px;max-width:28em}
-.hero{flex:1;position:relative;display:flex;align-items:flex-end;margin-top:8px;min-height:250px}
-.hero svg{width:100%;height:auto}
-.wb{padding:0 24px calc(26px + env(safe-area-inset-bottom,0px));background:var(--bg);margin-top:-2px}
-.wb p{text-align:center;margin-top:14px;font-size:13px;color:var(--mute)}
-.wb p a{color:var(--pri);font-weight:600;text-decoration:none}
+.welcome h1{margin:22px 0 10px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.welcome h1 span{color:#c4c5ff}
+.welcome .l{color:#e9e9f7;font-size:14.5px;max-width:26em;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.hero{flex:1;min-height:300px}
+.wb{padding:0 24px calc(26px + env(safe-area-inset-bottom,0px))}
+.wb .btn.dark{background:var(--pri);box-shadow:0 10px 26px rgba(91,91,240,.45)}
+.wb p{text-align:center;margin-top:14px;font-size:13px;color:#dcdcec}
+.wb p a{color:#c4c5ff;font-weight:600;text-decoration:none}
+body.show #p-boasvindas .sb{position:absolute;left:0;right:0;top:0;color:#fff;z-index:3}
+body.show #p-boasvindas .welcome .wt{padding-top:56px}
 
 /* início */
 .hello h2{display:flex;gap:8px;align-items:center}
@@ -297,51 +302,13 @@ details.g[open] summary svg{transform:rotate(180deg)}
 <!-- 1 BOAS-VINDAS -->
 <section class="phone" id="p-boasvindas" data-p>
  <div class="sb" data-sb></div>
- <div class="welcome">
+ <div class="welcome"><img class="cover" src="capa.jpg" alt="Pai, mãe, um menino e uma menina sentados no tapete da sala lendo um livro juntos, à luz de um abajur">
   <div class="wt">
    <div class="logo"><svg viewBox="0 0 28 28"><rect x="3" y="3" width="9.5" height="9.5" rx="3" fill="#5b5bf0"/><rect x="15.5" y="3" width="9.5" height="9.5" rx="4.75" fill="#ffd166"/><rect x="3" y="15.5" width="9.5" height="9.5" rx="4.75" fill="#e352a7"/><rect x="15.5" y="15.5" width="9.5" height="9.5" rx="3" fill="#1fb3a6"/></svg></div>
    <h1>A rotina da família,<br><span>em harmonia</span><br>todos os dias</h1>
    <p class="l">Tarefas, emoções e conexão entre pais e filhos num só lugar, com o que a psicologia infantil tem de mais atual.</p>
   </div>
-  <div class="hero"><svg viewBox="0 0 375 300" role="img" aria-label="Criança estudando no notebook, com cartões de tarefas e gráfico flutuando ao lado">
-   <defs>
-    <linearGradient id="wl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:light-dark(#ffffff,#3b3f86)" stop-opacity=".9"/><stop offset="1" style="stop-color:light-dark(#dfe1ff,#23265a)" stop-opacity=".25"/></linearGradient>
-    <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3a78"/><stop offset="1" stop-color="#1b2350"/></linearGradient>
-    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:light-dark(#ffffff,#2c3060)"/><stop offset="1" style="stop-color:light-dark(#e3e5f7,#22264d)"/></linearGradient>
-    <linearGradient id="lap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ebf6"/><stop offset="1" stop-color="#b9bdd6"/></linearGradient>
-    <linearGradient id="scrn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b7cf5"/><stop offset="1" stop-color="#4b4be0"/></linearGradient>
-    <linearGradient id="chair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c7ef7"/><stop offset="1" stop-color="#5354d9"/></linearGradient>
-    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6cfb3"/><stop offset="1" stop-color="#e2a985"/></linearGradient>
-   </defs>
-   <!-- janela e luz -->
-   <rect x="232" y="14" width="120" height="150" rx="10" fill="url(#wl)"/><path d="M292 14v150M232 89h120" style="stroke:light-dark(#ffffff,#15183a)" stroke-width="4" opacity=".8"/>
-   <!-- cartões flutuantes -->
-   <g transform="translate(168 46)"><rect width="62" height="48" rx="12" fill="#5b5bf0"/><rect x="12" y="12" width="38" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="12" y="22" width="28" height="5" rx="2.5" fill="#fff" opacity=".6"/><rect x="12" y="32" width="34" height="5" rx="2.5" fill="#fff" opacity=".6"/></g>
-   <g transform="translate(240 36)"><rect width="78" height="62" rx="12" fill="#ffffff"/><g fill="#5b5bf0"><rect x="14" y="36" width="8" height="14" rx="2" opacity=".5"/><rect x="27" y="26" width="8" height="24" rx="2" opacity=".7"/><rect x="40" y="18" width="8" height="32" rx="2"/><rect x="53" y="28" width="8" height="22" rx="2" opacity=".6"/></g><rect x="14" y="10" width="30" height="4" rx="2" fill="#d9dbf3"/></g>
-   <g transform="translate(176 104)"><rect width="34" height="34" rx="10" fill="#ffffff"/><circle cx="17" cy="17" r="9" fill="#5b5bf0"/><path d="M13 17l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-   <!-- planta -->
-   <path d="M330 222c-2-30 4-48 16-58-2 20-6 38-16 58z" fill="#3cc98f"/><path d="M332 222c6-26 20-38 36-40-8 16-20 30-36 40z" fill="#21b07a"/><path d="M326 222c-12-18-26-24-40-24 10 12 24 22 40 24z" fill="#21b07a"/>
-   <path d="M318 220h30l-4 30h-22z" fill="#ffffff"/>
-   <!-- mesa -->
-   <path d="M-10 236h395v16H-10z" fill="url(#desk)"/><path d="M-10 252h395v6H-10z" style="fill:light-dark(#cfd2ec,#191c40)"/>
-   <!-- notebook -->
-   <path d="M190 160l58-8 6 74-60 8z" fill="url(#lap)"/><path d="M195 166l48-6 5 60-49 6z" fill="url(#scrn)"/>
-   <rect x="203" y="176" width="26" height="4" rx="2" fill="#fff" opacity=".8" transform="rotate(-8 203 176)"/><rect x="205" y="188" width="34" height="4" rx="2" fill="#fff" opacity=".5" transform="rotate(-8 205 188)"/><rect x="207" y="200" width="20" height="4" rx="2" fill="#fff" opacity=".5" transform="rotate(-8 207 200)"/>
-   <path d="M150 238l46-6 64-2-40 8z" fill="#c4c8e2"/>
-   <!-- caneca -->
-   <rect x="282" y="208" width="24" height="28" rx="5" style="fill:light-dark(#1d2445,#f0525a)"/><path d="M306 214c8 0 8 14 0 14" style="stroke:light-dark(#1d2445,#f0525a)" stroke-width="4" fill="none"/>
-   <!-- cadeira -->
-   <path d="M44 170c0-14 10-22 24-22h20c10 0 16 8 16 18v80H44z" fill="url(#chair)"/>
-   <!-- criança -->
-   <path d="M78 248c0-48 14-84 52-84s54 30 58 70l2 14z" fill="url(#hood)"/>
-   <path d="M150 184c18 6 34 20 44 36l-8 10c-12-12-26-20-40-24z" fill="#24306a"/>
-   <ellipse cx="196" cy="228" rx="9" ry="6" fill="url(#skin)"/>
-   <path d="M108 172c-6-6-8-16-6-24h20z" fill="#24306a"/>
-   <circle cx="126" cy="128" r="32" fill="url(#skin)"/>
-   <path d="M94 132c-6-30 12-48 34-48 22 0 36 14 34 34-4-4-9-6-13-5 1 12-3 26-11 34-6 3-14 5-22 4-10-2-18-9-22-19z" fill="#2b1d18"/>
-   <path d="M102 108c6-12 16-18 28-18" stroke="#4a332a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M110 150c4 4 10 6 16 6" stroke="#4a332a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
-   <ellipse cx="156" cy="132" rx="5" ry="7" fill="#e2a985"/>
-  </svg></div>
+  <div class="hero"></div>
   <div class="wb"><a class="btn dark" href="#inicio" id="wStart">Começar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p>Os dados ficam neste aparelho. <a href="#perfil">Ver perfis</a></p></div>
  </div>
 </section>
