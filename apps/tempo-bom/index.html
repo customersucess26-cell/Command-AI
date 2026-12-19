@@ -91,16 +91,16 @@ body.show .welcome{min-height:0;flex:1;overflow:auto}
 .chev{width:20px;height:20px;color:var(--mute);flex:none}
 
 /* boas-vindas */
-.welcome{position:relative;display:flex;flex-direction:column;min-height:100vh;background:#1c1b30;color:#fff;overflow:hidden}
+.welcome{position:relative;display:flex;flex-direction:column;min-height:100vh;background:#3a4566;color:#fff;overflow:hidden}
 .welcome>*{position:relative;z-index:1}
-.welcome img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;z-index:0}
-.welcome::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(18,18,38,.62) 0%,rgba(18,18,38,.15) 36%,rgba(18,18,38,0) 55%,rgba(14,14,30,.55) 80%,rgba(14,14,30,.9) 100%)}
+.welcome img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;z-index:0}
+.welcome::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(40,52,92,.28) 0%,rgba(40,52,92,0) 34%,rgba(40,52,92,0) 74%,rgba(32,42,78,.55) 90%,rgba(28,36,70,.78) 100%)}
 .welcome .wt{padding:calc(26px + env(safe-area-inset-top,0px)) 24px 0}
 .logo{width:50px;height:50px;border-radius:15px;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .logo svg{width:28px;height:28px}
-.welcome h1{margin:22px 0 10px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.welcome h1 span{color:#c4c5ff}
-.welcome .l{color:#e9e9f7;font-size:14.5px;max-width:26em;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.welcome h1{margin:20px 0 10px;color:#fff;font-size:32px;text-shadow:0 2px 16px rgba(20,28,60,.45)}
+.welcome h1 span{color:#cfd3ff}
+.welcome .l{color:#eef0fb;font-size:14.5px;max-width:25em;text-shadow:0 1px 10px rgba(20,28,60,.5)}
 .hero{flex:1;min-height:300px}
 .wb{padding:0 24px calc(26px + env(safe-area-inset-bottom,0px))}
 .wb .btn.dark{background:var(--pri);box-shadow:0 10px 26px rgba(91,91,240,.45)}
