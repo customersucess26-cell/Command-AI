@@ -74,7 +74,7 @@ body.show .welcome{min-height:0;flex:1;overflow:auto}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:16px;background:var(--pri);color:#fff;font-weight:600;width:100%;text-decoration:none}
-.btn.dark{background:var(--navy);border-radius:999px}
+.btn.dark{background:light-dark(#1d2445,#5b5bf0);border-radius:999px}
 .btn.soft{background:var(--pri2);color:var(--priInk)}
 .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
 .btn.sm{min-height:40px;padding:8px 14px;font-size:13.5px;border-radius:12px;width:auto}
@@ -305,16 +305,16 @@ details.g[open] summary svg{transform:rotate(180deg)}
   </div>
   <div class="hero"><svg viewBox="0 0 375 300" role="img" aria-label="Criança estudando no notebook, com cartões de tarefas e gráfico flutuando ao lado">
    <defs>
-    <linearGradient id="wl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#dfe1ff" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="wl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:light-dark(#ffffff,#3b3f86)" stop-opacity=".9"/><stop offset="1" style="stop-color:light-dark(#dfe1ff,#23265a)" stop-opacity=".25"/></linearGradient>
     <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3a78"/><stop offset="1" stop-color="#1b2350"/></linearGradient>
-    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e5f7"/></linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:light-dark(#ffffff,#2c3060)"/><stop offset="1" style="stop-color:light-dark(#e3e5f7,#22264d)"/></linearGradient>
     <linearGradient id="lap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ebf6"/><stop offset="1" stop-color="#b9bdd6"/></linearGradient>
     <linearGradient id="scrn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b7cf5"/><stop offset="1" stop-color="#4b4be0"/></linearGradient>
     <linearGradient id="chair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c7ef7"/><stop offset="1" stop-color="#5354d9"/></linearGradient>
     <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6cfb3"/><stop offset="1" stop-color="#e2a985"/></linearGradient>
    </defs>
    <!-- janela e luz -->
-   <rect x="232" y="14" width="120" height="150" rx="10" fill="url(#wl)"/><path d="M292 14v150M232 89h120" stroke="#ffffff" stroke-width="4" opacity=".8"/>
+   <rect x="232" y="14" width="120" height="150" rx="10" fill="url(#wl)"/><path d="M292 14v150M232 89h120" style="stroke:light-dark(#ffffff,#15183a)" stroke-width="4" opacity=".8"/>
    <!-- cartões flutuantes -->
    <g transform="translate(168 46)"><rect width="62" height="48" rx="12" fill="#5b5bf0"/><rect x="12" y="12" width="38" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="12" y="22" width="28" height="5" rx="2.5" fill="#fff" opacity=".6"/><rect x="12" y="32" width="34" height="5" rx="2.5" fill="#fff" opacity=".6"/></g>
    <g transform="translate(240 36)"><rect width="78" height="62" rx="12" fill="#ffffff"/><g fill="#5b5bf0"><rect x="14" y="36" width="8" height="14" rx="2" opacity=".5"/><rect x="27" y="26" width="8" height="24" rx="2" opacity=".7"/><rect x="40" y="18" width="8" height="32" rx="2"/><rect x="53" y="28" width="8" height="22" rx="2" opacity=".6"/></g><rect x="14" y="10" width="30" height="4" rx="2" fill="#d9dbf3"/></g>
@@ -323,13 +323,13 @@ details.g[open] summary svg{transform:rotate(180deg)}
    <path d="M330 222c-2-30 4-48 16-58-2 20-6 38-16 58z" fill="#3cc98f"/><path d="M332 222c6-26 20-38 36-40-8 16-20 30-36 40z" fill="#21b07a"/><path d="M326 222c-12-18-26-24-40-24 10 12 24 22 40 24z" fill="#21b07a"/>
    <path d="M318 220h30l-4 30h-22z" fill="#ffffff"/>
    <!-- mesa -->
-   <path d="M-10 236h395v16H-10z" fill="url(#desk)"/><path d="M-10 252h395v6H-10z" fill="#cfd2ec"/>
+   <path d="M-10 236h395v16H-10z" fill="url(#desk)"/><path d="M-10 252h395v6H-10z" style="fill:light-dark(#cfd2ec,#191c40)"/>
    <!-- notebook -->
    <path d="M190 160l58-8 6 74-60 8z" fill="url(#lap)"/><path d="M195 166l48-6 5 60-49 6z" fill="url(#scrn)"/>
    <rect x="203" y="176" width="26" height="4" rx="2" fill="#fff" opacity=".8" transform="rotate(-8 203 176)"/><rect x="205" y="188" width="34" height="4" rx="2" fill="#fff" opacity=".5" transform="rotate(-8 205 188)"/><rect x="207" y="200" width="20" height="4" rx="2" fill="#fff" opacity=".5" transform="rotate(-8 207 200)"/>
    <path d="M150 238l46-6 64-2-40 8z" fill="#c4c8e2"/>
    <!-- caneca -->
-   <rect x="282" y="208" width="24" height="28" rx="5" fill="#1d2445"/><path d="M306 214c8 0 8 14 0 14" stroke="#1d2445" stroke-width="4" fill="none"/>
+   <rect x="282" y="208" width="24" height="28" rx="5" style="fill:light-dark(#1d2445,#f0525a)"/><path d="M306 214c8 0 8 14 0 14" style="stroke:light-dark(#1d2445,#f0525a)" stroke-width="4" fill="none"/>
    <!-- cadeira -->
    <path d="M44 170c0-14 10-22 24-22h20c10 0 16 8 16 18v80H44z" fill="url(#chair)"/>
    <!-- criança -->
