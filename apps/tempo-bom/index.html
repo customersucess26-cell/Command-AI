@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tempo Bom rotina em família</title>
-<meta name="claude:search" content="Aplicativo de rotina e conexão em família para crianças e adolescentes, mostrado como várias telas de celular lado a lado: boas-vindas, início com progresso do dia, evolução com gráficos, tarefas, agenda, metas, perfil e guia dos pais. Tem check-in de emoções, timer visual, placar de conexão entre pais e filhos, conversa colaborativa, roteiro de reparação e tempo especial. Visual de app moderno em lavanda e azul-índigo, com cartões brancos e barra inferior com botão de adicionar.">
+<meta name="claude:search" content="Aplicativo de rotina e conexão em família para crianças e adolescentes, mostrado como várias telas de celular lado a lado: boas-vindas com foto de família, início com progresso do dia, evolução com gráficos, tarefas, agenda, metas, perfil e espaço dos pais com sessão de conversa com orientadora parental por IA. Tem check-in de emoções, timer visual, placar de conexão entre pais e filhos, conversa colaborativa, roteiro de reparação e tempo especial. Visual de app moderno em lavanda e azul-índigo, com cartões brancos e barra inferior com botão de adicionar.">
 <meta name="theme-color" content="#5b5bf0">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
@@ -34,6 +34,7 @@ input,select,textarea{font-size:16px;width:100%;min-height:46px;padding:11px 14p
 textarea{min-height:96px;resize:vertical}
 label{display:grid;gap:6px;font-size:13.5px;font-weight:600}
 svg{display:block}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ===== celular (uma tela por vez) ===== */
@@ -252,6 +253,19 @@ details.g[open] summary svg{transform:rotate(180deg)}
 .say{background:var(--pri2);border-radius:12px;padding:10px 12px;font-weight:500}
 .say p+p{margin-top:6px}
 .base{font-size:12px;color:var(--mute)}
+.sess{border:1.5px solid var(--pri2)}
+.msgs{display:grid;gap:8px;margin-top:12px;max-height:380px;overflow-y:auto;padding:2px}
+.bub{padding:10px 13px;border-radius:16px;max-width:90%;white-space:pre-wrap;font-size:14px;line-height:1.5}
+.bub.ai{background:var(--soft);border-bottom-left-radius:5px;justify-self:start}
+.bub.me{background:var(--pri);color:#fff;border-bottom-right-radius:5px;justify-self:end}
+.send{display:flex;gap:8px;align-items:flex-end}
+.send textarea{min-height:48px;max-height:140px;border-radius:16px}
+.num1{width:26px;height:26px;border-radius:50%;background:var(--pri2);color:var(--priInk);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;flex:none}
+.pcard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#6667f3,#4545d8);color:#fff;border-radius:20px;padding:16px;margin-top:14px;width:100%;text-align:left;box-shadow:0 10px 26px rgba(91,91,240,.3)}
+.pcard i{width:48px;height:48px;border-radius:16px;background:#ffffff26;display:grid;place-items:center;flex:none}
+.pcard i svg{width:24px;height:24px}
+.pcard b{display:block;font-size:15px}
+.pcard small{color:#e1e1ff;font-size:12.5px;line-height:1.35;display:block}
 .ai-out{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:12px;margin-top:12px;font-size:14px}
 
 /* barra inferior */
@@ -324,6 +338,7 @@ details.g[open] summary svg{transform:rotate(180deg)}
   <div class="card" style="margin-top:14px"><h3 id="ciQ">Como você está agora?</h3><p class="sub">O dia se ajusta a como você chega nele.</p><div class="moods" id="moods"></div><div id="adapt"></div></div>
   <div class="sec" style="margin-top:6px"><h3>Ações rápidas</h3></div>
   <div class="g4" id="quick"></div>
+  <button class="pcard" id="toPais"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></i><span style="flex:1"><b>Espaço dos pais</b><small>Converse com a orientadora sobre birras, telas e conflitos, e use as ferramentas da psicologia.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px;flex:none"><path d="M9 6l6 6-6 6"/></svg></button>
   <div class="sec"><h3>Tarefas de hoje</h3><a class="link" href="#tarefas">Ver todas</a></div>
   <div class="tl" id="today"></div>
   <div class="card tree" style="margin-top:14px"><div class="row between"><h3>Árvore da família</h3><span class="pill" style="background:var(--okS);color:var(--ok)" id="treeN"></span></div><p class="sub">Cada ajuda em casa, de qualquer pessoa, vira uma folha. A árvore é de todos: ninguém compete.</p><div id="tree"></div></div>
@@ -398,22 +413,31 @@ details.g[open] summary svg{transform:rotate(180deg)}
 <section class="phone" id="p-pais" data-p>
  <div class="sb" data-sb></div>
  <div class="scr">
-  <div class="hd"><a class="ib" href="#inicio" aria-label="Voltar" data-back></a><div class="t"><h2>Guia dos pais</h2></div><button class="ib" id="gFocus" aria-label="Buscar no guia" data-ico="search"></button></div>
+  <div class="hd"><a class="ib" href="#inicio" aria-label="Voltar" data-back></a><div class="t"><small>Psicologia para o dia a dia</small><h2>Espaço dos pais</h2></div><button class="ib" id="gFocus" aria-label="Buscar no guia" data-ico="search"></button></div>
+  <div class="card sess" id="coach">
+   <div class="row"><div class="av" style="background:linear-gradient(135deg,#7b7cf5,#4b4be0);width:46px;height:46px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><div style="flex:1"><h3>Sessão de orientação</h3><p class="sub">Orientadora parental com IA · disponível 24h</p></div><button class="link" id="cNew">Nova sessão</button></div>
+   <label class="row" style="margin-top:12px;gap:8px;font-weight:500">Idade do filho<select id="cAge" style="width:auto;min-height:38px;padding:6px 10px"></select></label>
+   <div class="msgs" id="cMsgs" aria-live="polite"></div>
+   <div class="chips" id="cTopics" style="margin:10px -2px 8px"></div>
+   <form class="send" id="cForm"><label class="sr" for="cTxt">Sua mensagem</label><textarea id="cTxt" rows="1" maxlength="1500" placeholder="Escreva sua mensagem"></textarea><button class="fab" style="margin:0;width:48px;height:48px;box-shadow:none" type="submit" id="cBtn" aria-label="Enviar"></button></form>
+   <button class="link" id="cStop" hidden>Parar resposta</button>
+   <p class="base" id="cNote" style="margin-top:6px">Orientação educativa com base em psicologia do desenvolvimento. Não é psicoterapia nem diagnóstico.</p></div>
   <div class="sos"><h2>Modo calma em 60 segundos</h2><p>Criança fora de si precisa de um adulto calmo por perto. Primeiro você se regula, depois ajuda.</p><button class="btn sm" id="sos">Respirar comigo agora</button>
    <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fff" opacity=".12"/><circle cx="60" cy="60" r="38" fill="#fff" opacity=".18"/><circle cx="60" cy="60" r="20" fill="#ffd166"/></svg></div>
   <div class="sec"><h3>Ferramentas</h3></div>
   <div id="tools"></div>
-  <div class="card" id="coach"><h3>Orientação para o seu caso</h3><p class="sub">Conte o que aconteceu e receba um plano com frases prontas para a idade.</p>
-   <label style="margin-top:12px">Idade<select id="cAge"></select></label>
-   <label style="margin-top:10px">O que está acontecendo?<textarea id="cTxt" maxlength="1200" placeholder="Ex.: Toda noite, quando peço para desligar o videogame, ele grita e diz que eu sou injusta."></textarea></label>
-   <div class="row" style="margin-top:12px"><button class="btn sm" id="cBtn">Montar plano</button><button class="btn sm ghost" id="cStop" hidden>Parar</button></div>
-   <div class="ai-out" id="cOut" hidden></div><p class="base" id="cNote" style="margin-top:8px">Gerado por inteligência artificial: apoio, não diagnóstico.</p></div>
   <div class="sec"><h3>Situações do dia a dia</h3></div>
   <label class="sr" for="gq">Buscar no guia</label><input id="gq" type="search" placeholder="Buscar: birra, tela, dormir, irmãos..." style="margin-bottom:12px;background:var(--card);border:0;box-shadow:var(--sh)">
   <div class="chips" id="gAge"></div>
   <div id="guide"></div>
   <div class="card"><h3>Quando buscar ajuda profissional</h3><ul style="margin:8px 0 0;padding-left:18px;font-size:14px">
    <li>Birras intensas e frequentes depois dos 7 anos, ou que machucam alguém.</li><li>Tristeza, irritação ou isolamento por mais de duas semanas.</li><li>Mudanças grandes no sono, no apetite ou nas notas.</li><li>Medos que impedem de ir à escola ou de dormir.</li><li>Qualquer fala sobre se machucar ou não querer viver: busque ajuda no mesmo dia. CVV: 188, 24 horas.</li></ul></div>
+  <div class="card"><h3>Como encontrar um psicólogo</h3><div style="display:grid;gap:10px;margin-top:10px;font-size:14px">
+   <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">1</i><p><b>Confira o registro.</b> Todo psicólogo tem CRP. Consulte o nome no Cadastro Nacional do Conselho Federal de Psicologia: <a href="https://cadastro.cfp.org.br" style="color:var(--pri);font-weight:600">cadastro.cfp.org.br</a></p></div>
+   <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">2</i><p><b>Pergunte a abordagem.</b> Para crianças e famílias, as de melhor evidência são a terapia cognitivo-comportamental infantil, a terapia de interação pais-criança e os programas de orientação de pais.</p></div>
+   <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">3</i><p><b>Opções gratuitas ou de baixo custo.</b> Unidade Básica de Saúde e CAPS infantojuvenil pelo SUS, e clínicas-escola de psicologia das universidades.</p></div>
+   <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">4</i><p><b>Urgência.</b> CVV 188 (apoio emocional, 24h), SAMU 192, e Disque 100 para violência contra crianças.</p></div>
+  </div></div>
  </div>
  <nav class="nav" data-nav="pais" aria-label="Seções"></nav>
 </section>
@@ -631,7 +655,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 function week(off=0){const d=new Date(),m=new Date(d);m.setDate(d.getDate()-(d.getDay()+6)%7+off*7);return [...Array(7)].map((_,i)=>{const x=new Date(m);x.setDate(m.getDate()+i);return x})}
 const mk=r=>({id:uid(),block:r[0],title:r[1],kind:r[2],time:r[3],min:r[4],eff:r[5]||'leve',done:{}});
-const EMPTY=()=>({v:3,example:false,kids:[],cur:null,tasks:{},ci:{},mom:[],special:{},goals:[],deals:[],meet:{},contrib:{}});
+const EMPTY=()=>({chat:[],v:3,example:false,kids:[],cur:null,tasks:{},ci:{},mom:[],special:{},goals:[],deals:[],meet:{},contrib:{}});
 
 function seed(){
  const a={id:uid(),name:'Lia',age:7,color:COLORS[0],screen:90,zones:['mesa','quarto']};
@@ -684,7 +708,7 @@ document.querySelectorAll('[data-sb]').forEach(e=>e.innerHTML=SB);
 document.querySelectorAll('[data-ico]').forEach(e=>e.insertAdjacentHTML('afterbegin',ic(e.dataset.ico)));
 document.querySelectorAll('[data-back]').forEach(e=>e.innerHTML=ic('back'));
 document.querySelectorAll('[data-chev]').forEach(e=>e.innerHTML=`<span class="chev">${ic('right')}</span>`);
-const NAV=[['inicio','Início','home'],['tarefas','Tarefas','tasks'],null,['agenda','Agenda','cal'],['perfil','Perfil','user']];
+const NAV=[['inicio','Início','home'],['tarefas','Tarefas','tasks'],null,['pais','Pais','heart'],['perfil','Perfil','user']];
 document.querySelectorAll('[data-nav]').forEach(n=>{const cur=n.dataset.nav;n.innerHTML=NAV.map(x=>x?`<a href="#${x[0]}" ${x[0]===cur?'aria-current="page"':''}>${ic(x[2])}${x[1]}</a>`:`<button class="fab" data-fab aria-label="Adicionar">${ic('plus',2.4)}</button>`).join('')});
 
 /* ================= INÍCIO ================= */
@@ -709,8 +733,9 @@ function rInicio(){
  $('today').innerHTML=nx.map(x=>`<button class="tli${isDone(x,t)?' done':''}" data-id="${x.id}"><span class="ck">${ic('check',3)}</span><span style="flex:1"><b>${esc(x.title)}</b><small>${x.time?esc(x.time):'Livre'}${x.min?' · '+x.min+' min':''}</small></span></button>`).join('')||'<p class="empty" style="margin:12px 0">Nenhuma tarefa ainda.</p>';
  rTree();
 }
-const QUICK=[['Nova tarefa','plus','var(--pri2)','var(--pri)',()=>taskSheet()],['Guia dos pais','guide','var(--warnS)','#c98208',()=>go('pais')],['Agenda','cal','var(--tealS)','var(--teal)',()=>go('agenda')],['Metas','target','var(--pinkS)','var(--pink)',()=>go('metas')]];
+const QUICK=[['Nova tarefa','plus','var(--pri2)','var(--pri)',()=>taskSheet()],['Agenda','cal','var(--tealS)','var(--teal)',()=>go('agenda')],['Metas','target','var(--pinkS)','var(--pink)',()=>go('metas')],['Respirar','wind','var(--warnS)','#c98208',()=>openBreath()]];
 $('quick').innerHTML=QUICK.map((q,i)=>`<button class="qa" data-q="${i}"><i style="background:${q[2]};color:${q[3]}">${ic(q[1])}</i>${q[0]}</button>`).join('');
+$('toPais').onclick=()=>go('pais');
 $('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)QUICK[b.dataset.q][4]()});
 $('moods').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!kid())return;const t=dk();S.ci[t]=S.ci[t]||{};S.ci[t][S.cur]={m:b.dataset.m,at:Date.now()};save();render();if(MD[b.dataset.m].act)toast('Que tal respirar antes?','Respirar',openBreath)});
 $('adapt').addEventListener('click',e=>{if(e.target.closest('[data-breath]'))openBreath()});
@@ -903,28 +928,36 @@ function rGuide(){const q=norm($('gq').value.trim());const it=GUIDE.filter(g=>(g
  $('guide').innerHTML=it.map(g=>`<details class="g"><summary><b>${g.t}</b><small>${g.a}</small>${ic('down')}</summary><div class="gb"><div><h4>O que acontece por dentro</h4><p>${g.por}</p></div><div><h4>Na hora</h4><div class="say">${g.hora.map(h=>`<p>${h}</p>`).join('')}</div></div><div><h4>Depois, com todos calmos</h4><p>${g.depois}</p></div><div><h4>Para prevenir</h4><ul>${g.prev.map(p=>`<li>${p}</li>`).join('')}</ul></div><div><h4>Evite</h4><p class="base" style="font-size:14px">${g.evite}</p></div><p class="base">Base: ${g.base}</p></div></details>`).join('')||'<p class="empty">Nada encontrado. Descreva o caso em "Orientação para o seu caso".</p>'}
 addEventListener('claude:export',e=>e.detail.setRows('#guide',GUIDE.map(g=>({'Situação':g.t,'Idade':g.a,'Por dentro':g.por,'Na hora':g.hora.join(' '),'Depois':g.depois,'Prevenir':g.prev.join(' '),'Evite':g.evite,'Base':g.base}))));
 
-/* coach */
+/* sessão de orientação */
 $('cAge').innerHTML=[...Array(17)].map((_,i)=>`<option value="${i+2}">${i+2} anos</option>`).join('');
 let sample=null,ctl=null;
-const NOAI='A orientação personalizada aparece quando o app está aberto no Claude. Use o guia de situações abaixo.';
-$('cBtn').onclick=async()=>{
- const txt=$('cTxt').value.trim(),out=$('cOut');
- if(txt.length<10){$('cNote').textContent='Conte um pouco mais sobre a situação.';return}
+const NOAI='A sessão com a orientadora funciona com o app aberto no Claude. Enquanto isso, use as ferramentas e as situações abaixo.';
+const HELLO='Oi! Sou a orientadora do Tempo Bom. Aqui você pode falar sem julgamento sobre o que está difícil com seu filho: birras, telas, brigas, escola, sono, adolescência.\n\nMe conta: o que aconteceu, e com que frequência isso acontece?';
+const TOPICS=['Birras e explosões','Não quer ajudar em casa','Briga por tela','Brigas entre irmãos','Adolescente fechado','Medo e ansiedade','Perdi a paciência'];
+const SYS=a=>`Você é a orientadora parental do app Tempo Bom, numa conversa com um pai, mãe ou cuidador. Siga a psicologia do desenvolvimento atual e baseada em evidências: Soluções Colaborativas e Proativas (Ross Greene), cérebro integrado e janela de tolerância (Daniel Siegel e Tina Bryson), coaching emocional e proporção 5:1 (John Gottman), ruptura e reparação (Ed Tronick, Becky Kennedy), programa SPACE para ansiedade (Eli Lebowitz), habilidades PRIDE da terapia de interação pais-criança, funções executivas (Russell Barkley), mentalidade de crescimento (Carol Dweck) e Teoria da Autodeterminação.
+Como conduzir: acolha primeiro o sentimento do adulto, sem julgar. Se faltar informação, faça uma pergunta de cada vez. Depois ofereça: o que pode estar por trás, 2 ou 3 frases prontas entre aspas para dizer na hora, e um passo concreto para esta semana. Respostas curtas, até 170 palavras, em português do Brasil, texto simples sem markdown nem asteriscos.
+Limites: você não é psicoterapia e não faz diagnóstico. Nada de punição física, humilhação ou ameaças. Se houver sinais de risco (fala de autolesão ou suicídio, violência, abuso), diga com cuidado para buscar ajuda imediata: CVV 188, SAMU 192, Disque 100 ou Conselho Tutelar. Quando o problema for intenso ou durar semanas, sugira um psicólogo infantil.
+A criança tem ${a} anos.`;
+function rChat(){const M=S.chat||[];$('cMsgs').innerHTML='';const all=[{role:'assistant',content:HELLO},...M];for(const m of all){const d=document.createElement('div');d.className='bub '+(m.role==='user'?'me':'ai');d.textContent=m.content;$('cMsgs').appendChild(d)}
+ $('cTopics').innerHTML=M.length?'':TOPICS.map(t=>`<button class="chip" type="button" data-topic="${esc(t)}">${esc(t)}</button>`).join('');$('cMsgs').scrollTop=$('cMsgs').scrollHeight}
+async function send(txt){
+ txt=txt.trim();if(!txt)return;
  if(!sample){$('cNote').textContent=NOAI;return}
- ctl=new AbortController();out.hidden=false;out.textContent='Pensando no seu caso...';$('cStop').hidden=false;$('cBtn').disabled=true;
- const prompt=`Você é um orientador parental que segue a psicologia do desenvolvimento mais atual e baseada em evidências: Soluções Colaborativas e Proativas (Ross Greene), cérebro integrado e janela de tolerância (Daniel Siegel e Tina Bryson), coaching emocional e proporção 5:1 (John Gottman), reparação de vínculo (Ed Tronick, Becky Kennedy), programa SPACE para ansiedade (Eli Lebowitz), habilidades PRIDE da PCIT, funções executivas (Russell Barkley), mentalidade de crescimento (Carol Dweck) e Teoria da Autodeterminação. Nada de punição física, humilhação, ameaças ou recompensas por tudo. Não faça diagnóstico.
-Responda em português do Brasil, texto simples sem markdown, no máximo 330 palavras, nestas partes, cada título sozinho numa linha terminando com dois-pontos:
-O que pode estar por trás:
-Na hora (3 frases prontas entre aspas):
-Depois, com todos calmos:
-Para esta semana (3 ações concretas):
-Quando procurar ajuda:
-Idade: ${$('cAge').value} anos.
-Situação descrita pelo responsável: """${txt}"""`;
- try{const r=await sample(prompt,{signal:ctl.signal,cache:false,onText:({text})=>{out.textContent=text}});out.textContent=r.text}
- catch(err){if(err&&err.code==='not_granted')$('coach').hidden=true;else out.textContent=err&&err.code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em alguns minutos.':(err&&err.text)||'Não foi possível gerar agora. Tente novamente.'}
- $('cStop').hidden=true;$('cBtn').disabled=false;
-};
+ S.chat=S.chat||[];S.chat.push({role:'user',content:txt});save();$('cTxt').value='';rChat();
+ const bub=document.createElement('div');bub.className='bub ai';bub.textContent='Pensando...';$('cMsgs').appendChild(bub);$('cMsgs').scrollTop=$('cMsgs').scrollHeight;
+ ctl=new AbortController();$('cStop').hidden=false;$('cBtn').disabled=true;
+ const hist=S.chat.slice(-16).map(m=>({role:m.role,content:m.content}));
+ while(hist.length&&hist[0].role!=='user')hist.shift();
+ hist[0]={role:'user',content:SYS($('cAge').value)+'\n\nMensagem do responsável:\n'+hist[0].content};
+ try{const r=await sample(hist,{signal:ctl.signal,cache:false,onText:({text})=>{bub.textContent=text;$('cMsgs').scrollTop=$('cMsgs').scrollHeight}});S.chat.push({role:'assistant',content:r.text});save()}
+ catch(err){if(err&&err.code==='not_granted'){$('cNote').textContent=NOAI}bub.textContent=err&&err.code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em alguns minutos.':(err&&err.text)||'Não consegui responder agora. Tente novamente.';if(err&&err.text){S.chat.push({role:'assistant',content:err.text});save()}}
+ $('cStop').hidden=true;$('cBtn').disabled=false;rChat();
+}
+$('cBtn').innerHTML=ic('arrowUp',2.4);
+$('cForm').addEventListener('submit',e=>{e.preventDefault();send($('cTxt').value)});
+$('cTxt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('cTxt').value)}});
+$('cTopics').addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if(b){$('cTxt').value='Quero ajuda com: '+b.dataset.topic.toLowerCase()+'. ';$('cTxt').focus()}});
+$('cNew').onclick=()=>{const old=S.chat;S.chat=[];save();rChat();if(old&&old.length)toast('Nova sessão iniciada','Desfazer',()=>{S.chat=old;save();rChat()})};
 $('cStop').onclick=()=>ctl&&ctl.abort();
 
 
@@ -974,7 +1007,7 @@ function rPerfil(){
  $('pfG').textContent=k?S.goals.filter(g=>g.kid===k.id).length:0;
  $('pfC').textContent=k?w.filter(d=>S.special[d]&&S.special[d][k.id]).length:0;
  const nn=notes().length;
- const M=[['target','Minhas metas','',()=>go('metas')],['bell','Notificações',nn?`<span class="num">${nn}</span>`:'',notifSheet],['guide','Guia dos pais','',()=>go('pais')],['talk','Combinados',String(S.deals.filter(d=>k&&d.kid===k.id).length),dealsSheet],['screen','Plano de mídia','',mediaSheet],['people','Família',S.kids.length+' filhos',famSheet],['data','Seus dados','',dataSheet],['info','Sobre e referências','',aboutSheet]];
+ const M=[['target','Minhas metas','',()=>go('metas')],['bell','Notificações',nn?`<span class="num">${nn}</span>`:'',notifSheet],['guide','Espaço dos pais','',()=>go('pais')],['talk','Combinados',String(S.deals.filter(d=>k&&d.kid===k.id).length),dealsSheet],['screen','Plano de mídia','',mediaSheet],['people','Família',S.kids.length+' filhos',famSheet],['data','Seus dados','',dataSheet],['info','Sobre e referências','',aboutSheet]];
  $('pfMenu').innerHTML=M.map((m,i)=>`<button data-pm="${i}">${ic(m[0])}<span>${m[1]}</span><em>${m[2]}</em><span class="chev" style="flex:none">${ic('right')}</span></button>`).join('');
  $('pfMenu').onclick=e=>{const b=e.target.closest('[data-pm]');if(b)M[b.dataset.pm][3]()};
 }
@@ -1045,7 +1078,7 @@ function layout(){
 addEventListener('resize',layout);
 addEventListener('hashchange',()=>{route();if(!show)scrollTo(0,0)});
 
-function render(){document.querySelectorAll('.av[data-kid]').forEach(e=>setAv(e,kid()));const nn=kid()?notes().length:0;document.querySelectorAll('[data-bell]').forEach(e=>e.innerHTML=ic('bell')+(nn?'<span class="badge"></span>':''));rInicio();rTarefas();rAgenda();rEvol();rMetas();rPerfil();const k=kid();if(k)$('cAge').value=String(k.age)}
+function render(){rChat();document.querySelectorAll('.av[data-kid]').forEach(e=>setAv(e,kid()));const nn=kid()?notes().length:0;document.querySelectorAll('[data-bell]').forEach(e=>e.innerHTML=ic('bell')+(nn?'<span class="badge"></span>':''));rInicio();rTarefas();rAgenda();rEvol();rMetas();rPerfil();const k=kid();if(k)$('cAge').value=String(k.age)}
 rGuide();
 
 function start(d){S=fixState(d)||load();render();layout()}
