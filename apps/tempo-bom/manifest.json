@@ -1,10 +1,10 @@
 {
-  "name": "Ninho: rotina em família",
-  "short_name": "Ninho",
+  "name": "Tempo Bom: rotina e conexão em família",
+  "short_name": "Tempo Bom",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#fffdf7",
-  "theme_color": "#ffc83d",
+  "background_color": "#f4f5fc",
+  "theme_color": "#5b5bf0",
   "lang": "pt-BR",
   "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }
