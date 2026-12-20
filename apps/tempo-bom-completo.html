@@ -2184,6 +2184,7 @@ function rFamiliaTab(){const w=wkKey(),v=S.semanal[w]||{},ws=Object.keys(S.seman
  <div class="card"><h3>Nesta semana</h3><div class="g2" style="margin-top:8px">${[['Missões fora da tela',mis],['Momentos de conexão',con],['Planos ativos',A.length],['Ações do plano feitas',adh==null?'—':adh+'% dos dias']].map(x=>`<div class="stat"><div><small>${x[0]}</small><b>${x[1]}</b></div></div>`).join('')}</div></div>`}
 
 /* ---------- privacidade, PIN e referências ---------- */
+let dlNs=null;
 const AI_API=(document.querySelector('meta[name="tempo-bom-api"]')||{}).content||'';
 const provedor=()=>sample?'claude':AI_API?'backend':null;
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -2200,7 +2201,10 @@ function privSheet(){let arm=false;const pv=provedor();
  <p class="base">${S.familia.consent?`Consentimento registrado em ${S.familia.consent.d.split('-').reverse().join('/')}.`:'Consentimento ainda não registrado.'} Sem anúncios e sem uso dos dados para treinar modelos de IA.</p>`,b=>{
   $('pvIa').onchange=e=>{S.iaCtx=e.target.checked;if(S.familia.consent)S.familia.consent.ia=S.iaCtx;save()};
   $('pvD').onchange=e=>{S.chatDias=+e.target.value;purgeChat();save();rChat()};
-  $('pvE').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download=`tempo-bom-dados-${dk()}.json`;document.body.appendChild(a);a.click();a.remove();$('pvM').textContent='Arquivo gerado. Guarde em lugar seguro: ele tem dados dos seus filhos.'};
+  $('pvE').onclick=async()=>{const filename=`tempo-bom-dados-${dk()}.json`,data=JSON.stringify(S,null,1),aviso='Arquivo gerado. Guarde em lugar seguro: ele tem dados dos seus filhos.';
+   if(dlNs){try{await dlNs.save({filename,data});$('pvM').textContent=aviso}catch(e){$('pvM').textContent='O download não foi feito. Tente de novo ou use "Copiar ou importar dados".'}return}
+   if(window.claude){$('pvM').textContent='Nesta visualização o download não está disponível. Use "Copiar ou importar dados".';return}
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;document.body.appendChild(a);a.click();a.remove();$('pvM').textContent=aviso};
   $('pvC').onclick=dataSheet;
   $('pvH').onclick=()=>{S.chat=[];save();rChat();$('pvM').textContent='Conversas apagadas.'};
   $('pvX').onclick=()=>{if(!arm){arm=true;$('pvX').textContent='Toque de novo para apagar tudo';return}try{localStorage.removeItem(KEY)}catch(e){}S=seed();S.example=true;save();closeSheet();location.hash='';render();layout();toast('Tudo apagado. O app voltou ao início.')};
@@ -2262,7 +2266,7 @@ function start(d){S=fixState(d)||load();purgeChat();save();render();layout()}
 const hot=window.claude&&window.claude.hot;
 if(hot){hot.snapshot(()=>S);hot.ready(start)}else start();
 
-aiNote();if(window.claude&&window.claude.use){window.claude.use('sample').then(s=>{sample=s;aiNote()}).catch(()=>aiNote())}
+aiNote();if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{dlNs=d}).catch(()=>{});window.claude.use('sample').then(s=>{sample=s;aiNote()}).catch(()=>aiNote())}
 }
 </script>
 </body>
