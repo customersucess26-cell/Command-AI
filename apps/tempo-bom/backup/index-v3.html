@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tempo Bom rotina em família</title>
+<meta name="claude:search" content="Aplicativo de rotina e conexão em família para crianças e adolescentes, mostrado como várias telas de celular lado a lado: boas-vindas em fundo escuro com logo, selos e foto da família no sofá, início com progresso do dia, evolução com gráficos, tarefas, agenda, metas, perfil e espaço dos pais com sessão de conversa com orientadora parental por IA e o Almanaque do resgate, um guia de técnicas de terapeutas infantis com plano de 4 semanas. Tem check-in de emoções, timer visual, placar de conexão entre pais e filhos, conversa colaborativa, roteiro de reparação e tempo especial. Visual de app moderno em lavanda e azul-índigo, com cartões brancos e barra inferior com botão de adicionar.">
+<meta name="theme-color" content="#5b5bf0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7fd,#0f1124);--stage:light-dark(#e9ebf8,#0a0c1b);--card:light-dark(#ffffff,#1a1d38);
+--ink:light-dark(#1a1d33,#eef0ff);--mute:light-dark(#8b90a7,#9fa4c4);--line:light-dark(#eef0f7,#272b4d);--soft:light-dark(#f1f2fa,#22264a);
+--pri:#5b5bf0;--pri2:light-dark(#ececfe,#262966);--priInk:light-dark(#4b4be0,#b3b4ff);--navy:light-dark(#1d2445,#0a0c1f);
+--priA:#7b7cf5;--priD:#4545d8;--rgb:91,91,240;--bn1:#2a2f6b;--bn2:#1d2445;--g1:#8b5cf6;--g2:#3b8af2;--hl1:#b9a5ff;--hl2:#6d6df5;--wglow:#2a2360;--wbg:#0e0f22;--wbgA:14,15,34;
+--sh:0 6px 22px light-dark(rgba(82,90,170,.08),rgba(0,0,0,.35));
+--ok:#21b07a;--okS:light-dark(#e3f7ee,#163a2f);--warn:#f29d1f;--warnS:light-dark(#fff2de,#3a2e14);--red:#f0525a;--redS:light-dark(#ffe9ea,#3d1d24);
+--teal:#1fb3a6;--tealS:light-dark(#e0f6f3,#163734);--pink:#e352a7;--pinkS:light-dark(#fde8f3,#3a1a30);--sky:#3b8af2;--skyS:light-dark(#e6efff,#172a4a)}
+:root[data-pal=azul]{--pri:#1877f2;--pri2:light-dark(#e7f1ff,#142c55);--priInk:light-dark(#0b62d6,#8dbcff);--navy:light-dark(#0f2a52,#081428);--priA:#4c9bff;--priD:#0d5fd0;--rgb:24,119,242;--bn1:#16407e;--bn2:#0f2a52;--g1:#3b9bff;--g2:#0a66c2;--hl1:#8fc2ff;--hl2:#3b8af2;--wglow:#13386e;--wbg:#071226;--wbgA:7,18,38}
+:root[data-pal=verde]{--pri:#128c7e;--pri2:light-dark(#e0f5ef,#123a34);--priInk:light-dark(#0c7266,#7fe0c4);--navy:light-dark(#0c3a35,#061c1a);--priA:#25d366;--priD:#075e54;--rgb:18,140,126;--bn1:#11544c;--bn2:#0c3a35;--g1:#25d366;--g2:#128c7e;--hl1:#8ff0b5;--hl2:#25d366;--wglow:#0f4a40;--wbg:#061a17;--wbgA:6,26,23}
+:root[data-pal=coral]{--pri:#e1306c;--pri2:light-dark(#fde7ef,#3d1628);--priInk:light-dark(#c01f58,#ff9cbd);--navy:light-dark(#3a1238,#1a0819);--priA:#f77737;--priD:#c13584;--rgb:225,48,108;--bn1:#5b1a55;--bn2:#3a1238;--g1:#f77737;--g2:#c13584;--hl1:#ffb38a;--hl2:#ff5f8f;--wglow:#4a1440;--wbg:#16081a;--wbgA:22,8,26}
+.pals{display:grid;gap:10px;margin-top:12px}
+.palo{display:flex;align-items:center;gap:14px;padding:12px;border-radius:16px;border:2px solid var(--line);background:var(--card);text-align:left;width:100%}
+.palo[aria-pressed=true]{border-color:var(--pri)}
+.palo .sw{display:flex;flex:none}.palo .sw i{width:26px;height:26px;border-radius:50%;border:2px solid var(--card);margin-left:-8px}.palo .sw i:first-child{margin-left:0}
+.palo b{display:block;font-size:15px}.palo small{color:var(--mute);font-size:12.5px}
+.palo .ck{margin-left:auto;width:24px;height:24px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+h1{font-size:34px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+h3{font-size:15px;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:10px}
+input,select,textarea{font-size:16px;width:100%;min-height:46px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg)}
+textarea{min-height:96px;resize:vertical}
+label{display:grid;gap:6px;font-size:13.5px;font-weight:600}
+svg{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== celular (uma tela por vez) ===== */
+.stage{max-width:480px;margin:0 auto}
+.phone{position:relative;background:var(--bg)}
+.phone[hidden]{display:none}
+.sb{display:none}
+.scr{padding:calc(16px + env(safe-area-inset-top,0px)) 18px 116px}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(60,70,140,.08);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 6px calc(10px + env(safe-area-inset-bottom,0px));z-index:30}
+
+/* ===== vitrine (computador): todas as telas lado a lado ===== */
+body.show{background:var(--stage);min-height:100%}
+body.show .stage{max-width:none;display:grid;gap:28px;justify-content:center;padding:28px;grid-template-columns:repeat(var(--cols),375px)}
+body.show .phone{display:flex!important;flex-direction:column;width:375px;height:812px;border-radius:44px;overflow:hidden;box-shadow:0 24px 60px rgba(70,80,160,.16),0 0 0 1px light-dark(#ffffff,#262a4d);scroll-margin:28px}
+body.show .phone.flash{box-shadow:0 0 0 4px var(--pri),0 24px 60px rgba(70,80,160,.25)}
+body.show .sb{display:flex;align-items:center;justify-content:space-between;padding:16px 28px 4px;font-weight:700;font-size:14px;flex:none;position:relative;z-index:2}
+body.show .sb svg{height:12px;width:auto}
+body.show .scr{flex:1;overflow-y:auto;padding-top:8px;scrollbar-width:none}
+body.show .scr::-webkit-scrollbar{display:none}
+body.show .nav{position:absolute;transform:none;left:0;bottom:0;max-width:none}
+body.show .welcome{min-height:0;height:auto;flex:1;overflow:hidden}
+
+/* ===== peças comuns ===== */
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:16px;min-height:48px}
+.hd .t{flex:1}
+.hd small{color:var(--mute);font-size:14px;font-weight:500}
+.ib{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;position:relative;flex:none}
+.ib svg{width:22px;height:22px}
+.ib .badge{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px;flex:none;box-shadow:0 0 0 3px var(--card)}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.sub{color:var(--mute);font-size:13px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}
+.sec h3{font-size:16px}
+.link{color:var(--pri);font-weight:600;font-size:13.5px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:16px;background:var(--pri);color:#fff;font-weight:600;width:100%;text-decoration:none}
+.btn.dark{background:light-dark(var(--navy),var(--pri));border-radius:999px}
+.btn.soft{background:var(--pri2);color:var(--priInk)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:13.5px;border-radius:12px;width:auto}
+.btn svg{width:18px;height:18px}
+.pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:8px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px;margin:0 -2px 14px;scrollbar-width:none}
+.chip{flex:none;padding:8px 16px;border-radius:999px;background:var(--card);font-weight:500;font-size:13px;color:var(--mute);box-shadow:var(--sh);min-height:38px}
+.chip[aria-pressed=true]{background:var(--pri);color:#fff;font-weight:600}
+.empty{padding:16px;border:2px dashed var(--line);border-radius:16px;color:var(--mute);font-size:13.5px;text-align:center}
+.ring{position:relative;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:800}
+.prog{display:flex;align-items:center;gap:18px}
+.chev{width:20px;height:20px;color:var(--mute);flex:none}
+
+/* boas-vindas */
+.welcome{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:600px;background:radial-gradient(120% 60% at 85% 0%,var(--wglow) 0%,transparent 60%),var(--wbg);color:#fff;overflow:hidden}
+.welcome>*{position:relative;z-index:1}
+.welcome .wt{padding:calc(28px + env(safe-area-inset-top,0px)) 24px 0;z-index:2}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--g1),var(--pri) 55%,var(--g2));display:grid;place-items:center;box-shadow:0 10px 28px rgba(var(--rgb),.45)}
+.logo svg{width:30px;height:30px}
+.brand span{font-size:26px;letter-spacing:-.02em;font-weight:300}.brand b{font-weight:800}
+.welcome h1{margin:26px 0 12px;color:#fff;font-size:36px;line-height:1.08;letter-spacing:-.03em}
+.welcome h1 span{background:linear-gradient(90deg,var(--hl1),var(--hl2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome .l{color:#c9cbe4;font-size:15px;max-width:22em}
+.wline{width:84px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--g1),var(--g2));margin:18px 0 16px}
+.wbadges{display:grid;gap:10px;justify-items:start}
+.wbadges div{display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13.5px;line-height:1.25;min-width:170px}
+.wbadges i{width:34px;height:34px;display:grid;place-items:center;flex:none}.wbadges svg{width:28px;height:28px}
+.wphoto{margin-top:-96px;z-index:0;flex:1 1 0;min-height:200px}
+.wphoto img{display:block;width:100%;height:100%;object-fit:cover;object-position:64% 18%}
+.wphoto::before,.wphoto::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.wphoto::before{top:0;height:46%;background:linear-gradient(180deg,var(--wbg) 0%,rgba(var(--wbgA),.75) 35%,rgba(var(--wbgA),0) 100%)}
+.wphoto::after{bottom:0;height:34%;background:linear-gradient(0deg,var(--wbg) 0%,rgba(var(--wbgA),.6) 45%,rgba(var(--wbgA),0) 100%)}
+.wb{padding:0 24px calc(22px + env(safe-area-inset-bottom,0px));margin-top:-70px;z-index:2}
+.wb .btn.dark{background:linear-gradient(90deg,var(--g1),var(--g2));box-shadow:0 12px 30px rgba(var(--rgb),.5);min-height:58px;font-size:17px;border-radius:20px}
+.wb p{text-align:center;margin-top:14px;font-size:13px;color:#aeb1cf;display:flex;gap:8px;justify-content:center;align-items:center}
+.wb p svg{width:16px;height:16px}
+.wb p a{color:#c4c5ff;font-weight:600;text-decoration:none}
+@media (max-height:740px){.welcome h1{font-size:31px;margin-top:18px}.wline{margin:12px 0}.wbadges div{padding:6px 14px 6px 8px}.welcome .l{display:none}.wphoto{margin-top:-40px}.wb{margin-top:-56px}}
+body.show #p-boasvindas .sb{position:absolute;left:0;right:0;top:0;color:#fff;z-index:3}
+body.show #p-boasvindas .welcome .wt{padding-top:56px}
+
+/* início */
+.hello h2{display:flex;gap:8px;align-items:center}
+.hello h2 svg{width:22px;height:22px}
+.stat{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.stat i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.stat i svg{width:20px;height:20px}
+.stat small{display:block;color:var(--mute);font-size:12px;font-weight:500;line-height:1.2}
+.stat b{font-size:18px;font-weight:700}
+.qa{display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--ink);text-align:center;line-height:1.2;text-decoration:none}
+.qa i{width:54px;height:54px;border-radius:18px;display:grid;place-items:center}
+.qa i svg{width:24px;height:24px}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.mood{display:grid;justify-items:center;gap:2px;padding:8px 2px;border-radius:14px;font-size:11.5px;font-weight:600;color:var(--mute);border:2px solid transparent;min-height:44px;background:var(--soft)}
+.mood svg{width:32px;height:32px}
+.mood[aria-pressed=true]{border-color:var(--pri);color:var(--ink);background:var(--pri2)}
+.adapt{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--pri2);display:flex;gap:12px;align-items:center;font-size:13.5px}
+.adapt p{flex:1}
+.adapt b{display:block}
+.tl{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:4px 16px}
+.tli{display:flex;gap:12px;align-items:center;padding:12px 0;width:100%;text-align:left}
+.tli+.tli{border-top:1px solid var(--line)}
+.tli .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.tli .ck svg{width:14px;height:14px;color:#fff;opacity:0}
+.tli.done .ck{background:var(--ok);border-color:var(--ok)}
+.tli.done .ck svg{opacity:1}
+.tli b{display:block;font-weight:600;font-size:14.5px}
+.tli small{color:var(--mute);font-size:12.5px}
+.tree .tw{position:relative;margin:12px -4px 0;border-radius:16px;overflow:hidden;background:#0a0e2c}
+.tree .tw img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;object-position:center 35%;transition:filter .6s}
+.tree .tw b{position:absolute;left:12px;bottom:10px;background:rgba(10,14,44,.7);color:#ffd166;font-size:12.5px;padding:4px 10px;border-radius:99px;font-weight:600}
+
+/* tarefas */
+.search{display:flex;gap:10px;margin-bottom:14px}
+.search div{flex:1;position:relative}
+.search div svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute)}
+.search input{padding-left:42px;background:var(--card);border:0;box-shadow:var(--sh);min-height:46px}
+.search .ib{background:var(--card);box-shadow:var(--sh);width:46px;height:46px}
+.task{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh);margin-bottom:10px}
+.task .c{width:24px;height:24px;border-radius:50%;border:2.5px solid currentColor;display:grid;place-items:center;flex:none}
+.task .c svg{width:13px;height:13px;color:#fff;opacity:0}
+.task.done .c{background:var(--ok);border-color:var(--ok)}
+.task.done .c svg{opacity:1}
+.task .tx{flex:1;text-align:left}
+.task .tx b{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.task.done .tx b{text-decoration:line-through;color:var(--mute)}
+.task .tx small{color:var(--mute);font-size:12.5px;display:flex;gap:5px;align-items:center}
+.task .tx small svg{width:12px;height:12px}
+
+/* agenda */
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mnav b{font-size:15px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:18px}
+.day{display:grid;justify-items:center;gap:4px;padding:10px 0;border-radius:14px;font-size:11.5px;color:var(--mute);font-weight:500;min-height:44px}
+.day b{font-size:17px;color:var(--ink);font-weight:600}
+.day[aria-pressed=true]{background:var(--pri);color:#dcdcff;box-shadow:0 8px 18px rgba(var(--rgb),.35)}
+.day[aria-pressed=true] b{color:#fff}
+.slot{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;margin-bottom:10px}
+.slot time{font-size:12px;color:var(--mute);font-weight:500;padding-top:12px}
+.ev{border-left:4px solid;border-radius:6px 14px 14px 6px;padding:10px 12px;text-align:left;width:100%}
+.ev b{display:block;font-size:14px;font-weight:600}
+.ev small{font-size:12px;color:var(--mute)}
+.ev.done{opacity:.55}
+.ev.done b{text-decoration:line-through}
+
+/* evolução */
+.seg{display:flex;gap:8px;margin-bottom:16px}
+.seg button{padding:9px 16px;border-radius:999px;font-size:13px;font-weight:500;color:var(--mute);background:var(--card);box-shadow:var(--sh);min-height:38px}
+.seg button[aria-pressed=true]{background:var(--pri);color:#fff;font-weight:600}
+.up{color:var(--ok);font-weight:700;display:flex;gap:4px;align-items:center;font-size:15px}
+.up.dn{color:var(--red)}
+.up svg{width:16px;height:16px}
+.chart{position:relative;margin-top:12px}
+.chart .yl{position:absolute;left:0;top:-6px;bottom:18px;display:flex;flex-direction:column;justify-content:space-between;font-size:10.5px;color:var(--mute)}
+.chart svg{margin-left:34px;width:calc(100% - 34px);height:110px;overflow:visible}
+.chart .xl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-left:34px;font-size:10.5px;color:var(--mute);text-align:center;margin-top:6px}
+.donut{display:flex;gap:16px;align-items:center;margin-top:10px}
+.donut svg{width:118px;height:118px;flex:none;transform:rotate(-90deg)}
+.leg{flex:1;display:grid;gap:5px;font-size:12.5px}
+.leg div{display:flex;align-items:center;gap:8px}
+.leg i{width:8px;height:8px;border-radius:50%;flex:none}
+.leg span{flex:1}
+.zone{display:flex;gap:5px;margin-top:10px}
+.zone span{flex:1;height:30px;border-radius:9px;display:grid;place-items:center;font-size:10.5px;font-weight:600;color:#fff}
+.pick{display:flex;gap:6px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--card);box-shadow:var(--sh);font-size:12.5px;font-weight:500}
+.pick svg{width:14px;height:14px}
+
+/* metas */
+.banner{background:linear-gradient(135deg,var(--bn1),var(--bn2) 60%);color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden;margin-bottom:6px;min-height:130px}
+.banner h2{color:#fff;font-size:20px}
+.banner p{color:#c9cdf0;font-size:13px;margin:6px 0 12px;max-width:15em}
+.banner svg.deco{position:absolute;right:0;bottom:0;width:150px}
+.banner .btn{width:auto;position:relative}
+.goal{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh);margin-bottom:10px;width:100%;text-align:left}
+.goal>i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+.goal>i svg{width:24px;height:24px}
+.goal div{flex:1}
+.goal b{display:block;font-weight:600;font-size:14.5px}
+.goal small{color:var(--mute);font-size:12.5px}
+.goal .bar{height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.goal .bar u{display:block;height:100%;border-radius:3px}
+
+/* perfil */
+.prof{background:var(--navy);color:#fff;border-radius:24px;padding:20px;margin-bottom:16px}
+.prof .av{width:72px;height:72px;font-size:28px;box-shadow:0 0 0 3px #ffffff,0 0 0 6px #ffffff30}
+.prof h2{margin-top:14px;color:#fff}
+.prof small{color:#b9bde6;font-size:13px}
+.prof .ib{color:#fff}
+.pst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#ffffff12;border-radius:16px;margin-top:16px;padding:12px 0;text-align:center}
+.pst div+div{border-left:1px solid #ffffff22}
+.pst b{display:block;font-size:20px}
+.pst small{font-size:12px}
+.menu{background:var(--card);border-radius:20px;box-shadow:var(--sh);overflow:hidden;margin-bottom:14px}
+.menu button,.menu a{display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;text-align:left;font-weight:500;min-height:54px;text-decoration:none}
+.menu>*+*{border-top:1px solid var(--line)}
+.menu svg{width:21px;height:21px;flex:none}
+.menu span{flex:1}
+.menu em{font-style:normal;color:var(--mute);font-size:13px}
+.menu .num{background:var(--warn);color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:11px;font-weight:700}
+
+/* pais */
+.sos{background:var(--pri);color:#fff;border-radius:20px;padding:18px;margin-bottom:6px;position:relative;overflow:hidden}
+.sos h2{color:#fff;font-size:19px}
+.sos p{color:#e3e3ff;font-size:13.5px;margin:6px 0 12px;max-width:19em}
+.sos .btn{background:#fff;color:var(--pri);width:auto}
+.sos svg.deco{position:absolute;right:-18px;bottom:-18px;width:120px;opacity:.9}
+.tool{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);margin-bottom:10px;width:100%;text-align:left}
+.tool i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.tool i svg{width:22px;height:22px}
+.tool div{flex:1}
+.tool b{display:block;font-size:14.5px;font-weight:600}
+.tool small{color:var(--mute);font-size:12.5px;line-height:1.35;display:block}
+.tool>svg{width:20px;height:20px;color:var(--mute)}
+details.g{background:var(--card);border-radius:16px;margin-bottom:10px;box-shadow:var(--sh)}
+details.g summary{list-style:none;cursor:pointer;padding:14px;display:flex;gap:10px;align-items:center;min-height:52px}
+details.g summary::-webkit-details-marker{display:none}
+details.g summary b{flex:1;font-size:14.5px;font-weight:600}
+details.g summary small{color:var(--mute);font-size:12px;white-space:nowrap}
+details.g summary svg{width:18px;height:18px;transition:transform .2s;flex:none;color:var(--mute)}
+details.g[open] summary svg{transform:rotate(180deg)}
+.gb{padding:0 14px 14px;display:grid;gap:10px;font-size:14px}
+.gb h4{margin:0 0 3px;font-size:12.5px;color:var(--priInk);font-weight:700}
+.gb ul{margin:0;padding-left:18px}
+.say{background:var(--pri2);border-radius:12px;padding:10px 12px;font-weight:500}
+.say p+p{margin-top:6px}
+.base{font-size:12px;color:var(--mute)}
+.sess{border:1.5px solid var(--pri2)}
+.msgs{display:grid;gap:8px;margin-top:12px;max-height:380px;overflow-y:auto;padding:2px}
+.bub{padding:10px 13px;border-radius:16px;max-width:90%;white-space:pre-wrap;font-size:14px;line-height:1.5}
+.bub.ai{background:var(--soft);border-bottom-left-radius:5px;justify-self:start}
+.bub.me{background:var(--pri);color:#fff;border-bottom-right-radius:5px;justify-self:end}
+.send{display:flex;gap:8px;align-items:flex-end}
+.send textarea{min-height:48px;max-height:140px;border-radius:16px}
+.num1{width:26px;height:26px;border-radius:50%;background:var(--pri2);color:var(--priInk);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;flex:none}
+.pcard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--priA),var(--priD));color:#fff;border-radius:20px;padding:16px;margin-top:14px;width:100%;text-align:left;box-shadow:0 10px 26px rgba(var(--rgb),.3)}
+.pcard i{width:48px;height:48px;border-radius:16px;background:#ffffff26;display:grid;place-items:center;flex:none}
+.pcard i svg{width:24px;height:24px}
+.pcard b{display:block;font-size:15px}
+.pcard small{color:#e1e1ff;font-size:12.5px;line-height:1.35;display:block}
+.ai-out{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:12px;margin-top:12px;font-size:14px}
+
+/* barra inferior */
+.nav a,.nav button.nb{display:grid;justify-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--mute);text-decoration:none;padding:6px 0;min-height:48px}
+.nav a svg{width:23px;height:23px}
+.nav a[aria-current=page]{color:var(--pri);font-weight:600}
+.fab{justify-self:center;width:56px;height:56px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;margin-top:-28px;box-shadow:0 10px 22px rgba(var(--rgb),.45)}
+.fab svg{width:26px;height:26px}
+
+/* folha e telas cheias */
+.shade{position:fixed;inset:0;background:rgba(16,18,38,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.shade[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet>.row.between{margin-bottom:12px}
+.sheet form{display:grid;gap:12px}
+.sheet .card{box-shadow:none;border:1.5px solid var(--line)}
+.full{position:fixed;inset:0;z-index:50;background:var(--pri);color:#fff;display:grid;place-items:center;padding:24px;text-align:center;overflow:auto}
+.full[hidden]{display:none}
+.full .in{max-width:420px;width:100%;display:grid;gap:16px;justify-items:center}
+.full h2{color:#fff}
+.full .btn{background:#fff;color:var(--pri)}
+.full .btn.ghost{background:transparent;color:#fff;border-color:#ffffff55}
+.full .link{color:#fff}
+.tring{width:min(66vw,250px);aspect-ratio:1;position:relative}
+.tring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tring b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(44px,12vw,60px);font-weight:800}
+.note5{background:#fff;color:var(--ink);padding:12px 16px;border-radius:14px;font-weight:600;font-size:14.5px}
+.ball{width:min(54vw,210px);aspect-ratio:1;border-radius:50%;background:#ffd166;transform:scale(.55);transition:transform 4s ease-in-out;box-shadow:0 0 0 18px #ffffff22}
+.ball.grow{transform:scale(1)}.ball.out{transition-duration:6s}
+.pride{display:grid;gap:8px;width:100%;text-align:left}
+.pride label{display:flex;gap:12px;align-items:flex-start;background:#ffffff1a;border-radius:14px;padding:12px;font-weight:400;font-size:14px}
+.pride input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+.pride b{display:block;font-size:14.5px}
+.steps{display:flex;gap:6px;margin-bottom:14px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--pri)}
+.script{background:var(--pri2);border-radius:14px;padding:14px;font-weight:500;white-space:pre-wrap}
+.tool.sheetrow{box-shadow:none;border:1.5px solid var(--line)}
+.alm{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.alm .wrap{max-width:780px;margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom,0px))}
+.alm .top{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px}
+.alm .top b{flex:1;font-size:16px}
+.ahero{background:linear-gradient(135deg,var(--bn1),var(--bn2) 65%);color:#fff;border-radius:24px;padding:22px;margin-bottom:14px;position:relative;overflow:hidden}
+.ahero h2{color:#fff;font-size:24px}.ahero p{color:#c9cdf0;font-size:14px;margin-top:8px;max-width:30em}
+.ahero .st{display:flex;gap:18px;margin-top:14px;font-size:12.5px;color:#c9cdf0}.ahero .st b{display:block;color:#fff;font-size:20px}
+.atabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:16px;padding:4px;box-shadow:var(--sh);margin-bottom:14px}
+.atabs button{min-height:44px;border-radius:12px;font-weight:600;color:var(--mute)}.atabs button[aria-selected=true]{background:var(--pri);color:#fff}
+.evd{display:inline-block;font-style:normal;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.evd.Forte{background:var(--okS);color:var(--ok)}.evd.Boa{background:var(--skyS);color:var(--sky)}.evd.Emergente{background:var(--warnS);color:var(--warn)}.evd.Consenso{background:var(--soft);color:var(--mute)}
+details.t summary{align-items:flex-start}details.t summary>span{flex:1;display:grid;gap:3px}details.t summary>span>b{font-size:15px}
+details.t summary em{font-style:normal;font-size:12.5px;color:var(--mute)}details.t summary .mt{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mute)}
+.gb ol{margin:0;padding-left:20px;display:grid;gap:5px}
+.wk{margin-bottom:14px}.wk h3{font-size:16px}.wk.now{border:2px solid var(--pri)}
+.wk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;cursor:pointer}
+.wk label:first-of-type{margin-top:10px}.wk input{width:22px;height:22px;flex:none;accent-color:var(--pri);margin:1px 0 0}
+.wk input:checked+span{color:var(--mute);text-decoration:line-through}
+.pbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:10px 0 4px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--priA),var(--pri));border-radius:99px}
+.acard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--bn1),var(--bn2) 70%);color:#fff;border-radius:20px;padding:16px;width:100%;text-align:left;margin-bottom:14px;box-shadow:var(--sh)}
+.acard i{width:48px;height:48px;border-radius:16px;background:#ffd166;color:#1d2445;display:grid;place-items:center;flex:none}.acard i svg{width:24px;height:24px}
+.acard b{display:block;font-size:15.5px}.acard small{color:#c9cdf0;font-size:12.5px;line-height:1.35;display:block}
+.toast{position:fixed;left:16px;right:16px;margin:0 auto;width:fit-content;max-width:440px;bottom:calc(100px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 10px 10px 18px;border-radius:14px;display:flex;gap:10px;align-items:center;font-weight:500;font-size:14px;z-index:60;box-shadow:var(--sh)}
+.toast button{color:#b5b6ff;font-weight:700;min-height:40px;padding:0 10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+<!-- 1 BOAS-VINDAS -->
+<section class="phone" id="p-boasvindas" data-p>
+ <div class="sb" data-sb></div>
+ <div class="welcome">
+  <div class="wt">
+   <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M12 18s-4-2.4-4-5.1A2.1 2.1 0 0 1 12 12a2.1 2.1 0 0 1 4 .9C16 15.6 12 18 12 18z" fill="#fff"/></svg></div><span>Tempo <b>Bom</b></span></div>
+   <h1>A rotina da família,<br><span>em harmonia</span><br>todos os dias</h1>
+   <p class="l">Organize, conecte e viva momentos ainda melhores com quem você ama.</p>
+   <div class="wline"></div>
+   <div class="wbadges">
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="url(#wg1)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="wg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#3b8af2"/></linearGradient></defs><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></i><span>Planeje<br>a rotina</span></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg></i><span>Acompanhe<br>tarefas</span></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="#e879f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg></i><span>Fortaleça<br>os laços</span></div>
+   </div>
+  </div>
+  <div class="wphoto"><img src="capa2.jpg" alt="Pai, mãe, um menino e uma menina abraçados no sofá olhando um tablet juntos, numa sala com luz quente de abajur" width="852" height="620"></div>
+  <div class="wb"><a class="btn dark" href="#inicio" id="wStart">Começar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Seus dados ficam só neste aparelho</p></div>
+ </div>
+</section>
+
+<!-- 2 INÍCIO -->
+<section class="phone" id="p-inicio" data-p>
+ <div class="sb" data-sb></div>
+ <div class="scr">
+  <div class="hd hello"><div class="t"><small id="hiGreet">Bom dia,</small><h2><span id="hiName"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#ffd166"/><g stroke="#f29d1f" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></h2><p class="sub">Veja o que acontece hoje.</p></div><button class="ib" data-bell aria-label="Notificações"></button><button class="av" data-kid aria-label="Trocar de pessoa"></button></div>
+  <a class="card" href="#evolucao" style="display:block;text-decoration:none"><div class="row between"><h3>Progresso do dia</h3><span data-chev></span></div>
+   <div class="prog" style="margin-top:12px"><div id="hiRing"></div><div><b id="hiCount" style="font-weight:600"></b><p class="sub" id="hiMsg"></p></div></div></a>
+  <div class="g2" id="stats"></div>
+  <div class="card" style="margin-top:14px"><h3 id="ciQ">Como você está agora?</h3><p class="sub">O dia se ajusta a como você chega nele.</p><div class="moods" id="moods"></div><div id="adapt"></div></div>
+  <div class="sec" style="margin-top:6px"><h3>Ações rápidas</h3></div>
+  <div class="g4" id="quick"></div>
+  <button class="pcard" id="toPais"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></i><span style="flex:1"><b>Espaço dos pais</b><small>Orientadora com IA, o Almanaque do resgate com 33 técnicas de terapeutas e o plano de 4 semanas.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px;flex:none"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="sec"><h3>Tarefas de hoje</h3><a class="link" href="#tarefas">Ver todas</a></div>
+  <div class="tl" id="today"></div>
+  <div class="card tree" style="margin-top:14px"><div class="row between"><h3>Árvore da família</h3><span class="pill" style="background:var(--okS);color:var(--ok)" id="treeN"></span></div><p class="sub">Cada ajuda em casa, de qualquer pessoa, acende a árvore. Ela é de todos: ninguém compete.</p><div id="tree"></div></div>
+ </div>
+ <nav class="nav" data-nav="inicio" aria-label="Seções"></nav>
+</section>
+
+<!-- 3 EVOLUÇÃO -->
+<section class="phone" id="p-evolucao" data-p>
+ <div class="sb" data-sb></div>
+ <div class="scr">
+  <div class="hd"><a class="ib" href="#inicio" aria-label="Voltar" data-back></a><div class="t"><h2>Evolução</h2></div><span class="pick" id="evPick"></span></div>
+  <div class="seg" id="evSeg"></div>
+  <div id="evBody"></div>
+ </div>
+ <nav class="nav" data-nav="evolucao" aria-label="Seções"></nav>
+</section>
+
+<!-- 4 TAREFAS -->
+<section class="phone" id="p-tarefas" data-p>
+ <div class="sb" data-sb></div>
+ <div class="scr">
+  <div class="hd"><div class="t"><h2>Minhas tarefas</h2><p class="sub" id="taSub"></p></div><button class="av" data-kid aria-label="Trocar de pessoa"></button></div>
+  <div class="search"><div><span data-ico="search"></span><label class="sr" for="taQ">Buscar tarefas</label><input id="taQ" type="search" placeholder="Buscar tarefas..."></div><button class="ib" id="taTpl" aria-label="Usar modelo da idade" data-ico="filter"></button></div>
+  <div class="chips" id="taF"></div>
+  <div id="taList"></div>
+ </div>
+ <nav class="nav" data-nav="tarefas" aria-label="Seções"></nav>
+</section>
+
+<!-- 5 AGENDA -->
+<section class="phone" id="p-agenda" data-p>
+ <div class="sb" data-sb></div>
+ <div class="scr">
+  <div class="hd"><div class="t"><h2>Agenda</h2></div><button class="av" data-kid aria-label="Trocar de pessoa"></button></div>
+  <div class="mnav"><button class="ib" id="agPrev" aria-label="Semana anterior" data-ico="left"></button><b id="agMonth"></b><button class="ib" id="agNext" aria-label="Próxima semana" data-ico="right"></button></div>
+  <div class="week" id="agWeek"></div>
+  <div id="agList"></div>
+  <button class="btn" id="agAdd" style="margin-top:6px"><span data-ico="plus"></span>Adicionar atividade</button>
+ </div>
+ <nav class="nav" data-nav="agenda" aria-label="Seções"></nav>
+</section>
+
+<!-- 6 METAS -->
+<section class="phone" id="p-metas" data-p>
+ <div class="sb" data-sb></div>
+ <div class="scr">
+  <div class="hd"><div class="t"><h2>Metas</h2></div><button class="ib" id="glAdd2" aria-label="Nova meta" data-ico="plus"></button></div>
+  <div class="banner"><h2>Construa sua melhor versão</h2><p>Metas pelo método WOOP: desejo, obstáculo e um plano "se... então".</p><button class="btn sm" id="glAdd">Nova meta</button>
+   <svg class="deco" viewBox="0 0 150 110" aria-hidden="true"><defs><linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--priA)"/><stop offset="1" style="stop-color:var(--priD)"/></linearGradient></defs><path d="M10 110l54-74 20 26 14-16 46 64z" fill="url(#mt)"/><path d="M64 36l20 26-12-2-8 8z" fill="#ffffff" opacity=".55"/><path d="M98 46l14 18-8-2z" fill="#ffffff" opacity=".4"/><path d="M64 36V8" stroke="#fff" stroke-width="2.5"/><path d="M64 8l20 7-20 7z" fill="#f0525a"/></svg></div>
+  <div class="sec"><h3>Metas de <span id="glWho"></span></h3></div>
+  <div id="goals"></div>
+ </div>
+ <nav class="nav" data-nav="metas" aria-label="Seções"></nav>
+</section>
+
+<!-- 7 PERFIL -->
+<section class="phone" id="p-perfil" data-p>
+ <div class="sb" data-sb></div>
+ <div class="scr">
+  <div class="prof"><div class="row between"><div class="av" id="pfAv"></div><button class="ib" data-kid aria-label="Trocar de pessoa" data-ico="swap"></button></div>
+   <h2 id="pfName"></h2><small id="pfAge"></small>
+   <div class="pst"><div><b id="pfT"></b><small>Tarefas</small></div><div><b id="pfG"></b><small>Metas</small></div><div><b id="pfC"></b><small>Dias de conexão</small></div></div></div>
+  <div class="menu" id="pfMenu"></div>
+  <button class="btn ghost" data-kid>Trocar de perfil</button>
+  <p class="base" style="text-align:center;margin-top:14px">Apoio educativo: não substitui pediatra ou psicólogo.</p>
+ </div>
+ <nav class="nav" data-nav="perfil" aria-label="Seções"></nav>
+</section>
+
+<!-- 8 PAIS -->
+<section class="phone" id="p-pais" data-p>
+ <div class="sb" data-sb></div>
+ <div class="scr">
+  <div class="hd"><a class="ib" href="#inicio" aria-label="Voltar" data-back></a><div class="t"><small>Psicologia para o dia a dia</small><h2>Espaço dos pais</h2></div><button class="ib" id="gFocus" aria-label="Buscar no guia" data-ico="search"></button></div>
+  <button class="acard" data-alm><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H3zM21 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg></i><span style="flex:1"><b>Almanaque do resgate</b><small>As técnicas que os terapeutas infantis mais usam hoje, em passo a passo, e um plano de 4 semanas.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px;flex:none"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="card sess" id="coach">
+   <div class="row"><div class="av" style="background:linear-gradient(135deg,var(--priA),var(--priD));width:46px;height:46px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><div style="flex:1"><h3>Sessão de orientação</h3><p class="sub">Orientadora parental com IA · disponível 24h</p></div><button class="link" id="cNew">Nova sessão</button></div>
+   <label class="row" style="margin-top:12px;gap:8px;font-weight:500">Idade do filho<select id="cAge" style="width:auto;min-height:38px;padding:6px 10px"></select></label>
+   <div class="msgs" id="cMsgs" aria-live="polite"></div>
+   <div class="chips" id="cTopics" style="margin:10px -2px 8px"></div>
+   <form class="send" id="cForm"><label class="sr" for="cTxt">Sua mensagem</label><textarea id="cTxt" rows="1" maxlength="1500" placeholder="Escreva sua mensagem"></textarea><button class="fab" style="margin:0;width:48px;height:48px;box-shadow:none" type="submit" id="cBtn" aria-label="Enviar"></button></form>
+   <button class="link" id="cStop" hidden>Parar resposta</button>
+   <p class="base" id="cNote" style="margin-top:6px">Orientação educativa com base em psicologia do desenvolvimento. Não é psicoterapia nem diagnóstico.</p></div>
+  <div class="sos"><h2>Modo calma em 60 segundos</h2><p>Criança fora de si precisa de um adulto calmo por perto. Primeiro você se regula, depois ajuda.</p><button class="btn sm" id="sos">Respirar comigo agora</button>
+   <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fff" opacity=".12"/><circle cx="60" cy="60" r="38" fill="#fff" opacity=".18"/><circle cx="60" cy="60" r="20" fill="#ffd166"/></svg></div>
+  <div class="sec"><h3>Ferramentas</h3></div>
+  <div id="tools"></div>
+  <div class="sec"><h3>Situações do dia a dia</h3></div>
+  <label class="sr" for="gq">Buscar no guia</label><input id="gq" type="search" placeholder="Buscar: birra, tela, dormir, irmãos..." style="margin-bottom:12px;background:var(--card);border:0;box-shadow:var(--sh)">
+  <div class="chips" id="gAge"></div>
+  <div id="guide"></div>
+  <div class="card"><h3>Quando buscar ajuda profissional</h3><ul style="margin:8px 0 0;padding-left:18px;font-size:14px">
+   <li>Birras intensas e frequentes depois dos 7 anos, ou que machucam alguém.</li><li>Tristeza, irritação ou isolamento por mais de duas semanas.</li><li>Mudanças grandes no sono, no apetite ou nas notas.</li><li>Medos que impedem de ir à escola ou de dormir.</li><li>Qualquer fala sobre se machucar ou não querer viver: busque ajuda no mesmo dia. CVV: 188, 24 horas.</li></ul></div>
+  <div class="card"><h3>Como encontrar um psicólogo</h3><div style="display:grid;gap:10px;margin-top:10px;font-size:14px">
+   <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">1</i><p><b>Confira o registro.</b> Todo psicólogo tem CRP. Consulte o nome no Cadastro Nacional do Conselho Federal de Psicologia: <a href="https://cadastro.cfp.org.br" style="color:var(--pri);font-weight:600">cadastro.cfp.org.br</a></p></div>
+   <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">2</i><p><b>Pergunte a abordagem.</b> Para crianças e famílias, as de melhor evidência são a terapia cognitivo-comportamental infantil, a terapia de interação pais-criança e os programas de orientação de pais.</p></div>
+   <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">3</i><p><b>Opções gratuitas ou de baixo custo.</b> Unidade Básica de Saúde e CAPS infantojuvenil pelo SUS, e clínicas-escola de psicologia das universidades.</p></div>
+   <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">4</i><p><b>Urgência.</b> CVV 188 (apoio emocional, 24h), SAMU 192, e Disque 100 para violência contra crianças.</p></div>
+  </div></div>
+ </div>
+ <nav class="nav" data-nav="pais" aria-label="Seções"></nav>
+</section>
+
+</div>
+
+<div class="shade" id="shade" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="grab"></div><div class="row between"><h2 id="shT"></h2><button class="ib" id="shX" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="shB"></div></div></div>
+
+<div class="full" id="fTimer" hidden role="dialog" aria-modal="true" aria-labelledby="tT"><div class="in">
+ <p style="opacity:.8;font-weight:600">Timer visual</p><h2 id="tT"></h2>
+ <div class="tring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff33" stroke-width="8"/><circle id="tArc" cx="50" cy="50" r="44" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5"/></svg><b id="tN"></b></div>
+ <p class="note5" id="tW" hidden></p>
+ <div class="row" style="width:100%"><button class="btn ghost" id="tP">Pausar</button><button class="btn ghost" id="tPlus">+5 min</button></div>
+ <button class="btn" id="tD">Terminei</button><button class="link" id="tX">Fechar</button></div></div>
+
+<div class="full" id="fBreath" hidden role="dialog" aria-modal="true" aria-labelledby="bT"><div class="in">
+ <h2 id="bT">Respiração do balão</h2><p style="opacity:.85">Inspire pelo nariz enchendo a barriga. Solte devagar pela boca, mais longo do que entrou: isso avisa o corpo que está seguro.</p>
+ <div class="ball" id="ball"></div><p style="font-size:28px;font-weight:800" id="bTx"></p><p id="bC"></p>
+ <button class="btn" id="bX">Pronto, estou mais calmo</button></div></div>
+
+<div class="full" id="fSpecial" hidden role="dialog" aria-modal="true" aria-labelledby="spT"><div class="in">
+ <h2 id="spT">Tempo especial</h2><p style="opacity:.85">10 minutos a sós. A criança escolhe a brincadeira e conduz. Sem celular, sem perguntas, sem ensinar ou corrigir.</p>
+ <div class="tring" style="width:min(42vw,160px)"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff33" stroke-width="8"/><circle id="spArc" cx="50" cy="50" r="44" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5"/></svg><b id="spN" style="font-size:34px"></b></div>
+ <p style="font-weight:700">Marque o que você conseguiu usar</p>
+ <div class="pride" id="pride"></div>
+ <button class="btn" id="spD">Concluir tempo especial</button><button class="link" id="spX">Fechar</button></div></div>
+
+<div class="alm" id="fAlm" hidden role="dialog" aria-modal="true" aria-label="Almanaque do resgate"><div class="wrap">
+ <div class="top"><button class="ib" id="aX" aria-label="Fechar almanaque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Almanaque do resgate</b></div>
+ <div class="ahero"><h2>Como os terapeutas ajudam crianças e adolescentes, traduzido para casa</h2><p>As técnicas com melhor base de pesquisa na psicologia infantil e do adolescente, com passo a passo, frases prontas e cuidados. Comece pelo plano de 4 semanas.</p><div class="st"><span><b id="aN"></b>técnicas</span><span><b>10</b>temas</span><span><b>4</b>semanas de plano</span></div></div>
+ <div class="atabs" role="tablist"><button role="tab" id="aT1" aria-selected="true">Técnicas</button><button role="tab" id="aT2" aria-selected="false">Plano de 4 semanas</button></div>
+ <div id="aTec"><label class="sr" for="aq">Buscar técnica</label><input id="aq" type="search" placeholder="Buscar: birra, ansiedade, adolescente, sono..." style="margin-bottom:12px;background:var(--card);border:0;box-shadow:var(--sh)">
+  <div class="chips" id="aP"></div><div id="aL"></div>
+  <p class="base" style="margin-top:12px">Nível de evidência, de forma resumida: <b>Forte</b>, vários ensaios clínicos; <b>Boa</b>, estudos controlados consistentes; <b>Emergente</b>, resultados promissores e ainda em estudo; <b>Consenso</b>, recomendação de sociedades médicas. Material educativo: não substitui avaliação com psicólogo ou psiquiatra. Em risco, ligue CVV 188 ou SAMU 192.</p></div>
+ <div id="aPl" hidden></div>
+</div></div>
+
+<div id="toastHost" aria-live="polite"></div>
+
+<script src="almanaque.js"></script>
+<script>
+{
+/* ================= ícones ================= */
+const I={
+ sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ book:'<path d="M3 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H3zM21 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H21z"/>',
+ home:'<path d="M4 10.5L12 4l8 6.5V20h-5v-6H9v6H4z"/>',
+ star:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+ tv:'<rect x="3" y="5" width="18" height="12" rx="3"/><path d="M8 21h8"/>',
+ pad:'<rect x="2.5" y="8" width="19" height="10" rx="5"/><path d="M7.5 11v4M5.5 13h4M15.5 12h.01M17.5 14h.01"/>',
+ ball:'<circle cx="12" cy="12" r="9"/><path d="M3.5 10c4 1.5 13 1.5 17 0M12 3c-3 4-3 14 0 18"/>',
+ moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ down:'<path d="M6 9l6 6 6-6"/>',up:'<path d="M6 15l6-6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>',
+ play:'<path d="M8 5v14l11-7z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/>',
+ timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/>',
+ heart:'<path d="M12 20s-7.5-4.3-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.7 12 20 12 20z"/>',
+ talk:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ repair:'<path d="M12 21s-7-4-7-10a4 4 0 0 1 7-2.6"/><path d="M12 8.4A4 4 0 0 1 19 11c0 6-7 10-7 10"/><path d="M10 12l2 2 3-4"/>',
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+ people:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14.5 20c.3-2.8 1.5-5 3.5-5s3.2 2 3.5 5"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+ screen:'<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/>',
+ note:'<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/>',
+ data:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+ bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ calm:'<circle cx="12" cy="12" r="9"/><path d="M8 13.5c1 1.5 2.4 2 4 2s3-.5 4-2M9 9.5h.01M15 9.5h.01"/>'
+};
+const ic=(k,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+
+/* ================= conteúdo ================= */
+const KINDS=[
+ {k:'cuidado',n:'Autocuidado',c:'#f5a524',s:'var(--warnS)',i:'sun'},
+ {k:'estudo',n:'Estudo',c:'#3b8df5',s:'var(--skyS)',i:'book'},
+ {k:'casa',n:'Ajudar em casa',c:'#f2733b',s:'var(--redS)',i:'home'},
+ {k:'lazer',n:'Lazer livre',c:'#e255a8',s:'var(--pinkS)',i:'star'},
+ {k:'tela',n:'TV e vídeos',c:'#7b61ff',s:'var(--pri2)',i:'tv'},
+ {k:'jogo',n:'Jogos',c:'#1fb5a8',s:'var(--tealS)',i:'pad'},
+ {k:'movimento',n:'Movimento',c:'#22b07d',s:'var(--okS)',i:'ball'},
+ {k:'sono',n:'Sono',c:'#4b55a8',s:'var(--pri2)',i:'moon'}
+];
+const KD=Object.fromEntries(KINDS.map(x=>[x.k,x]));
+const EFF={leve:['Leve','var(--okS)','var(--ok)'],medio:['Médio','var(--warnS)','#c98208'],desafio:['Desafio','var(--redS)','var(--red)']};
+const BLOCKS=[{k:'manha',n:'Manhã',i:'sun'},{k:'tarde',n:'Tarde',i:'star'},{k:'noite',n:'Noite',i:'moon'}];
+const COLORS=['#5b5bf0','#f2545b','#1fb5a8','#f5a524','#e255a8','#22b07d'];
+const WD=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+
+/* check-in: tempo por dentro, ligado à janela de tolerância */
+const MOODS=[
+ {k:'sol',n:'Sol',teen:'Bem',z:'in',draw:'<circle cx="24" cy="24" r="10" fill="#ffd166"/><g stroke="#f5a524" stroke-width="3" stroke-linecap="round"><path d="M24 6v4M24 38v4M6 24h4M38 24h4M11.3 11.3l2.8 2.8M33.9 33.9l2.8 2.8M11.3 36.7l2.8-2.8M33.9 14.1l2.8-2.8"/></g>',
+  tit:'Dentro da janela da calma',kid:'Energia boa! Que tal começar pelo que é mais difícil?',adult:'Momento ideal para a tarefa mais desafiadora e para aprender algo novo.'},
+ {k:'nuvem',n:'Nublado',teen:'Cansado',z:'baixo',draw:'<circle cx="18" cy="19" r="8" fill="#ffd166"/><path d="M14 36h22a7 7 0 0 0 0-14 10 10 0 0 0-19 3 5.5 5.5 0 0 0-3 11z" fill="#c9cce6"/>',
+  tit:'Energia baixa',kid:'Vamos em pedacinhos: 10 minutos de tarefa e 2 de pausa.',adult:'Ritmo mais leve: blocos curtos, movimento e água antes de exigir foco.'},
+ {k:'chuva',n:'Chuva',teen:'Triste',z:'baixo',draw:'<path d="M12 28h24a7 7 0 0 0 0-14 10 10 0 0 0-19 3 5.5 5.5 0 0 0-5 11z" fill="#9aa3d4"/><g stroke="#3b8df5" stroke-width="3" stroke-linecap="round"><path d="M17 33l-2 6M25 33l-2 6M33 33l-2 6"/></g>',
+  tit:'Precisa de companhia',kid:'Tudo bem ficar triste. Quer contar para alguém o que aconteceu?',adult:'Tristeza não se conserta, se acompanha. Cinco minutos de colo ou conversa antes da rotina.'},
+ {k:'raio',n:'Trovão',teen:'Com raiva',z:'alto',draw:'<path d="M12 26h24a7 7 0 0 0 0-14 10 10 0 0 0-19 3 5.5 5.5 0 0 0-5 11z" fill="#6c7096"/><path d="M26 27l-6 9h6l-4 9 10-12h-6l4-6z" fill="#ffd166"/>',
+  tit:'Fora da janela: agitado',kid:'Raiva é forte! Vamos encher o balão juntos antes de qualquer coisa.',adult:'Com o corpo em alerta, ninguém aprende nem colabora. Primeiro regular, depois realizar.',act:1},
+ {k:'vento',n:'Vento',teen:'Ansioso',z:'alto',draw:'<g stroke="#1fb5a8" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M6 18h22a5 5 0 1 0-5-5"/><path d="M6 26h30a5 5 0 1 1-5 5"/><path d="M6 34h14"/></g>',
+  tit:'Fora da janela: preocupado',kid:'Muita coisa girando? Respira devagar e escolhe só a primeira tarefa.',adult:'Respiração com expiração longa e lista do dia no papel: corpo calmo, cabeça organizada.',act:1}
+];
+const MD=Object.fromEntries(MOODS.map(x=>[x.k,x]));
+
+const TPL={
+ peq:[['manha','Escovar os dentes e vestir','cuidado','07:00',15,'leve'],['manha','Arrumar a cama com ajuda','casa','07:15',5,'leve'],['tarde','Brincar livre','lazer','14:00',45,'leve'],['tarde','Desenho ou história com adulto','estudo','15:00',15,'medio'],['tarde','Parque ou correr no quintal','movimento','16:00',40,'leve'],['tarde','Desenho animado','tela','17:00',30,'leve'],['noite','Pôr os guardanapos na mesa','casa','19:00',5,'leve'],['noite','Banho, história e cama','sono','20:00',30,'medio']],
+ med:[['manha','Arrumar a cama','casa','06:45',5,'leve'],['manha','Café, dentes e mochila','cuidado','06:50',25,'medio'],['tarde','Lição de casa','estudo','14:30',30,'desafio'],['tarde','Leitura livre','estudo','15:10',15,'medio'],['tarde','Bicicleta ou esporte','movimento','16:00',45,'leve'],['tarde','Videogame','jogo','17:00',40,'leve'],['noite','Pôr a mesa do jantar','casa','19:00',10,'leve'],['noite','Desenho ou série','tela','19:40',30,'leve'],['noite','Banho e dormir','sono','20:45',20,'medio']],
+ ado:[['manha','Café e organizar a mochila','cuidado','06:30',20,'leve'],['tarde','Estudo focado sem celular','estudo','14:30',50,'desafio'],['tarde','Revisão para a prova','estudo','15:30',25,'medio'],['tarde','Treino ou caminhada','movimento','16:30',45,'medio'],['tarde','Jogo online com amigos','jogo','17:30',60,'leve'],['noite','Lavar a louça do jantar','casa','20:00',15,'medio'],['noite','Série ou redes','tela','20:30',45,'leve'],['noite','Celular carregando fora do quarto','sono','22:00',5,'desafio']]
+};
+const ageG=a=>a<6?'peq':a<12?'med':'ado';
+const sbp=a=>a<2?{max:0,t:'Abaixo de 2 anos: evitar telas.'}:a<6?{max:60,t:'De 2 a 5 anos: até 1 hora por dia, com um adulto.'}:a<11?{max:120,t:'De 6 a 10 anos: de 1 a 2 horas por dia, com supervisão.'}:{max:180,t:'De 11 a 18 anos: de 2 a 3 horas por dia, sem virar a noite.'};
+
+const PRIDE=[
+ ['Elogie com detalhes','"Você escolheu cores bem fortes para o céu." Elogio específico ensina o que valorizar.'],
+ ['Repita o que ela diz','Criança: "É um foguete." Você: "Um foguete!" Mostra que você está ouvindo.'],
+ ['Imite a brincadeira','Brinque do mesmo jeito que ela. Quem conduz é a criança.'],
+ ['Narre o que ela faz','"Agora você está empilhando os blocos azuis." Como um narrador de jogo, sem perguntas.'],
+ ['Demonstre prazer','Sorria, fique animado, ria junto. O recado é: gosto de estar com você.']
+];
+
+const GUIDE=[
+ {t:'Birra e explosões',a:'2 a 7 anos',g:['peq','med'],tags:'birra choro grito chão escândalo explosão',
+  por:'A parte do cérebro que freia impulsos (o córtex pré-frontal) só amadurece por volta dos 25 anos. Na birra, a parte emocional "vira a tampa" e assume o controle: a criança não está escolhendo provocar, ela não está conseguindo se organizar.',
+  hora:['"Você está muito bravo porque queria ficar mais no parque."','"Eu estou aqui. Não vou deixar você bater, mas pode chorar."','Fique perto, abaixado, em silêncio. O limite continua; só não se negocia no pico.'],
+  depois:'Com todos calmos, conecte antes de ensinar. Conte a história do que aconteceu ("nomear para domar") e combinem o que fazer da próxima vez: apertar a almofada, pisar forte, pedir colo.',
+  prev:['Fome, sono e cansaço causam boa parte das birras.','Avise as transições: "Mais 5 minutos e vamos".','Escolhas pequenas: "Sapato azul ou vermelho?"'],
+  evite:'Ameaças e castigos no pico, ceder exatamente ao pedido que causou a birra, gritar de volta.',
+  base:'Siegel e Bryson (O cérebro da criança); Disciplina Positiva.'},
+ {t:'Não quer ajudar em casa',a:'todas as idades',g:['peq','med','ado'],tags:'tarefa arrumar quarto louça preguiça ajudar casa',
+  por:'Crianças querem pertencer e ser úteis. A recusa aparece quando a tarefa chega como ordem, vira castigo ou é sempre refeita pelos pais. Pagar por tarefa tende a trocar a vontade de contribuir por "quanto eu ganho".',
+  hora:['"Preciso da sua ajuda no jantar. Você prefere pôr a mesa ou fazer o suco?"','"Quando a mesa estiver posta, a gente come."','Nos primeiros dias, faça junto. Depois, só acompanhe.'],
+  depois:'Leve à reunião de família: cada um escolhe suas tarefas e combinam um rodízio. Agradeça o esforço, não a perfeição.',
+  prev:['3 a 5 anos: guardar brinquedos, pôr guardanapos.','6 a 8 anos: pôr a mesa, arrumar a cama.','9 a 12 anos: lavar louça, tirar o lixo, preparar um lanche.','13 anos ou mais: cozinhar uma refeição, lavar a própria roupa.'],
+  evite:'Refazer na frente dela, criticar o resultado, usar tarefa como castigo.',
+  base:'Teoria da Autodeterminação (Deci e Ryan); Disciplina Positiva (Jane Nelsen).'},
+ {t:'Hora de desligar a tela',a:'todas as idades',g:['peq','med','ado'],tags:'tela celular videogame tablet desligar youtube jogo',
+  por:'Vídeos e jogos são feitos para prender a atenção. Sair deles exige esforço real das funções executivas, e o desligar repentino é sentido como perda.',
+  hora:['"Faltam 5 minutos. Como você vai encerrar: terminar a fase ou salvar agora?"','"Eu sei que é difícil parar quando está bom. Mesmo assim, o combinado é agora."','Desligue junto, com calma. Se o combinado falhou, a consequência é a do plano de mídia, sem sermão.'],
+  depois:'Pergunte sobre o jogo ou o vídeo: interesse genuíno tira a tela do lugar de inimiga. Revisem o plano de mídia juntos.',
+  prev:['Use o timer visual com aviso de 5 minutos.','Combine antes o que vem depois da tela.','Zonas sem tela: mesa e quarto à noite.','Os adultos seguem o mesmo combinado.'],
+  evite:'Desligar de surpresa, usar a tela como prêmio ou castigo para tudo, celular no quarto à noite.',
+  base:'Sociedade Brasileira de Pediatria (2019); Russell Barkley sobre tempo visível.'},
+ {t:'Briga entre irmãos',a:'todas as idades',g:['peq','med','ado'],tags:'irmão irmã briga ciúme bater',
+  por:'Brigas entre irmãos são o primeiro treino de negociação da vida. O adulto que vira juiz e escolhe culpado alimenta a disputa por atenção.',
+  hora:['Se há risco: "Vou separar vocês para ninguém se machucar."','Descreva sem julgar: "Vejo duas crianças e um tablet."','"Confio que vocês encontram uma solução. Volto em 5 minutos."'],
+  depois:'Ajude cada um a dizer o que sentiu e queria. Peça ideias aos dois e escolham a que funciona para ambos.',
+  prev:['Tempo especial individual com cada filho.','Nada de comparações.','Cada um tem algumas coisas que não precisa emprestar.'],
+  evite:'Procurar culpado, castigar sempre o mais velho.',
+  base:'Faber e Mazlish (Irmãos sem rivalidade).'},
+ {t:'Lição de casa e foco',a:'6 a 17 anos',g:['med','ado'],tags:'lição dever estudo escola foco atenção nota tdah',
+  por:'Para começar uma tarefa chata, o cérebro precisa de funções executivas (planejar, iniciar, manter o foco) ainda em construção. "Não quer" muitas vezes é "não sabe por onde começar".',
+  hora:['"Qual é o primeiro passo bem pequeno? Só abrir o caderno."','"15 minutos de foco e 3 de pausa. Eu ligo o timer."','Sente perto, sem fazer por ela.'],
+  depois:'Elogie a estratégia, não a inteligência: "Você dividiu em partes e deu certo". Isso constrói a mentalidade de crescimento.',
+  prev:['Mesmo horário e lugar todo dia.','Celular em outro cômodo.','Lanche e movimento antes.','Tempo visível: timer na frente da criança.'],
+  evite:'Fazer a lição pela criança, comparar notas, estudar com TV ligada.',
+  base:'Carol Dweck; Russell Barkley (funções executivas).'},
+ {t:'Hora de dormir',a:'2 a 12 anos',g:['peq','med'],tags:'dormir sono cama noite pesadelo acordar',
+  por:'De 3 a 5 anos são de 10 a 13 horas de sono; de 6 a 12 anos, de 9 a 12 horas (Academia Americana de Medicina do Sono). Rotina previsível desacelera o corpo; luz de tela atrasa o sono.',
+  hora:['"Banho, pijama, dentes, história e luz apagada. O que vem primeiro?"','"Volto para ver você em 5 minutos." E volte mesmo.','A cada levantada, a mesma frase calma, sem conversa longa.'],
+  depois:'De manhã, elogie o que deu certo. Montem juntos o quadro da noite.',
+  prev:['Telas desligadas 1 hora antes.','Mesmo horário, inclusive no fim de semana.','Um minuto de "melhor parte do dia" antes de apagar a luz.'],
+  evite:'Ameaças, TV para pegar no sono, rotina diferente a cada noite.',
+  base:'AASM; princípios da terapia cognitivo-comportamental para insônia.'},
+ {t:'Medos e ansiedade',a:'3 a 17 anos',g:['peq','med','ado'],tags:'medo ansiedade preocupação escuro escola nervoso pânico',
+  por:'Quando os pais fazem tudo para a criança evitar o medo (dormir junto sempre, falar por ela, tirar da escola), o alívio é imediato, mas a ansiedade cresce. O programa SPACE, de Yale, mostra que mudar a reação dos pais reduz a ansiedade da criança tanto quanto a terapia direta com ela.',
+  hora:['"Faz sentido você sentir medo. E eu confio que você consegue lidar com isso."','Respirem juntos: 4 tempos para encher, 6 para soltar.','"Qual é um passo pequeno que dá para fazer hoje?"'],
+  depois:'Liste o que vocês fazem para a criança evitar o medo e escolha uma coisa para reduzir aos poucos, avisando antes, com apoio e sem bronca.',
+  prev:['Escadinha de desafios, do mais fácil ao mais difícil, comemorando cada degrau.','Rotina previsível e sono em dia.','Fale dos seus medos e de como lida com eles.'],
+  evite:'"Não precisa ter medo", resolver tudo por ela, forçar de uma vez.',
+  base:'Eli Lebowitz, programa SPACE (Universidade Yale).'},
+ {t:'Respostas atravessadas',a:'10 a 17 anos',g:['med','ado'],tags:'adolescente responder grosseria malcriado porta desrespeito',
+  por:'Na adolescência, o cérebro emocional está a todo vapor e o freio ainda está em obra. A busca por autonomia é saudável; a forma é que precisa ser ensinada.',
+  hora:['"Quero ouvir o que você tem a dizer. Assim eu não consigo. Tenta de novo?"','"Vou dar um tempo e a gente conversa daqui a pouco."','Não dispute quem fala por último.'],
+  depois:'Volte com curiosidade e use a Conversa colaborativa (Plano B) desta caixa de ferramentas.',
+  prev:['Converse lado a lado: no carro, cozinhando.','Autonomia real em escolhas do dia a dia.','Peça desculpas quando errar.'],
+  evite:'Ironia, sermões longos, expor na frente de outras pessoas.',
+  base:'Ross Greene (Soluções Colaborativas e Proativas); Daniel Siegel (Cérebro adolescente).'},
+ {t:'Adolescente que não conversa',a:'12 a 17 anos',g:['ado'],tags:'adolescente fechado quarto não fala isolado conversar',
+  por:'Afastar-se dos pais faz parte de construir a identidade. Mas o vínculo continua sendo o principal fator de proteção na adolescência.',
+  hora:['Troque "Como foi a escola?" por "Qual foi a coisa mais estranha de hoje?"','Ouça sem corrigir nem aconselhar, a menos que ele peça.','"Se quiser falar de qualquer coisa, eu escuto sem julgar."'],
+  depois:'Esteja disponível no horário dele (à noite costuma ser quando falam). Peça para ele ensinar o jogo ou mostrar a música.',
+  prev:['Rituais pequenos e fixos.','Refeições sem celular, inclusive o dos pais.'],
+  evite:'Interrogatórios, ler mensagens escondido, "isso é bobagem".',
+  base:'Lisa Damour; Daniel Siegel.'},
+ {t:'Mentiras',a:'4 a 17 anos',g:['peq','med','ado'],tags:'mentira mentir esconder verdade',
+  por:'Mentir é um passo esperado do desenvolvimento. A criança mente mais quando a verdade parece perigosa, ou seja, quando as broncas são pesadas.',
+  hora:['Sem armadilha: se você já sabe, diga. "Vi que o vaso quebrou."','"Fico feliz quando você me conta a verdade, mesmo quando é difícil."','"O que podemos fazer para resolver?"'],
+  depois:'Contar a verdade diminui o tamanho do problema. Mostre como reparar: desculpas e ajudar a consertar.',
+  prev:['Reaja com calma às confissões.','Evite pequenas mentiras na frente deles.'],
+  evite:'"Foi você?", chamar de mentiroso, castigo desproporcional.',
+  base:'Victoria Talwar (pesquisa sobre honestidade infantil).'}
+];
+
+const REPAIR={
+ grito:['Eu gritei com você','gritei'],
+ ameaca:['Fiz uma ameaça que não vou cumprir','fiz uma ameaça'],
+ injusto:['Fui injusto ou culpei sem ouvir','culpei você sem ouvir direito'],
+ esqueci:['Esqueci algo que prometi','não cumpri o que prometi']
+};
+
+
+Object.assign(I,{
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+ filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+ left:'<path d="M15 6l-6 6 6 6"/>',
+ back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+ tasks:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5L16 9.5"/>',
+ arrowUp:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+ guide:'<path d="M4 5.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4zM20 5.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6z"/>',
+ alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/>'
+});
+
+/* ================= estado ================= */
+const KEY='tempobom.v3';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+function week(off=0){const d=new Date(),m=new Date(d);m.setDate(d.getDate()-(d.getDay()+6)%7+off*7);return [...Array(7)].map((_,i)=>{const x=new Date(m);x.setDate(m.getDate()+i);return x})}
+const mk=r=>({id:uid(),block:r[0],title:r[1],kind:r[2],time:r[3],min:r[4],eff:r[5]||'leve',done:{}});
+const EMPTY=()=>({chat:[],v:3,example:false,kids:[],cur:null,tasks:{},ci:{},mom:[],special:{},goals:[],deals:[],meet:{},contrib:{},plan:null,pal:'lavanda'});
+
+function seed(){
+ const a={id:uid(),name:'Lia',age:7,color:COLORS[0],screen:90,zones:['mesa','quarto']};
+ const b={id:uid(),name:'Theo',age:14,color:COLORS[2],screen:150,zones:['mesa','antes']};
+ const s=Object.assign(EMPTY(),{example:true,kids:[a,b],cur:a.id});
+ for(const k of [a,b])s.tasks[k.id]=TPL[ageG(k.age)].map(mk);
+ const t=dk(),days=[...week(-1),...week(0)].map(dk).filter(d=>d<t);
+ days.forEach((d,i)=>{const qa=[.45,.55,.5,.6,.55,.65,.5,.62,.7,.66,.8,.75,.88,.82][i%14],qb=[.5,.4,.55,.6,.5,.45,.6,.58,.66,.72,.7,.8,.76,.85][i%14];
+  s.tasks[a.id].forEach((x,j)=>{if((j*.37+i*.13)%1<qa)x.done[d]=true});s.tasks[b.id].forEach((x,j)=>{if((j*.41+i*.17)%1<qb)x.done[d]=true});
+  s.ci[d]={[a.id]:{m:['sol','nuvem','sol','raio','sol','vento','sol'][i%7]},[b.id]:{m:['nuvem','sol','vento','sol','chuva','sol','sol'][i%7]}};
+  for(let n=0;n<4+i%3;n++)s.mom.push({d,kid:a.id,t:'pos'});s.mom.push({d,kid:a.id,t:'cor'});
+  for(let n=0;n<3;n++)s.mom.push({d,kid:b.id,t:'pos'});if(i%2)s.mom.push({d,kid:b.id,t:'cor'});
+  if(i%2===0)s.special[d]={[a.id]:true,[b.id]:i%4===0};s.contrib[d]=2});
+ s.tasks[a.id][0].done[t]=true;s.tasks[a.id][1].done[t]=true;s.tasks[a.id][3].done[t]=true;
+ s.goals=[{id:uid(),kid:a.id,w:'Ler um livro sozinha',o:'Contar a história para a vó',ob:'Cansar e largar no meio',p:'Se eu cansar, então leio só mais uma página e marco com o adesivo',tot:5,n:3,c:'#5b5bf0',i:'book'},
+  {id:uid(),kid:a.id,w:'Andar de bicicleta sem rodinha',o:'Ir ao parque pedalando com o pai',ob:'Medo de cair',p:'Se eu ficar com medo, então respiro do balão e tento só até a próxima árvore',tot:4,n:2,c:'#1fb3a6',i:'ball'},
+  {id:uid(),kid:a.id,w:'Arrumar o quarto sozinha',o:'Achar meus brinquedos sem pedir ajuda',ob:'Achar chato e desistir',p:'Se achar chato, então coloco uma música e arrumo só até ela acabar',tot:3,n:1,c:'#f29d1f',i:'home'},
+  {id:uid(),kid:a.id,w:'Dormir no próprio quarto',o:'Acordar orgulhosa de manhã',ob:'Medo do escuro',p:'Se eu sentir medo, então acendo a luz da lua e abraço o urso',tot:5,n:0,c:'#e352a7',i:'moon'},
+  {id:uid(),kid:b.id,w:'Subir a nota de matemática',o:'Fechar o bimestre com 7',ob:'Pegar o celular no meio do estudo',p:'Se eu sentir vontade de pegar o celular, então anoto num papel e olho só na pausa',tot:12,n:3,c:'#f29d1f',i:'book'}];
+ return s;
+}
+/* corrige dados de versões anteriores (inclusive o rascunho guardado pela página) */
+function fixState(s){if(!s||!Array.isArray(s.kids)||s.v!==3)return null;const e=EMPTY();for(const k in e)if(s[k]==null)s[k]=e[k];return s}
+let S;
+function load(){try{const r=localStorage.getItem(KEY);if(r){const s=fixState(JSON.parse(r));if(s)return s}}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const kid=()=>S.kids.find(k=>k.id===S.cur)||S.kids[0];
+const tasksOf=k=>(k&&S.tasks[k.id])||[];
+const isDone=(x,d)=>!!(x.done&&x.done[d]);
+
+/* ================= util ================= */
+function ring(p,size=84,stroke=9,color='var(--pri)',label){const r=(size-stroke)/2,c=2*Math.PI*r;return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--pri2)" stroke-width="${stroke}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.max(0,Math.min(1,p)))}"/></svg><b>${label??Math.round(p*100)+'%'}</b></div>`}
+let tt;
+function toast(msg,lbl,fn){clearTimeout(tt);const h=$('toastHost');h.innerHTML=`<div class="toast"><span></span>${lbl?`<button>${esc(lbl)}</button>`:''}</div>`;h.querySelector('span').textContent=msg;if(lbl)h.querySelector('button').onclick=()=>{h.innerHTML='';fn()};tt=setTimeout(()=>h.innerHTML='',lbl?6000:2600)}
+const avHTML=k=>k?esc(k.name[0]||'?'):'+';
+function setAv(el,k){el.style.background=k?k.color:'var(--pri)';el.innerHTML=avHTML(k)}
+
+/* ================= folha inferior ================= */
+function sheet(title,html,bind){$('shT').textContent=title;$('shB').innerHTML=html;$('shade').hidden=false;bind&&bind($('shB'));const f=$('shB').querySelector('input,select,textarea,button');f&&f.focus()}
+function closeSheet(){$('shade').hidden=true;$('shB').innerHTML=''}
+$('shX').onclick=closeSheet;$('shade').addEventListener('click',e=>{if(e.target===$('shade'))closeSheet()});
+
+
+function pickKid(){sheet('Quem está usando?',S.kids.map(k=>`<button class="tool sheetrow" data-k="${k.id}"><i style="background:${k.color};color:#fff;border-radius:50%;font-weight:700;font-size:18px">${avHTML(k)}</i><div><b>${esc(k.name)}</b><small>${k.age} anos</small></div>${k.id===S.cur?ic('check',2.6):''}</button>`).join('')+`<button class="btn soft" data-fam>Gerenciar família</button>`,b=>{
+ b.addEventListener('click',e=>{const x=e.target.closest('[data-k]');if(x){S.cur=x.dataset.k;save();closeSheet();render()}if(e.target.closest('[data-fam]'))famSheet()})})}
+
+/* ================= peças fixas ================= */
+const SB=`<span>9:41</span><span class="row" style="gap:6px"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.3 10.3 0 0 0 8 .6 10.3 10.3 0 0 0 .7 3.5L2 4.9a8.4 8.4 0 0 1 6-2.4zm0 3.8c1.3 0 2.5.5 3.4 1.3l1.3-1.4A6.6 6.6 0 0 0 8 4.4 6.6 6.6 0 0 0 3.3 6.2l1.3 1.4A4.9 4.9 0 0 1 8 6.3zM8 8.4l-2 2.1 2 1.5 2-1.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2" fill="currentColor"/><rect x="25" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".4"/></svg></span>`;
+document.querySelectorAll('[data-sb]').forEach(e=>e.innerHTML=SB);
+document.querySelectorAll('[data-ico]').forEach(e=>e.insertAdjacentHTML('afterbegin',ic(e.dataset.ico)));
+document.querySelectorAll('[data-back]').forEach(e=>e.innerHTML=ic('back'));
+document.querySelectorAll('[data-chev]').forEach(e=>e.innerHTML=`<span class="chev">${ic('right')}</span>`);
+const NAV=[['inicio','Início','home'],['tarefas','Tarefas','tasks'],null,['pais','Pais','heart'],['perfil','Perfil','user']];
+document.querySelectorAll('[data-nav]').forEach(n=>{const cur=n.dataset.nav;n.innerHTML=NAV.map(x=>x?`<a href="#${x[0]}" ${x[0]===cur?'aria-current="page"':''}>${ic(x[2])}${x[1]}</a>`:`<button class="fab" data-fab aria-label="Adicionar">${ic('plus',2.4)}</button>`).join('')});
+
+/* ================= INÍCIO ================= */
+function rInicio(){
+ const k=kid(),t=dk(),h=new Date().getHours();
+ $('hiGreet').textContent=h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,';
+ $('hiName').textContent=k?k.name:'Bem-vindo';
+ if(!k){$('today').innerHTML='<p class="empty" style="margin:12px 0">Cadastre um filho em Perfil, Família.</p>';$('stats').innerHTML='';$('moods').innerHTML='';return}
+ const L=tasksOf(k),dn=L.filter(x=>isDone(x,t)).length,p=L.length?dn/L.length:0;
+ $('hiRing').innerHTML=ring(p,82,9);
+ $('hiCount').textContent=`${dn} de ${L.length} tarefas feitas`;
+ $('hiMsg').innerHTML=p===1?'Dia completo!<br>Conte o que foi mais difícil.':p>=.5?'Continue assim!<br>Seu esforço está aparecendo.':dn?'Bom começo.<br>Uma de cada vez.':'Escolha por onde começar.';
+ const teen=k.age>=13,m=(S.ci[t]||{})[k.id];
+ $('ciQ').textContent=teen?'Como você está agora?':'Como está seu tempo por dentro?';
+ $('moods').innerHTML=MOODS.map(x=>`<button class="mood" data-m="${x.k}" aria-pressed="${!!(m&&m.m===x.k)}"><svg viewBox="0 0 48 48" aria-hidden="true">${x.draw}</svg>${teen?x.teen:x.n}</button>`).join('');
+ const md=m&&MD[m.m];
+ $('adapt').innerHTML=md?`<div class="adapt"><p><b>${md.tit}</b>${esc(k.age<10?md.kid:md.adult)}</p>${md.act?'<button class="btn sm" data-breath>Respirar</button>':''}</div>`:'';
+ const pos=S.mom.filter(x=>x.d===t&&x.kid===k.id&&x.t==='pos').length;
+ const st=[['Total de tarefas',L.length,'tasks','var(--skyS)','var(--sky)'],['Faltam',L.length-dn,'clock','var(--pri2)','var(--pri)'],['Concluídas',dn,'check','var(--okS)','var(--ok)'],['Conexões hoje',pos,'heart','var(--pinkS)','var(--pink)']];
+ $('stats').innerHTML=st.map(s=>`<div class="stat"><i style="background:${s[3]};color:${s[4]}">${ic(s[2],2.3)}</i><div><small>${s[0]}</small><b>${s[1]}</b></div></div>`).join('');
+ const nx=L.slice().sort((a,b)=>(isDone(a,t)-isDone(b,t))||(a.time||'99').localeCompare(b.time||'99')).slice(0,4);
+ $('today').innerHTML=nx.map(x=>`<button class="tli${isDone(x,t)?' done':''}" data-id="${x.id}"><span class="ck">${ic('check',3)}</span><span style="flex:1"><b>${esc(x.title)}</b><small>${x.time?esc(x.time):'Livre'}${x.min?' · '+x.min+' min':''}</small></span></button>`).join('')||'<p class="empty" style="margin:12px 0">Nenhuma tarefa ainda.</p>';
+ rTree();
+}
+const QUICK=[['Nova tarefa','plus','var(--pri2)','var(--pri)',()=>taskSheet()],['Agenda','cal','var(--tealS)','var(--teal)',()=>go('agenda')],['Metas','target','var(--pinkS)','var(--pink)',()=>go('metas')],['Respirar','wind','var(--warnS)','#c98208',()=>openBreath()]];
+$('quick').innerHTML=QUICK.map((q,i)=>`<button class="qa" data-q="${i}"><i style="background:${q[2]};color:${q[3]}">${ic(q[1])}</i>${q[0]}</button>`).join('');
+$('toPais').onclick=()=>go('pais');
+$('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)QUICK[b.dataset.q][4]()});
+$('moods').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!kid())return;const t=dk();S.ci[t]=S.ci[t]||{};S.ci[t][S.cur]={m:b.dataset.m,at:Date.now()};save();render();if(MD[b.dataset.m].act)toast('Que tal respirar antes?','Respirar',openBreath)});
+$('adapt').addEventListener('click',e=>{if(e.target.closest('[data-breath]'))openBreath()});
+$('today').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)toggle(b.dataset.id,dk())});
+
+function rTree(){
+ const w=week().map(dk);let n=0;
+ for(const d of w){n+=(S.contrib&&S.contrib[d])||0;for(const k of S.kids)for(const x of tasksOf(k))if(x.kind==='casa'&&isDone(x,d))n++}
+ const lv=Math.min(n,30)/30,msg=lv>=1?'A árvore está toda acesa!':lv>=.6?'Os frutos estão brilhando':lv>=.25?'A árvore está acendendo':'Cada ajuda acende a árvore';
+ $('tree').innerHTML=`<div class="tw"><img src="arvore.jpg" alt="Árvore com frutos iluminados à noite, mais acesa conforme a família ajuda em casa" style="filter:brightness(${(.45+lv*.6).toFixed(2)}) saturate(${(.5+lv*.6).toFixed(2)})"><b>${msg}</b></div><div class="pbar"><i style="width:${lv*100}%"></i></div>`;
+ $('treeN').textContent=`${n} folhas na semana`;
+}
+
+/* ================= tarefas ================= */
+const PRAISE=['Você continuou mesmo sendo difícil.','Seu esforço fez diferença hoje.','Você lembrou sozinho: isso é responsabilidade.','Passo a passo, você chegou lá.','Você se organizou e deu certo.'];
+function cheer(x){toast(x.kind==='casa'?'Nova folha na árvore da família!':PRAISE[Math.floor(Math.random()*PRAISE.length)])}
+function toggle(id,d){const x=tasksOf(kid()).find(y=>y.id===id);if(!x)return;x.done=x.done||{};if(x.done[d])delete x.done[d];else{x.done[d]=true;cheer(x)}save();render()}
+function detail(x,d){const kd=KD[x.kind]||KINDS[0],e=EFF[x.eff]||EFF.leve,dn=isDone(x,d);
+ sheet(x.title,`<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:14px"><span class="pill" style="background:${kd.s};color:${kd.c}">${kd.n}</span><span class="pill" style="background:${e[1]};color:${e[2]}">${e[0]}</span><span class="pill" style="background:var(--soft);color:var(--mute)">${x.time?esc(x.time):'Livre'} · ${x.min||0} min</span></div>
+ <div style="display:grid;gap:10px">${x.min&&!dn?`<button class="btn" data-a="t">${ic('play')}Começar com timer</button>`:''}<button class="btn ${dn?'ghost':'soft'}" data-a="d">${dn?'Desmarcar':'Marcar como feita'}</button><button class="btn ghost" data-a="e">Editar</button></div>
+ <p class="base" style="margin-top:12px">O timer avisa quando faltam 5 minutos: transições avisadas geram muito menos conflito.</p>`,b=>b.addEventListener('click',ev=>{const a=ev.target.closest('[data-a]');if(!a)return;const v=a.dataset.a;if(v==='t'){closeSheet();openTimer(x)}if(v==='d'){closeSheet();toggle(x.id,d)}if(v==='e')taskSheet(x)}))}
+function taskSheet(x){
+ const n=!x;x=x||{title:'',kind:'casa',block:'tarde',time:'',min:15,eff:'leve'};
+ sheet(n?'Nova atividade':'Editar atividade',`<form id="tf">
+ <label>Atividade<input id="tfT" required maxlength="60" value="${esc(x.title)}" placeholder="Ex.: Ler 15 minutos"></label>
+ <div class="g2"><label>Tipo<select id="tfK">${KINDS.map(k=>`<option value="${k.k}"${k.k===x.kind?' selected':''}>${k.n}</option>`).join('')}</select></label>
+ <label>Período<select id="tfB">${BLOCKS.map(b=>`<option value="${b.k}"${b.k===x.block?' selected':''}>${b.n}</option>`).join('')}</select></label>
+ <label>Horário<input id="tfH" type="time" value="${esc(x.time)}"></label>
+ <label>Minutos<input id="tfM" type="number" min="0" max="240" step="5" value="${+x.min||0}"></label></div>
+ <label>Nível de esforço<select id="tfE">${Object.entries(EFF).map(([k,v])=>`<option value="${k}"${k===x.eff?' selected':''}>${v[0]}</option>`).join('')}</select></label>
+ <p class="base">Combine com a criança: quando ela ajuda a montar a rotina, a rotina vira dela.</p>
+ <button class="btn" type="submit">${n?'Adicionar':'Salvar'}</button>${n?'':'<button class="btn ghost" type="button" id="tfDel">Apagar atividade</button>'}</form>`,b=>{
+ b.querySelector('#tf').addEventListener('submit',e=>{e.preventDefault();const v={title:$('tfT').value.trim(),kind:$('tfK').value,block:$('tfB').value,time:$('tfH').value,min:Math.max(0,Math.min(240,+$('tfM').value||0)),eff:$('tfE').value};if(!v.title)return;const L=S.tasks[S.cur]=S.tasks[S.cur]||[];if(n)L.push({id:uid(),...v,done:{}});else Object.assign(x,v);save();closeSheet();render();toast(n?'Atividade adicionada':'Atividade salva')});
+ const del=b.querySelector('#tfDel');if(del)del.onclick=()=>{const L=S.tasks[S.cur],i=L.indexOf(x),kidId=S.cur;L.splice(i,1);save();closeSheet();render();toast('Atividade apagada','Desfazer',()=>{S.tasks[kidId].splice(i,0,x);save();render()})}});
+}
+
+
+
+/* ================= TAREFAS ================= */
+let taF='todas';
+const TF=[['todas','Todas'],['pend','Pendentes'],['feitas','Concluídas'],['casa','Casa'],['telas','Telas']];
+function rTarefas(){
+ const k=kid(),t=dk();$('taSub').textContent=k?`De ${k.name} · hoje`:'';
+ $('taF').innerHTML=TF.map(([f,n])=>`<button class="chip" data-f="${f}" aria-pressed="${f===taF}">${n}</button>`).join('');
+ const q=$('taQ').value.trim().toLowerCase();
+ const L=tasksOf(k).filter(x=>(!q||x.title.toLowerCase().includes(q))&&(taF==='todas'||(taF==='pend'&&!isDone(x,t))||(taF==='feitas'&&isDone(x,t))||(taF==='casa'&&x.kind==='casa')||(taF==='telas'&&(x.kind==='tela'||x.kind==='jogo')))).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+ const col={desafio:'var(--red)',medio:'var(--warn)',leve:'var(--ok)'};
+ $('taList').innerHTML=L.map(x=>{const e=EFF[x.eff]||EFF.leve,dn=isDone(x,t);return `<div class="task${dn?' done':''}" data-id="${x.id}"><button class="c" style="color:${x.kind==='estudo'&&x.eff==='leve'?'var(--sky)':col[x.eff]||col.leve}" data-done aria-label="${dn?'Desmarcar':'Marcar como feita'}: ${esc(x.title)}">${ic('check',3)}</button><button class="tx" data-open><b>${esc(x.title)}</b><small>${ic('clock')}${x.time?esc(x.time):'Livre'}${x.min?' · '+x.min+' min':''}</small></button><span class="pill" style="background:${e[1]};color:${e[2]}">${e[0]}</span></div>`}).join('')||'<p class="empty">Nada por aqui.</p>';
+}
+$('taF').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){taF=b.dataset.f;rTarefas()}});
+$('taQ').addEventListener('input',rTarefas);
+$('taList').addEventListener('click',e=>{const r=e.target.closest('[data-id]');if(!r)return;if(e.target.closest('[data-done]'))return toggle(r.dataset.id,dk());const x=tasksOf(kid()).find(y=>y.id===r.dataset.id);if(x)detail(x,dk())});
+$('taTpl').onclick=()=>sheet('Modelo da idade',`<p class="sub">Troca a rotina atual por uma rotina sugerida para a idade, que vocês podem ajustar juntos depois.</p><button class="btn" style="margin-top:14px" id="tplGo">Usar modelo</button>`,b=>b.querySelector('#tplGo').onclick=()=>{const k=kid();if(!k)return;const old=S.tasks[k.id];S.tasks[k.id]=TPL[ageG(k.age)].map(mk);save();closeSheet();render();toast('Modelo aplicado','Desfazer',()=>{S.tasks[k.id]=old;save();render()})});
+
+/* ================= AGENDA ================= */
+let agOff=0,agDay=dk();
+function rAgenda(){
+ const k=kid(),w=week(agOff);if(!w.some(d=>dk(d)===agDay))agDay=dk(agOff===0?new Date():w[0]);
+ const sel=w.find(d=>dk(d)===agDay);
+ $('agMonth').textContent=sel.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase());
+ $('agWeek').innerHTML=w.map((d,i)=>`<button class="day" data-d="${dk(d)}" aria-pressed="${dk(d)===agDay}">${WD[i]}<b>${d.getDate()}</b></button>`).join('');
+ const L=tasksOf(k).slice().sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+ $('agList').innerHTML=L.map(x=>{const kd=KD[x.kind]||KINDS[0],dn=isDone(x,agDay);return `<div class="slot"><time>${x.time?esc(x.time):'—'}</time><button class="ev${dn?' done':''}" data-id="${x.id}" style="border-color:${kd.c};background:${kd.s}"><b>${esc(x.title)}</b><small>${x.min||0} min · ${kd.n}${dn?' · feita':''}</small></button></div>`}).join('')||'<p class="empty">Sem atividades.</p>';
+}
+$('agWeek').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){agDay=b.dataset.d;rAgenda()}});
+$('agPrev').onclick=()=>{agOff--;rAgenda()};$('agNext').onclick=()=>{agOff++;rAgenda()};
+$('agList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const x=tasksOf(kid()).find(y=>y.id===b.dataset.id);if(x)detail(x,agDay)});
+$('agAdd').onclick=()=>taskSheet();
+
+/* ================= EVOLUÇÃO ================= */
+let evTab='geral';
+const pctDay=(L,d)=>L.length?L.filter(x=>isDone(x,d)).length/L.length:0;
+function rEvol(){
+ const k=kid();$('evPick').innerHTML=`${ic('cal')}Esta semana`;
+ $('evSeg').innerHTML=[['geral','Visão geral'],['conexao','Conexão'],['emocoes','Emoções']].map(([v,n])=>`<button data-t="${v}" aria-pressed="${v===evTab}">${n}</button>`).join('');
+ if(!k){$('evBody').innerHTML='<p class="empty">Cadastre um filho.</p>';return}
+ const t=dk(),w=week().map(dk),pw=week(-1).map(dk),L=tasksOf(k),ti=w.indexOf(t);
+ if(evTab==='geral'){
+  const cur=w.slice(0,ti+1).map(d=>pctDay(L,d)),prev=pw.slice(0,ti+1).map(d=>pctDay(L,d));
+  const avg=cur.reduce((a,b)=>a+b,0)/cur.length,pavg=prev.reduce((a,b)=>a+b,0)/prev.length,delta=Math.round((avg-pavg)*100);
+  const W=300,H=100,pts=cur.map((p,i)=>[i*(W/6),H-p*H]);
+  const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const tot={};L.forEach(x=>tot[x.kind]=(tot[x.kind]||0)+(+x.min||0));const sum=Object.values(tot).reduce((a,b)=>a+b,0)||1;
+  let off=0;const C=2*Math.PI*40;const arcs=KINDS.filter(c=>tot[c.k]).map(c=>{const f=tot[c.k]/sum,s=`<circle cx="60" cy="60" r="40" fill="none" stroke="${c.c}" stroke-width="18" stroke-dasharray="${Math.max(0,f*C-2).toFixed(1)} ${C}" stroke-dashoffset="${(-off*C).toFixed(1)}"/>`;off+=f;return s}).join('');
+  const scr=(tot.tela||0)+(tot.jogo||0),ref=sbp(k.age),lim=k.screen??ref.max;
+  $('evBody').innerHTML=`<div class="card"><h3>Índice da rotina</h3><div class="prog" style="margin-top:12px">${ring(avg,104,12)}<div><p class="up${delta<0?' dn':''}">${ic('arrowUp',2.6)}${delta>=0?'+':''}${delta}%</p><p class="sub">em relação à semana passada</p><p class="sub" style="margin-top:6px;color:var(--ink)">${delta>=0?'Vocês estão no caminho certo!':'Semana mais puxada: revejam juntos a rotina.'}</p></div></div></div>
+  <div class="card"><div class="row between"><h3>Tarefas concluídas</h3><span class="sub">por dia</span></div><div class="chart"><div class="yl"><span>100%</span><span>50%</span><span>0%</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pri)" stop-opacity=".25"/><stop offset="1" style="stop-color:var(--pri)" stop-opacity="0"/></linearGradient></defs>${[0,.5,1].map(y=>`<line x1="0" x2="${W}" y1="${y*H}" y2="${y*H}" stroke="var(--line)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>`).join('')}<path d="${path} L${pts[pts.length-1][0]} ${H} L0 ${H} Z" fill="url(#lg)"/><path d="${path}" fill="none" style="stroke:var(--pri)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>${pts.map(p=>`<i style="position:absolute;left:calc(34px + (100% - 34px) * ${p[0]/W});top:${p[1]/H*110}px;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--card);border:2.5px solid var(--pri)"></i>`).join('')}<div class="xl">${WD.map(d=>`<span>${d}</span>`).join('')}</div></div></div>
+  <div class="card"><h3>Tempo por categoria</h3><div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="Divisão do tempo">${arcs}</svg><div class="leg">${KINDS.filter(c=>tot[c.k]).map(c=>`<div><i style="background:${c.c}"></i><span>${c.n}</span><b>${Math.round(tot[c.k]/sum*100)}%</b></div>`).join('')}</div></div><p class="sub" style="margin-top:12px"><b style="color:${scr>lim?'var(--red)':'var(--ink)'}">Telas: ${scr} de ${lim} min combinados.</b> ${esc(ref.t)}</p></div>`;
+ }else if(evTab==='conexao'){
+  const pos=S.mom.filter(x=>x.kid===k.id&&w.includes(x.d)&&x.t==='pos').length,cor=S.mom.filter(x=>x.kid===k.id&&w.includes(x.d)&&x.t==='cor').length,ratio=cor?pos/cor:pos,need=Math.max(0,Math.ceil(cor*5-pos));
+  const sp=w.filter(d=>S.special[d]&&S.special[d][k.id]).length;
+  $('evBody').innerHTML=`<div class="card"><h3>Placar de conexão</h3><p class="sub">Relações saudáveis têm cerca de 5 momentos positivos para cada crítica ou correção (John Gottman).</p><div class="prog" style="margin-top:14px">${ring(Math.min(1,ratio/5),104,12,ratio>=5?'var(--ok)':'var(--pri)',cor?ratio.toFixed(1)+':1':pos+':0')}<div><p class="up">${pos} conexões</p><p class="sub">${cor} correções na semana</p><p class="sub" style="margin-top:6px;color:var(--ink)">${ratio>=5?'Equilíbrio saudável.':need===1?'Falta 1 momento de conexão para 5:1.':`Faltam ${need} momentos de conexão para 5:1.`}</p></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn sm soft" style="flex:1" data-mom="pos">+ Conexão</button><button class="btn sm ghost" style="flex:1" data-mom="cor">+ Correção</button></div></div>
+  <div class="card"><div class="row between"><h3>Tempo especial</h3><span class="sub">${sp} de 7 dias</span></div><div class="zone">${w.map((d,i)=>{const on=S.special[d]&&S.special[d][k.id];return `<span style="background:${on?'var(--pink)':'var(--line)'};color:${on?'#fff':'var(--mute)'}">${WD[i]}</span>`}).join('')}</div><button class="btn sm" style="margin-top:12px" data-spec>Começar tempo especial</button></div>`;
+ }else{
+  const zc={in:'#21b07a',baixo:'#3b8af2',alto:'#f0525a'},cnt={in:0,baixo:0,alto:0};
+  w.forEach(d=>{const c=(S.ci[d]||{})[k.id];if(c&&MD[c.m])cnt[MD[c.m].z]++});
+  $('evBody').innerHTML=`<div class="card"><h3>Janela da calma</h3><p class="sub">Dentro da janela, a criança consegue aprender e colaborar. Fora dela, agitada ou desligada, precisa primeiro de ajuda para se regular (Daniel Siegel).</p><div class="zone">${w.map((d,i)=>{const c=(S.ci[d]||{})[k.id],m=c&&MD[c.m];return `<span style="background:${m?zc[m.z]:'var(--line)'};color:${m?'#fff':'var(--mute)'}">${WD[i]}</span>`}).join('')}</div>
+  <div class="leg" style="margin-top:14px">${[['in','Na janela da calma'],['alto','Agitado ou com raiva'],['baixo','Cansado ou triste']].map(([z,n])=>`<div><i style="background:${zc[z]}"></i><span>${n}</span><b>${cnt[z]} dias</b></div>`).join('')}</div></div>
+  <div class="card"><h3>O que fazer com isso</h3><p class="sub" style="color:var(--ink)">${cnt.alto>=3?'Muitos dias agitados: revejam sono, telas à noite e transições. Use a respiração antes das tarefas.':cnt.baixo>=3?'Muitos dias de energia baixa: mais movimento, sono em dia e mais tempo especial.':'Semana equilibrada. Continue o check-in diário: nomear a emoção já ajuda a acalmar.'}</p></div>`;
+ }
+}
+$('evSeg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){evTab=b.dataset.t;rEvol()}});
+$('evBody').addEventListener('click',e=>{const b=e.target.closest('[data-mom]');if(b)logMom(b.dataset.mom);if(e.target.closest('[data-spec]'))openSpecial()});
+function logMom(t){if(!kid())return;S.mom.push({d:dk(),kid:S.cur,t,at:Date.now()});save();render();toast(t==='pos'?'Conexão registrada':'Correção registrada. Que tal um momento de conexão agora?')}
+
+/* ================= METAS ================= */
+function rMetas(){
+ const k=kid();$('glWho').textContent=k?k.name:'';
+ const G=S.goals.filter(g=>k&&g.kid===k.id);
+ $('goals').innerHTML=G.map(g=>`<button class="goal" data-g="${g.id}"><i style="background:${g.c}1f;color:${g.c}">${ic(g.i||'target')}</i><div><b>${esc(g.w)}</b><small>${g.n}/${g.tot} passos concluídos</small><div class="bar"><u style="width:${g.n/g.tot*100}%;background:${g.c}"></u></div></div>${ic('right')}</button>`).join('')||'<p class="empty">Nenhuma meta ainda. Escolham juntos algo que a criança quer conquistar.</p>';
+ $('goals').querySelectorAll('.goal>svg').forEach(s=>s.classList.add('chev'));
+}
+$('goals').addEventListener('click',e=>{const c=e.target.closest('[data-g]');if(!c)return;const g=S.goals.find(x=>x.id===c.dataset.g);if(g)goalDetail(g)});
+function goalDetail(g){sheet(g.w,`<div class="goal" style="box-shadow:none;padding:0;margin-bottom:14px"><div><small>${g.n}/${g.tot} passos concluídos</small><div class="bar"><u style="width:${g.n/g.tot*100}%;background:${g.c}"></u></div></div></div>
+ <div style="display:grid;gap:8px;font-size:14.5px"><p><b>Melhor resultado:</b> ${esc(g.o)}</p><p><b>Obstáculo:</b> ${esc(g.ob)}</p><p class="say"><b>Plano:</b> ${esc(g.p)}</p></div>
+ <div style="display:grid;gap:10px;margin-top:16px"><button class="btn" data-a="s">Mais um passo</button><button class="btn ghost" data-a="x" style="color:var(--red)">Apagar meta</button></div>`,b=>b.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;
+ if(a.dataset.a==='s'){g.n=Math.min(g.tot,g.n+1);save();closeSheet();render();toast(g.n===g.tot?'Meta conquistada! Como vocês vão comemorar?':'Mais um passo. É assim que se constrói.')}
+ if(a.dataset.a==='x'){const i=S.goals.indexOf(g);S.goals.splice(i,1);save();closeSheet();render();toast('Meta apagada','Desfazer',()=>{S.goals.splice(i,0,g);save();render()})}}))}
+function goalSheet(){sheet('Nova meta (WOOP)',`<form id="gf"><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+ <label>Desejo: o que você quer conquistar?<input id="gW" required maxlength="80" placeholder="Ex.: Ler um livro sozinho"></label>
+ <label>Melhor resultado: como vai ser quando conseguir?<input id="gO" maxlength="100" placeholder="Ex.: Contar a história para a vó"></label>
+ <label>Obstáculo: o que dentro de você pode atrapalhar?<input id="gOb" maxlength="100" placeholder="Ex.: Cansar e largar no meio"></label>
+ <label>Plano: se o obstáculo aparecer, então eu...<input id="gP" maxlength="140" placeholder="Ex.: Leio só mais uma página e paro"></label>
+ <label>Quantos passos até a meta?<input id="gT" type="number" min="1" max="60" value="10"></label>
+ <p class="base">O obstáculo é interno (cansaço, vontade, medo), não algo de fora. É isso que torna o plano útil.</p>
+ <button class="btn" type="submit">Criar meta</button></form>`,b=>b.querySelector('#gf').addEventListener('submit',e=>{e.preventDefault();const w=$('gW').value.trim();if(!w||!kid())return;const p=$('gP').value.trim();
+ S.goals.push({id:uid(),kid:S.cur,w,o:$('gO').value.trim()||'—',ob:$('gOb').value.trim()||'—',p:p?(/^se /i.test(p)?p:'Se '+($('gOb').value.trim()||'o obstáculo aparecer').toLowerCase()+', então '+p):'—',tot:Math.max(1,+$('gT').value||10),n:0,c:COLORS[S.goals.length%COLORS.length]});save();closeSheet();go('metas');render();toast('Meta criada')}))}
+
+$('glAdd').onclick=goalSheet;$('glAdd2').onclick=goalSheet;
+
+/* ================= PAIS ================= */
+const TOOLS=[
+ {n:'Conversa colaborativa (Plano B)',d:'Resolver um problema que se repete junto com a criança, em 3 passos.',i:'talk',c:'var(--pri2)',f:'var(--pri)',fn:()=>planB()},
+ {n:'Reparação depois de errar',d:'Gritou, perdeu a paciência? Um roteiro para reconectar.',i:'repair',c:'var(--pinkS)',f:'var(--pink)',fn:()=>repair()},
+ {n:'Tempo especial',d:'10 minutos com as 5 habilidades de brincar que fortalecem o vínculo.',i:'heart',c:'var(--redS)',f:'var(--red)',fn:()=>openSpecial()},
+ {n:'Elogio que constrói',d:'Troque "você é inteligente" por frases que ensinam esforço e estratégia.',i:'spark',c:'var(--warnS)',f:'#c98208',fn:()=>praise()},
+ {n:'Reunião de família',d:'Pauta de 20 minutos para resolverem juntos os problemas da casa.',i:'people',c:'var(--tealS)',f:'var(--teal)',fn:()=>meeting()}
+];
+$('tools').innerHTML=TOOLS.map((t,i)=>`<button class="tool" data-t="${i}"><i style="background:${t.c};color:${t.f}">${ic(t.i)}</i><div><b>${t.n}</b><small>${t.d}</small></div>${ic('right')}</button>`).join('');
+$('tools').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)TOOLS[b.dataset.t].fn()});
+$('sos').onclick=()=>openBreath();
+
+function planB(step=0,d={}){
+ const k=kid(),nm=k?k.name:'a criança';
+ const views=[
+  ['1. Empatia: entender o lado dela',`<p class="sub">Escolha um momento calmo, não no meio do conflito. Seu único objetivo aqui é entender a preocupação da criança.</p><div class="script">"Percebi que ${esc(nm)} anda tendo dificuldade com <b>[o problema]</b>. O que está pegando?"</div><label>Qual é o problema que se repete?<input id="pbP" maxlength="100" value="${esc(d.p||'')}" placeholder="Ex.: Desligar o videogame na hora do jantar"></label><label>O que a criança disse que a preocupa?<textarea id="pbC" maxlength="300" placeholder="Ex.: Que perde a partida e os amigos ficam bravos">${esc(d.c||'')}</textarea></label><p class="base">Dica: pergunte "como assim?", "me conta mais" e resuma o que ouviu. Não proponha soluções ainda.</p>`],
+  ['2. Sua preocupação, de adulto',`<p class="sub">Agora diga a sua preocupação, curta e sem sermão. Ela também é legítima.</p><div class="script">"Eu entendi que ${esc(d.c||'[a preocupação dela]')}. A minha preocupação é..."</div><label>Qual é a sua preocupação?<textarea id="pbA" maxlength="300" placeholder="Ex.: Que a família jante junta e com comida quente">${esc(d.a||'')}</textarea></label>`],
+  ['3. Convite: buscar soluções juntos',`<div class="script">"Será que a gente encontra um jeito de resolver ${esc(d.c?'que você '+d.c.toLowerCase().replace(/^que /,''):'a sua preocupação')} e também ${esc(d.a?d.a.toLowerCase().replace(/^que /,''):'a minha')}? Você tem alguma ideia?"</div><p class="sub">Deixe a criança sugerir primeiro. Uma boa solução precisa ser realista e atender às duas preocupações.</p><label>Solução combinada<textarea id="pbS" maxlength="300" placeholder="Ex.: Aviso 15 minutos antes; ele entra só em partidas rápidas depois das 18h30">${esc(d.s||'')}</textarea></label><p class="base">Se não der certo, não é fracasso: voltem ao passo 1, algo ainda não foi entendido.</p>`]
+ ];
+ const v=views[step];
+ sheet('Conversa colaborativa',`<div class="steps">${[0,1,2].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><h3 style="margin-bottom:10px">${v[0]}</h3><form id="pb" style="display:grid;gap:12px">${v[1]}<div class="row">${step?'<button class="btn ghost" type="button" id="pbBack">Voltar</button>':''}<button class="btn" type="submit">${step<2?'Próximo':'Salvar combinado'}</button></div><p class="base">Método de Ross Greene, Soluções Colaborativas e Proativas: crianças se comportam bem quando conseguem.</p></form>`,b=>{
+  const grab=()=>{for(const [id,key] of [['pbP','p'],['pbC','c'],['pbA','a'],['pbS','s']]){const el=b.querySelector('#'+id);if(el)d[key]=el.value.trim()}};
+  const bk=b.querySelector('#pbBack');if(bk)bk.onclick=()=>{grab();planB(step-1,d)};
+  b.querySelector('#pb').addEventListener('submit',e=>{e.preventDefault();grab();if(step<2)return planB(step+1,d);if(!d.s){toast('Escreva a solução combinada');return}S.deals.unshift({id:uid(),kid:S.cur,d:dk(),p:d.p||'Combinado',c:d.c||'',a:d.a||'',s:d.s});save();closeSheet();toast('Combinado salvo em Perfil')});
+ });
+}
+function repair(){
+ sheet('Reparação',`<p class="sub">Errar faz parte. O que protege o vínculo é reparar: a criança aprende que conflitos têm conserto e que adultos assumem responsabilidade (Ed Tronick, Becky Kennedy).</p>
+ <label style="margin-top:12px">O que aconteceu?<select id="rpW">${Object.entries(REPAIR).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></label>
+ <label style="margin-top:10px">O que você vai fazer diferente?<input id="rpN" maxlength="100" value="parar, respirar e falar mais baixo"></label>
+ <h3 style="margin:16px 0 8px">Diga assim</h3><div class="script" id="rpS"></div>
+ <ul class="base" style="margin:10px 0 0;padding-left:18px"><li>Sem "mas": "Desculpa, mas você..." cancela o pedido de desculpas.</li><li>Não peça que a criança cuide do seu sentimento.</li><li>Nunca é tarde: dá para reparar horas ou dias depois.</li></ul>
+ <button class="btn" style="margin-top:14px" id="rpOk">Reparei</button>`,b=>{
+  const up=()=>{const k=kid(),w=REPAIR[$('rpW').value];$('rpS').textContent=`"${k?k.name+', ':''}eu queria voltar naquele momento. Eu ${w[1]}. Isso não foi justo com você, e não foi culpa sua: a responsabilidade de me controlar é minha.\n\nEu estava ${$('rpW').value==='esqueci'?'distraído':'muito irritado'}, e da próxima vez vou tentar ${$('rpN').value.trim()||'fazer diferente'}.\n\nComo foi para você?"`};
+  up();b.addEventListener('input',up);b.addEventListener('change',up);
+  $('rpOk').onclick=()=>{S.mom.push({d:dk(),kid:S.cur,t:'pos',at:Date.now(),r:1});save();closeSheet();render();toast('Reparação registrada como conexão')}});
+}
+const PR=[
+ ['Terminou uma tarefa difícil','"Você continuou mesmo quando ficou difícil."','"Como você conseguiu não desistir?"','"Você é muito inteligente!"'],
+ ['Ajudou em casa','"Você pôs a mesa sem eu pedir. Isso ajudou a família toda."','"Obrigada, ficou mais leve para mim."','"Bom menino!"'],
+ ['Tirou nota boa','"Você revisou com antecedência e isso apareceu na prova."','"Qual estratégia funcionou melhor?"','"Você é um gênio!"'],
+ ['Se acalmou sozinho','"Você estava muito bravo e conseguiu respirar até passar."','"O que ajudou você a se acalmar?"','"Finalmente parou de chorar."'],
+ ['Foi gentil com alguém','"Você esperou seu irmão terminar de falar. Foi respeitoso."','"Como você acha que ele se sentiu?"','"Você é o mais bonzinho."']
+];
+function praise(){sheet('Elogio que constrói',`<p class="sub">Elogiar o esforço e a estratégia, e não o talento, ajuda a criança a encarar desafios em vez de fugir deles (Carol Dweck). Elogio descritivo mostra exatamente o que repetir.</p>${PR.map(p=>`<details class="g" style="margin-top:10px"><summary><b>${p[0]}</b>${ic('down')}</summary><div class="gb"><div><h4>Diga</h4><div class="say"><p>${p[1]}</p><p>${p[2]}</p></div></div><div><h4>Evite</h4><p class="base">${p[3]}</p></div></div></details>`).join('')}`)}
+const AG=['Cada pessoa agradece algo que outra fez na semana','Um problema da casa: todas as ideias valem, sem criticar','Escolher juntos a ideia que funciona para todos','Combinar as tarefas da próxima semana','Planejar algo divertido em família'];
+function meeting(){const wk=dk(week()[0]);S.meet=S.meet||{};const a=S.meet[wk]||{};sheet('Reunião de família',`<p class="sub">Uma vez por semana, 20 minutos, todos sentados. As crianças aprendem a resolver problemas e se sentem parte da família (Disciplina Positiva).</p><div style="display:grid;gap:8px;margin-top:12px">${AG.map((x,i)=>`<label style="display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15px"><input type="checkbox" id="mg${i}" data-i="${i}" ${a[i]?'checked':''} style="width:24px;height:24px;min-height:0;flex:none">${x}</label>`).join('')}</div><label style="margin-top:14px">Combinados desta semana<textarea id="mgN" placeholder="Ex.: Quem pôs a mesa escolhe a música do jantar.">${esc(a.n||'')}</textarea></label>`,b=>{
+ b.addEventListener('change',e=>{if(e.target.dataset.i!=null){S.meet[wk]=S.meet[wk]||{};S.meet[wk][e.target.dataset.i]=e.target.checked;save()}});b.querySelector('#mgN').addEventListener('input',e=>{S.meet[wk]=S.meet[wk]||{};S.meet[wk].n=e.target.value;save()})})}
+
+/* guia */
+let gAge='todas';
+$('gAge').innerHTML=[['todas','Todas'],['peq','Pequenos'],['med','6 a 11'],['ado','Adolescentes']].map(([k,n])=>`<button class="chip" data-a="${k}" aria-pressed="${k===gAge}">${n}</button>`).join('');
+$('gAge').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;gAge=b.dataset.a;[...$('gAge').children].forEach(c=>c.setAttribute('aria-pressed',c===b));rGuide()});
+$('gq').addEventListener('input',rGuide);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function rGuide(){const q=norm($('gq').value.trim());const it=GUIDE.filter(g=>(gAge==='todas'||g.g.includes(gAge))&&(!q||norm(g.t+' '+g.tags+' '+g.por).includes(q)));
+ $('guide').innerHTML=it.map(g=>`<details class="g"><summary><b>${g.t}</b><small>${g.a}</small>${ic('down')}</summary><div class="gb"><div><h4>O que acontece por dentro</h4><p>${g.por}</p></div><div><h4>Na hora</h4><div class="say">${g.hora.map(h=>`<p>${h}</p>`).join('')}</div></div><div><h4>Depois, com todos calmos</h4><p>${g.depois}</p></div><div><h4>Para prevenir</h4><ul>${g.prev.map(p=>`<li>${p}</li>`).join('')}</ul></div><div><h4>Evite</h4><p class="base" style="font-size:14px">${g.evite}</p></div><p class="base">Base: ${g.base}</p></div></details>`).join('')||'<p class="empty">Nada encontrado. Descreva o caso em "Orientação para o seu caso".</p>'}
+addEventListener('claude:export',e=>e.detail.setRows('#guide',GUIDE.map(g=>({'Situação':g.t,'Idade':g.a,'Por dentro':g.por,'Na hora':g.hora.join(' '),'Depois':g.depois,'Prevenir':g.prev.join(' '),'Evite':g.evite,'Base':g.base}))));
+
+/* sessão de orientação */
+$('cAge').innerHTML=[...Array(17)].map((_,i)=>`<option value="${i+2}">${i+2} anos</option>`).join('');
+let sample=null,ctl=null;
+const NOAI='A sessão com a orientadora funciona com o app aberto no Claude. Enquanto isso, use as ferramentas e as situações abaixo.';
+const HELLO='Oi! Sou a orientadora do Tempo Bom. Aqui você pode falar sem julgamento sobre o que está difícil com seu filho: birras, telas, brigas, escola, sono, adolescência.\n\nMe conta: o que aconteceu, e com que frequência isso acontece?';
+const TOPICS=['Birras e explosões','Não quer ajudar em casa','Briga por tela','Brigas entre irmãos','Adolescente fechado','Medo e ansiedade','Perdi a paciência'];
+const SYS=a=>`Você é a orientadora parental do app Tempo Bom, numa conversa com um pai, mãe ou cuidador. Siga a psicologia do desenvolvimento atual e baseada em evidências: Soluções Colaborativas e Proativas (Ross Greene), cérebro integrado e janela de tolerância (Daniel Siegel e Tina Bryson), coaching emocional e proporção 5:1 (John Gottman), ruptura e reparação (Ed Tronick, Becky Kennedy), programa SPACE para ansiedade (Eli Lebowitz), habilidades PRIDE da terapia de interação pais-criança, funções executivas (Russell Barkley), mentalidade de crescimento (Carol Dweck) e Teoria da Autodeterminação.
+Como conduzir: acolha primeiro o sentimento do adulto, sem julgar. Se faltar informação, faça uma pergunta de cada vez. Depois ofereça: o que pode estar por trás, 2 ou 3 frases prontas entre aspas para dizer na hora, e um passo concreto para esta semana. Respostas curtas, até 170 palavras, em português do Brasil, texto simples sem markdown nem asteriscos.
+Limites: você não é psicoterapia e não faz diagnóstico. Nada de punição física, humilhação ou ameaças. Se houver sinais de risco (fala de autolesão ou suicídio, violência, abuso), diga com cuidado para buscar ajuda imediata: CVV 188, SAMU 192, Disque 100 ou Conselho Tutelar. Quando o problema for intenso ou durar semanas, sugira um psicólogo infantil.
+A criança tem ${a} anos.`;
+function rChat(){const M=S.chat||[];$('cMsgs').innerHTML='';const all=[{role:'assistant',content:HELLO},...M];for(const m of all){const d=document.createElement('div');d.className='bub '+(m.role==='user'?'me':'ai');d.textContent=m.content;$('cMsgs').appendChild(d)}
+ $('cTopics').innerHTML=M.length?'':TOPICS.map(t=>`<button class="chip" type="button" data-topic="${esc(t)}">${esc(t)}</button>`).join('');$('cMsgs').scrollTop=$('cMsgs').scrollHeight}
+async function send(txt){
+ txt=txt.trim();if(!txt)return;
+ if(!sample){$('cNote').textContent=NOAI;return}
+ S.chat=S.chat||[];S.chat.push({role:'user',content:txt});save();$('cTxt').value='';rChat();
+ const bub=document.createElement('div');bub.className='bub ai';bub.textContent='Pensando...';$('cMsgs').appendChild(bub);$('cMsgs').scrollTop=$('cMsgs').scrollHeight;
+ ctl=new AbortController();$('cStop').hidden=false;$('cBtn').disabled=true;
+ const hist=S.chat.slice(-16).map(m=>({role:m.role,content:m.content}));
+ while(hist.length&&hist[0].role!=='user')hist.shift();
+ hist[0]={role:'user',content:SYS($('cAge').value)+'\n\nMensagem do responsável:\n'+hist[0].content};
+ try{const r=await sample(hist,{signal:ctl.signal,cache:false,onText:({text})=>{bub.textContent=text;$('cMsgs').scrollTop=$('cMsgs').scrollHeight}});S.chat.push({role:'assistant',content:r.text});save()}
+ catch(err){if(err&&err.code==='not_granted'){$('cNote').textContent=NOAI}bub.textContent=err&&err.code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em alguns minutos.':(err&&err.text)||'Não consegui responder agora. Tente novamente.';if(err&&err.text){S.chat.push({role:'assistant',content:err.text});save()}}
+ $('cStop').hidden=true;$('cBtn').disabled=false;rChat();
+}
+$('cBtn').innerHTML=ic('arrowUp',2.4);
+$('cForm').addEventListener('submit',e=>{e.preventDefault();send($('cTxt').value)});
+$('cTxt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('cTxt').value)}});
+$('cTopics').addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if(b){$('cTxt').value='Quero ajuda com: '+b.dataset.topic.toLowerCase()+'. ';$('cTxt').focus()}});
+$('cNew').onclick=()=>{const old=S.chat;S.chat=[];save();rChat();if(old&&old.length)toast('Nova sessão iniciada','Desfazer',()=>{S.chat=old;save();rChat()})};
+$('cStop').onclick=()=>ctl&&ctl.abort();
+
+
+$('gFocus').onclick=()=>{$('gq').focus();$('gq').scrollIntoView({block:'center',behavior:'smooth'})};
+
+/* ================= PERFIL ================= */
+const ZONES=[['mesa','Mesa das refeições'],['quarto','Quarto à noite'],['antes','Uma hora antes de dormir'],['estudo','Durante o estudo']];
+function dealsSheet(){const k=kid(),D=S.deals.filter(d=>k&&d.kid===k.id);sheet('Combinados',D.map(d=>`<div class="card" style="box-shadow:none;border:1.5px solid var(--line)"><b>${esc(d.p)}</b><p class="base">${esc(d.d.split('-').reverse().join('/'))}</p>${d.c?`<p style="font-size:14px;margin-top:6px"><b>Preocupação da criança:</b> ${esc(d.c)}</p>`:''}${d.a?`<p style="font-size:14px"><b>Preocupação do adulto:</b> ${esc(d.a)}</p>`:''}<p class="say" style="margin-top:8px">${esc(d.s)}</p></div>`).join('')||'<p class="empty">Nenhum combinado ainda. Use a Conversa colaborativa na aba Pais.</p>')}
+function mediaSheet(){sheet('Plano de mídia',`<p class="sub">Combine com cada filho e deixe escrito. Regras feitas juntas são mais cumpridas.</p>${S.kids.map(k=>{const r=sbp(k.age);return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><label>Telas por dia para ${esc(k.name)} (minutos)<input type="number" min="0" max="480" step="10" id="scr-${k.id}" data-scr="${k.id}" value="${k.screen??r.max}"></label><p class="base" style="margin-top:4px">${esc(r.t)}</p>${ZONES.map(([z,n])=>`<label style="display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;margin-top:8px"><input type="checkbox" id="z-${k.id}-${z}" data-z="${k.id}" value="${z}" ${(k.zones||[]).includes(z)?'checked':''} style="width:22px;height:22px;min-height:0">Sem tela: ${n}</label>`).join('')}</div>`}).join('')}`,b=>b.addEventListener('change',e=>{const el=e.target;if(el.dataset.scr){const k=S.kids.find(x=>x.id===el.dataset.scr);if(k)k.screen=Math.max(0,+el.value||0)}if(el.dataset.z){const k=S.kids.find(x=>x.id===el.dataset.z);if(k)k.zones=el.checked?[...new Set([...(k.zones||[]),el.value])]:(k.zones||[]).filter(z=>z!==el.value)}save();render()}))}
+function famSheet(){sheet('Família',`${S.kids.map(k=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="av" style="background:${k.color}">${avHTML(k)}</div><div style="flex:1"><b>${esc(k.name)}</b><p class="base">${k.age} anos</p></div><button class="back" data-rm="${k.id}" aria-label="Remover ${esc(k.name)}">${ic('trash')}</button></div>`).join('')}${S.example?'<p class="base" style="margin-top:8px">Lia e Theo são exemplos: remova e cadastre seus filhos.</p>':''}
+ <form id="kf" style="margin-top:14px"><div class="g2"><label>Nome<input id="kN" required maxlength="24"></label><label>Idade<input id="kA" type="number" min="2" max="18" value="8" required></label></div><button class="btn" type="submit">Adicionar filho</button></form>`,b=>{
+ b.querySelector('#kf').addEventListener('submit',e=>{e.preventDefault();const name=$('kN').value.trim(),age=Math.max(2,Math.min(18,+$('kA').value||8));if(!name)return;const k={id:uid(),name,age,color:COLORS[S.kids.length%COLORS.length],screen:sbp(age).max,zones:['mesa','quarto']};S.kids.push(k);S.tasks[k.id]=TPL[ageG(age)].map(mk);S.cur=k.id;save();famSheet();render();toast(`${name} entrou com uma rotina modelo da idade`)});
+ b.addEventListener('click',e=>{const x=e.target.closest('[data-rm]');if(!x)return;const i=S.kids.findIndex(k=>k.id===x.dataset.rm),k=S.kids[i],t=S.tasks[k.id];S.kids.splice(i,1);delete S.tasks[k.id];if(S.cur===k.id)S.cur=S.kids[0]&&S.kids[0].id;if(!S.kids.length)S.example=false;save();famSheet();render();toast(`${k.name} removido`,'Desfazer',()=>{S.kids.splice(i,0,k);S.tasks[k.id]=t;S.cur=k.id;save();render()})})})}
+function dataSheet(){let arm=false;sheet('Seus dados',`<p class="sub">Tudo fica só neste aparelho. Copie para guardar ou levar para outro aparelho.</p><div style="display:grid;gap:10px;margin-top:12px"><button class="btn soft" id="dC">Copiar dados</button><textarea id="dT" placeholder="Para importar, cole aqui os dados copiados"></textarea><button class="btn ghost" id="dI">Importar</button><button class="btn ghost" id="dR" style="color:var(--red)">Apagar tudo e recomeçar</button><p class="base" id="dM"></p></div>`,b=>{
+ $('dC').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('dM').textContent='Dados copiados.'}catch(e){$('dT').value=JSON.stringify(S);$('dT').select();$('dM').textContent='O texto está selecionado acima: copie manualmente.'}};
+ $('dI').onclick=()=>{try{const s=fixState(JSON.parse($('dT').value));if(!s)throw 0;S=s;save();render();$('dM').textContent='Dados importados.'}catch(e){$('dM').textContent='Esse texto não parece ser dos dados do app.'}};
+ $('dR').onclick=()=>{if(!arm){arm=true;$('dR').textContent='Toque de novo para confirmar';return}S=Object.assign(EMPTY(),{started:true});save();render();famSheet()}})}
+function aboutSheet(){sheet('Sobre e referências',`<p>O app junta, num uso diário, abordagens com boa base de pesquisa:</p><ul style="padding-left:18px;font-size:14.5px;display:grid;gap:6px;margin:10px 0">
+ <li><b>Janela de tolerância e "nomear para domar"</b>, Daniel Siegel e Tina Bryson: o check-in do tempo por dentro.</li>
+ <li><b>Soluções Colaborativas e Proativas</b>, Ross Greene: a conversa colaborativa.</li>
+ <li><b>Proporção 5:1 e coaching emocional</b>, John Gottman: o placar de conexão.</li>
+ <li><b>Habilidades PRIDE</b> da Terapia de Interação Pais-Criança: o tempo especial.</li>
+ <li><b>Ruptura e reparação</b>, Ed Tronick e Becky Kennedy: o roteiro de reparação.</li>
+ <li><b>Programa SPACE</b>, Eli Lebowitz (Yale): ansiedade no guia.</li>
+ <li><b>WOOP</b>, Gabriele Oettingen: as metas.</li>
+ <li><b>Funções executivas e tempo visível</b>, Russell Barkley: timer com aviso de transição.</li>
+ <li><b>Mentalidade de crescimento</b>, Carol Dweck: elogio que constrói.</li>
+ <li><b>Teoria da Autodeterminação</b>, Deci e Ryan: autonomia na rotina e árvore coletiva no lugar de pontos.</li>
+ <li><b>Telas</b>: Sociedade Brasileira de Pediatria, "Menos telas, mais saúde" (2019).</li></ul>
+ <p class="base">Apoio educativo: não substitui pediatra ou psicólogo.</p>`)}
+
+
+function notes(){const k=kid(),t=dk(),out=[];if(!k)return out;
+ if(!(S.ci[t]||{})[k.id])out.push(['heart',`Faça o check-in de como ${k.name} está hoje.`,'inicio']);
+ if(!(S.special[t]&&S.special[t][k.id]))out.push(['star',`O tempo especial com ${k.name} ainda não aconteceu hoje.`,'spec']);
+ const w=week().map(dk),pos=S.mom.filter(x=>x.kid===k.id&&w.includes(x.d)&&x.t==='pos').length,cor=S.mom.filter(x=>x.kid===k.id&&w.includes(x.d)&&x.t==='cor').length;
+ if(cor&&pos/cor<5)out.push(['alert',`Placar de conexão em ${(pos/cor).toFixed(1)}:1 nesta semana. A meta é 5:1.`,'evolucao']);
+ const left=tasksOf(k).filter(x=>!isDone(x,t)).length;if(left)out.push(['tasks',`${left} tarefas ainda abertas hoje.`,'tarefas']);
+ if(new Date().getDay()===0)out.push(['people','Hoje é um bom dia para a reunião de família.','meet']);
+ return out}
+function notifSheet(){const N=notes();sheet('Notificações',N.map((n,i)=>`<button class="tool sheetrow" data-n="${i}"><i style="background:var(--pri2);color:var(--pri)">${ic(n[0])}</i><div><b style="font-weight:500">${esc(n[1])}</b></div>${ic('right')}</button>`).join('')||'<p class="empty">Tudo em dia.</p>',b=>b.addEventListener('click',e=>{const x=e.target.closest('[data-n]');if(!x)return;const to=N[x.dataset.n][2];closeSheet();if(to==='spec')openSpecial();else if(to==='meet')meeting();else go(to)}))}
+function rPerfil(){
+ const k=kid();setAv($('pfAv'),k);
+ $('pfName').textContent=k?k.name:'Família';$('pfAge').textContent=k?`${k.age} anos · ${ageG(k.age)==='ado'?'modo adolescente':ageG(k.age)==='peq'?'modo pequenos':'modo criança'}`:'';
+ const w=week().map(dk);
+ $('pfT').textContent=k?tasksOf(k).reduce((a,x)=>a+w.filter(d=>isDone(x,d)).length,0):0;
+ $('pfG').textContent=k?S.goals.filter(g=>g.kid===k.id).length:0;
+ $('pfC').textContent=k?w.filter(d=>S.special[d]&&S.special[d][k.id]).length:0;
+ const nn=notes().length;
+ const M=[['target','Minhas metas','',()=>go('metas')],['bell','Notificações',nn?`<span class="num">${nn}</span>`:'',notifSheet],['star','Cores do app',PALS.find(x=>x[0]===S.pal)?.[1]||'',palSheet],['guide','Espaço dos pais','',()=>go('pais')],['book','Almanaque do resgate','',()=>openAlm()],['talk','Combinados',String(S.deals.filter(d=>k&&d.kid===k.id).length),dealsSheet],['screen','Plano de mídia','',mediaSheet],['people','Família',S.kids.length+' filhos',famSheet],['data','Seus dados','',dataSheet],['info','Sobre e referências','',aboutSheet]];
+ $('pfMenu').innerHTML=M.map((m,i)=>`<button data-pm="${i}">${ic(m[0])}<span>${m[1]}</span><em>${m[2]}</em><span class="chev" style="flex:none">${ic('right')}</span></button>`).join('');
+ $('pfMenu').onclick=e=>{const b=e.target.closest('[data-pm]');if(b)M[b.dataset.pm][3]()};
+}
+
+/* ================= + ================= */
+function addSheet(){const A=[['Nova tarefa','Na rotina de hoje em diante','plus','var(--pri2)','var(--pri)',()=>taskSheet()],['Registrar conexão','Um momento bom com a criança','heart','var(--pinkS)','var(--pink)',()=>{closeSheet();logMom('pos')}],['Registrar correção','Para manter o placar honesto','bolt','var(--warnS)','#c98208',()=>{closeSheet();logMom('cor')}],['Nova meta','Pelo método WOOP','target','var(--okS)','var(--ok)',()=>goalSheet()],['Conversa colaborativa','Resolver um problema que se repete','talk','var(--tealS)','var(--teal)',()=>planB()]];
+ sheet('Adicionar',A.map((a,i)=>`<button class="tool sheetrow" data-a="${i}"><i style="background:${a[3]};color:${a[4]}">${ic(a[2])}</i><div><b>${a[0]}</b><small>${a[1]}</small></div>${ic('right')}</button>`).join(''),b=>b.addEventListener('click',e=>{const x=e.target.closest('[data-a]');if(x)A[x.dataset.a][5]()}))}
+
+/* ================= timer ================= */
+let T=null;
+function openTimer(x){T={x,total:x.min*60,left:x.min*60,run:true,last:Date.now(),w:false};$('tT').textContent=x.title;$('tW').hidden=true;$('tP').textContent='Pausar';$('fTimer').hidden=false;$('tD').focus();tick();T.iv=setInterval(tick,250)}
+function quickTimer(){openTimer({title:'Foco por 15 minutos',min:15,kind:'estudo',quick:1})}
+function tick(){if(!T)return;const now=Date.now();if(T.run)T.left-=(now-T.last)/1000;T.last=now;const l=Math.max(0,Math.ceil(T.left));$('tN').textContent=`${Math.floor(l/60)}:${pad(l%60)}`;$('tArc').style.strokeDashoffset=String(276.5*(1-Math.max(0,T.left)/T.total));
+ const scr=T.x.kind==='tela'||T.x.kind==='jogo';
+ if(l<=300&&T.total>300&&!T.w){T.w=true;$('tW').hidden=false;$('tW').textContent=scr?'Faltam 5 minutos. Como você vai encerrar: terminar o episódio, salvar a fase ou avisar os amigos?':'Faltam 5 minutos: hora de ir finalizando.'}
+ if(l===0&&T.run){T.run=false;$('tW').hidden=false;$('tW').textContent=scr?'Tempo acabou. Combinado é combinado: desligar e seguir para a próxima.':'Tempo acabou! Marque como feita ou peça mais 5 minutos.';$('tP').textContent='Continuar'}}
+function closeTimer(){if(T){clearInterval(T.iv);T=null}$('fTimer').hidden=true}
+$('tP').onclick=()=>{if(!T)return;T.run=!T.run;T.last=Date.now();$('tP').textContent=T.run?'Pausar':'Continuar'};
+$('tPlus').onclick=()=>{if(!T)return;T.left+=300;T.total+=300;T.run=true;T.last=Date.now();$('tP').textContent='Pausar'};
+$('tD').onclick=()=>{if(!T)return;const x=T.x;if(!x.quick){x.done=x.done||{};x.done[dk()]=true;save()}closeTimer();cheer(x);render()};
+$('tX').onclick=closeTimer;
+
+/* ================= respiração ================= */
+let B=null;
+function openBreath(){closeSheet();$('fBreath').hidden=false;$('bX').focus();let c=0;const ball=$('ball');clearTimeout(B);
+ const step=()=>{c++;$('bC').textContent=`Respiração ${Math.ceil(c/2)} de 5`;if(c%2){ball.classList.remove('out');ball.classList.add('grow');$('bTx').textContent='Encha o balão';B=setTimeout(step,4000)}else{ball.classList.add('out');ball.classList.remove('grow');$('bTx').textContent='Solte devagar';B=setTimeout(c>=10?()=>{$('bTx').textContent='Muito bem';$('bC').textContent='Como está o corpo agora?'}:step,6000)}};step()}
+function closeBreath(){clearTimeout(B);$('fBreath').hidden=true;$('ball').className='ball'}
+$('bX').onclick=closeBreath;
+
+/* ================= paletas ================= */
+const PALS=[['lavanda','Lavanda','Calma e acolhedora, a original do app',['#5b5bf0','#8b5cf6','#3b8af2','#1d2445']],
+ ['azul','Azul confiança','O azul dos apps de redes sociais e de trabalho mais usados',['#1877f2','#4c9bff','#0a66c2','#0f2a52']],
+ ['verde','Verde fresco','O verde dos apps de mensagens e de música mais usados',['#128c7e','#25d366','#075e54','#0c3a35']],
+ ['coral','Coral vibrante','O degradê rosa, laranja e roxo dos apps de foto e vídeo',['#e1306c','#f77737','#c13584','#3a1238']]];
+function applyPal(){const p=S.pal||'lavanda';if(p==='lavanda')delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=p;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=PALS.find(x=>x[0]===p)[3][0]}
+function palSheet(){sheet('Cores do app',`<p class="sub">Escolha a paleta da família. Vale para todas as telas, inclusive a capa.</p><div class="pals">${PALS.map(([k,n,d,c])=>`<button class="palo" data-pal="${k}" aria-pressed="${k===(S.pal||'lavanda')}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span><span><b>${n}</b><small>${d}</small></span>${k===(S.pal||'lavanda')?`<span class="ck">${ic('check')}</span>`:''}</button>`).join('')}</div>`,b=>b.querySelector('.pals').addEventListener('click',e=>{const o=e.target.closest('[data-pal]');if(!o)return;S.pal=o.dataset.pal;save();render();palSheet()}))}
+/* ================= tempo especial ================= */
+let SP=null;
+function openSpecial(){closeSheet();const k=kid();$('spT').textContent=k?`Tempo especial com ${k.name}`:'Tempo especial';$('pride').innerHTML=PRIDE.map((p,i)=>`<label><input type="checkbox" id="pr${i}"><span><b>${p[0]}</b>${p[1]}</span></label>`).join('');$('fSpecial').hidden=false;
+ SP={left:600,last:Date.now()};const up=()=>{if(!SP)return;const n=Date.now();SP.left=Math.max(0,SP.left-(n-SP.last)/1000);SP.last=n;const l=Math.ceil(SP.left);$('spN').textContent=`${Math.floor(l/60)}:${pad(l%60)}`;$('spArc').style.strokeDashoffset=String(276.5*(1-SP.left/600))};up();SP.iv=setInterval(up,500)}
+function closeSpecial(){if(SP){clearInterval(SP.iv);SP=null}$('fSpecial').hidden=true}
+$('spD').onclick=()=>{const t=dk();S.special[t]=S.special[t]||{};S.special[t][S.cur]=true;S.mom.push({d:t,kid:S.cur,t:'pos',at:Date.now()});save();const n=document.querySelectorAll('#pride input:checked').length;closeSpecial();render();toast(n>=3?`Ótimo: ${n} habilidades usadas hoje.`:'Tempo especial registrado. Amanhã, tente narrar e repetir mais.')};
+$('spX').onclick=closeSpecial;
+/* ================= almanaque ================= */
+let aPart='todas',aTab=1;
+$('aN').textContent=ALM.length;
+$('aP').innerHTML=[['todas','Todas'],...ALM_PARTES].map(([k,n])=>`<button class="chip" data-pt="${k}" aria-pressed="${k===aPart}">${n}</button>`).join('');
+$('aP').addEventListener('click',e=>{const b=e.target.closest("[data-pt]");if(!b)return;aPart=b.dataset.pt;[...$('aP').children].forEach(c=>c.setAttribute('aria-pressed',c===b));rAlm()});
+$('aq').addEventListener('input',rAlm);
+function rAlm(){const q=norm($('aq').value.trim());const it=ALM.filter(a=>(aPart==='todas'||a.p===aPart)&&(!q||norm([a.t,a.por,a.oque,a.quando,a.idade].join(' ')).includes(q)));
+ $('aL').innerHTML=it.map(a=>`<details class="g t" id="alm-${a.id}"><summary><span><b>${a.t}</b><em>${a.por}</em><span class="mt"><span class="evd ${a.ev}">${a.ev}</span>${a.idade}</span></span>${ic('down')}</summary><div class="gb">
+ <div><h4>O que é</h4><p>${a.oque}</p></div><div><h4>Quando usar</h4><p>${a.quando}</p></div>
+ <div><h4>Passo a passo</h4><ol>${a.passos.map(p=>`<li>${p}</li>`).join('')}</ol></div>
+ <div><h4>Diga assim</h4><div class="say">${a.diga.map(d=>`<p>${d}</p>`).join('')}</div></div>
+ <div><h4>Cuidado</h4><p class="base" style="font-size:13.5px">${a.cuidado}</p></div></div></details>`).join('')||'<p class="empty">Nada encontrado. Tente outra palavra ou pergunte na sessão de orientação.</p>'}
+function planWeek(){if(!S.plan)return -1;return Math.min(3,Math.max(0,Math.floor((new Date(dk())-new Date(S.plan.start))/864e5/7)))}
+function rPlano(){const P=S.plan,w=planWeek();
+ if(!P){$('aPl').innerHTML=`<div class="card"><h3>Plano de resgate em 4 semanas</h3><p class="sub" style="margin:6px 0 12px">A ordem importa: primeiro reconectar, depois regular, depois ensinar, e por fim fortalecer. É a mesma sequência usada nos programas de orientação de pais com melhor evidência. Cerca de 10 minutos por dia.</p>${PLANO.map((s,i)=>`<div class="row" style="gap:12px;align-items:flex-start;margin-top:10px"><i class="num1">${i+1}</i><p><b>${s.t.split(': ')[1]}</b><br><span class="sub">${s.d}</span></p></div>`).join('')}<button class="btn" id="aGo" style="margin-top:16px">Começar o plano hoje</button></div>`;$('aGo').onclick=()=>{S.plan={start:dk(),done:{}};save();rPlano();toast('Plano iniciado. Semana 1: reconectar.')};return}
+ const tot=PLANO.length*5,dn=Object.values(P.done).filter(Boolean).length;
+ $('aPl').innerHTML=`<div class="card"><div class="row between"><h3>Seu progresso</h3><b style="color:var(--priInk)">${Math.round(dn/tot*100)}%</b></div><div class="pbar"><i style="width:${dn/tot*100}%"></i></div><p class="sub">Você está na semana ${w+1}. ${dn} de ${tot} passos feitos.</p></div>`+
+ PLANO.map((s,i)=>`<div class="card wk${i===w?' now':''}"><div class="row between"><h3>${s.t}</h3>${i===w?'<span class="evd Boa">Agora</span>':''}</div><p class="sub" style="margin-top:4px">${s.d}</p>${s.it.map((t,j)=>{const k=`w${i}-i${j}`;return`<label><input type="checkbox" data-k="${k}"${P.done[k]?' checked':''}><span>${t}</span></label>`}).join('')}</div>`).join('')+
+ `<button class="link" id="aRe" style="margin:4px auto 0;display:block">Recomeçar o plano</button>`;
+ $('aRe').onclick=()=>{if(confirm('Recomeçar o plano do zero?')){S.plan=null;save();rPlano()}}}
+$('aPl').addEventListener('change',e=>{const c=e.target.closest('[data-k]');if(!c||!S.plan)return;S.plan.done[c.dataset.k]=c.checked;save();rPlano()});
+function almTab(n){aTab=n;$('aT1').setAttribute('aria-selected',n===1);$('aT2').setAttribute('aria-selected',n===2);$('aTec').hidden=n!==1;$('aPl').hidden=n!==2;if(n===2)rPlano()}
+$('aT1').onclick=()=>almTab(1);$('aT2').onclick=()=>almTab(2);
+function openAlm(tab,id){closeSheet();rAlm();almTab(tab||1);$('fAlm').hidden=false;$('fAlm').scrollTop=0;document.body.style.overflow='hidden';if(id){const d=$('alm-'+id);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),30)}}else $('aX').focus()}
+function closeAlm(){$('fAlm').hidden=true;document.body.style.overflow=''}
+$('aX').onclick=closeAlm;
+
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeTimer();closeBreath();closeSpecial();closeSheet();closeAlm()}});
+
+/* ================= cliques comuns ================= */
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-alm]'))return openAlm();
+ if(e.target.closest('[data-fab]'))return addSheet();
+ if(e.target.closest('[data-bell]'))return notifSheet();
+ if(e.target.closest('[data-kid]'))return pickKid();
+ const a=e.target.closest('a[href^="#"]');
+ if(a&&document.body.classList.contains('show')){e.preventDefault();const v=a.getAttribute('href').slice(1);if(a.id==='wStart'){S.started=true;save()}go(v)}
+ else if(a&&a.id==='wStart'){S.started=true;save()}
+});
+
+/* ================= navegação e vitrine ================= */
+const VIEWS=['inicio','evolucao','tarefas','agenda','metas','perfil','pais'];
+let show=false;
+function go(v){if(show){const p=$('p-'+v);if(!p)return;p.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});p.classList.add('flash');setTimeout(()=>p.classList.remove('flash'),900)}else location.hash=v}
+function route(){
+ if(show){document.querySelectorAll('[data-p]').forEach(p=>p.hidden=false);return}
+ let v=location.hash.slice(1);if(!VIEWS.includes(v))v=S.started?'inicio':'boasvindas';
+ if(v!=='boasvindas'&&!S.started){S.started=true;save()}
+ document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.id!=='p-'+v);
+}
+function layout(){
+ const W=innerWidth;show=W>=900;document.body.classList.toggle('show',show);
+ const st=$('stage');
+ if(show){let cols=4,z=1;for(const c of [4,3,2]){z=(W-56-(c-1)*28)/(c*375);cols=c;if(z>=.7)break}st.style.setProperty('--cols',cols);st.style.zoom=Math.min(1,z).toFixed(3)}else st.style.zoom='';
+ route();
+}
+addEventListener('resize',layout);
+addEventListener('hashchange',()=>{route();if(!show)scrollTo(0,0)});
+
+function render(){applyPal();rChat();document.querySelectorAll('.av[data-kid]').forEach(e=>setAv(e,kid()));const nn=kid()?notes().length:0;document.querySelectorAll('[data-bell]').forEach(e=>e.innerHTML=ic('bell')+(nn?'<span class="badge"></span>':''));rInicio();rTarefas();rAgenda();rEvol();rMetas();rPerfil();const k=kid();if(k)$('cAge').value=String(k.age)}
+rGuide();
+
+function start(d){S=fixState(d)||load();render();layout()}
+const hot=window.claude&&window.claude.hot;
+if(hot){hot.snapshot(()=>S);hot.ready(start)}else start();
+
+if(window.claude&&window.claude.use){window.claude.use('sample').then(s=>{sample=s;if(!s)$('cNote').textContent=NOAI}).catch(()=>{})}else $('cNote').textContent=NOAI;
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# Arquitetura, decisões e limites
+
+## Hoje (v4)
+
+```
+apps/tempo-bom/
+  index.html        telas, estilos e lógica principal (sem framework, sem build)
+  almanaque.js      33 técnicas + plano de 4 semanas
+  ciencia.js        níveis de evidência, bibliografia, metadados editoriais, contatos e palavras de risco
+  situacoes.js      16 situações (8 blocos + plano) e faixas etárias
+  missoes.js        50 missões do Modo filho
+  sw.js, manifest.json, icone.svg, capa2.jpg, arvore.jpg   PWA
+  build.py          gera ../tempo-bom-completo.html (arquivo único)
+  server/           servidor da orientadora com IA (Node 20+, @anthropic-ai/sdk)
+  tests/            teste de regressão (Playwright)
+  docs/             estes relatórios
+  backup/           cópias da v3
+```
+
+- **Dados:** `localStorage`, chave `tempobom.v3` (mantida para não perder dados), formato `v:4`. A migração v3 → v4 é automática e não apaga nada.
+- **IA:** o app escolhe o provedor nesta ordem: (1) o Claude, quando o app roda dentro dele; (2) o servidor configurado em `<meta name="tempo-bom-api" content="https://...">`; (3) "integração pendente". A chave da API **nunca** fica no HTML ou no JavaScript do app.
+- **Segurança infantil:** a detecção de risco roda no aparelho, sem IA, antes de qualquer envio; o servidor repete a triagem.
+
+### Decisões tomadas (sem esperar aprovação, como pedido)
+
+| Decisão | Motivo |
+|---|---|
+| Manter HTML/JS puro em vez de migrar para React ou Next | O briefing pede para não trocar a arquitetura sem necessidade; o app continua leve e funciona como arquivo único. |
+| Conteúdo em arquivos `.js` separados | Facilita a revisão profissional e permite que o servidor reaproveite a lista de risco sem duplicar. |
+| Manter a chave `tempobom.v3` no armazenamento | Trocar a chave faria usuários atuais perderem os dados. |
+| Estado "integração pendente" em vez de resposta automática | O briefing proíbe simular IA. |
+| Nomes trocados por "[filho]" antes de enviar à IA | Minimização de dados (LGPD). |
+| Servidor sem banco de dados e sem log de conteúdo | Não inventar infraestrutura; não guardar conversas de famílias. |
+| Modelo `claude-opus-5-5`, esforço baixo, *fallback* de servidor ativado | Conversa rápida; se o modelo recusar, a API tenta outro automaticamente. Pode ser trocado por `TEMPO_BOM_MODEL`. |
+
+## Servidor da orientadora (`server/`)
+
+- `POST /api/orientadora` com `{ mensagens: [{role, content}], contexto: {idade, foco?, dificuldades?} }` → `{ texto, risco }`.
+- `GET /api/saude` → `{ ok, ia }`.
+- Variáveis: `ANTHROPIC_API_KEY` (obrigatória para a IA funcionar), `ALLOWED_ORIGINS` (domínios do app, separados por vírgula), `PORT`, `RATE_MAX` (padrão 20 pedidos a cada 10 minutos por IP), `TEMPO_BOM_MODEL`.
+- Proteções: lista de origens (CORS), limite por IP, até 16 mensagens de até 1.500 caracteres, corpo até 40 KB, contexto saneado (sem quebras de linha injetadas), triagem de risco, nenhum conteúdo em log, recusa do modelo tratada com mensagem de segurança.
+- Sem chave: responde 503 "integração pendente".
+
+## Caminho para as lojas (proposta, não implementado)
+
+1. **Empacotar** com Capacitor (iOS e Android) a partir desta mesma pasta.
+2. **Servidor** publicado (ex.: Cloud Run, Render ou Fly) com HTTPS, `ALLOWED_ORIGINS` e a chave em cofre de segredos.
+3. **Conta e sincronização opcionais** (para dois responsáveis ou troca de aparelho): Supabase com Row Level Security. Esquema proposto em `supabase-schema.sql`. Exige nova versão do consentimento, política de privacidade publicada e encarregado (DPO).
+4. **Cifrar dados locais** com chave derivada do PIN (Web Crypto, AES-GCM) se houver sincronização.
+5. **Notificações** via push das lojas (Capacitor Push), com opção de desligar.
+6. **Assinatura** pelas lojas (StoreKit e Play Billing), sem anúncios comportamentais.
+7. **Conformidade:** classificação etária das lojas, formulários de segurança de dados (Google) e rótulos de privacidade (Apple), avaliação de impacto (RIPD) e adequação ao ECA Digital e às normas da ANPD.
+
+## Limites pendentes
+
+| Limite | Por quê | O que resolve |
+|---|---|---|
+| IA desligada fora do Claude | Não há chave nem servidor publicado neste projeto | Publicar `server/` com a chave e preencher a meta `tempo-bom-api` |
+| Sem sincronização entre aparelhos | Sem backend de dados | Supabase (proposta acima) |
+| Sem notificação push | PWA sem servidor de push | Capacitor ou Web Push com servidor |
+| PIN não cifra os dados | `localStorage` é texto | Cifrar com AES-GCM |
+| Detecção de risco por palavras | Sem modelo de classificação revisado | Revisão clínica da lista + classificação no servidor |
+| Sem monitoramento de outros aparelhos | Não existe integração técnica nem consentimento para isso | Fora do escopo, por decisão |

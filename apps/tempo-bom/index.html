@@ -6,6 +6,8 @@
 <title>Tempo Bom rotina em família</title>
 <meta name="claude:search" content="Aplicativo de rotina e conexão em família para crianças e adolescentes, mostrado como várias telas de celular lado a lado: boas-vindas em fundo escuro com logo, selos e foto da família no sofá, início com progresso do dia, evolução com gráficos, tarefas, agenda, metas, perfil e espaço dos pais com sessão de conversa com orientadora parental por IA e o Almanaque do resgate, um guia de técnicas de terapeutas infantis com plano de 4 semanas. Tem check-in de emoções, timer visual, placar de conexão entre pais e filhos, conversa colaborativa, roteiro de reparação e tempo especial. Visual de app moderno em lavanda e azul-índigo, com cartões brancos e barra inferior com botão de adicionar.">
 <meta name="theme-color" content="#5b5bf0">
+<!-- Endereço do servidor da orientadora (pasta server/). Vazio = integração pendente. Ex.: https://api.seudominio.com.br -->
+<meta name="tempo-bom-api" content="">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -352,6 +354,46 @@ details.t summary em{font-style:normal;font-size:12.5px;color:var(--mute)}detail
 .toast{position:fixed;left:16px;right:16px;margin:0 auto;width:fit-content;max-width:440px;bottom:calc(100px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 10px 10px 18px;border-radius:14px;display:flex;gap:10px;align-items:center;font-weight:500;font-size:14px;z-index:60;box-shadow:var(--sh)}
 .toast button{color:#b5b6ff;font-weight:700;min-height:40px;padding:0 10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.shade{z-index:48}
+.exbar{background:var(--warnS);color:var(--ink);border-radius:14px;padding:8px 12px;font-size:13px;margin-bottom:12px;display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap}.exbar[hidden]{display:none}.exbar .link{min-height:30px;font-size:13px}
+.ptiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ptiles button{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh);text-align:left;display:grid;gap:6px;align-content:start;min-height:120px}
+.ptiles i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}.ptiles i svg{width:22px;height:22px}
+.ptiles b{font-size:14.5px;line-height:1.25}.ptiles small{color:var(--mute);font-size:12px;line-height:1.35}
+.ptiles button.hot{background:linear-gradient(135deg,var(--priA),var(--priD));color:#fff}.ptiles .hot small{color:#e6e6ff}.ptiles .hot i{background:#ffffff26}
+.riskline{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--redS);border-radius:16px;padding:12px 14px;margin-bottom:12px;color:var(--ink)}
+.riskline>svg{width:22px;height:22px;flex:none;color:var(--red)}.riskline span{flex:1;display:grid;gap:2px}.riskline b{font-size:14.5px}.riskline small{color:var(--mute);font-size:12px;line-height:1.35}
+.riskc{background:var(--redS);border-radius:16px;padding:14px;margin-bottom:12px}
+.riskc b{display:flex;gap:8px;align-items:center;color:var(--red)}.riskc b svg{width:20px;height:20px}.riskc p{font-size:14px;margin:6px 0 8px}.riskc a{color:var(--red);font-weight:700}
+.ctt{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.ctt>div{flex:1}.ctt p{font-size:13px;color:var(--mute)}.ctt .btn{flex:none;background:var(--red)}.ctt .btn svg{width:16px;height:16px}
+.vf{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}.vf.b{background:var(--okS);color:var(--ok)}.vf.m{background:var(--warnS);color:var(--warn)}
+details.refs{margin-top:8px;font-size:13px}details.refs summary{cursor:pointer;color:var(--priInk);font-weight:600;min-height:36px;display:flex;align-items:center}
+details.refs ul,.rl{padding-left:18px;display:grid;gap:6px;font-size:12.5px;margin:4px 0 0}details.refs a,.rl a{color:var(--pri);font-weight:600}
+.stp h3{display:flex;gap:10px;align-items:center;font-size:16px;margin-bottom:8px}.stp ul,.stp ol{padding-left:20px;display:grid;gap:5px;font-size:14px;margin:6px 0 0}.stp p{font-size:14px}.stp p+p{margin-top:6px}
+.warnc{border:2px solid var(--warn)}
+.pl{display:grid;gap:8px;margin:10px 0}.pl>div{background:var(--soft);border-radius:12px;padding:10px 12px}.pl p{font-size:13.5px}.pl span{color:var(--priInk);font-weight:600}
+.sitact{display:grid;gap:8px;margin-top:6px}.sitnav .link svg,#oB svg{width:18px;height:18px;margin-right:4px}
+.chips.wrap{flex-wrap:wrap;overflow:visible}.chips.wrap .chip{white-space:normal;text-align:left}
+.ckl{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:14px;padding:8px 0}.ckl input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px}
+.opt{display:flex;gap:10px;align-items:center;font-weight:500;font-size:14px;background:var(--soft);border-radius:12px;padding:10px 12px}.opt input{width:20px;height:20px;min-height:0;flex:none}
+.dia{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}.dia p{font-size:14px;white-space:pre-wrap}
+.kidrow{padding:10px 0;border-bottom:1px solid var(--line);gap:12px}.kidrow .av{flex:none}
+.fihero{background:linear-gradient(135deg,#ffd166,#ff9f6b);color:#3a2a00;border-radius:22px;padding:18px;margin-bottom:14px}.fihero h3{font-size:20px}.fihero p{font-size:14px;margin-top:6px}
+.fihero.teen{background:linear-gradient(135deg,var(--bn1),var(--bn2));color:#fff}.fihero.teen p{color:#c9cdf0}
+.mis h3{font-size:16px;margin:8px 0 4px}.mis p{font-size:14px}.mis .base{margin:6px 0 10px}.feito{display:flex;gap:6px;align-items:center;color:var(--ok);font-weight:700;font-size:14px}.feito svg{width:18px;height:18px}
+.ind{margin-top:14px}.ind p{font-size:14px}.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 4px}.sc button{min-height:42px;border-radius:12px;background:var(--soft);font-weight:700;color:var(--mute)}.sc button[aria-pressed=true]{background:var(--pri);color:#fff}
+.trj{display:grid;grid-template-columns:1fr 84px 66px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.trj .bars{display:flex;gap:3px;align-items:flex-end;height:28px}.trj .bars i{flex:1;background:var(--pri);border-radius:3px 3px 0 0;opacity:.75}.trj b{font-size:12px;color:var(--mute);text-align:right}.trj b.up{color:var(--ok)}.trj b.dn{color:var(--warn)}
+.bub small.aitag{display:block;margin-top:6px;font-size:11px;opacity:.7;font-weight:600;white-space:normal}
+.bub.seg{background:var(--redS);color:var(--ink);justify-self:stretch;max-width:100%;white-space:normal}.bub.seg b{display:flex;gap:6px;align-items:center;color:var(--red)}.bub.seg svg{width:18px;height:18px}.bub.seg p{margin:6px 0}.bub.seg .btn{background:var(--red)}
+.bub.pend{white-space:normal}.bub.pend p{margin:6px 0}.bub.pend .link{display:block;text-align:left;min-height:32px}
+.lockc input{margin:10px 0}.scr.lk>*:not(#pLock):not(.hd){display:none!important}
+.mf select{min-height:40px;padding:6px 10px;font-size:14px}
+.seg{overflow-x:auto;scrollbar-width:none}.seg button{flex:none;padding:9px 13px}
+.evd.Robusta{background:var(--okS);color:var(--ok)}.evd.Moderada{background:var(--skyS);color:var(--sky)}.evd.Insuficiente{background:var(--soft);color:var(--mute)}
+.g2.mp{margin-bottom:14px}.g2.mp .card{margin-bottom:0}
+.pcard.kids{background:linear-gradient(135deg,#ffb84d,#ff7a59);box-shadow:0 10px 26px rgba(255,122,89,.3)}.pcard.kids small{color:#fff3e6}
+#oB{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -381,6 +423,7 @@ details.t summary em{font-style:normal;font-size:12.5px;color:var(--mute)}detail
 <section class="phone" id="p-inicio" data-p>
  <div class="sb" data-sb></div>
  <div class="scr">
+  <div class="exbar" data-ex hidden>Família de exemplo: nomes e números são fictícios.<button class="link" data-exreal>Cadastrar a minha</button></div>
   <div class="hd hello"><div class="t"><small id="hiGreet">Bom dia,</small><h2><span id="hiName"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#ffd166"/><g stroke="#f29d1f" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></h2><p class="sub">Veja o que acontece hoje.</p></div><button class="ib" data-bell aria-label="Notificações"></button><button class="av" data-kid aria-label="Trocar de pessoa"></button></div>
   <a class="card" href="#evolucao" style="display:block;text-decoration:none"><div class="row between"><h3>Progresso do dia</h3><span data-chev></span></div>
    <div class="prog" style="margin-top:12px"><div id="hiRing"></div><div><b id="hiCount" style="font-weight:600"></b><p class="sub" id="hiMsg"></p></div></div></a>
@@ -388,7 +431,8 @@ details.t summary em{font-style:normal;font-size:12.5px;color:var(--mute)}detail
   <div class="card" style="margin-top:14px"><h3 id="ciQ">Como você está agora?</h3><p class="sub">O dia se ajusta a como você chega nele.</p><div class="moods" id="moods"></div><div id="adapt"></div></div>
   <div class="sec" style="margin-top:6px"><h3>Ações rápidas</h3></div>
   <div class="g4" id="quick"></div>
-  <button class="pcard" id="toPais"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></i><span style="flex:1"><b>Espaço dos pais</b><small>Orientadora com IA, o Almanaque do resgate com 33 técnicas de terapeutas e o plano de 4 semanas.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px;flex:none"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="pcard" id="toPais"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></i><span style="flex:1"><b>Espaço dos pais</b><small>Ajuda agora para 16 situações do dia a dia, orientadora com IA, Almanaque com 33 técnicas e Minha jornada.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px;flex:none"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="pcard kids" id="toFilho"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></i><span style="flex:1"><b>Modo filho</b><small>Três missões fora da tela para hoje, escolhidas pela idade e pelos interesses. Sem pontos e sem disputa.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px;flex:none"><path d="M9 6l6 6-6 6"/></svg></button>
   <div class="sec"><h3>Tarefas de hoje</h3><a class="link" href="#tarefas">Ver todas</a></div>
   <div class="tl" id="today"></div>
   <div class="card tree" style="margin-top:14px"><div class="row between"><h3>Árvore da família</h3><span class="pill" style="background:var(--okS);color:var(--ok)" id="treeN"></span></div><p class="sub">Cada ajuda em casa, de qualquer pessoa, acende a árvore. Ela é de todos: ninguém compete.</p><div id="tree"></div></div>
@@ -401,6 +445,7 @@ details.t summary em{font-style:normal;font-size:12.5px;color:var(--mute)}detail
  <div class="sb" data-sb></div>
  <div class="scr">
   <div class="hd"><a class="ib" href="#inicio" aria-label="Voltar" data-back></a><div class="t"><h2>Evolução</h2></div><span class="pick" id="evPick"></span></div>
+  <div class="exbar" data-ex hidden>Família de exemplo: nomes e números são fictícios.<button class="link" data-exreal>Cadastrar a minha</button></div>
   <div class="seg" id="evSeg"></div>
   <div id="evBody"></div>
  </div>
@@ -464,7 +509,14 @@ details.t summary em{font-style:normal;font-size:12.5px;color:var(--mute)}detail
  <div class="sb" data-sb></div>
  <div class="scr">
   <div class="hd"><a class="ib" href="#inicio" aria-label="Voltar" data-back></a><div class="t"><small>Psicologia para o dia a dia</small><h2>Espaço dos pais</h2></div><button class="ib" id="gFocus" aria-label="Buscar no guia" data-ico="search"></button></div>
-  <button class="acard" data-alm><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H3zM21 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg></i><span style="flex:1"><b>Almanaque do resgate</b><small>As técnicas que os terapeutas infantis mais usam hoje, em passo a passo, e um plano de 4 semanas.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px;flex:none"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="card lockc" id="pLock" hidden><h3>Espaço dos pais protegido</h3><p class="sub">Digite o PIN para abrir as orientações e as conversas dos adultos.</p><label class="sr" for="pPin">PIN</label><input id="pPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><button class="btn" id="pUn">Desbloquear</button><p class="base" id="pLm" style="margin-top:6px"></p><p class="base">Esqueceu o PIN? Em Perfil, Privacidade e dados, você pode apagar tudo e recomeçar.</p></div>
+  <div class="ptiles" id="pTiles">
+   <button class="hot" data-tile="ajuda"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></svg></i><b>Preciso de ajuda agora</b><small>16 situações do dia a dia, passo a passo, e segurança</small></button>
+   <button data-tile="ia"><i style="background:var(--pri2);color:var(--pri)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></i><b>Orientadora com IA</b><small>Converse sobre o seu caso, uma pergunta de cada vez</small></button>
+   <button data-tile="alm"><i style="background:var(--tealS);color:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H3zM21 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg></i><b>Almanaque</b><small>33 técnicas com nível de evidência e referências</small></button>
+   <button data-tile="jornada"><i style="background:var(--pinkS);color:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></i><b>Minha jornada</b><small>Planos, salvos, reflexões e próximos passos</small></button>
+  </div>
+  <button class="riskline" data-risk><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.2 8 7.5 9 4.3-1 7.5-4.6 7.5-9V6z"/></svg><span><b>Alguém corre perigo agora?</b><small>O que fazer e quem chamar, sem depender da IA</small></span></button>
   <div class="card sess" id="coach">
    <div class="row"><div class="av" style="background:linear-gradient(135deg,var(--priA),var(--priD));width:46px;height:46px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><div style="flex:1"><h3>Sessão de orientação</h3><p class="sub">Orientadora parental com IA · disponível 24h</p></div><button class="link" id="cNew">Nova sessão</button></div>
    <label class="row" style="margin-top:12px;gap:8px;font-weight:500">Idade do filho<select id="cAge" style="width:auto;min-height:38px;padding:6px 10px"></select></label>
@@ -477,7 +529,7 @@ details.t summary em{font-style:normal;font-size:12.5px;color:var(--mute)}detail
    <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fff" opacity=".12"/><circle cx="60" cy="60" r="38" fill="#fff" opacity=".18"/><circle cx="60" cy="60" r="20" fill="#ffd166"/></svg></div>
   <div class="sec"><h3>Ferramentas</h3></div>
   <div id="tools"></div>
-  <div class="sec"><h3>Situações do dia a dia</h3></div>
+  <div class="sec"><h3>Respostas rápidas</h3><button class="link" data-central-open>Central de situações</button></div>
   <label class="sr" for="gq">Buscar no guia</label><input id="gq" type="search" placeholder="Buscar: birra, tela, dormir, irmãos..." style="margin-bottom:12px;background:var(--card);border:0;box-shadow:var(--sh)">
   <div class="chips" id="gAge"></div>
   <div id="guide"></div>
@@ -491,6 +543,16 @@ details.t summary em{font-style:normal;font-size:12.5px;color:var(--mute)}detail
   </div></div>
  </div>
  <nav class="nav" data-nav="pais" aria-label="Seções"></nav>
+</section>
+
+<!-- 9 MODO FILHO -->
+<section class="phone" id="p-filho" data-p>
+ <div class="sb" data-sb></div>
+ <div class="scr">
+  <div class="hd"><a class="ib" href="#inicio" aria-label="Voltar" data-back></a><div class="t"><small id="fiSm">Modo filho</small><h2 id="fiH"></h2></div><button class="av" data-kid aria-label="Trocar de pessoa"></button></div>
+  <div id="fiBody"></div>
+ </div>
+ <nav class="nav" data-nav="filho" aria-label="Seções"></nav>
 </section>
 
 </div>
@@ -516,19 +578,24 @@ details.t summary em{font-style:normal;font-size:12.5px;color:var(--mute)}detail
  <div class="pride" id="pride"></div>
  <button class="btn" id="spD">Concluir tempo especial</button><button class="link" id="spX">Fechar</button></div></div>
 
+<div class="alm" id="fX" hidden role="dialog" aria-modal="true" aria-labelledby="xT"><div class="wrap"><div class="top"><button class="ib" id="xX" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="xT"></b></div><div id="xB"></div></div></div>
+
 <div class="alm" id="fAlm" hidden role="dialog" aria-modal="true" aria-label="Almanaque do resgate"><div class="wrap">
  <div class="top"><button class="ib" id="aX" aria-label="Fechar almanaque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Almanaque do resgate</b></div>
  <div class="ahero"><h2>Como os terapeutas ajudam crianças e adolescentes, traduzido para casa</h2><p>As técnicas com melhor base de pesquisa na psicologia infantil e do adolescente, com passo a passo, frases prontas e cuidados. Comece pelo plano de 4 semanas.</p><div class="st"><span><b id="aN"></b>técnicas</span><span><b>10</b>temas</span><span><b>4</b>semanas de plano</span></div></div>
  <div class="atabs" role="tablist"><button role="tab" id="aT1" aria-selected="true">Técnicas</button><button role="tab" id="aT2" aria-selected="false">Plano de 4 semanas</button></div>
  <div id="aTec"><label class="sr" for="aq">Buscar técnica</label><input id="aq" type="search" placeholder="Buscar: birra, ansiedade, adolescente, sono..." style="margin-bottom:12px;background:var(--card);border:0;box-shadow:var(--sh)">
   <div class="chips" id="aP"></div><div id="aL"></div>
-  <p class="base" style="margin-top:12px">Nível de evidência, de forma resumida: <b>Forte</b>, vários ensaios clínicos; <b>Boa</b>, estudos controlados consistentes; <b>Emergente</b>, resultados promissores e ainda em estudo; <b>Consenso</b>, recomendação de sociedades médicas. Material educativo: não substitui avaliação com psicólogo ou psiquiatra. Em risco, ligue CVV 188 ou SAMU 192.</p></div>
+  <p class="base" style="margin-top:12px" id="aLeg"></p></div>
  <div id="aPl" hidden></div>
 </div></div>
 
 <div id="toastHost" aria-live="polite"></div>
 
 <script src="almanaque.js"></script>
+<script src="ciencia.js"></script>
+<script src="situacoes.js"></script>
+<script src="missoes.js"></script>
 <script>
 {
 /* ================= ícones ================= */
@@ -717,11 +784,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 function week(off=0){const d=new Date(),m=new Date(d);m.setDate(d.getDate()-(d.getDay()+6)%7+off*7);return [...Array(7)].map((_,i)=>{const x=new Date(m);x.setDate(m.getDate()+i);return x})}
 const mk=r=>({id:uid(),block:r[0],title:r[1],kind:r[2],time:r[3],min:r[4],eff:r[5]||'leve',done:{}});
-const EMPTY=()=>({chat:[],v:3,example:false,kids:[],cur:null,tasks:{},ci:{},mom:[],special:{},goals:[],deals:[],meet:{},contrib:{},plan:null,pal:'lavanda'});
+const EMPTY=()=>({chat:[],v:4,example:false,kids:[],cur:null,tasks:{},ci:{},mom:[],special:{},goals:[],deals:[],meet:{},contrib:{},plan:null,pal:'lavanda',
+ familia:{feito:false,consent:null,data:null,dificuldades:[],prioridade:null,momentos:[],objetivos:[],comunicacao:'',rotina:''},
+ planos:[],salvos:[],diario:[],missoesFeitas:[],midia:{},semanal:{},revisoes:[],pin:null,iaCtx:false,chatDias:30});
 
 function seed(){
- const a={id:uid(),name:'Lia',age:7,color:COLORS[0],screen:90,zones:['mesa','quarto']};
- const b={id:uid(),name:'Theo',age:14,color:COLORS[2],screen:150,zones:['mesa','antes']};
+ const a={id:uid(),name:'Lia',age:7,color:COLORS[0],screen:90,zones:['mesa','quarto'],interesses:['arte','animais','danca']};
+ const b={id:uid(),name:'Theo',age:14,color:COLORS[2],screen:150,zones:['mesa','antes'],interesses:['esportes','musica','tecnologia']};
  const s=Object.assign(EMPTY(),{example:true,kids:[a,b],cur:a.id});
  for(const k of [a,b])s.tasks[k.id]=TPL[ageG(k.age)].map(mk);
  const t=dk(),days=[...week(-1),...week(0)].map(dk).filter(d=>d<t);
@@ -737,10 +806,15 @@ function seed(){
   {id:uid(),kid:a.id,w:'Arrumar o quarto sozinha',o:'Achar meus brinquedos sem pedir ajuda',ob:'Achar chato e desistir',p:'Se achar chato, então coloco uma música e arrumo só até ela acabar',tot:3,n:1,c:'#f29d1f',i:'home'},
   {id:uid(),kid:a.id,w:'Dormir no próprio quarto',o:'Acordar orgulhosa de manhã',ob:'Medo do escuro',p:'Se eu sentir medo, então acendo a luz da lua e abraço o urso',tot:5,n:0,c:'#e352a7',i:'moon'},
   {id:uid(),kid:b.id,w:'Subir a nota de matemática',o:'Fechar o bimestre com 7',ob:'Pegar o celular no meio do estudo',p:'Se eu sentir vontade de pegar o celular, então anoto num papel e olho só na pausa',tot:12,n:3,c:'#f29d1f',i:'book'}];
+ const ws=[-3,-2,-1].map(o=>dk(week(o)[0]));
+ s.semanal={[ws[0]]:{conflitos:2,conversa:2,equilibrio:2,autonomia:3,adulto:2},[ws[1]]:{conflitos:3,conversa:3,equilibrio:2,autonomia:3,adulto:3},[ws[2]]:{conflitos:3,conversa:3,equilibrio:3,autonomia:4,adulto:3}};
+ const st=new Date();st.setDate(st.getDate()-4);const sd=dk(st),pd={};for(let i=0;i<3;i++){const x=new Date(st);x.setDate(st.getDate()+i);pd[dk(x)]=true}
+ s.planos=[{id:uid(),sit:'celular',kid:b.id,start:sd,dias:pd,acomp:{},st:'ativo'}];
  return s;
 }
 /* corrige dados de versões anteriores (inclusive o rascunho guardado pela página) */
-function fixState(s){if(!s||!Array.isArray(s.kids)||s.v!==3)return null;const e=EMPTY();for(const k in e)if(s[k]==null)s[k]=e[k];return s}
+function fixState(s){if(!s||!Array.isArray(s.kids)||(s.v!==3&&s.v!==4))return null;const e=EMPTY();for(const k in e)if(s[k]==null)s[k]=e[k];s.familia=Object.assign(e.familia,s.familia);
+ if(s.v===3){(s.chat||[]).forEach(m=>{m.ts=m.ts||Date.now()});if(s.started&&!s.example&&s.kids.length)s.familia.data=dk();s.v=4}return s}
 let S;
 function load(){try{const r=localStorage.getItem(KEY);if(r){const s=fixState(JSON.parse(r));if(s)return s}}catch(e){}return seed()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -756,7 +830,9 @@ const avHTML=k=>k?esc(k.name[0]||'?'):'+';
 function setAv(el,k){el.style.background=k?k.color:'var(--pri)';el.innerHTML=avHTML(k)}
 
 /* ================= folha inferior ================= */
-function sheet(title,html,bind){$('shT').textContent=title;$('shB').innerHTML=html;$('shade').hidden=false;bind&&bind($('shB'));const f=$('shB').querySelector('input,select,textarea,button');f&&f.focus()}
+/* troca o corpo por um elemento novo a cada abertura, para os ouvintes de eventos não se acumularem */
+const fresh=id=>{const o=$(id),n=o.cloneNode(false);o.replaceWith(n);return n};
+function sheet(title,html,bind){$('shT').textContent=title;fresh('shB').innerHTML=html;$('shade').hidden=false;bind&&bind($('shB'));const f=$('shB').querySelector('input,select,textarea,button');f&&f.focus()}
 function closeSheet(){$('shade').hidden=true;$('shB').innerHTML=''}
 $('shX').onclick=closeSheet;$('shade').addEventListener('click',e=>{if(e.target===$('shade'))closeSheet()});
 
@@ -798,6 +874,7 @@ function rInicio(){
 const QUICK=[['Nova tarefa','plus','var(--pri2)','var(--pri)',()=>taskSheet()],['Agenda','cal','var(--tealS)','var(--teal)',()=>go('agenda')],['Metas','target','var(--pinkS)','var(--pink)',()=>go('metas')],['Respirar','wind','var(--warnS)','#c98208',()=>openBreath()]];
 $('quick').innerHTML=QUICK.map((q,i)=>`<button class="qa" data-q="${i}"><i style="background:${q[2]};color:${q[3]}">${ic(q[1])}</i>${q[0]}</button>`).join('');
 $('toPais').onclick=()=>go('pais');
+$('toFilho').onclick=()=>go('filho');
 $('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)QUICK[b.dataset.q][4]()});
 $('moods').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!kid())return;const t=dk();S.ci[t]=S.ci[t]||{};S.ci[t][S.cur]={m:b.dataset.m,at:Date.now()};save();render();if(MD[b.dataset.m].act)toast('Que tal respirar antes?','Respirar',openBreath)});
 $('adapt').addEventListener('click',e=>{if(e.target.closest('[data-breath]'))openBreath()});
@@ -872,7 +949,8 @@ let evTab='geral';
 const pctDay=(L,d)=>L.length?L.filter(x=>isDone(x,d)).length/L.length:0;
 function rEvol(){
  const k=kid();$('evPick').innerHTML=`${ic('cal')}Esta semana`;
- $('evSeg').innerHTML=[['geral','Visão geral'],['conexao','Conexão'],['emocoes','Emoções']].map(([v,n])=>`<button data-t="${v}" aria-pressed="${v===evTab}">${n}</button>`).join('');
+ $('evSeg').innerHTML=[['geral','Visão geral'],['conexao','Conexão'],['emocoes','Emoções'],['familia','Família']].map(([v,n])=>`<button data-t="${v}" aria-pressed="${v===evTab}">${n}</button>`).join('');
+ if(evTab==='familia'){$('evBody').innerHTML=rFamiliaTab();return}
  if(!k){$('evBody').innerHTML='<p class="empty">Cadastre um filho.</p>';return}
  const t=dk(),w=week().map(dk),pw=week(-1).map(dk),L=tasksOf(k),ti=w.indexOf(t);
  if(evTab==='geral'){
@@ -994,25 +1072,45 @@ let sample=null,ctl=null;
 const NOAI='A sessão com a orientadora funciona com o app aberto no Claude. Enquanto isso, use as ferramentas e as situações abaixo.';
 const HELLO='Oi! Sou a orientadora do Tempo Bom. Aqui você pode falar sem julgamento sobre o que está difícil com seu filho: birras, telas, brigas, escola, sono, adolescência.\n\nMe conta: o que aconteceu, e com que frequência isso acontece?';
 const TOPICS=['Birras e explosões','Não quer ajudar em casa','Briga por tela','Brigas entre irmãos','Adolescente fechado','Medo e ansiedade','Perdi a paciência'];
-const SYS=a=>`Você é a orientadora parental do app Tempo Bom, numa conversa com um pai, mãe ou cuidador. Siga a psicologia do desenvolvimento atual e baseada em evidências: Soluções Colaborativas e Proativas (Ross Greene), cérebro integrado e janela de tolerância (Daniel Siegel e Tina Bryson), coaching emocional e proporção 5:1 (John Gottman), ruptura e reparação (Ed Tronick, Becky Kennedy), programa SPACE para ansiedade (Eli Lebowitz), habilidades PRIDE da terapia de interação pais-criança, funções executivas (Russell Barkley), mentalidade de crescimento (Carol Dweck) e Teoria da Autodeterminação.
-Como conduzir: acolha primeiro o sentimento do adulto, sem julgar. Se faltar informação, faça uma pergunta de cada vez. Depois ofereça: o que pode estar por trás, 2 ou 3 frases prontas entre aspas para dizer na hora, e um passo concreto para esta semana. Respostas curtas, até 170 palavras, em português do Brasil, texto simples sem markdown nem asteriscos.
-Limites: você não é psicoterapia e não faz diagnóstico. Nada de punição física, humilhação ou ameaças. Se houver sinais de risco (fala de autolesão ou suicídio, violência, abuso), diga com cuidado para buscar ajuda imediata: CVV 188, SAMU 192, Disque 100 ou Conselho Tutelar. Quando o problema for intenso ou durar semanas, sugira um psicólogo infantil.
-A criança tem ${a} anos.`;
-function rChat(){const M=S.chat||[];$('cMsgs').innerHTML='';const all=[{role:'assistant',content:HELLO},...M];for(const m of all){const d=document.createElement('div');d.className='bub '+(m.role==='user'?'me':'ai');d.textContent=m.content;$('cMsgs').appendChild(d)}
- $('cTopics').innerHTML=M.length?'':TOPICS.map(t=>`<button class="chip" type="button" data-topic="${esc(t)}">${esc(t)}</button>`).join('');$('cMsgs').scrollTop=$('cMsgs').scrollHeight}
+const SYS=c=>`Você é a orientadora parental do app Tempo Bom, numa conversa com um pai, mãe ou cuidador no Brasil. Baseie-se em abordagens de parentalidade estudadas (programas de treinamento de pais como PCIT, Incredible Years e Triple P, Soluções Colaborativas e Proativas, coaching emocional, SPACE para ansiedade, entrevista motivacional), sem exagerar a força da evidência e sem dizer "cientificamente comprovado".
+Como conduzir: acolha primeiro, sem julgar. Faça no máximo uma pergunta por mensagem, só quando faltar informação importante. Com contexto suficiente, ofereça: o que pode estar por trás (como hipótese, nunca diagnóstico), 2 ou 3 frases prontas entre aspas e um passo concreto para esta semana. Quando fizer sentido, cite pelo nome uma técnica do Almanaque do app: ${ALM.map(a=>a.t).join('; ')}. Até 170 palavras, português do Brasil, texto simples sem markdown nem asteriscos.
+Limites: não diagnostique, não indique nem ajuste medicamentos, não faça psicoterapia, não prometa resultados e não substitua avaliação profissional. Nada de punição física, humilhação, ameaças, castigos com telas ou competição entre irmãos. Se houver sinais de risco (suicídio, automutilação, abuso, violência, exploração on-line, bullying grave, transtorno alimentar), diga com cuidado para buscar ajuda agora: CVV 188, SAMU 192, 190, Disque 100 ou Conselho Tutelar; o app também mostra esses contatos. Se o problema for intenso ou durar semanas, sugira psicólogo ou pediatra. Se não souber, diga que não sabe.
+Contexto (sem nomes): ${c}`;
+function rChat(){const M=S.chat||[],box=$('cMsgs');box.innerHTML='';
+ const add=(cls,html)=>{const d=document.createElement('div');d.className='bub '+cls;d.innerHTML=html;box.appendChild(d)};
+ add('ai',esc(HELLO)+'<small class="aitag">Mensagem fixa do app</small>');
+ for(const m of M){
+  if(m.kind==='seg'){const R=RISCO.filter(r=>(m.rk||[]).includes(r.k));add('seg',`<b>${ic('shield')}Segurança primeiro</b>${R.map(r=>`<p>${esc(RISCO_O[r.k])}</p>`).join('')}<div class="row" style="flex-wrap:wrap;gap:6px">${[...new Set(R.flatMap(r=>r.c))].map(k=>/^\d+$/.test(k)?`<a class="btn sm" href="tel:${k}">Ligar ${k}</a>`:`<span class="pill" style="background:var(--card)">${esc(k)}</span>`).join('')}</div><small class="aitag">Orientação fixa do app, não gerada por IA</small>`)}
+  else if(m.kind==='pend')add('ai pend',`<b>Orientadora com IA: integração pendente</b><p>Nenhum serviço de IA está conectado nesta versão, e o app não simula respostas.${m.sits&&m.sits.length?' Estas orientações do app combinam com o que você escreveu:':' Enquanto isso, a Central de situações tem orientações passo a passo.'}</p>${(m.sits||[]).map(id=>`<button class="link" data-csit="${id}">${esc((sitOf(id)||{}).t||'')}</button>`).join('')}<button class="btn sm soft" data-ccentral style="margin-top:6px">Abrir a Central de situações</button>`);
+  else if(m.kind==='err')add('ai',esc(m.content));
+  else if(m.role==='user')add('me',esc(m.content));
+  else add('ai',esc(m.content)+(m.ia?'<small class="aitag">Gerado por IA · não revisado por profissional</small>':''));
+ }
+ $('cTopics').innerHTML=M.length?'':TOPICS.map(t=>`<button class="chip" type="button" data-topic="${esc(t)}">${esc(t)}</button>`).join('');box.scrollTop=box.scrollHeight}
+const anon=t=>S.kids.reduce((s,k)=>k.name&&k.name.length>1?s.replace(new RegExp('(^|[^\\p{L}])'+k.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','giu'),'$1[filho]'):s,t);
+function ctxIA(){const F=S.familia,p=F.prioridade&&sitOf(F.prioridade),c={idade:+$('cAge').value};if(S.iaCtx){if(p)c.foco=p.t;c.dificuldades=F.dificuldades.map(d=>(sitOf(d)||{}).t).filter(Boolean)}return c}
+const ctxTxt=c=>`criança ou adolescente de ${c.idade} anos${c.foco?`; foco atual da família: ${c.foco}`:''}${c.dificuldades&&c.dificuldades.length?`; dificuldades relatadas: ${c.dificuldades.join(', ')}`:''}.`;
+function aiNote(){$('cNote').textContent=provedor()?'Respostas geradas por IA, não revisadas por profissional. Orientação educativa: não é psicoterapia nem diagnóstico. Em risco, ligue 188 ou 192.':'Integração pendente: a orientadora com IA ainda não está conectada a um serviço, e nada é simulado. A detecção de risco e a Central de situações funcionam normalmente.'}
 async function send(txt){
- txt=txt.trim();if(!txt)return;
- if(!sample){$('cNote').textContent=NOAI;return}
- S.chat=S.chat||[];S.chat.push({role:'user',content:txt});save();$('cTxt').value='';rChat();
+ txt=txt.trim();if(!txt||ctl)return;
+ const rs=riscos(txt),now=Date.now(),prov=provedor();
+ S.chat.push({role:'user',content:txt,ts:now});
+ if(rs.length)S.chat.push({role:'assistant',kind:'seg',rk:rs.map(r=>r.k),content:'',ts:now});
+ if(!prov){const T=qTerms(txt);S.chat.push({role:'assistant',kind:'pend',sits:SITUACOES.map(s=>({s,n:score(T,s.t+' '+s.tags)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,3).map(x=>x.s.id),content:'',ts:now})}
+ save();$('cTxt').value='';rChat();if(!prov)return;
  const bub=document.createElement('div');bub.className='bub ai';bub.textContent='Pensando...';$('cMsgs').appendChild(bub);$('cMsgs').scrollTop=$('cMsgs').scrollHeight;
  ctl=new AbortController();$('cStop').hidden=false;$('cBtn').disabled=true;
- const hist=S.chat.slice(-16).map(m=>({role:m.role,content:m.content}));
+ const hist=S.chat.filter(m=>!m.kind).slice(-16).map(m=>({role:m.role,content:anon(m.content)}));
  while(hist.length&&hist[0].role!=='user')hist.shift();
- hist[0]={role:'user',content:SYS($('cAge').value)+'\n\nMensagem do responsável:\n'+hist[0].content};
- try{const r=await sample(hist,{signal:ctl.signal,cache:false,onText:({text})=>{bub.textContent=text;$('cMsgs').scrollTop=$('cMsgs').scrollHeight}});S.chat.push({role:'assistant',content:r.text});save()}
- catch(err){if(err&&err.code==='not_granted'){$('cNote').textContent=NOAI}bub.textContent=err&&err.code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em alguns minutos.':(err&&err.text)||'Não consegui responder agora. Tente novamente.';if(err&&err.text){S.chat.push({role:'assistant',content:err.text});save()}}
- $('cStop').hidden=true;$('cBtn').disabled=false;rChat();
+ const c=ctxIA();
+ try{let text='';
+  if(prov==='claude'){hist[0]={role:'user',content:SYS(ctxTxt(c))+'\n\nMensagem do responsável:\n'+hist[0].content};const r=await sample(hist,{signal:ctl.signal,cache:false,onText:({text})=>{bub.textContent=text;$('cMsgs').scrollTop=$('cMsgs').scrollHeight}});text=r.text}
+  else{const r=await fetch(AI_API.replace(/\/$/,'')+'/api/orientadora',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mensagens:hist,contexto:c}),signal:ctl.signal});const j=await r.json().catch(()=>({}));if(!r.ok)throw {code:r.status===503?'pendente':r.status===429?'rate_limited':'erro',text:j.erro};text=j.texto||'';if(j.risco&&j.risco.length&&!rs.length)S.chat.push({role:'assistant',kind:'seg',rk:j.risco,content:'',ts:Date.now()})}
+  if(text)S.chat.push({role:'assistant',content:text,ts:Date.now(),ia:true});save()}
+ catch(err){const code=err&&err.code;if(err&&err.name==='AbortError'){}else if(code==='pendente'||code==='not_granted')S.chat.push({role:'assistant',kind:'pend',sits:[],content:'',ts:Date.now()});else S.chat.push({role:'assistant',kind:'err',content:code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em alguns minutos.':(err&&err.text)||'Não consegui responder agora. Tente novamente.',ts:Date.now()});save()}
+ ctl=null;$('cStop').hidden=true;$('cBtn').disabled=false;rChat();
 }
+$('cMsgs').addEventListener('click',e=>{const s=e.target.closest('[data-csit]');if(s)return openSit(s.dataset.csit);if(e.target.closest('[data-ccentral]'))openCentral()});
 $('cBtn').innerHTML=ic('arrowUp',2.4);
 $('cForm').addEventListener('submit',e=>{e.preventDefault();send($('cTxt').value)});
 $('cTxt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('cTxt').value)}});
@@ -1026,7 +1124,6 @@ $('gFocus').onclick=()=>{$('gq').focus();$('gq').scrollIntoView({block:'center',
 /* ================= PERFIL ================= */
 const ZONES=[['mesa','Mesa das refeições'],['quarto','Quarto à noite'],['antes','Uma hora antes de dormir'],['estudo','Durante o estudo']];
 function dealsSheet(){const k=kid(),D=S.deals.filter(d=>k&&d.kid===k.id);sheet('Combinados',D.map(d=>`<div class="card" style="box-shadow:none;border:1.5px solid var(--line)"><b>${esc(d.p)}</b><p class="base">${esc(d.d.split('-').reverse().join('/'))}</p>${d.c?`<p style="font-size:14px;margin-top:6px"><b>Preocupação da criança:</b> ${esc(d.c)}</p>`:''}${d.a?`<p style="font-size:14px"><b>Preocupação do adulto:</b> ${esc(d.a)}</p>`:''}<p class="say" style="margin-top:8px">${esc(d.s)}</p></div>`).join('')||'<p class="empty">Nenhum combinado ainda. Use a Conversa colaborativa na aba Pais.</p>')}
-function mediaSheet(){sheet('Plano de mídia',`<p class="sub">Combine com cada filho e deixe escrito. Regras feitas juntas são mais cumpridas.</p>${S.kids.map(k=>{const r=sbp(k.age);return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><label>Telas por dia para ${esc(k.name)} (minutos)<input type="number" min="0" max="480" step="10" id="scr-${k.id}" data-scr="${k.id}" value="${k.screen??r.max}"></label><p class="base" style="margin-top:4px">${esc(r.t)}</p>${ZONES.map(([z,n])=>`<label style="display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;margin-top:8px"><input type="checkbox" id="z-${k.id}-${z}" data-z="${k.id}" value="${z}" ${(k.zones||[]).includes(z)?'checked':''} style="width:22px;height:22px;min-height:0">Sem tela: ${n}</label>`).join('')}</div>`}).join('')}`,b=>b.addEventListener('change',e=>{const el=e.target;if(el.dataset.scr){const k=S.kids.find(x=>x.id===el.dataset.scr);if(k)k.screen=Math.max(0,+el.value||0)}if(el.dataset.z){const k=S.kids.find(x=>x.id===el.dataset.z);if(k)k.zones=el.checked?[...new Set([...(k.zones||[]),el.value])]:(k.zones||[]).filter(z=>z!==el.value)}save();render()}))}
 function famSheet(){sheet('Família',`${S.kids.map(k=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="av" style="background:${k.color}">${avHTML(k)}</div><div style="flex:1"><b>${esc(k.name)}</b><p class="base">${k.age} anos</p></div><button class="back" data-rm="${k.id}" aria-label="Remover ${esc(k.name)}">${ic('trash')}</button></div>`).join('')}${S.example?'<p class="base" style="margin-top:8px">Lia e Theo são exemplos: remova e cadastre seus filhos.</p>':''}
  <form id="kf" style="margin-top:14px"><div class="g2"><label>Nome<input id="kN" required maxlength="24"></label><label>Idade<input id="kA" type="number" min="2" max="18" value="8" required></label></div><button class="btn" type="submit">Adicionar filho</button></form>`,b=>{
  b.querySelector('#kf').addEventListener('submit',e=>{e.preventDefault();const name=$('kN').value.trim(),age=Math.max(2,Math.min(18,+$('kA').value||8));if(!name)return;const k={id:uid(),name,age,color:COLORS[S.kids.length%COLORS.length],screen:sbp(age).max,zones:['mesa','quarto']};S.kids.push(k);S.tasks[k.id]=TPL[ageG(age)].map(mk);S.cur=k.id;save();famSheet();render();toast(`${name} entrou com uma rotina modelo da idade`)});
@@ -1035,19 +1132,6 @@ function dataSheet(){let arm=false;sheet('Seus dados',`<p class="sub">Tudo fica 
  $('dC').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('dM').textContent='Dados copiados.'}catch(e){$('dT').value=JSON.stringify(S);$('dT').select();$('dM').textContent='O texto está selecionado acima: copie manualmente.'}};
  $('dI').onclick=()=>{try{const s=fixState(JSON.parse($('dT').value));if(!s)throw 0;S=s;save();render();$('dM').textContent='Dados importados.'}catch(e){$('dM').textContent='Esse texto não parece ser dos dados do app.'}};
  $('dR').onclick=()=>{if(!arm){arm=true;$('dR').textContent='Toque de novo para confirmar';return}S=Object.assign(EMPTY(),{started:true});save();render();famSheet()}})}
-function aboutSheet(){sheet('Sobre e referências',`<p>O app junta, num uso diário, abordagens com boa base de pesquisa:</p><ul style="padding-left:18px;font-size:14.5px;display:grid;gap:6px;margin:10px 0">
- <li><b>Janela de tolerância e "nomear para domar"</b>, Daniel Siegel e Tina Bryson: o check-in do tempo por dentro.</li>
- <li><b>Soluções Colaborativas e Proativas</b>, Ross Greene: a conversa colaborativa.</li>
- <li><b>Proporção 5:1 e coaching emocional</b>, John Gottman: o placar de conexão.</li>
- <li><b>Habilidades PRIDE</b> da Terapia de Interação Pais-Criança: o tempo especial.</li>
- <li><b>Ruptura e reparação</b>, Ed Tronick e Becky Kennedy: o roteiro de reparação.</li>
- <li><b>Programa SPACE</b>, Eli Lebowitz (Yale): ansiedade no guia.</li>
- <li><b>WOOP</b>, Gabriele Oettingen: as metas.</li>
- <li><b>Funções executivas e tempo visível</b>, Russell Barkley: timer com aviso de transição.</li>
- <li><b>Mentalidade de crescimento</b>, Carol Dweck: elogio que constrói.</li>
- <li><b>Teoria da Autodeterminação</b>, Deci e Ryan: autonomia na rotina e árvore coletiva no lugar de pontos.</li>
- <li><b>Telas</b>: Sociedade Brasileira de Pediatria, "Menos telas, mais saúde" (2019).</li></ul>
- <p class="base">Apoio educativo: não substitui pediatra ou psicólogo.</p>`)}
 
 
 function notes(){const k=kid(),t=dk(),out=[];if(!k)return out;
@@ -1067,7 +1151,7 @@ function rPerfil(){
  $('pfG').textContent=k?S.goals.filter(g=>g.kid===k.id).length:0;
  $('pfC').textContent=k?w.filter(d=>S.special[d]&&S.special[d][k.id]).length:0;
  const nn=notes().length;
- const M=[['target','Minhas metas','',()=>go('metas')],['bell','Notificações',nn?`<span class="num">${nn}</span>`:'',notifSheet],['star','Cores do app',PALS.find(x=>x[0]===S.pal)?.[1]||'',palSheet],['guide','Espaço dos pais','',()=>go('pais')],['book','Almanaque do resgate','',()=>openAlm()],['talk','Combinados',String(S.deals.filter(d=>k&&d.kid===k.id).length),dealsSheet],['screen','Plano de mídia','',mediaSheet],['people','Família',S.kids.length+' filhos',famSheet],['data','Seus dados','',dataSheet],['info','Sobre e referências','',aboutSheet]];
+ const M=[['target','Minhas metas','',()=>go('metas')],['bell','Notificações',nn?`<span class="num">${nn}</span>`:'',notifSheet],['map','Mapa da família','',guard(()=>openMapa())],['flag','Minha jornada',String(S.planos.filter(p=>p.st==='ativo').length||''),guard(openJornada)],['smile','Modo filho','',()=>go('filho')],['guide','Espaço dos pais','',()=>go('pais')],['book','Almanaque do resgate','',()=>openAlm()],['talk','Combinados',String(S.deals.filter(d=>k&&d.kid===k.id).length),dealsSheet],['screen','Plano de mídia','',mediaSheet],['people','Família',S.kids.length+' filhos',famSheet],['star','Cores do app',PALS.find(x=>x[0]===S.pal)?.[1]||'',palSheet],['lock','Privacidade e dados','',privSheet],['info','Sobre e referências','',aboutSheet]];
  $('pfMenu').innerHTML=M.map((m,i)=>`<button data-pm="${i}">${ic(m[0])}<span>${m[1]}</span><em>${m[2]}</em><span class="chev" style="flex:none">${ic('right')}</span></button>`).join('');
  $('pfMenu').onclick=e=>{const b=e.target.closest('[data-pm]');if(b)M[b.dataset.pm][3]()};
 }
@@ -1117,12 +1201,20 @@ $('aN').textContent=ALM.length;
 $('aP').innerHTML=[['todas','Todas'],...ALM_PARTES].map(([k,n])=>`<button class="chip" data-pt="${k}" aria-pressed="${k===aPart}">${n}</button>`).join('');
 $('aP').addEventListener('click',e=>{const b=e.target.closest("[data-pt]");if(!b)return;aPart=b.dataset.pt;[...$('aP').children].forEach(c=>c.setAttribute('aria-pressed',c===b));rAlm()});
 $('aq').addEventListener('input',rAlm);
-function rAlm(){const q=norm($('aq').value.trim());const it=ALM.filter(a=>(aPart==='todas'||a.p===aPart)&&(!q||norm([a.t,a.por,a.oque,a.quando,a.idade].join(' ')).includes(q)));
- $('aL').innerHTML=it.map(a=>`<details class="g t" id="alm-${a.id}"><summary><span><b>${a.t}</b><em>${a.por}</em><span class="mt"><span class="evd ${a.ev}">${a.ev}</span>${a.idade}</span></span>${ic('down')}</summary><div class="gb">
- <div><h4>O que é</h4><p>${a.oque}</p></div><div><h4>Quando usar</h4><p>${a.quando}</p></div>
- <div><h4>Passo a passo</h4><ol>${a.passos.map(p=>`<li>${p}</li>`).join('')}</ol></div>
- <div><h4>Diga assim</h4><div class="say">${a.diga.map(d=>`<p>${d}</p>`).join('')}</div></div>
- <div><h4>Cuidado</h4><p class="base" style="font-size:13.5px">${a.cuidado}</p></div></div></details>`).join('')||'<p class="empty">Nada encontrado. Tente outra palavra ou pergunte na sessão de orientação.</p>'}
+function rAlm(){const T=qTerms($('aq').value.trim());
+ const it=ALM.filter(a=>aPart==='todas'||a.p===aPart).map(a=>{const c=ALM_CIENCIA[a.id]||{};return {a,c,n:T.length?score(T,[a.t,a.por,a.oque,a.quando,a.idade,c.evPara||''].join(' ')):1}}).filter(x=>x.n>0).sort((x,y)=>y.n-x.n);
+ $('aL').innerHTML=it.map(({a,c})=>{const sv=S.salvos.some(x=>x.t==='alm'&&x.id===a.id);return `<details class="g t" id="alm-${a.id}"><summary><span><b>${a.t}</b><em>${a.por}</em><span class="mt">${c.ev?`<span class="evd ${c.ev}">${c.ev}</span>`:''}${a.idade}</span></span>${ic('down')}</summary><div class="gb">
+ <div><h4>1. Entenda</h4><p>${a.oque}</p></div>
+ <div><h4>2. O que sabemos</h4>${c.evPara?`<p>Indicação avaliada: ${esc(c.evPara)}</p>`:''}${c.pop?`<p class="base" style="font-size:13px">Onde foi estudado: ${esc(c.pop)}</p>`:''}${c.lim?`<p class="base" style="font-size:13px">Limites: ${esc(c.lim)}</p>`:''}${c.ev?`<p class="base" style="font-size:13px">${esc(EV_NIVEIS[c.ev])}</p>`:''}</div>
+ <div><h4>3. Quando é aplicável</h4><p>${a.quando}</p><p class="base">Idade: ${a.idade}</p></div>
+ <div><h4>4. O que fazer</h4><ol>${a.passos.map(p=>`<li>${p}</li>`).join('')}</ol></div>
+ <div><h4>5. Como conversar</h4><div class="say">${a.diga.map(d=>`<p>${d}</p>`).join('')}</div></div>
+ <div><h4>6. O que evitar</h4><p class="base" style="font-size:13.5px">${a.cuidado}</p></div>
+ <div><h4>7. Quando procurar ajuda</h4><p class="base" style="font-size:13.5px">${esc(c.ajuda||AJUDA_PADRAO)}</p></div>
+ <div><h4>8. Referências</h4>${c.refs&&c.refs.length?`<ul class="rl">${refsHTML(c.refs)}</ul>`:'<p class="base">Sem referência específica cadastrada.</p>'}</div>
+ <div class="row between" style="gap:10px"><p class="base">${esc(META_PADRAO.status)}</p><button class="btn sm soft" data-salm="${a.id}">${sv?'Salvo':'Salvar'}</button></div></div></details>`}).join('')||'<p class="empty">Nada encontrado. Tente outra palavra ou pergunte na sessão de orientação.</p>'}
+$('aL').addEventListener('click',e=>{const b=e.target.closest('[data-salm]');if(!b)return;toggleSalvo('alm',b.dataset.salm);b.textContent=S.salvos.some(x=>x.t==='alm'&&x.id===b.dataset.salm)?'Salvo':'Salvar'});
+$('aLeg').innerHTML='Nível de evidência para a indicação descrita em cada técnica: '+Object.keys(EV_NIVEIS).map(k=>`<span class="evd ${k}">${k}</span>`).join(' ')+'. Material educativo em revisão profissional: não substitui psicólogo ou psiquiatra. Em risco, ligue CVV 188 ou SAMU 192.';
 function planWeek(){if(!S.plan)return -1;return Math.min(3,Math.max(0,Math.floor((new Date(dk())-new Date(S.plan.start))/864e5/7)))}
 function rPlano(){const P=S.plan,w=planWeek();
  if(!P){$('aPl').innerHTML=`<div class="card"><h3>Plano de resgate em 4 semanas</h3><p class="sub" style="margin:6px 0 12px">A ordem importa: primeiro reconectar, depois regular, depois ensinar, e por fim fortalecer. É a mesma sequência usada nos programas de orientação de pais com melhor evidência. Cerca de 10 minutos por dia.</p>${PLANO.map((s,i)=>`<div class="row" style="gap:12px;align-items:flex-start;margin-top:10px"><i class="num1">${i+1}</i><p><b>${s.t.split(': ')[1]}</b><br><span class="sub">${s.d}</span></p></div>`).join('')}<button class="btn" id="aGo" style="margin-top:16px">Começar o plano hoje</button></div>`;$('aGo').onclick=()=>{S.plan={start:dk(),done:{}};save();rPlano();toast('Plano iniciado. Semana 1: reconectar.')};return}
@@ -1138,21 +1230,346 @@ function openAlm(tab,id){closeSheet();rAlm();almTab(tab||1);$('fAlm').hidden=fal
 function closeAlm(){$('fAlm').hidden=true;document.body.style.overflow=''}
 $('aX').onclick=closeAlm;
 
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeTimer();closeBreath();closeSpecial();closeSheet();closeAlm()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeTimer();closeBreath();closeSpecial();if(!$('shade').hidden)return closeSheet();if(!$('fAlm').hidden)return closeAlm();closeX()}});
+
+
+/* ================= v4: jornada, situações, segurança, privacidade ================= */
+Object.assign(I,{
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+ shield:'<path d="M12 3 4.5 6v6c0 4.4 3.2 8 7.5 9 4.3-1 7.5-4.6 7.5-9V6z"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'
+});
+const VF={b:'conferida nesta revisão',p:'indicada pelo projeto, a conferir',m:'citada de memória, a conferir'};
+const refsHTML=ids=>(ids||[]).filter(r=>REFS[r]).map(r=>{const x=REFS[r];return `<li>${esc(x.c)} <span class="vf ${x.v}">${VF[x.v]}</span>${x.u?` <a href="${esc(x.u)}" target="_blank" rel="noopener">abrir</a>`:''}</li>`}).join('');
+const sitOf=id=>SITUACOES.find(s=>s.id===id);
+const kidOf=id=>S.kids.find(k=>k.id===id);
+const dayDiff=(a,b=dk())=>Math.round((new Date(b)-new Date(a))/864e5);
+const wkKey=(off=0)=>dk(week(off)[0]);
+
+/* ---------- segurança: detecção de risco (sem IA) ---------- */
+const RISCO_O={
+ suicidio:'Fique com a pessoa e não a deixe sozinha. Afaste objetos perigosos e medicamentos. Ouça sem julgar e pergunte com calma se ela pensa em se matar: perguntar não coloca a ideia na cabeça. Ligue 188 para orientação, ou 192 se houver tentativa ou perigo imediato.',
+ autolesao:'Mantenha a calma e cuide dos ferimentos (SAMU 192 se forem graves). Não puna nem exponha. Diga que quer ajudar e procure avaliação em saúde mental o quanto antes: CAPS, UBS ou psicólogo.',
+ abuso:'Acredite e acolha, sem interrogar nem pedir detalhes várias vezes. Diga que a culpa não é dela. Afaste a criança do possível agressor e denuncie: Disque 100, Conselho Tutelar ou 190. Procure atendimento de saúde.',
+ violencia:'Se a violência está acontecendo agora, ligue 190. Proteja a criança e você. Denuncie pelo Disque 100 ou ao Conselho Tutelar.',
+ exploracao:'Não apague as conversas: salve prints e links. Não negocie nem pague ao chantagista. Depois de salvar as provas, bloqueie e denuncie na SaferNet, no Disque 100 ou à polícia. Acolha seu filho sem culpar.',
+ bullying:'Acolha e registre o que aconteceu (datas, prints, testemunhas). Comunique a escola por escrito. Se houver ameaça ou agressão, procure o Conselho Tutelar ou a polícia.',
+ alimentar:'Evite comentários sobre peso e corpo. Procure pediatra, UBS ou CAPS: transtornos alimentares precisam de avaliação médica. Desmaios, fraqueza intensa ou vômitos frequentes: SAMU 192.'};
+function riscos(txt){const n=' '+norm(txt||'')+' ';return RISCO.filter(r=>r.p.some(p=>n.includes(p)))}
+const telOf=k=>/^\d+$/.test(k)?`<a class="btn sm" href="tel:${k}">${ic('phone')}Ligar ${k}</a>`:'';
+function contatosHTML(keys){return CONTATOS.filter(c=>!keys||keys.includes(c[0])).map(([k,t])=>`<div class="ctt"><div><b>${esc(k)}</b><p>${esc(t)}</p></div>${telOf(k)}</div>`).join('')}
+function safetyHTML(keys){const R=keys&&keys.length?RISCO.filter(r=>keys.includes(r.k)):RISCO;const cs=[...new Set(R.flatMap(r=>r.c))];
+ return `<div class="riskc"><b>${ic('shield')}Segurança primeiro</b><p>Se alguém corre perigo agora, ligue <a href="tel:190">190</a> ou <a href="tel:192">192</a>. Esta orientação é fixa do app e não depende da IA.</p></div>
+ ${R.map(r=>`<details class="g" ${keys&&keys.length?'open':''}><summary><b>${esc(r.t)}</b>${ic('down')}</summary><div class="gb"><p>${esc(RISCO_O[r.k])}</p>${contatosHTML(r.c)}</div></details>`).join('')}
+ ${keys&&keys.length?'':`<h4 style="margin:14px 0 6px">Todos os contatos</h4>${contatosHTML(null)}`}
+ <p class="base" style="margin-top:10px">Conteúdo em revisão profissional. O app não monitora ninguém e não aciona serviços sozinho: a ligação é sempre sua.</p>`}
+function riskSheet(keys){sheet('Ajuda agora',safetyHTML(keys))}
+
+/* ---------- sobreposição genérica ---------- */
+function openX(t,html,bind){closeSheet();$('xT').textContent=t;fresh('xB').innerHTML=html;$('fX').hidden=false;$('fX').scrollTop=0;document.body.style.overflow='hidden';bind&&bind($('xB'))}
+function closeX(){if($('fX').hidden)return;$('fX').hidden=true;$('xB').innerHTML='';document.body.style.overflow=''}
+$('xX').onclick=closeX;
+let pinOK=false;
+const guard=fn=>(...a)=>{if(S.pin&&!pinOK){closeSheet();closeX();go('pais');toast('Desbloqueie o Espaço dos pais com o PIN');return}fn(...a)};
+
+/* ---------- busca inteligente ---------- */
+const SINON={birra:'explosao choro escandalo crise raiva',tela:'celular jogo videogame tablet youtube redes computador',celular:'tela redes internet',jogo:'videogame computador tela',ansiedade:'medo preocupacao panico fobia',medo:'ansiedade preocupacao',trist:'tristeza depressao desanimo isolado sozinho',raiva:'birra explosao agressivo irritado bravo',irrit:'raiva bravo explode',dormir:'sono noite cama',sono:'dormir noite',escola:'estudo licao dever nota',estud:'escola licao dever foco',adolesc:'adolescente jovem fechado',irma:'briga ciume irmao',briga:'conflito irmaos discussao',separa:'divorcio',limite:'regras desobedece obedecer',mente:'mentira',grit:'gritei paciencia reparo',rede:'redes sociais seguranca internet',convers:'conversar fala dialogo'};
+function qTerms(q){const w=norm(q||'').split(/[^a-z0-9]+/).filter(x=>x.length>2);const o=new Set(w);w.forEach(x=>{for(const k in SINON)if(x.startsWith(k)||k.startsWith(x))SINON[k].split(' ').forEach(s=>o.add(s))});return [...o]}
+const score=(terms,hay)=>{const h=norm(hay);return terms.reduce((n,t)=>n+(h.includes(t)?1:0),0)};
+
+/* ---------- Central de Situações ---------- */
+let cF=null,cC='todas';
+function openCentral(q){const k=kid();if(cF==null)cF=k?faixaDe(k.age):'todas';
+ openX('Central de situações',`<div class="ahero"><h2>O que está acontecendo?</h2><p>Escolha a situação mais parecida com a sua. Cada uma traz acolhimento, hipóteses (nunca diagnóstico), o que a pesquisa diz, o que fazer e dizer, um plano prático e o acompanhamento.</p></div>
+ <button class="riskline" data-risk>${ic('shield')}<span><b>Alguém corre perigo agora?</b><small>Suicídio, automutilação, abuso, violência, exploração on-line, bullying grave, transtorno alimentar</small></span>${ic('right')}</button>
+ <label class="sr" for="cq">Buscar situação</label><input id="cq" type="search" placeholder="Descreva: não larga o celular, gritei, não estuda..." value="${esc(q||'')}" style="margin:12px 0;background:var(--card);border:0;box-shadow:var(--sh)">
+ <div class="chips" id="cFx">${[['todas','Todas as idades'],...Object.entries(FAIXAS)].map(([v,n])=>`<button class="chip" data-cf="${v}" aria-pressed="${v===cF}">${n}</button>`).join('')}</div>
+ <div class="chips" id="cCx">${[['todas','Todos os temas'],...SIT_CATS].map(([v,n])=>`<button class="chip" data-cc="${v}" aria-pressed="${v===cC}">${n}</button>`).join('')}</div>
+ <div id="cR"></div><div id="cL"></div>`,b=>{
+  b.querySelector('#cq').addEventListener('input',rCentral);
+  b.addEventListener('click',e=>{const f=e.target.closest('[data-cf]'),c=e.target.closest('[data-cc]'),s=e.target.closest('[data-sit]');
+   if(f){cF=f.dataset.cf;[...$('cFx').children].forEach(x=>x.setAttribute('aria-pressed',x===f));rCentral()}
+   if(c){cC=c.dataset.cc;[...$('cCx').children].forEach(x=>x.setAttribute('aria-pressed',x===c));rCentral()}
+   if(s)openSit(s.dataset.sit)});
+  rCentral()})}
+function rCentral(){const q=$('cq').value.trim(),T=qTerms(q),rs=q?riscos(q):[];
+ $('cR').innerHTML=rs.length?`<div class="riskc"><b>${ic('shield')}Isso pode ser uma situação de risco</b><p>${rs.map(r=>esc(r.t)).join(', ')}.</p><button class="btn sm" data-risk="${rs.map(r=>r.k).join(',')}">Ver o que fazer agora</button></div>`:'';
+ let L=SITUACOES.filter(s=>(cF==='todas'||s.f.includes(cF))&&(cC==='todas'||s.cat===cC)).map(s=>({s,n:T.length?score(T,s.t+' '+s.tags):1})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
+ $('cL').innerHTML=L.map(({s})=>`<button class="tool" data-sit="${s.id}"><i style="background:var(--pri2);color:var(--pri)">${ic(s.cat==='telas'?'screen':s.cat==='emocoes'?'heart':s.cat==='pais'?'people':s.cat==='escola'?'book':'talk')}</i><div><b>${esc(s.t)}</b><small>${esc(SIT_CATS.find(c=>c[0]===s.cat)[1])} · ${s.f.split('').map(f=>FAIXAS[f].replace(' anos','')).join(', ')} anos</small></div>${ic('right')}</button>`).join('')||'<p class="empty">Nenhuma situação parecida. Tente outras palavras ou converse com a orientadora.</p>'}
+
+function openSit(id){const s=sitOf(id);if(!s)return;const k=kid(),act=S.planos.find(p=>p.sit===id&&p.st==='ativo'&&k&&p.kid===k.id),sv=S.salvos.some(x=>x.t==='sit'&&x.id===id);
+ const tec=s.ciencia.tec.map(t=>ALM.find(a=>a.id===t)).filter(Boolean);
+ const mis=MISSOES.map(misObj).filter(m=>s.mis.includes(m.cat)&&(!k||m.f.includes(faixaDe(k.age)))).slice(0,4);
+ openX(s.t,`<div class="sitnav"><button class="link" data-back-central>${ic('back')}Todas as situações</button></div>
+ <div class="ahero"><h2>${esc(s.t)}</h2><p>${esc(s.acolher)}</p></div>
+ <div class="card stp"><h3><i class="num1">1</i>O que pode estar acontecendo</h3><p class="sub">Hipóteses comuns, não diagnóstico. Veja quais combinam com a sua casa.</p><ul>${s.entender.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="card stp"><h3><i class="num1">2</i>O que a pesquisa diz</h3><p>${esc(s.ciencia.txt)}</p>${tec.length?`<p class="sub" style="margin-top:8px">Técnicas no Almanaque:</p><div class="chips wrap">${tec.map(a=>`<button class="chip" data-almid="${a.id}">${esc(a.t)} <span class="evd ${ALM_CIENCIA[a.id]?.ev||''}">${ALM_CIENCIA[a.id]?.ev||''}</span></button>`).join('')}</div>`:''}${s.ciencia.refs.length?`<details class="refs"><summary>Referências</summary><ul>${refsHTML(s.ciencia.refs)}</ul></details>`:'<p class="base">Área com poucos estudos específicos: orientação baseada em princípios gerais de parentalidade.</p>'}</div>
+ <div class="card stp"><h3><i class="num1">3</i>O que fazer agora</h3><ol>${s.agora.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+ <div class="card stp"><h3><i class="num1">4</i>O que dizer</h3><div class="say">${s.dizer.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>
+ <div class="card stp"><h3><i class="num1">5</i>O que evitar</h3><ul>${s.evitar.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="card stp"><h3><i class="num1">6</i>Plano prático</h3><p><b>Objetivo:</b> ${esc(s.plano.obj)}</p><p><b>Frequência:</b> ${esc(s.plano.freq)}</p>
+  <div class="pl">${s.plano.passos.map(p=>`<div><b>${esc(p.d)}</b><p><span>Você:</span> ${esc(p.pai)}</p><p><span>Seu filho:</span> ${esc(p.filho)}</p><p><span>Atividade:</span> ${esc(p.ativ)}</p></div>`).join('')}</div>
+  <p><b>Como perceber progresso:</b> ${esc(s.plano.progresso)}</p><p><b>Se não funcionar:</b> ${esc(s.plano.ajuste)}</p>
+  ${mis.length?`<p class="sub" style="margin-top:8px">Missões fora da tela que combinam (Modo filho):</p><ul>${mis.map(m=>`<li>${esc(m.t)}</li>`).join('')}</ul>`:''}</div>
+ <div class="card stp"><h3><i class="num1">7</i>Acompanhamento</h3><p>O app pergunta nos dias 3, 7 e 14: o que funcionou, o que não funcionou e o que ajustar. No fim de 4 semanas, vocês fazem a revisão do ciclo.</p></div>
+ <div class="card stp warnc"><h3><i class="num1">8</i>Quando procurar ajuda</h3><p>${esc(s.ajuda)}</p><button class="link" data-risk>Ver contatos de emergência</button></div>
+ <div class="sitact">${act?`<button class="btn" data-jor>Ver meu plano em andamento</button>`:`<button class="btn" data-start="${id}">Começar este plano${k?` com ${esc(k.name)}`:''}</button>`}<button class="btn ghost" data-save="${id}">${sv?'Salvo em Minha jornada':'Salvar'}</button></div>
+ <p class="base" style="margin-top:10px">${esc(META_PADRAO.status)} · Revisado em ${REVISAO_DATA.split('-').reverse().join('/')}. Apoio educativo: não substitui pediatra ou psicólogo.</p>`,b=>b.addEventListener('click',e=>{
+  if(e.target.closest('[data-back-central]'))return openCentral();
+  const a=e.target.closest('[data-almid]');if(a)return openAlm(1,a.dataset.almid);
+  const st=e.target.closest('[data-start]');if(st)return startPlan(st.dataset.start);
+  const sa=e.target.closest('[data-save]');if(sa){toggleSalvo('sit',sa.dataset.save);sa.textContent=S.salvos.some(x=>x.t==='sit'&&x.id===id)?'Salvo em Minha jornada':'Salvar';return}
+  if(e.target.closest('[data-jor]'))return openJornada()}))}
+function toggleSalvo(t,id){const i=S.salvos.findIndex(x=>x.t===t&&x.id===id);if(i>=0)S.salvos.splice(i,1);else S.salvos.unshift({t,id,d:dk()});save()}
+function startPlan(id){const k=kid();if(!k){toast('Cadastre um filho primeiro');return famSheet()}
+ S.planos.unshift({id:uid(),sit:id,kid:k.id,start:dk(),dias:{},acomp:{},st:'ativo'});save();toast('Plano começou hoje. Ele aparece em Minha jornada.');openJornada()}
+
+/* ---------- Minha jornada ---------- */
+const ACOMP_D=[3,7,14];
+const STATUS_A=[['pior','Piorou'],['igual','Igual'],['pouco','Melhorou um pouco'],['bem','Melhorou bem']];
+function pendAcomp(p){const n=dayDiff(p.start)+1;return ACOMP_D.filter(d=>n>=d&&!p.acomp[d])}
+function proximos(){const o=[],t=dk();
+ S.planos.filter(p=>p.st==='ativo').forEach(p=>{const s=sitOf(p.sit),k=kidOf(p.kid);if(!s)return;const pa=pendAcomp(p);if(pa.length)o.push([`Acompanhamento do dia ${pa[0]}: ${s.t}${k?` (${k.name})`:''}`,'acomp',p.id,pa[0]]);if(!p.dias[t])o.push([`Marcar a ação de hoje: ${s.t}`,'plano',p.id])});
+ if(!S.semanal[wkKey()])o.push(['Responder o termômetro semanal da família','semana']);
+ const last=S.revisoes[0]?S.revisoes[0].d:S.familia.data;if(last&&dayDiff(last)>=28)o.push(['Fazer a revisão do ciclo de 4 semanas','revisao']);
+ if(!S.planos.some(p=>p.st==='ativo')&&S.familia.prioridade&&sitOf(S.familia.prioridade))o.push([`Começar pelo foco da família: ${sitOf(S.familia.prioridade).t}`,'sit',S.familia.prioridade]);
+ return o}
+function openJornada(){const t=dk(),A=S.planos.filter(p=>p.st==='ativo'),C=S.planos.filter(p=>p.st!=='ativo'),P=proximos();
+ const lastU=[...S.chat].reverse().find(m=>m.role==='user');
+ const apr=S.planos.flatMap(p=>Object.entries(p.acomp).filter(([,a])=>a.f).map(([d,a])=>({s:sitOf(p.sit),d,a})));
+ openX('Minha jornada',`<div class="ahero"><h2>Minha jornada</h2><p>Seus planos, o que você salvou, conversas para retomar, reflexões e o próximo passo. Tudo comparado só com a própria família.</p></div>
+ <div class="card"><h3>Próximos passos</h3>${P.length?P.map((x,i)=>`<button class="tool sheetrow" data-nx="${i}"><i style="background:var(--pri2);color:var(--pri)">${ic('flag')}</i><div><b style="font-weight:500">${esc(x[0])}</b></div>${ic('right')}</button>`).join(''):'<p class="sub">Tudo em dia. Que tal escolher uma situação para trabalhar?</p>'}<button class="btn soft" data-central style="margin-top:6px">Abrir a Central de situações</button></div>
+ <div class="sec"><h3>Planos ativos</h3></div>
+ ${A.map(p=>{const s=sitOf(p.sit),k=kidOf(p.kid),n=Math.min(14,dayDiff(p.start)+1),dn=Object.keys(p.dias).length,pa=pendAcomp(p);if(!s)return '';
+  return `<div class="card"><div class="row between"><h3 style="font-size:16px">${esc(s.t)}</h3><span class="pill" style="background:var(--pri2);color:var(--priInk)">dia ${n} de 14</span></div><p class="sub">${k?esc(k.name)+' · ':''}começou em ${p.start.split('-').reverse().join('/')}</p>
+  <div class="pbar"><i style="width:${Math.min(100,dn/14*100)}%"></i></div><p class="sub">Ação feita em ${dn} ${dn===1?'dia':'dias'}.</p>
+  <label class="ckl"><input type="checkbox" data-dia="${p.id}" ${p.dias[t]?'checked':''}><span>Fiz a ação do plano hoje</span></label>
+  ${pa.map(d=>`<button class="btn sm" data-ac="${p.id}" data-d="${d}" style="margin:6px 6px 0 0">Acompanhamento do dia ${d}</button>`).join('')}
+  ${Object.entries(p.acomp).map(([d,a])=>`<p class="base" style="margin-top:6px">Dia ${d}: ${esc((STATUS_A.find(x=>x[0]===a.s)||[,''])[1])}${a.j?' · ajuste: '+esc(a.j):''}</p>`).join('')}
+  <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn sm soft" data-sit="${s.id}">Ver orientação</button>${n>=14?`<button class="btn sm" data-fim="${p.id}">Concluir plano</button>`:''}<button class="btn sm ghost" data-pausa="${p.id}">Encerrar</button></div></div>`}).join('')||'<p class="empty">Nenhum plano ativo. Comece pela Central de situações.</p>'}
+ ${S.salvos.length?`<div class="sec"><h3>Salvos</h3></div>${S.salvos.map(x=>{const o=x.t==='sit'?sitOf(x.id):ALM.find(a=>a.id===x.id);return o?`<button class="tool" data-${x.t==='sit'?'sit':'almid'}="${x.id}"><i style="background:var(--tealS);color:var(--teal)">${ic(x.t==='sit'?'talk':'book')}</i><div><b>${esc(o.t)}</b><small>${x.t==='sit'?'Situação':'Técnica do Almanaque'}</small></div>${ic('right')}</button>`:''}).join('')}`:''}
+ ${lastU?`<div class="card"><h3>Conversa para retomar</h3><p class="sub">"${esc(lastU.content.slice(0,120))}${lastU.content.length>120?'...':''}"</p><button class="btn sm soft" data-chat style="margin-top:8px">Retomar com a orientadora</button></div>`:''}
+ <div class="card"><h3>Diário de reflexões</h3><p class="sub">O que você percebeu hoje? Só você lê.</p><textarea id="jDi" maxlength="1000" placeholder="Hoje eu percebi que..." style="margin-top:8px"></textarea><button class="btn sm" id="jDs" style="margin-top:8px">Guardar reflexão</button>
+  ${S.diario.slice(0,8).map((r,i)=>`<div class="dia"><small>${r.d.split('-').reverse().join('/')}</small><p>${esc(r.t)}</p><button class="link" data-rmd="${i}">Apagar</button></div>`).join('')}</div>
+ ${apr.length?`<div class="card"><h3>Aprendizados</h3><ul>${apr.slice(0,8).map(x=>`<li><b>${esc(x.s?x.s.t:'')}</b> (dia ${x.d}): ${esc(x.a.f)}</li>`).join('')}</ul></div>`:''}
+ ${C.length?`<details class="g"><summary><b>Planos concluídos ou encerrados (${C.length})</b>${ic('down')}</summary><div class="gb">${C.map(p=>`<p>${esc(sitOf(p.sit)?.t||'')} · ${p.st==='concluido'?'concluído':'encerrado'} em ${(p.fim||'').split('-').reverse().join('/')}</p>`).join('')}</div></details>`:''}
+ <div class="row" style="gap:10px;margin-top:6px"><button class="btn ghost" data-mapa>Mapa da família</button><button class="btn ghost" data-rev>Revisão do ciclo</button></div>`,b=>{
+  b.querySelector('#jDs').onclick=()=>{const v=$('jDi').value.trim();if(!v)return;S.diario.unshift({d:dk(),t:v});save();openJornada();toast('Reflexão guardada')};
+  b.addEventListener('change',e=>{const c=e.target.closest('[data-dia]');if(!c)return;const p=S.planos.find(x=>x.id===c.dataset.dia);if(!p)return;if(c.checked)p.dias[t]=true;else delete p.dias[t];save();openJornada()});
+  b.addEventListener('click',e=>{const g=s=>e.target.closest(s);let x;
+   if(x=g('[data-nx]')){const n=P[+x.dataset.nx];if(n[1]==='acomp')return acompSheet(n[2],n[3]);if(n[1]==='plano'){const p=S.planos.find(y=>y.id===n[2]);p.dias[t]=true;save();toast('Ação de hoje marcada');return openJornada()}if(n[1]==='semana'){closeX();evTab='familia';go('evolucao');return render()}if(n[1]==='revisao')return openRevisao();if(n[1]==='sit')return openSit(n[2])}
+   if(x=g('[data-ac]'))return acompSheet(x.dataset.ac,+x.dataset.d);
+   if(x=g('[data-sit]'))return openSit(x.dataset.sit);
+   if(x=g('[data-almid]'))return openAlm(1,x.dataset.almid);
+   if(x=g('[data-fim]')){const p=S.planos.find(y=>y.id===x.dataset.fim);p.st='concluido';p.fim=dk();save();toast('Plano concluído. Celebrem juntos!');return openJornada()}
+   if(x=g('[data-pausa]')){const p=S.planos.find(y=>y.id===x.dataset.pausa);if(!confirm('Encerrar este plano? Ele fica no histórico.'))return;p.st='encerrado';p.fim=dk();save();return openJornada()}
+   if(x=g('[data-rmd]')){S.diario.splice(+x.dataset.rmd,1);save();return openJornada()}
+   if(g('[data-central]'))return openCentral();
+   if(g('[data-mapa]'))return openMapa();
+   if(g('[data-rev]'))return openRevisao();
+   if(g('[data-chat]')){closeX();go('pais');setTimeout(()=>{$('coach').scrollIntoView({block:'start',behavior:'smooth'});$('cTxt').focus()},60)}})})}
+function acompSheet(pid,d){const p=S.planos.find(x=>x.id===pid),s=p&&sitOf(p.sit);if(!s)return;
+ sheet(`Acompanhamento do dia ${d}`,`<p class="sub">${esc(s.t)}. Responda com sinceridade: ajustar faz parte do plano.</p>
+ <div class="g2" style="margin:12px 0">${STATUS_A.map(([v,n])=>`<label class="opt"><input type="radio" name="aS" value="${v}">${n}</label>`).join('')}</div>
+ <label>O que funcionou?<textarea id="aF" maxlength="500"></textarea></label><label style="margin-top:10px">O que não funcionou?<textarea id="aN2" maxlength="500"></textarea></label><label style="margin-top:10px">O que vou ajustar?<textarea id="aJ" maxlength="500"></textarea></label>
+ <p class="base" style="margin-top:8px">Dica para ajustar: ${esc(s.plano.ajuste)}</p><button class="btn" id="aOk" style="margin-top:12px">Guardar</button>`,b=>{b.querySelector('#aOk').onclick=()=>{const r=b.querySelector('input[name=aS]:checked');p.acomp[d]={s:r?r.value:'',f:$('aF').value.trim(),n:$('aN2').value.trim(),j:$('aJ').value.trim(),d:dk()};save();closeSheet();toast(r&&r.value==='pior'?'Obrigado por contar. Veja a seção "Quando procurar ajuda" da situação.':'Acompanhamento guardado');openJornada()}})}
+
+/* ---------- revisão do ciclo (Momento 5) ---------- */
+const IND=[['conflitos','Conflitos em casa','muitos','poucos'],['conversa','Conversas em família','difíceis','boas'],['equilibrio','Equilíbrio entre telas e outras atividades','pouco','bom'],['autonomia','Autonomia dos filhos na rotina','pouca','boa'],['adulto','Como você, adulto, está','esgotado','bem']];
+const wkAvg=w=>{const v=S.semanal[w];if(!v)return null;const a=IND.map(i=>v[i[0]]).filter(Boolean);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
+function openRevisao(){const ws=Object.keys(S.semanal).sort(),f=ws[0],l=ws[ws.length-1],four=[0,-1,-2,-3].flatMap(o=>week(o).map(dk));
+ const conc=S.planos.filter(p=>p.st==='concluido').length,at=S.planos.filter(p=>p.st==='ativo').length,mis=S.missoesFeitas.filter(m=>four.includes(m.d)).length,con=S.mom.filter(m=>m.t==='pos'&&four.includes(m.d)).length,esp=four.filter(d=>S.special[d]&&Object.values(S.special[d]).some(Boolean)).length;
+ const melh=S.planos.flatMap(p=>Object.values(p.acomp)).filter(a=>a.s==='pouco'||a.s==='bem').length;
+ openX('Revisão do ciclo',`<div class="ahero"><h2>Quatro semanas de caminho</h2><p>Olhar para trás, celebrar o que melhorou e decidir o próximo foco. Sem notas: vocês só se comparam com vocês mesmos.</p></div>
+ <div class="card"><h3>O que vocês fizeram</h3><div class="g2" style="margin-top:10px">${[['Planos concluídos',conc],['Planos ativos',at],['Momentos de conexão',con],['Dias com tempo especial',esp],['Missões fora da tela',mis],['Acompanhamentos com melhora',melh]].map(x=>`<div class="stat"><div><small>${x[0]}</small><b>${x[1]}</b></div></div>`).join('')}</div>
+ ${f&&l&&f!==l?`<p class="sub" style="margin-top:10px;color:var(--ink)">Termômetro da família: média ${wkAvg(f).toFixed(1)} na primeira semana registrada e ${wkAvg(l).toFixed(1)} na mais recente (escala de 1 a 5).</p>`:'<p class="sub" style="margin-top:10px">Responda o termômetro semanal na aba Evolução para ver a comparação.</p>'}</div>
+ <div class="card"><h3>Celebrar</h3><label>Do que vocês se orgulham neste ciclo?<textarea id="rvO" maxlength="600" placeholder="A gente conseguiu..."></textarea></label><p class="base" style="margin-top:6px">Ideia: contem isso juntos no jantar. A conquista é da família, não de um filho contra o outro.</p></div>
+ <div class="card"><h3>Próximo ciclo</h3><div style="display:grid;gap:8px;margin-top:8px">${[['continuar','Continuar com o mesmo foco'],['novo','Escolher um novo foco'],['pausa','Fazer uma pausa e só manter a rotina']].map(([v,n],i)=>`<label class="opt"><input type="radio" name="rvD" value="${v}" ${i?'':'checked'}>${n}</label>`).join('')}</div>
+ <label style="margin-top:10px">Novo foco<select id="rvF">${SITUACOES.map(s=>`<option value="${s.id}" ${s.id===S.familia.prioridade?'selected':''}>${esc(s.t)}</option>`).join('')}</select></label>
+ <button class="btn" id="rvOk" style="margin-top:12px">Guardar revisão</button></div>
+ ${S.revisoes.length?`<div class="card"><h3>Revisões anteriores</h3>${S.revisoes.map(r=>`<p class="sub"><b>${r.d.split('-').reverse().join('/')}</b> · ${esc(r.o||'')}</p>`).join('')}</div>`:''}`,b=>{b.querySelector('#rvOk').onclick=()=>{const d=b.querySelector('input[name=rvD]:checked').value;S.revisoes.unshift({d:dk(),o:$('rvO').value.trim(),dec:d,foco:$('rvF').value});if(d==='novo')S.familia.prioridade=$('rvF').value;save();toast('Revisão guardada. Novo ciclo começa hoje.');d==='novo'?openSit($('rvF').value):openJornada()}})}
+
+/* ---------- onboarding e Mapa da Família ---------- */
+const MOMENTOS=['Ao acordar','Saída para a escola','Refeições','Hora da lição','Desligar as telas','Banho','Hora de dormir','Fins de semana'];
+const OBJETIVOS=['Menos brigas','Mais conexão','Mais autonomia','Telas equilibradas','Rotina previsível','Sono melhor','Escola em dia','Mais conversa'];
+const COMUN=[['boa','Conversamos bem na maior parte do tempo'],['as vezes','Às vezes é difícil'],['dificil','Está muito difícil conversar']];
+const ROT=[['organizada','Temos uma rotina organizada'],['mais ou menos','Mais ou menos'],['sem','Quase não temos rotina']];
+let OB=null;
+function onboarding(step){const F=S.familia;OB={s:step||0,real:!S.example,kids:S.example?[]:S.kids.map(k=>({id:k.id,name:k.name,age:k.age,interesses:k.interesses||[]})),dif:[...F.dificuldades],pri:F.prioridade,mom:[...F.momentos],obj:[...F.objetivos],com:F.comunicacao,rot:F.rotina,ia:S.iaCtx};if(OB.s===0&&F.consent)OB.s=1;obRender()}
+const chipsSel=(arr,sel,attr)=>arr.map(([v,n])=>`<button class="chip" type="button" ${attr}="${esc(v)}" aria-pressed="${sel.includes(v)}">${esc(n)}</button>`).join('');
+function obRender(){const o=OB,N=5;const bar=`<div class="steps">${[...Array(N)].map((_,i)=>`<i class="${i<=o.s?'on':''}"></i>`).join('')}</div>`;let h='';
+ if(o.s===0)h=`<h2>Antes de começar</h2><p class="sub" style="margin:6px 0 12px">O Tempo Bom guarda tudo só neste aparelho. Não há conta, servidor com os dados da sua família, anúncios ou venda de dados.</p>
+ <div class="card"><h3>O que vamos guardar</h3><p class="sub">Apelido e idade dos filhos, interesses, rotina, check-ins, metas, planos, reflexões e conversas com a orientadora. Você pode baixar ou apagar tudo quando quiser em Perfil, Privacidade e dados.</p></div>
+ <label class="ckl"><input type="checkbox" id="o1"><span>Sou pai, mãe ou responsável legal e autorizo o uso dos dados dos meus filhos neste aparelho para organizar a rotina e receber orientações (LGPD, art. 14).</span></label>
+ <label class="ckl"><input type="checkbox" id="o2"><span>Entendi que o app é educativo e não substitui pediatra, psicólogo nem serviços de emergência.</span></label>
+ <label class="ckl"><input type="checkbox" id="o3" ${o.ia?'checked':''}><span>Opcional: a orientadora com IA pode receber a idade e o foco da família, nunca nomes. Posso mudar isso depois.</span></label>
+ <button class="btn" id="oN" disabled>Concordo e continuar</button>`;
+ else if(o.s===1)h=`<h2>Como você quer começar?</h2><p class="sub" style="margin:6px 0 12px">Leva uns 2 minutos. Você pode mudar tudo depois.</p>
+ <button class="tool" data-ob="real"><i style="background:var(--pri2);color:var(--pri)">${ic('people')}</i><div><b>${S.example?'Cadastrar minha família':'Continuar com a minha família'}</b><small>Filhos, dificuldades e objetivos: o app monta o Mapa da Família.</small></div>${ic('right')}</button>
+ ${S.example?`<button class="tool" data-ob="ex"><i style="background:var(--tealS);color:var(--teal)">${ic('play')}</i><div><b>Explorar com uma família de exemplo</b><small>Lia, 7 anos, e Theo, 14, com dados fictícios. Dá para trocar depois.</small></div>${ic('right')}</button>`:''}`;
+ else if(o.s===2)h=`<h2>Quem são seus filhos?</h2><p class="sub" style="margin:6px 0 12px">Pode usar um apelido. A idade define as orientações e as missões.</p>
+ ${o.kids.map((k,i)=>`<div class="row kidrow"><div class="av" style="background:${COLORS[i%COLORS.length]}">${esc(k.name[0]||'?')}</div><div style="flex:1"><b>${esc(k.name)}</b><p class="base">${k.age} anos · ${FAIXAS[faixaDe(k.age)]}${k.interesses.length?' · '+esc(k.interesses.join(', ')):''}</p></div><button class="back" data-okrm="${i}" aria-label="Remover ${esc(k.name)}">${ic('trash')}</button></div>`).join('')}
+ <div class="card" style="margin-top:12px"><div class="g2"><label>Apelido<input id="okN" maxlength="24"></label><label>Idade<select id="okA">${[...Array(17)].map((_,i)=>`<option value="${i+2}" ${i+2===8?'selected':''}>${i+2} anos</option>`).join('')}</select></label></div>
+ <p class="sub" style="margin:10px 0 6px">Do que gosta?</p><div class="chips wrap" id="okI">${MIS_INTERESSES.map(x=>`<button class="chip" type="button" data-oi="${x}" aria-pressed="false">${x}</button>`).join('')}</div>
+ <button class="btn soft" id="okAdd">Adicionar</button></div>
+ <button class="btn" id="oN" ${o.kids.length?'':'disabled'}>Continuar</button>`;
+ else if(o.s===3){const fx=new Set(o.kids.map(k=>faixaDe(k.age)));const L=SITUACOES.filter(s=>[...fx].some(f=>s.f.includes(f)));o.dif=o.dif.filter(d=>L.some(s=>s.id===d));if(!o.dif.includes(o.pri))o.pri=o.dif[0]||null;
+  h=`<h2>O que está mais difícil?</h2><p class="sub" style="margin:6px 0 12px">Marque o que acontece na sua casa. Depois escolha uma prioridade: começar por uma coisa só funciona melhor.</p>
+ <div class="chips wrap">${chipsSel(L.map(s=>[s.id,s.t]),o.dif,'data-od')}</div>
+ ${o.dif.length?`<label style="margin-top:6px">Prioridade agora<select id="oP">${o.dif.map(d=>`<option value="${d}" ${d===o.pri?'selected':''}>${esc(sitOf(d).t)}</option>`).join('')}</select></label>`:''}
+ <button class="btn" id="oN" style="margin-top:14px" ${o.dif.length?'':'disabled'}>Continuar</button>`}
+ else if(o.s===4)h=`<h2>Um pouco mais sobre a rotina</h2>
+ <p class="sub" style="margin:10px 0 6px">Em que momentos os conflitos mais acontecem?</p><div class="chips wrap">${chipsSel(MOMENTOS.map(x=>[x,x]),o.mom,'data-om')}</div>
+ <label>Como está a comunicação em casa?<select id="oC"><option value="">Escolha</option>${COMUN.map(([v,n])=>`<option value="${v}" ${v===o.com?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label style="margin-top:10px">E a rotina?<select id="oR"><option value="">Escolha</option>${ROT.map(([v,n])=>`<option value="${v}" ${v===o.rot?'selected':''}>${n}</option>`).join('')}</select></label>
+ <p class="sub" style="margin:12px 0 6px">O que vocês querem conquistar?</p><div class="chips wrap">${chipsSel(OBJETIVOS.map(x=>[x,x]),o.obj,'data-oo')}</div>
+ <button class="btn" id="oN">Ver o Mapa da Família</button>`;
+ openX('Primeiros passos',bar+(o.s>1?`<button class="link" id="oB">${ic('back')}Voltar</button>`:'')+h,b=>{
+  const nx=b.querySelector('#oN');
+  if(o.s===0){const up=()=>nx.disabled=!($('o1').checked&&$('o2').checked);b.addEventListener('change',up);nx.onclick=()=>{S.familia.consent={lgpd:true,termos:true,ia:$('o3').checked,d:dk()};S.iaCtx=$('o3').checked;o.ia=S.iaCtx;save();o.s=1;obRender()}}
+  b.querySelector('#oB')&&(b.querySelector('#oB').onclick=()=>{o.s--;obRender()});
+  b.addEventListener('click',e=>{const g=s=>e.target.closest(s);let x;
+   if(x=g('[data-ob]')){if(x.dataset.ob==='ex'){Object.assign(S.familia,{dificuldades:['celular','limites','adofechado'],prioridade:'celular',momentos:['Desligar as telas','Hora de dormir'],objetivos:['Menos brigas','Telas equilibradas','Mais conversa'],comunicacao:'as vezes',rotina:'mais ou menos',feito:true,data:dk()});save();render();return openMapa(true)}o.s=2;return obRender()}
+   if(x=g('[data-okrm]')){o.kids.splice(+x.dataset.okrm,1);return obRender()}
+   if(x=g('[data-oi]'))return x.setAttribute('aria-pressed',x.getAttribute('aria-pressed')!=='true');
+   if(x=g('#okAdd')){const n=$('okN').value.trim();if(!n){$('okN').focus();return}o.kids.push({id:uid(),name:n,age:+$('okA').value,interesses:[...b.querySelectorAll('[data-oi][aria-pressed=true]')].map(y=>y.dataset.oi)});return obRender()}
+   for(const [a,arr] of [['data-od','dif'],['data-om','mom'],['data-oo','obj']])if(x=g(`[${a}]`)){const v=x.getAttribute(a),L=o[arr],i=L.indexOf(v);i>=0?L.splice(i,1):L.push(v);if(arr==='dif')return obRender();x.setAttribute('aria-pressed',i<0);return}});
+  if(nx&&o.s>=2)nx.addEventListener('click',()=>{if(o.s===3&&$('oP'))o.pri=$('oP').value;if(o.s===4){o.com=$('oC').value;o.rot=$('oR').value;return obFim()}o.s++;obRender()})})}
+function obFim(){const o=OB;
+ if(S.example){const keep={pal:S.pal,familia:S.familia,iaCtx:S.iaCtx,started:true};S=Object.assign(EMPTY(),keep)}
+ const old=new Set(S.kids.map(k=>k.id));
+ S.kids=o.kids.map((k,i)=>{const e=S.kids.find(x=>x.id===k.id);if(e){e.name=k.name;e.age=k.age;e.interesses=k.interesses;return e}return {id:k.id,name:k.name,age:k.age,interesses:k.interesses,color:COLORS[i%COLORS.length],screen:sbp(k.age).max,zones:['mesa','quarto']}});
+ S.kids.forEach(k=>{if(!old.has(k.id)||!S.tasks[k.id])S.tasks[k.id]=TPL[ageG(k.age)].map(mk)});
+ for(const id of old)if(!S.kids.some(k=>k.id===id))delete S.tasks[id];
+ if(!S.kids.some(k=>k.id===S.cur))S.cur=S.kids[0]&&S.kids[0].id;
+ Object.assign(S.familia,{dificuldades:o.dif,prioridade:o.pri,momentos:o.mom,objetivos:o.obj,comunicacao:o.com,rotina:o.rot,feito:true,data:S.familia.data||dk()});
+ save();render();openMapa(true)}
+function openMapa(novo){const F=S.familia,p=F.prioridade&&sitOf(F.prioridade);
+ openX('Mapa da Família',`<div class="ahero mapa"><h2>${novo?'Pronto! Este é o retrato da sua família hoje':'Mapa da Família'}</h2><p>Um ponto de partida, não um rótulo. Ele muda conforme vocês avançam.</p></div>
+ ${S.example?'<div class="exbar">Família de exemplo, com dados fictícios.</div>':''}
+ <div class="card"><h3>Quem mora no plano</h3>${S.kids.map(k=>`<div class="row kidrow"><div class="av" style="background:${k.color}">${avHTML(k)}</div><div style="flex:1"><b>${esc(k.name)}, ${k.age} anos</b><p class="base">${FAIXAS[faixaDe(k.age)]}${(k.interesses||[]).length?' · gosta de '+esc(k.interesses.join(', ')):''}</p></div></div>`).join('')||'<p class="sub">Nenhum filho cadastrado.</p>'}</div>
+ <div class="card"><h3>Foco agora</h3>${p?`<p style="font-weight:600">${esc(p.t)}</p><p class="sub">${esc(p.plano.obj)}</p>`:'<p class="sub">Sem prioridade escolhida.</p>'}
+ ${F.dificuldades.filter(d=>d!==F.prioridade).length?`<p class="sub" style="margin-top:8px">Também aparece: ${F.dificuldades.filter(d=>d!==F.prioridade).map(d=>esc(sitOf(d)?.t||'')).join('; ')}.</p>`:''}</div>
+ <div class="g2 mp">${[['Momentos de conflito',F.momentos.join(', ')||'—'],['Comunicação',(COMUN.find(c=>c[0]===F.comunicacao)||[,'—'])[1]],['Rotina',(ROT.find(c=>c[0]===F.rotina)||[,'—'])[1]],['Objetivos',F.objetivos.join(', ')||'—']].map(([t,v])=>`<div class="card"><small class="sub">${t}</small><p style="font-weight:600;font-size:14px;margin-top:4px">${esc(v)}</p></div>`).join('')}</div>
+ ${p?`<div class="card warnc"><h3>Primeiro passo sugerido</h3><p class="sub">Abra a orientação sobre "${esc(p.t)}" e comece o plano de 14 dias. Uns 10 minutos por dia.</p><button class="btn" data-sit="${p.id}" style="margin-top:10px">Ver a orientação</button></div>`:''}
+ <div class="row" style="gap:10px"><button class="btn ghost" data-redo>Refazer o mapa</button><button class="btn soft" data-home>Ir para o início</button></div>`,b=>b.addEventListener('click',e=>{const s=e.target.closest('[data-sit]');if(s)return openSit(s.dataset.sit);if(e.target.closest('[data-redo]'))return onboarding(1);if(e.target.closest('[data-home]')){closeX();go('inicio')}}))}
+
+/* ---------- Modo filho e missões ---------- */
+const hashN=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+function misHoje(k){const f=faixaDe(k.age),I2=k.interesses||[],t=dk(),pri=S.familia.prioridade&&sitOf(S.familia.prioridade);
+ const L=MISSOES.map(misObj).filter(m=>m.f.includes(f)).map(m=>({m,s:(I2.some(i=>m.int.includes(i))?2:0)+(pri&&pri.mis.includes(m.cat)?1:0)+(hashN(t+k.id+m.id)%100)/100})).sort((a,b)=>b.s-a.s);
+ const out=[],cats=new Set();for(const x of L){if(cats.has(x.m.cat))continue;cats.add(x.m.cat);out.push(x.m);if(out.length===3)break}return out}
+const AMB={casa:'Em casa',fora:'Ao ar livre',ambos:'Casa ou rua'};
+const misMeta=m=>`${m.min} min · ${AMB[m.amb]} · ${m.acomp==='a'?'com um adulto':'sozinho'}${m.custo?' · custo baixo':' · grátis'}`;
+function rFilho(){const k=kid();if(!k){$('fiH').textContent='Modo filho';$('fiBody').innerHTML='<p class="empty">Cadastre um filho em Perfil, Família.</p>';return}
+ const teen=k.age>=13,t=dk(),M=misHoje(k),feitas=S.missoesFeitas.filter(x=>x.kid===k.id&&x.d===t);
+ $('fiSm').textContent=teen?'Ideias para hoje':'Modo filho';$('fiH').textContent=teen?k.name:`Oi, ${k.name}!`;
+ $('fiBody').innerHTML=`<div class="fihero${teen?' teen':''}"><h3>${teen?'Três ideias fora da tela':'Missões de hoje'}</h3><p>${teen?'Escolha uma, se quiser. Depois, pode fechar o app: ele não precisa ficar aberto.':'Escolha uma missão e vá brincar longe da tela. Não tem pontos nem disputa: é só para se divertir.'}</p></div>
+ ${M.map(m=>{const f=feitas.find(x=>x.id===m.id);return `<div class="card mis"><span class="pill" style="background:var(--pri2);color:var(--priInk)">${esc(MIS_CATS[m.cat])}</span><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><p class="base">${misMeta(m)}</p>${f?`<p class="feito">${ic('check',2.6)}Feito${f.como?' · '+esc(f.como):''}</p>`:`<button class="btn sm" data-fiz="${m.id}">${teen?'Fiz':'Missão cumprida!'}</button>`}</div>`}).join('')}
+ <button class="btn ghost" id="fiLib">${teen?'Ver mais ideias':'Ver todas as missões'}</button>
+ <p class="base" style="margin-top:12px;text-align:center">As missões nunca são castigo e não dependem do tempo de tela. ${feitas.length?`Hoje: ${feitas.length} feita${feitas.length>1?'s':''}.`:''}</p>`}
+$('fiBody').addEventListener('click',e=>{const f=e.target.closest('[data-fiz]');if(f)return comoFoi(f.dataset.fiz);if(e.target.closest('#fiLib'))misSheet()});
+function comoFoi(id){const k=kid(),m=misObj(MISSOES.find(x=>x[0]===id));sheet('Como foi?',`<p class="sub">${esc(m.t)}</p><div style="display:grid;gap:8px;margin-top:12px">${['Gostei muito','Foi legal','Não curti'].map(x=>`<button class="btn soft" data-como="${x}">${x}</button>`).join('')}</div><label style="margin-top:12px">Quer contar algo? (opcional)<textarea id="cfT" maxlength="300"></textarea></label>`,b=>b.addEventListener('click',e=>{const c=e.target.closest('[data-como]');if(!c)return;S.missoesFeitas.push({d:dk(),kid:k.id,id,como:c.dataset.como,nota:$('cfT').value.trim()});save();closeSheet();rFilho();toast(k.age>=13?'Anotado.':'Que legal! Conte para alguém da família.')}))}
+let MF={tempo:'',amb:'',cat:'',custo:'',acomp:'',soc:'',gosto:false};
+function misSheet(){const k=kid(),f=k?faixaDe(k.age):'b';const sel=(id,opts,v)=>`<select data-mf="${id}">${opts.map(([a,b])=>`<option value="${a}" ${a===v?'selected':''}>${b}</option>`).join('')}</select>`;
+ const L=MISSOES.map(misObj).filter(m=>m.f.includes(f)&&(!MF.tempo||(MF.tempo==='10'?m.min<=10:MF.tempo==='30'?m.min<=30:m.min>30))&&(!MF.amb||m.amb===MF.amb||m.amb==='ambos')&&(!MF.cat||m.cat===MF.cat)&&(MF.custo===''||String(m.custo)===MF.custo)&&(!MF.acomp||m.acomp===MF.acomp)&&(!MF.soc||m.soc===MF.soc)&&(!MF.gosto||!k||(k.interesses||[]).some(i=>m.int.includes(i))));
+ sheet(`Missões para ${k?esc(k.name):'a família'}`,`<p class="sub">${FAIXAS[f]}. Filtre como quiser.</p><div class="g2 mf" style="margin:10px 0">
+ ${sel('tempo',[['','Qualquer tempo'],['10','Até 10 min'],['30','Até 30 min'],['mais','Mais de 30 min']],MF.tempo)}${sel('amb',[['','Qualquer lugar'],['casa','Em casa'],['fora','Ao ar livre']],MF.amb)}
+ ${sel('cat',[['','Qualquer objetivo'],...Object.entries(MIS_CATS)],MF.cat)}${sel('custo',[['','Qualquer custo'],['0','Grátis'],['1','Custo baixo']],MF.custo)}
+ ${sel('acomp',[['','Com ou sem adulto'],['s','Sozinho'],['a','Com um adulto']],MF.acomp)}${sel('soc',[['','Qualquer formato'],['i','Individual'],['f','Em família'],['g','Com amigos']],MF.soc)}</div>
+ <label class="ckl"><input type="checkbox" data-mf="gosto" ${MF.gosto?'checked':''}><span>Só do que ${k?esc(k.name):'ele'} gosta</span></label>
+ <p class="base">${L.length} ideias</p>${L.map(m=>`<div class="card mis"><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><p class="base">${esc(MIS_CATS[m.cat])} · ${misMeta(m)}</p><button class="btn sm soft" data-fiz2="${m.id}">Fizemos</button></div>`).join('')||'<p class="empty">Nenhuma ideia com esses filtros.</p>'}`,b=>{b.addEventListener('change',e=>{const s=e.target.closest('[data-mf]');if(!s)return;MF[s.dataset.mf]=s.type==='checkbox'?s.checked:s.value;misSheet()});b.addEventListener('click',e=>{const x=e.target.closest('[data-fiz2]');if(x)comoFoi(x.dataset.fiz2)})})}
+
+/* ---------- plano de mídia v2 ---------- */
+const MID_PAIS=['Guardo meu celular nas refeições','Não uso telas na hora de dormir das crianças','Aviso antes de mudar uma regra','Conheço os jogos e apps que meus filhos usam','Também desligo nos momentos sem tela'];
+function mediaSheet(){sheet('Plano de mídia da família',`<p class="sub">Combinem juntos e deixem escrito: regras feitas com os filhos são mais cumpridas. A SBP (2024) sugere: até 2 anos, evitar telas; de 2 a 5, até 1 hora com um adulto; de 6 a 10, de 1 a 2 horas; de 11 a 18, de 2 a 3 horas, nunca virando a noite; e desligar de 1 a 2 horas antes de dormir. A AAP (2026) pede para olhar também o conteúdo, o contexto e a conversa, não só os minutos.</p>
+ <div class="card" style="margin-top:10px"><h3>Nem toda tela é igual</h3><p class="sub"><b>Escola e criação</b> (pesquisa, lição, programar, editar vídeo, música) conta diferente de <b>consumo passivo</b> (rolar feed, vídeos em sequência). Combine limites para o passivo e espaço para o criativo.</p></div>
+ ${S.kids.map(k=>{const r=sbp(k.age),M=S.midia[k.id]||{},teen=k.age>=13;const ck=(f,v,n)=>`<label class="ckl"><input type="checkbox" data-mk="${k.id}" data-arr="${f}" value="${esc(v)}" ${(M[f]||[]).includes(v)?'checked':''}><span>${esc(n)}</span></label>`;const se=(f,opts)=>`<select data-mk="${k.id}" data-f="${f}">${opts.map(([a,b])=>`<option value="${a}" ${String(M[f]??'')===a?'selected':''}>${b}</option>`).join('')}</select>`;
+ return `<details class="g" ${S.kids.length===1?'open':''}><summary><b>${esc(k.name)}, ${k.age} anos</b>${ic('down')}</summary><div class="gb">
+ <label>Telas de lazer por dia (minutos)<input type="number" min="0" max="480" step="10" data-scr="${k.id}" value="${k.screen??r.max}"></label><p class="base">${esc(r.t)}</p>
+ <div class="g2"><label>Pode a partir de<input type="time" data-mk="${k.id}" data-f="ini" value="${esc(M.ini||'')}"></label><label>Até<input type="time" data-mk="${k.id}" data-f="fim" value="${esc(M.fim||'')}"></label></div>
+ <label>Desligar antes de dormir${se('dormir',[['60','1 hora antes'],['90','1 hora e meia antes'],['120','2 horas antes']])}</label>
+ <h4>Zonas sem tela</h4>${ZONES.map(([z,n])=>`<label class="ckl"><input type="checkbox" data-z="${k.id}" value="${z}" ${(k.zones||[]).includes(z)?'checked':''}><span>${n}</span></label>`).join('')}
+ <h4>Jogos</h4>${ck('jogos','classif','Respeitamos a classificação indicativa')}<label>Jogar on-line com outras pessoas${se('online',[['nao','Não'],['amigos','Só com amigos conhecidos'],['sim','Sim, com conversa sobre segurança']])}</label>
+ <h4>Redes sociais</h4>${teen?`<label>Combinado${se('redes',[['nao','Ainda não usa'],['privado','Perfil privado e sem localização'],['acomp','Usa com acompanhamento combinado']])}</label>`:'<p class="base">Antes dos 13 anos, a maioria das redes não permite cadastro. O ECA Digital (Lei 15.211/2025) reforça a proteção de menores on-line.</p>'}
+ <h4>Transições</h4>${ck('trans','aviso','Aviso de 10 e 5 minutos antes de desligar (timer do app)')}${ck('trans','depois','Combinamos o que vem depois da tela')}
+ <label>Exceções combinadas<textarea data-mk="${k.id}" data-f="exc" maxlength="300" placeholder="Ex.: filme em família no sábado, viagens">${esc(M.exc||'')}</textarea></label></div></details>`}).join('')}
+ <div class="card"><h3>Compromissos dos adultos</h3><p class="sub">O exemplo conta tanto quanto a regra.</p>${MID_PAIS.map(x=>`<label class="ckl"><input type="checkbox" data-pais value="${esc(x)}" ${(S.midia._pais||[]).includes(x)?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div>
+ <p class="base">O app não monitora nem bloqueia aparelhos: o plano é um acordo da família.</p>`,b=>b.addEventListener('change',e=>{const el=e.target;
+  if(el.dataset.scr){const k=kidOf(el.dataset.scr);if(k)k.screen=Math.max(0,+el.value||0)}
+  if(el.dataset.z){const k=kidOf(el.dataset.z);if(k)k.zones=el.checked?[...new Set([...(k.zones||[]),el.value])]:(k.zones||[]).filter(z=>z!==el.value)}
+  if(el.dataset.mk){const M=S.midia[el.dataset.mk]=S.midia[el.dataset.mk]||{};if(el.dataset.arr){const a=M[el.dataset.arr]=M[el.dataset.arr]||[];el.checked?a.includes(el.value)||a.push(el.value):a.splice(a.indexOf(el.value),1)}else M[el.dataset.f]=el.value}
+  if(el.dataset.pais!==undefined){const a=S.midia._pais=S.midia._pais||[];el.checked?a.push(el.value):a.splice(a.indexOf(el.value),1)}
+  save();render()}))}
+
+/* ---------- evolução da família (só comparada consigo mesma) ---------- */
+function rFamiliaTab(){const w=wkKey(),v=S.semanal[w]||{},ws=Object.keys(S.semanal).sort().slice(-8),ds=week().map(dk);
+ const mis=S.missoesFeitas.filter(m=>ds.includes(m.d)).length,con=S.mom.filter(m=>m.t==='pos'&&ds.includes(m.d)).length,A=S.planos.filter(p=>p.st==='ativo');
+ const ad=A.map(p=>{const n=Math.min(14,dayDiff(p.start)+1);return Object.keys(p.dias).length/n});const adh=ad.length?Math.round(ad.reduce((a,b)=>a+b,0)/ad.length*100):null;
+ return `<div class="card"><h3>Termômetro da semana</h3><p class="sub">Responda uma vez por semana, pensando na família toda. É uma percepção sua, não uma nota de ninguém.</p>
+ ${IND.map(([k,n,lo,hi])=>`<div class="ind"><p><b>${n}</b></p><div class="sc" role="group" aria-label="${n}">${[1,2,3,4,5].map(x=>`<button data-ind="${k}" data-v="${x}" aria-pressed="${v[k]===x}" aria-label="${x} de 5">${x}</button>`).join('')}</div><div class="row between base"><span>${lo}</span><span>${hi}</span></div></div>`).join('')}</div>
+ <div class="card"><h3>A trajetória de vocês</h3>${ws.length<2?'<p class="sub">Depois de duas semanas respondidas, aparece aqui a comparação com vocês mesmos.</p>':IND.map(([k,n])=>{const pts=ws.map(x=>(S.semanal[x]||{})[k]).filter(Boolean);if(pts.length<2)return '';const pr=pts.slice(0,-1).reduce((a,b)=>a+b,0)/(pts.length-1),la=pts[pts.length-1],d=la-pr;
+  return `<div class="trj"><span>${n}</span><span class="bars">${pts.map(p=>`<i style="height:${p*20}%"></i>`).join('')}</span><b class="${d>0.2?'up':d<-0.2?'dn':''}">${d>0.2?'melhorou':d<-0.2?'caiu':'estável'}</b></div>`}).join('')}
+ <p class="base" style="margin-top:8px">Comparação apenas com as semanas anteriores da própria família. Oscilar é normal.</p></div>
+ <div class="card"><h3>Nesta semana</h3><div class="g2" style="margin-top:8px">${[['Missões fora da tela',mis],['Momentos de conexão',con],['Planos ativos',A.length],['Ações do plano feitas',adh==null?'—':adh+'% dos dias']].map(x=>`<div class="stat"><div><small>${x[0]}</small><b>${x[1]}</b></div></div>`).join('')}</div></div>`}
+
+/* ---------- privacidade, PIN e referências ---------- */
+const AI_API=(document.querySelector('meta[name="tempo-bom-api"]')||{}).content||'';
+const provedor=()=>sample?'claude':AI_API?'backend':null;
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function purgeChat(){const lim=Date.now()-(S.chatDias||30)*864e5;S.chat=(S.chat||[]).filter(m=>(m.ts||Date.now())>=lim)}
+function privSheet(){let arm=false;const pv=provedor();
+ sheet('Privacidade e dados',`<div class="card"><h3>O que fica guardado</h3><p class="sub">Só neste aparelho, no armazenamento do navegador: apelidos e idades dos filhos, interesses, rotina, check-ins, metas, combinados, planos, reflexões, missões, conversas com a orientadora (apagadas depois de ${S.chatDias} dias) e preferências. Não há conta, servidor do Tempo Bom com seus dados, anúncios ou venda de dados.</p></div>
+ <div class="card"><h3>Orientadora com IA</h3><p class="sub">${pv==='claude'?'Ativa pelo Claude.':pv==='backend'?'Ativa pelo servidor configurado.':'Integração pendente: nenhum serviço de IA está conectado e nada é enviado.'} Quando ativa, a mensagem que você escreve é enviada ao serviço de IA só para gerar a resposta. Os nomes dos filhos cadastrados são trocados por "[filho]" antes do envio. As respostas são geradas automaticamente, não são revisadas por profissional e podem errar.</p>
+ <label class="ckl"><input type="checkbox" id="pvIa" ${S.iaCtx?'checked':''}><span>Enviar à IA a idade e o foco da família (sem nomes)</span></label>
+ <label>Apagar conversas automaticamente depois de<select id="pvD">${[7,30,90].map(d=>`<option value="${d}" ${d===S.chatDias?'selected':''}>${d} dias</option>`).join('')}</select></label></div>
+ <div class="card"><h3>Seus direitos</h3><p class="sub">Pela LGPD você pode acessar, corrigir, levar e apagar os dados, e revogar o consentimento. Como tudo fica com você, faça aqui mesmo.</p><div style="display:grid;gap:8px;margin-top:10px">
+ <button class="btn soft" id="pvE">Baixar meus dados (.json)</button><button class="btn ghost" id="pvC">Copiar ou importar dados</button><button class="btn ghost" id="pvH">Apagar conversas com a orientadora</button><button class="btn ghost" id="pvX" style="color:var(--red)">Revogar consentimento e apagar tudo</button></div><p class="base" id="pvM"></p></div>
+ <div class="card"><h3>${ic('lock')} PIN do Espaço dos pais</h3><p class="sub">Evita que as crianças abram orientações e conversas dos adultos. É uma trava de conveniência, não criptografia.</p>
+ ${S.pin?`<label style="margin-top:8px">PIN atual<input id="pvP" type="password" inputmode="numeric" maxlength="6"></label><button class="btn ghost" id="pvR" style="margin-top:8px">Remover PIN</button>`:`<label style="margin-top:8px">Novo PIN (4 a 6 números)<input id="pvP" type="password" inputmode="numeric" maxlength="6"></label><button class="btn soft" id="pvS" style="margin-top:8px">Criar PIN</button>`}</div>
+ <p class="base">${S.familia.consent?`Consentimento registrado em ${S.familia.consent.d.split('-').reverse().join('/')}.`:'Consentimento ainda não registrado.'} Sem anúncios e sem uso dos dados para treinar modelos de IA.</p>`,b=>{
+  $('pvIa').onchange=e=>{S.iaCtx=e.target.checked;if(S.familia.consent)S.familia.consent.ia=S.iaCtx;save()};
+  $('pvD').onchange=e=>{S.chatDias=+e.target.value;purgeChat();save();rChat()};
+  $('pvE').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download=`tempo-bom-dados-${dk()}.json`;document.body.appendChild(a);a.click();a.remove();$('pvM').textContent='Arquivo gerado. Guarde em lugar seguro: ele tem dados dos seus filhos.'};
+  $('pvC').onclick=dataSheet;
+  $('pvH').onclick=()=>{S.chat=[];save();rChat();$('pvM').textContent='Conversas apagadas.'};
+  $('pvX').onclick=()=>{if(!arm){arm=true;$('pvX').textContent='Toque de novo para apagar tudo';return}try{localStorage.removeItem(KEY)}catch(e){}S=seed();S.example=true;save();closeSheet();location.hash='';render();layout();toast('Tudo apagado. O app voltou ao início.')};
+  const sv=$('pvS'),rm=$('pvR');
+  if(sv)sv.onclick=async()=>{const p=$('pvP').value;if(!/^\d{4,6}$/.test(p)){$('pvM').textContent='Use de 4 a 6 números.';return}if(!(window.crypto&&crypto.subtle)){$('pvM').textContent='Este navegador não permite criar o PIN aqui.';return}const salt=uid()+uid();S.pin={salt,h:await sha(salt+p)};pinOK=true;save();privSheet();toast('PIN criado')};
+  if(rm)rm.onclick=async()=>{const p=$('pvP').value;if(await sha(S.pin.salt+p)!==S.pin.h){$('pvM').textContent='PIN incorreto.';return}S.pin=null;save();render();privSheet();toast('PIN removido')}})}
+function rLock(){const L=!!S.pin&&!pinOK;$('p-pais').querySelector('.scr').classList.toggle('lk',L);$('pLock').hidden=!L}
+$('pUn').onclick=async()=>{const p=$('pPin').value;if(S.pin&&await sha(S.pin.salt+p)===S.pin.h){pinOK=true;$('pPin').value='';$('pLm').textContent='';rLock()}else $('pLm').textContent='PIN incorreto.'};
+$('pPin').addEventListener('keydown',e=>{if(e.key==='Enter')$('pUn').click()});
+$('pTiles').addEventListener('click',e=>{const t=e.target.closest('[data-tile]');if(!t)return;const v=t.dataset.tile;
+ if(v==='ajuda')openCentral();if(v==='ia'){$('coach').scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>$('cTxt').focus({preventScroll:true}),300)}if(v==='alm')openAlm();if(v==='jornada')openJornada()});
+function aboutSheet(){const G={};for(const k in REFS)(G[REFS[k].t]=G[REFS[k].t]||[]).push(k);
+ sheet('Sobre e referências',`<p>O Tempo Bom é um apoio educativo para famílias. Ele organiza a rotina e traduz para casa abordagens estudadas em psicologia do desenvolvimento e em programas de orientação de pais. Não faz diagnóstico, não substitui pediatra ou psicólogo e não promete resultados.</p>
+ <h4 style="margin:14px 0 6px">Como classificamos a evidência</h4>${Object.entries(EV_NIVEIS).map(([k,v])=>`<p class="sub" style="margin-bottom:6px"><span class="evd ${k}">${k}</span> ${esc(v.split(': ')[1]||v)}</p>`).join('')}
+ <h4 style="margin:14px 0 6px">Governança do conteúdo</h4><p class="sub">${esc(META_PADRAO.autor)} · ${esc(META_PADRAO.status)} · revisão em ${REVISAO_DATA.split('-').reverse().join('/')}. A IA não publica nem altera orientações da biblioteca.</p>
+ <h4 style="margin:14px 0 6px">Bibliografia</h4><p class="base">Cada referência mostra como foi conferida nesta revisão.</p>${Object.entries(G).map(([t,ks])=>`<details class="refs"><summary>${esc(t)} (${ks.length})</summary><ul>${refsHTML(ks)}</ul></details>`).join('')}
+ <p class="base" style="margin-top:12px">Em risco, ligue CVV 188, SAMU 192 ou 190.</p>`)}
+
+$('evBody').addEventListener('click',e=>{const b=e.target.closest('[data-ind]');if(!b)return;const w=wkKey();S.semanal[w]=S.semanal[w]||{};S.semanal[w][b.dataset.ind]=+b.dataset.v;save();rEvol()});
 
 /* ================= cliques comuns ================= */
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-alm]'))return openAlm();
+ const rk=e.target.closest('[data-risk]');if(rk)return riskSheet(rk.dataset.risk?rk.dataset.risk.split(','):null);
+ if(e.target.closest('[data-exreal]'))return onboarding(S.familia.consent?2:0);
+ if(e.target.closest('[data-central-open]'))return openCentral();
  if(e.target.closest('[data-fab]'))return addSheet();
  if(e.target.closest('[data-bell]'))return notifSheet();
  if(e.target.closest('[data-kid]'))return pickKid();
  const a=e.target.closest('a[href^="#"]');
- if(a&&document.body.classList.contains('show')){e.preventDefault();const v=a.getAttribute('href').slice(1);if(a.id==='wStart'){S.started=true;save()}go(v)}
+ if(a&&document.body.classList.contains('show')){e.preventDefault();const v=a.getAttribute('href').slice(1);if(a.id==='wStart'){S.started=true;save();if(!S.familia.feito)return onboarding()}go(v)}
  else if(a&&a.id==='wStart'){S.started=true;save()}
 });
 
 /* ================= navegação e vitrine ================= */
-const VIEWS=['inicio','evolucao','tarefas','agenda','metas','perfil','pais'];
+const VIEWS=['inicio','evolucao','tarefas','agenda','metas','perfil','pais','filho'];
 let show=false;
 function go(v){if(show){const p=$('p-'+v);if(!p)return;p.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});p.classList.add('flash');setTimeout(()=>p.classList.remove('flash'),900)}else location.hash=v}
 function route(){
@@ -1160,6 +1577,7 @@ function route(){
  let v=location.hash.slice(1);if(!VIEWS.includes(v))v=S.started?'inicio':'boasvindas';
  if(v!=='boasvindas'&&!S.started){S.started=true;save()}
  document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.id!=='p-'+v);
+ if(v!=='boasvindas'&&!S.familia.feito&&$('fX').hidden)setTimeout(()=>{if(!S.familia.feito&&$('fX').hidden&&!show)onboarding()},0);
 }
 function layout(){
  const W=innerWidth;show=W>=900;document.body.classList.toggle('show',show);
@@ -1170,14 +1588,14 @@ function layout(){
 addEventListener('resize',layout);
 addEventListener('hashchange',()=>{route();if(!show)scrollTo(0,0)});
 
-function render(){applyPal();rChat();document.querySelectorAll('.av[data-kid]').forEach(e=>setAv(e,kid()));const nn=kid()?notes().length:0;document.querySelectorAll('[data-bell]').forEach(e=>e.innerHTML=ic('bell')+(nn?'<span class="badge"></span>':''));rInicio();rTarefas();rAgenda();rEvol();rMetas();rPerfil();const k=kid();if(k)$('cAge').value=String(k.age)}
+function render(){applyPal();rChat();document.querySelectorAll('.av[data-kid]').forEach(e=>setAv(e,kid()));const nn=kid()?notes().length:0;document.querySelectorAll('[data-bell]').forEach(e=>e.innerHTML=ic('bell')+(nn?'<span class="badge"></span>':''));rInicio();rTarefas();rAgenda();rEvol();rMetas();rPerfil();rFilho();rLock();document.querySelectorAll('[data-ex]').forEach(e=>e.hidden=!S.example);const k=kid();if(k)$('cAge').value=String(k.age)}
 rGuide();
 
-function start(d){S=fixState(d)||load();render();layout()}
+function start(d){S=fixState(d)||load();purgeChat();save();render();layout()}
 const hot=window.claude&&window.claude.hot;
 if(hot){hot.snapshot(()=>S);hot.ready(start)}else start();
 
-if(window.claude&&window.claude.use){window.claude.use('sample').then(s=>{sample=s;if(!s)$('cNote').textContent=NOAI}).catch(()=>{})}else $('cNote').textContent=NOAI;
+aiNote();if(window.claude&&window.claude.use){window.claude.use('sample').then(s=>{sample=s;aiNote()}).catch(()=>aiNote())}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
