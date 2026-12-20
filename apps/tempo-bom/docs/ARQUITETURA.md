@@ -61,3 +61,14 @@ apps/tempo-bom/
 | PIN não cifra os dados | `localStorage` é texto | Cifrar com AES-GCM |
 | Detecção de risco por palavras | Sem modelo de classificação revisado | Revisão clínica da lista + classificação no servidor |
 | Sem monitoramento de outros aparelhos | Não existe integração técnica nem consentimento para isso | Fora do escopo, por decisão |
+
+## Atualização: IA sem custo para quem vende o app
+
+Decisão do responsável pelo projeto: o app não paga IA. Por isso a ordem dos provedores passou a ser:
+
+1. **Minha IA (chave do próprio cliente):** em Perfil, Minha IA, a família escolhe Claude, ChatGPT ou Gemini e cola a chave de API dela. A chamada vai direto do aparelho para a empresa escolhida (sem servidor do Tempo Bom). A chave fica no `localStorage` ou só na sessão (`tempobom.ia`), fora do estado `S`, então não entra no arquivo exportado. Os nomes continuam trocados por "[filho]" e a detecção de risco roda antes. Limite: uma chave guardada no navegador pode ser lida por quem tem acesso ao aparelho; o app avisa isso.
+2. Claude, quando o app roda dentro do Claude.
+3. Servidor próprio (`server/`), se um dia houver.
+4. **Assistente do app, grátis:** sem IA conectada, o chat responde com o conteúdo do próprio app (a situação mais parecida, o que fazer agora, uma frase pronta, outras situações e técnicas). Fica rotulado "Resposta com o conteúdo do próprio app, não é IA".
+
+Observações: assinaturas de consumidor (ChatGPT Plus, Gemini Advanced, Claude Pro) não incluem chave de API; a API é cobrada à parte. MCP não serve para usar a assinatura de uma IA dentro de outro app: ele liga ferramentas a um assistente de IA, no sentido contrário. Na visualização do Claude, chamadas externas são bloqueadas; a "Minha IA" funciona no app instalado ou aberto no navegador.

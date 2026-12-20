@@ -52,3 +52,8 @@
 | Política de privacidade publicada e encarregado (DPO) | Responsável legal da empresa | Resumo dentro do app |
 | Criptografia dos dados locais | Implementar AES-GCM com chave do PIN | PIN só como trava |
 | Monitoramento de aparelhos dos filhos | Não será feito sem integração técnica real e consentida | O app declara que não monitora |
+
+## Atualização
+
+- **Pronto:** Minha IA (chave do cliente para Claude, ChatGPT ou Gemini, com teste de conexão e botão para apagar a chave) e assistente grátis que responde com o conteúdo do app. Testados (o teste da chave usa resposta simulada da API, sem chave real).
+- **Depende do cliente:** ter uma chave de API com faturamento ativo. Os nomes de modelo sugeridos (gpt-4o-mini, gemini-2.5-flash) podem mudar; o campo Modelo é editável.

@@ -18,8 +18,8 @@ cd apps/tempo-bom/server && npm install && npm test                    # servido
 
 ## Resultado
 
-- App (fontes): **21 de 21** verificações passaram.
-- App (arquivo único `tempo-bom-completo.html`): **21 de 21**.
+- App (fontes): **22 de 22** verificações passaram.
+- App (arquivo único `tempo-bom-completo.html`): **22 de 22**.
 - Servidor: **13 de 13**.
 - Nenhum erro de JavaScript na página durante os testes.
 
@@ -48,7 +48,7 @@ ok      Jornada do exemplo mostra acompanhamento do dia 3 pendente e salva respo
 ok      Migração: dados v3 antigos são aceitos e convertidos para v4 
 ok      Vitrine em tela larga mostra todas as telas, inclusive Modo filho 
 
-21 de 21 verificações passaram (tempo-bom-completo.html).
+22 de 22 verificações passaram (tempo-bom-completo.html).
 
 ok      saúde informa IA pendente
 ok      sem chave responde 503 integração pendente
@@ -77,3 +77,5 @@ Todos os testes do servidor passaram.
 - Chamada real à IA (não há chave de API neste ambiente). O caminho do servidor foi testado até o ponto de chamar a API.
 - Dispositivos reais (iPhone, Android), leitores de tela e modo escuro do sistema: verificar antes das lojas.
 - Funcionamento off-line do service worker (o teste usa servidor local sem HTTPS).
+
+Atualização: incluído o teste "Minha IA" (chave própria do ChatGPT com resposta simulada da API: confere que a resposta aparece, que o nome do filho não é enviado e que a chave não vai para os dados exportados) e o teste do assistente grátis.

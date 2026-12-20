@@ -101,15 +101,32 @@ await caso('Busca com palavras de risco mostra o protocolo de segurança', async
   const t = await pg.textContent('#shB'); ok(t.includes('188') && t.includes('192'), 'contatos ausentes');
   await pg.keyboard.press('Escape'); await pg.keyboard.press('Escape');
 });
-await caso('Orientadora sem IA conectada: estado pendente honesto, sem resposta simulada', async () => {
-  const nota = await pg.textContent('#cNote'); ok(nota.includes('pendente'), 'nota não fala de integração pendente');
+await caso('Sem IA conectada: assistente grátis responde com o conteúdo do app, sem simular IA', async () => {
+  const nota = await pg.textContent('#cNote'); ok(nota.includes('conteúdo do próprio app'), 'nota não explica o assistente do app');
   await pg.fill('#cTxt', 'Meu filho não larga o celular'); await pg.click('#cBtn'); await pg.waitForTimeout(100);
-  ok(await pg.isVisible('#cMsgs .bub.pend'), 'cartão pendente ausente');
+  ok(await pg.isVisible('#cMsgs .bub.app'), 'resposta do app ausente');
+  const t = await pg.textContent('#cMsgs .bub.app'); ok(t.includes('Isso parece com') && t.includes('não é IA'), 'resposta sem situação ou sem rótulo');
   ok(!(await pg.$('#cMsgs .aitag:text("Gerado por IA")')), 'não pode haver resposta de IA');
 });
 await caso('Mensagem de risco no chat mostra contatos sem depender da IA', async () => {
   await pg.fill('#cTxt', 'ele disse que quer morrer'); await pg.click('#cBtn'); await pg.waitForTimeout(100);
   const t = await pg.textContent('#cMsgs .bub.seg'); ok(t.includes('Ligar 188'), 'sem contato 188');
+});
+await caso('Minha IA: chave própria (ChatGPT) responde no chat e a chave não vai para os dados exportados', async () => {
+  let corpo = null;
+  await pg.route('https://api.openai.com/**', async r => { corpo = r.request().postDataJSON(); await r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ choices: [{ message: { content: 'Resposta de teste da IA.' } }] }) }); });
+  await pg.goto(url + '#perfil'); await pg.waitForTimeout(100);
+  await pg.click('#pfMenu button:has-text("Minha IA")'); await pg.check('input[name=iaP][value=openai]');
+  await pg.fill('#iaK', 'sk-teste-123'); await pg.click('#iaT'); await pg.waitForTimeout(300);
+  ok(await pg.isHidden('#shade'), 'não conectou');
+  await pg.goto(url + '#pais'); await pg.waitForTimeout(100);
+  await pg.fill('#cTxt', 'A Bia faz birra quando desligo a TV'); await pg.click('#cBtn'); await pg.waitForTimeout(400);
+  ok((await pg.textContent('#cMsgs')).includes('Resposta de teste da IA.'), 'resposta da IA não apareceu');
+  ok(corpo && corpo.messages[0].role === 'system' && !JSON.stringify(corpo).includes('Bia'), 'nome do filho foi enviado à IA');
+  ok(!JSON.stringify(await estado(pg)).includes('sk-teste-123'), 'chave vazou para os dados do app');
+  await pg.goto(url + '#perfil'); await pg.click('#pfMenu button:has-text("Minha IA")'); await pg.click('#iaR');
+  ok(await pg.evaluate(() => !localStorage.getItem('tempobom.ia')), 'chave não foi apagada');
+  await pg.unroute('https://api.openai.com/**'); await pg.keyboard.press('Escape'); await pg.goto(url + '#pais'); await pg.waitForTimeout(100);
 });
 await caso('Almanaque com 8 partes, nível de evidência e referências com selo de conferência', async () => {
   await pg.click('[data-tile="alm"]'); await pg.waitForTimeout(100);

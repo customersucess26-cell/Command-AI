@@ -1748,7 +1748,10 @@ function rChat(){const M=S.chat||[],box=$('cMsgs');box.innerHTML='';
  add('ai',esc(HELLO)+'<small class="aitag">Mensagem fixa do app</small>');
  for(const m of M){
   if(m.kind==='seg'){const R=RISCO.filter(r=>(m.rk||[]).includes(r.k));add('seg',`<b>${ic('shield')}Segurança primeiro</b>${R.map(r=>`<p>${esc(RISCO_O[r.k])}</p>`).join('')}<div class="row" style="flex-wrap:wrap;gap:6px">${[...new Set(R.flatMap(r=>r.c))].map(k=>/^\d+$/.test(k)?`<a class="btn sm" href="tel:${k}">Ligar ${k}</a>`:`<span class="pill" style="background:var(--card)">${esc(k)}</span>`).join('')}</div><small class="aitag">Orientação fixa do app, não gerada por IA</small>`)}
-  else if(m.kind==='pend')add('ai pend',`<b>Orientadora com IA: integração pendente</b><p>Nenhum serviço de IA está conectado nesta versão, e o app não simula respostas.${m.sits&&m.sits.length?' Estas orientações do app combinam com o que você escreveu:':' Enquanto isso, a Central de situações tem orientações passo a passo.'}</p>${(m.sits||[]).map(id=>`<button class="link" data-csit="${id}">${esc((sitOf(id)||{}).t||'')}</button>`).join('')}<button class="btn sm soft" data-ccentral style="margin-top:6px">Abrir a Central de situações</button>`);
+  else if(m.kind==='pend')add('ai pend',`<b>Orientadora com IA: integração pendente</b><p>Nenhum serviço de IA está conectado nesta versão, e o app não simula respostas.${m.sits&&m.sits.length?' Estas orientações do app combinam com o que você escreveu:':' Enquanto isso, a Central de situações tem orientações passo a passo.'}</p>${(m.sits||[]).map(id=>`<button class="link" data-csit="${id}">${esc((sitOf(id)||{}).t||'')}</button>`).join('')}<button class="btn sm soft" data-ccentral style="margin-top:6px">Abrir a Central de situações</button> <button class="btn sm ghost" data-cia style="margin-top:6px">Conectar minha IA</button>`);
+  else if(m.kind==='app'){const s=sitOf((m.sits||[])[0]),A=(m.alm||[]).map(id=>ALM.find(a=>a.id===id)).filter(Boolean);
+   add('ai pend app',s?`<b>Isso parece com: ${esc(s.t)}</b><p>${esc(s.acolher)}</p><p><b>O que fazer agora</b></p><ul>${s.agora.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Você pode dizer:</b> ${esc(s.dizer[0])}</p><button class="btn sm" data-csit="${s.id}" style="margin:4px 0">Ver a orientação completa e o plano</button>${m.sits.slice(1).map(id=>`<button class="link" data-csit="${id}">Também pode ser: ${esc((sitOf(id)||{}).t||'')}</button>`).join('')}${A.map(a=>`<button class="link" data-calm="${a.id}">Técnica: ${esc(a.t)}</button>`).join('')}`:`<b>Não encontrei uma orientação parecida</b><p>Tente contar com outras palavras o que acontece, quando e com que idade. Ou procure na Central de situações.</p><button class="btn sm soft" data-ccentral>Abrir a Central de situações</button>`);
+   box.lastChild.insertAdjacentHTML('beforeend','<small class="aitag">Resposta com o conteúdo do próprio app, não é IA · para conversar com IA, conecte a sua em Perfil, Minha IA</small>')}
   else if(m.kind==='err')add('ai',esc(m.content));
   else if(m.role==='user')add('me',esc(m.content));
   else add('ai',esc(m.content)+(m.ia?'<small class="aitag">Gerado por IA · não revisado por profissional</small>':''));
@@ -1757,13 +1760,19 @@ function rChat(){const M=S.chat||[],box=$('cMsgs');box.innerHTML='';
 const anon=t=>S.kids.reduce((s,k)=>k.name&&k.name.length>1?s.replace(new RegExp('(^|[^\\p{L}])'+k.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','giu'),'$1[filho]'):s,t);
 function ctxIA(){const F=S.familia,p=F.prioridade&&sitOf(F.prioridade),c={idade:+$('cAge').value};if(S.iaCtx){if(p)c.foco=p.t;c.dificuldades=F.dificuldades.map(d=>(sitOf(d)||{}).t).filter(Boolean)}return c}
 const ctxTxt=c=>`criança ou adolescente de ${c.idade} anos${c.foco?`; foco atual da família: ${c.foco}`:''}${c.dificuldades&&c.dificuldades.length?`; dificuldades relatadas: ${c.dificuldades.join(', ')}`:''}.`;
-function aiNote(){$('cNote').textContent=provedor()?'Respostas geradas por IA, não revisadas por profissional. Orientação educativa: não é psicoterapia nem diagnóstico. Em risco, ligue 188 ou 192.':'Integração pendente: a orientadora com IA ainda não está conectada a um serviço, e nada é simulado. A detecção de risco e a Central de situações funcionam normalmente.'}
+/* assistente grátis: responde com o conteúdo revisado do app (situações e técnicas), sem IA */
+function buscaApp(txt){const T=qTerms(txt);if(!T.length)return {sits:[],alm:[]};
+ const k=kid(),f=k?faixaDe(+$('cAge').value||k.age):null;
+ const sits=SITUACOES.map(s=>({s,n:score(T,s.t+' '+s.tags)+(f&&s.f.includes(f)?.5:0)})).filter(x=>x.n>=1).sort((a,b)=>b.n-a.n).slice(0,3).map(x=>x.s.id);
+ const alm=ALM.map(a=>({a,n:score(T,[a.t,a.por,a.oque,a.quando].join(' '))})).filter(x=>x.n>=1).sort((a,b)=>b.n-a.n).slice(0,2).map(x=>x.a.id);
+ return {sits,alm}}
+function aiNote(){$('cNote').textContent=provedor()?'Respostas geradas por IA, não revisadas por profissional. Orientação educativa: não é psicoterapia nem diagnóstico. Em risco, ligue 188 ou 192.':'Sem IA conectada: o assistente responde com o conteúdo do próprio app (situações e técnicas), sem custo. Se você já paga uma IA, conecte a sua chave em Perfil, Minha IA. A detecção de risco funciona sempre.'}
 async function send(txt){
  txt=txt.trim();if(!txt||ctl)return;
  const rs=riscos(txt),now=Date.now(),prov=provedor();
  S.chat.push({role:'user',content:txt,ts:now});
  if(rs.length)S.chat.push({role:'assistant',kind:'seg',rk:rs.map(r=>r.k),content:'',ts:now});
- if(!prov){const T=qTerms(txt);S.chat.push({role:'assistant',kind:'pend',sits:SITUACOES.map(s=>({s,n:score(T,s.t+' '+s.tags)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,3).map(x=>x.s.id),content:'',ts:now})}
+ if(!prov)S.chat.push(Object.assign({role:'assistant',kind:'app',content:'',ts:now},buscaApp(txt)));
  save();$('cTxt').value='';rChat();if(!prov)return;
  const bub=document.createElement('div');bub.className='bub ai';bub.textContent='Pensando...';$('cMsgs').appendChild(bub);$('cMsgs').scrollTop=$('cMsgs').scrollHeight;
  ctl=new AbortController();$('cStop').hidden=false;$('cBtn').disabled=true;
@@ -1771,13 +1780,14 @@ async function send(txt){
  while(hist.length&&hist[0].role!=='user')hist.shift();
  const c=ctxIA();
  try{let text='';
-  if(prov==='claude'){hist[0]={role:'user',content:SYS(ctxTxt(c))+'\n\nMensagem do responsável:\n'+hist[0].content};const r=await sample(hist,{signal:ctl.signal,cache:false,onText:({text})=>{bub.textContent=text;$('cMsgs').scrollTop=$('cMsgs').scrollHeight}});text=r.text}
+  if(prov==='propria'){text=await chamarIA(minhaIA(),SYS(ctxTxt(c)),hist,ctl.signal)}
+  else if(prov==='claude'){hist[0]={role:'user',content:SYS(ctxTxt(c))+'\n\nMensagem do responsável:\n'+hist[0].content};const r=await sample(hist,{signal:ctl.signal,cache:false,onText:({text})=>{bub.textContent=text;$('cMsgs').scrollTop=$('cMsgs').scrollHeight}});text=r.text}
   else{const r=await fetch(AI_API.replace(/\/$/,'')+'/api/orientadora',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mensagens:hist,contexto:c}),signal:ctl.signal});const j=await r.json().catch(()=>({}));if(!r.ok)throw {code:r.status===503?'pendente':r.status===429?'rate_limited':'erro',text:j.erro};text=j.texto||'';if(j.risco&&j.risco.length&&!rs.length)S.chat.push({role:'assistant',kind:'seg',rk:j.risco,content:'',ts:Date.now()})}
   if(text)S.chat.push({role:'assistant',content:text,ts:Date.now(),ia:true});save()}
  catch(err){const code=err&&err.code;if(err&&err.name==='AbortError'){}else if(code==='pendente'||code==='not_granted')S.chat.push({role:'assistant',kind:'pend',sits:[],content:'',ts:Date.now()});else S.chat.push({role:'assistant',kind:'err',content:code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em alguns minutos.':(err&&err.text)||'Não consegui responder agora. Tente novamente.',ts:Date.now()});save()}
  ctl=null;$('cStop').hidden=true;$('cBtn').disabled=false;rChat();
 }
-$('cMsgs').addEventListener('click',e=>{const s=e.target.closest('[data-csit]');if(s)return openSit(s.dataset.csit);if(e.target.closest('[data-ccentral]'))openCentral()});
+$('cMsgs').addEventListener('click',e=>{const s=e.target.closest('[data-csit]');if(s)return openSit(s.dataset.csit);const al=e.target.closest('[data-calm]');if(al)return openAlm(1,al.dataset.calm);if(e.target.closest('[data-ccentral]'))return openCentral();if(e.target.closest('[data-cia]'))guard(iaSheet)()});
 $('cBtn').innerHTML=ic('arrowUp',2.4);
 $('cForm').addEventListener('submit',e=>{e.preventDefault();send($('cTxt').value)});
 $('cTxt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('cTxt').value)}});
@@ -1818,7 +1828,7 @@ function rPerfil(){
  $('pfG').textContent=k?S.goals.filter(g=>g.kid===k.id).length:0;
  $('pfC').textContent=k?w.filter(d=>S.special[d]&&S.special[d][k.id]).length:0;
  const nn=notes().length;
- const M=[['target','Minhas metas','',()=>go('metas')],['bell','Notificações',nn?`<span class="num">${nn}</span>`:'',notifSheet],['map','Mapa da família','',guard(()=>openMapa())],['flag','Minha jornada',String(S.planos.filter(p=>p.st==='ativo').length||''),guard(openJornada)],['smile','Modo filho','',()=>go('filho')],['guide','Espaço dos pais','',()=>go('pais')],['book','Almanaque do resgate','',()=>openAlm()],['talk','Combinados',String(S.deals.filter(d=>k&&d.kid===k.id).length),dealsSheet],['screen','Plano de mídia','',mediaSheet],['people','Família',S.kids.length+' filhos',famSheet],['star','Cores do app',PALS.find(x=>x[0]===S.pal)?.[1]||'',palSheet],['lock','Privacidade e dados','',privSheet],['info','Sobre e referências','',aboutSheet]];
+ const M=[['target','Minhas metas','',()=>go('metas')],['bell','Notificações',nn?`<span class="num">${nn}</span>`:'',notifSheet],['map','Mapa da família','',guard(()=>openMapa())],['flag','Minha jornada',String(S.planos.filter(p=>p.st==='ativo').length||''),guard(openJornada)],['smile','Modo filho','',()=>go('filho')],['guide','Espaço dos pais','',()=>go('pais')],['book','Almanaque do resgate','',()=>openAlm()],['talk','Combinados',String(S.deals.filter(d=>k&&d.kid===k.id).length),dealsSheet],['screen','Plano de mídia','',mediaSheet],['people','Família',S.kids.length+' filhos',famSheet],['star','Cores do app',PALS.find(x=>x[0]===S.pal)?.[1]||'',palSheet],['spark','Minha IA',minhaIA()?IA_PROV[minhaIA().p].n.split(' ')[0]:'',guard(()=>iaSheet())],['lock','Privacidade e dados','',privSheet],['info','Sobre e referências','',aboutSheet]];
  $('pfMenu').innerHTML=M.map((m,i)=>`<button data-pm="${i}">${ic(m[0])}<span>${m[1]}</span><em>${m[2]}</em><span class="chev" style="flex:none">${ic('right')}</span></button>`).join('');
  $('pfMenu').onclick=e=>{const b=e.target.closest('[data-pm]');if(b)M[b.dataset.pm][3]()};
 }
@@ -2186,12 +2196,54 @@ function rFamiliaTab(){const w=wkKey(),v=S.semanal[w]||{},ws=Object.keys(S.seman
 /* ---------- privacidade, PIN e referências ---------- */
 let dlNs=null;
 const AI_API=(document.querySelector('meta[name="tempo-bom-api"]')||{}).content||'';
-const provedor=()=>sample?'claude':AI_API?'backend':null;
+const provedor=()=>minhaIA()?'propria':sample?'claude':AI_API?'backend':null;
+/* ---------- Minha IA: a família usa a própria chave (Claude, ChatGPT ou Gemini) ----------
+   A chave fica só neste aparelho (fora do estado S: não entra no arquivo exportado) e a conversa vai
+   direto do aparelho para a empresa escolhida. O Tempo Bom não recebe nem guarda a chave. */
+const IA_PROV={
+ anthropic:{n:'Claude (Anthropic)',m:'claude-opus-5-5',dica:'Crie a chave em console.anthropic.com, em API Keys. A assinatura Claude Pro não inclui chave de API: a API é cobrada à parte, por uso.'},
+ openai:{n:'ChatGPT (OpenAI)',m:'gpt-4o-mini',dica:'Crie a chave em platform.openai.com, em API keys. A assinatura ChatGPT Plus não inclui chave de API: a API é cobrada à parte, por uso.'},
+ gemini:{n:'Gemini (Google)',m:'gemini-2.5-flash',dica:'Crie a chave no Google AI Studio (aistudio.google.com). Ative o faturamento: no plano grátis, o Google pode usar as conversas para melhorar os produtos dele, e pessoas podem lê-las.'}};
+const CK='tempobom.ia';
+function minhaIA(){try{return JSON.parse(sessionStorage.getItem(CK)||localStorage.getItem(CK)||'null')}catch(e){return null}}
+function salvarIA(c,lembrar){try{localStorage.removeItem(CK);sessionStorage.removeItem(CK);if(c)(lembrar?localStorage:sessionStorage).setItem(CK,JSON.stringify(c))}catch(e){}}
+const iaErr=(st,msg)=>({code:st===429?'rate_limited':'erro',text:st===401||st===403?'A empresa da IA recusou a chave. Confira se ela está certa e se o faturamento está ativo.':st===404?'Modelo não encontrado. Confira o nome do modelo em Minha IA.':st===429?'Limite de uso da sua chave atingido. Tente mais tarde.':'A IA respondeu com erro'+(msg?': '+String(msg).slice(0,160):'.')});
+async function chamarIA(c,system,msgs,signal){let r,j;
+ try{
+ if(c.p==='anthropic'){const novo=/^claude-(opus|sonnet|haiku|fable|mythos)-5/.test(c.m),fb=/^claude-(opus-5|sonnet-5-5|fable)/.test(c.m);const h={'content-type':'application/json','x-api-key':c.k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};if(fb)h['anthropic-beta']='server-side-fallback-2026-07-01';
+  r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:h,body:JSON.stringify(Object.assign({model:c.m,max_tokens:4000,system,messages:msgs},novo?{output_config:{effort:'low'}}:{},fb?{fallbacks:'default'}:{}))});
+  j=await r.json().catch(()=>({}));if(!r.ok)throw iaErr(r.status,j.error&&j.error.message);
+  if(j.stop_reason==='refusal')return 'Não consigo ajudar com esse pedido por aqui. Se houver risco a alguém, ligue 188 (CVV), 192 (SAMU) ou 190.';
+  return (j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('').trim()}
+ if(c.p==='openai'){r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',signal,headers:{'content-type':'application/json',authorization:'Bearer '+c.k},body:JSON.stringify({model:c.m,messages:[{role:'system',content:system},...msgs],max_completion_tokens:1500})});
+  j=await r.json().catch(()=>({}));if(!r.ok)throw iaErr(r.status,j.error&&j.error.message);return ((j.choices||[])[0]?.message?.content||'').trim()}
+ if(c.p==='gemini'){r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(c.m)}:generateContent`,{method:'POST',signal,headers:{'content-type':'application/json','x-goog-api-key':c.k},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),generationConfig:{maxOutputTokens:1500}})});
+  j=await r.json().catch(()=>({}));if(!r.ok)throw iaErr(r.status,j.error&&j.error.message);const cand=(j.candidates||[])[0];
+  if(!cand||cand.finishReason==='SAFETY')return 'Não consigo ajudar com esse pedido por aqui. Se houver risco a alguém, ligue 188 (CVV), 192 (SAMU) ou 190.';
+  return ((cand.content&&cand.content.parts)||[]).map(p=>p.text||'').join('').trim()}
+ }catch(e){if(e&&(e.code||e.name==='AbortError'))throw e;throw {code:'erro',text:'Não consegui conectar com a IA. Confira a internet. Dentro da visualização do Claude, conexões externas são bloqueadas: lá, use a IA do próprio Claude.'}}
+ throw {code:'erro',text:'Provedor de IA desconhecido.'}}
+function iaSheet(){const c=minhaIA()||{p:'anthropic',m:IA_PROV.anthropic.m,k:''},lembra=!!localStorage.getItem(CK)||!minhaIA();let p=c.p;
+ sheet('Minha IA',`<p class="sub">Se você já paga uma IA, conecte a sua chave e a orientadora passa a responder por ela. ${minhaIA()?`<b style="color:var(--ok)">Conectada: ${esc(IA_PROV[c.p].n)}.</b>`:''}</p>
+ <div style="display:grid;gap:8px;margin:12px 0">${Object.entries(IA_PROV).map(([k,v])=>`<label class="opt"><input type="radio" name="iaP" value="${k}" ${k===p?'checked':''}>${v.n}</label>`).join('')}</div>
+ <p class="base" id="iaD">${esc(IA_PROV[p].dica)}</p>
+ <label style="margin-top:10px">Chave de API<input id="iaK" type="password" autocomplete="off" spellcheck="false" placeholder="${minhaIA()?'Chave salva: deixe em branco para manter':'Cole aqui a sua chave'}"></label>
+ <label style="margin-top:10px">Modelo<input id="iaM" value="${esc(c.m)}" autocomplete="off" spellcheck="false"></label>
+ <label class="ckl"><input type="checkbox" id="iaL" ${lembra?'checked':''}><span>Lembrar neste aparelho (desmarque para pedir a chave a cada vez que abrir o app)</span></label>
+ <button class="btn" id="iaT">Testar e conectar</button>${minhaIA()?'<button class="btn ghost" id="iaR" style="margin-top:8px;color:var(--red)">Desconectar e apagar a chave</button>':''}<p class="base" id="iaS" style="margin-top:8px"></p>
+ <div class="card" style="margin-top:12px"><h3>Sua chave, suas regras</h3><p class="sub">A chave fica só neste aparelho. Ela não vai para o Tempo Bom e não entra no arquivo de dados que você baixa. As conversas vão direto daqui para a empresa que você escolheu, pelo contrato que você tem com ela, e são cobradas na sua conta. Os nomes dos filhos continuam trocados por "[filho]", e a detecção de risco continua funcionando sem IA. Não compartilhe a chave: quem tiver acesso a ela pode gastar no seu nome.</p></div>`,b=>{
+  b.addEventListener('change',e=>{if(e.target.name==='iaP'){p=e.target.value;$('iaD').textContent=IA_PROV[p].dica;if(p!==c.p||!$('iaM').value)$('iaM').value=IA_PROV[p].m}});
+  $('iaT').onclick=async()=>{const k=$('iaK').value.trim()||(p===c.p?c.k:''),m=$('iaM').value.trim()||IA_PROV[p].m;if(!k){$('iaS').textContent='Cole a chave da '+IA_PROV[p].n+'.';return}
+   $('iaT').disabled=true;$('iaS').textContent='Testando...';
+   try{const t=await chamarIA({p,k,m},'Responda apenas: ok',[{role:'user',content:'Teste de conexão.'}]);salvarIA({p,k,m},$('iaL').checked);aiNote();rChat();closeSheet();toast(`Pronto: a orientadora agora usa ${IA_PROV[p].n}.`)}
+   catch(e){$('iaS').textContent=(e&&e.text)||'Não deu certo. Confira a chave e o modelo.';$('iaT').disabled=false}};
+  const rm=$('iaR');if(rm)rm.onclick=()=>{salvarIA(null);aiNote();rChat();closeSheet();toast('Chave apagada deste aparelho.')}})}
+
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function purgeChat(){const lim=Date.now()-(S.chatDias||30)*864e5;S.chat=(S.chat||[]).filter(m=>(m.ts||Date.now())>=lim)}
 function privSheet(){let arm=false;const pv=provedor();
  sheet('Privacidade e dados',`<div class="card"><h3>O que fica guardado</h3><p class="sub">Só neste aparelho, no armazenamento do navegador: apelidos e idades dos filhos, interesses, rotina, check-ins, metas, combinados, planos, reflexões, missões, conversas com a orientadora (apagadas depois de ${S.chatDias} dias) e preferências. Não há conta, servidor do Tempo Bom com seus dados, anúncios ou venda de dados.</p></div>
- <div class="card"><h3>Orientadora com IA</h3><p class="sub">${pv==='claude'?'Ativa pelo Claude.':pv==='backend'?'Ativa pelo servidor configurado.':'Integração pendente: nenhum serviço de IA está conectado e nada é enviado.'} Quando ativa, a mensagem que você escreve é enviada ao serviço de IA só para gerar a resposta. Os nomes dos filhos cadastrados são trocados por "[filho]" antes do envio. As respostas são geradas automaticamente, não são revisadas por profissional e podem errar.</p>
+ <div class="card"><h3>Orientadora com IA</h3><p class="sub">${pv==='propria'?`Ativa pela sua chave (${esc(IA_PROV[minhaIA().p].n)}): as conversas vão direto deste aparelho para essa empresa.`:pv==='claude'?'Ativa pelo Claude.':pv==='backend'?'Ativa pelo servidor configurado.':'Integração pendente: nenhum serviço de IA está conectado e nada é enviado.'} Quando ativa, a mensagem que você escreve é enviada ao serviço de IA só para gerar a resposta. Os nomes dos filhos cadastrados são trocados por "[filho]" antes do envio. As respostas são geradas automaticamente, não são revisadas por profissional e podem errar.</p>
  <label class="ckl"><input type="checkbox" id="pvIa" ${S.iaCtx?'checked':''}><span>Enviar à IA a idade e o foco da família (sem nomes)</span></label>
  <label>Apagar conversas automaticamente depois de<select id="pvD">${[7,30,90].map(d=>`<option value="${d}" ${d===S.chatDias?'selected':''}>${d} dias</option>`).join('')}</select></label></div>
  <div class="card"><h3>Seus direitos</h3><p class="sub">Pela LGPD você pode acessar, corrigir, levar e apagar os dados, e revogar o consentimento. Como tudo fica com você, faça aqui mesmo.</p><div style="display:grid;gap:8px;margin-top:10px">
@@ -2207,7 +2259,7 @@ function privSheet(){let arm=false;const pv=provedor();
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;document.body.appendChild(a);a.click();a.remove();$('pvM').textContent=aviso};
   $('pvC').onclick=dataSheet;
   $('pvH').onclick=()=>{S.chat=[];save();rChat();$('pvM').textContent='Conversas apagadas.'};
-  $('pvX').onclick=()=>{if(!arm){arm=true;$('pvX').textContent='Toque de novo para apagar tudo';return}try{localStorage.removeItem(KEY)}catch(e){}S=seed();S.example=true;save();closeSheet();location.hash='';render();layout();toast('Tudo apagado. O app voltou ao início.')};
+  $('pvX').onclick=()=>{if(!arm){arm=true;$('pvX').textContent='Toque de novo para apagar tudo';return}try{localStorage.removeItem(KEY)}catch(e){}salvarIA(null);S=seed();S.example=true;save();closeSheet();location.hash='';render();layout();toast('Tudo apagado. O app voltou ao início.')};
   const sv=$('pvS'),rm=$('pvR');
   if(sv)sv.onclick=async()=>{const p=$('pvP').value;if(!/^\d{4,6}$/.test(p)){$('pvM').textContent='Use de 4 a 6 números.';return}if(!(window.crypto&&crypto.subtle)){$('pvM').textContent='Este navegador não permite criar o PIN aqui.';return}const salt=uid()+uid();S.pin={salt,h:await sha(salt+p)};pinOK=true;save();privSheet();toast('PIN criado')};
   if(rm)rm.onclick=async()=>{const p=$('pvP').value;if(await sha(S.pin.salt+p)!==S.pin.h){$('pvM').textContent='PIN incorreto.';return}S.pin=null;save();render();privSheet();toast('PIN removido')}})}

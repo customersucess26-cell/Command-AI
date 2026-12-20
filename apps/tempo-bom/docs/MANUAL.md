@@ -52,3 +52,9 @@ Ao mudar arquivos da PWA, suba a versão do cache em `sw.js` (`tempobom-v7` → 
 2. Configure no servidor: `ANTHROPIC_API_KEY` (crie em console.anthropic.com; nunca coloque no app), `ALLOWED_ORIGINS=https://seu-dominio`.
 3. No `index.html`, preencha `<meta name="tempo-bom-api" content="https://endereco-do-servidor">`, rode `build.py` e publique.
 4. Confira em `https://endereco-do-servidor/api/saude` que aparece `"ia": true`.
+
+### Usar a sua própria IA
+1. Perfil → **Minha IA**.
+2. Escolha Claude, ChatGPT ou Gemini e cole a chave de API (não é a senha da assinatura: cada empresa tem uma página para criar a chave, indicada na tela).
+3. Toque em **Testar e conectar**. Para tirar, toque em **Desconectar e apagar a chave**.
+Sem chave, o chat continua funcionando de graça com as orientações do próprio app.
