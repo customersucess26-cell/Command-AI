@@ -28,6 +28,7 @@
       if (k === 'class') n.className = attrs[k];
       else if (k === 'text') n.textContent = attrs[k];
       else if (k === 'style') n.style.cssText = attrs[k]; /* CSSOM: permitido pela CSP */
+      else if (k === 'html') n.innerHTML = attrs[k]; /* só ícones fixos deste arquivo, nunca dados */
       else n.setAttribute(k, attrs[k]);
     });
     (filhos || []).forEach(function (f) { if (f) n.appendChild(typeof f === 'string' ? document.createTextNode(f) : f); });
@@ -181,6 +182,8 @@
   }
 
   /* ---------- cartão de produto ---------- */
+  var ICO_SACOLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+  var ICO_CARTAO = '<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M6.5 15h4"/></svg>';
   function cardProduto(p) {
     /* a foto abre a peça com o mouse ou o toque; no teclado e no leitor de tela quem abre é o link do nome */
     var box = el('div', { class: 'foto card-foto' });
@@ -198,11 +201,11 @@
     var info = el('div', { class: 'card-info' }, [
       nome,
       el('div', { class: 'precos' }, [p.precoDe ? el('span', { class: 'de', text: brl(p.precoDe) }) : null, el('span', { class: 'por', text: brl(p.preco) })]),
-      el('span', { class: 'parc', text: pc.n + 'x de ' + brl(pc.valor) + ' sem juros' }),
+      el('span', { class: 'parc' }, [el('span', { class: 'parc-ico', 'aria-hidden': 'true', html: ICO_CARTAO }), document.createTextNode(pc.n + 'x de ' + brl(pc.valor) + ' sem juros')]),
       el('div', { class: 'bolinhas', 'aria-label': 'Cores: ' + p.cores.map(function (c) { return c[0]; }).join(', ') },
         p.cores.map(function (c) { return el('i', { style: 'background:' + c[1], title: c[0] }); }))
     ]);
-    var comprar = el('button', { type: 'button', class: 'card-btn', text: 'Comprar', 'aria-label': 'Comprar ' + p.nome });
+    var comprar = el('button', { type: 'button', class: 'card-btn', 'aria-label': 'Comprar ' + p.nome, html: ICO_SACOLA + '<span>Comprar</span>' });
     comprar.addEventListener('click', function () { abrirProduto(p.id); });
     info.appendChild(comprar);
     return el('article', { class: 'card' }, [box, info]);

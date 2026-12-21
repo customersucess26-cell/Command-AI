@@ -85,10 +85,10 @@ var PP_G = ['PP', 'P', 'M', 'G', 'GG'], P_G = ['P', 'M', 'G'], PES = ['34', '35'
 
 window.PRODUTOS = [
   /* Coleção Assinatura (fotos das modelos de IA) */
-  P('ai-vestido-azul', 'Vestido Midi Floral Azul', 'vestidos', 'vestido', 349.9, { selo: 'Coleção Assinatura', cores: [['Azul royal', '#2448A8']], tamanhos: PP_G }),
-  P('ai-camisa-salvia', 'Camisa Sálvia Manga Bufante', 'blusas', 'blusa', 189.9, { selo: 'Coleção Assinatura', cores: [['Sálvia', '#6F9483']], tamanhos: PP_G }),
-  P('ai-macacao-vermelho', 'Macacão Pantalona Estampa Vermelha', 'conjuntos', 'conjunto', 399.9, { selo: 'Coleção Assinatura', cores: [['Vermelho e nude', '#C8202A']], tamanhos: PP_G }),
-  P('ai-camisa-laco', 'Camisa Preta com Laço Off-white', 'blusas', 'blusa', 229.9, { selo: 'Coleção Assinatura', cores: [['Preto', '#1C1917']], tamanhos: PP_G }),
+  P('ai-vestido-azul', 'Vestido Midi Floral Azul', 'vestidos', 'vestido', 349.9, { selo: 'Novo', cores: [['Azul royal', '#1A46AC'], ['Bege', '#C8A27D']], tamanhos: PP_G }),
+  P('ai-camisa-salvia', 'Camisa Sálvia Manga Bufante', 'blusas', 'blusa', 189.9, { selo: 'Novo', cores: [['Sálvia', '#4F6E58'], ['Bege', '#C8A27D']], tamanhos: PP_G }),
+  P('ai-macacao-vermelho', 'Macacão Pantalona Estampa Vermelha', 'conjuntos', 'conjunto', 399.9, { selo: 'Novo', cores: [['Vermelho e nude', '#B0161E'], ['Bege', '#C8A27D']], tamanhos: PP_G }),
+  P('ai-camisa-laco', 'Camisa Preta com Laço Off-white', 'blusas', 'blusa', 229.9, { selo: 'Novo', cores: [['Preto', '#111111'], ['Bege', '#C8A27D']], tamanhos: PP_G }),
   P('ai-chemise', 'Vestido Chemise Chocolate com Cinto', 'vestidos', 'vestido', 359.9, { selo: 'Coleção Assinatura', cores: [['Chocolate', '#5A2E1A']], tamanhos: PP_G }),
   P('ai-pantalona-creme', 'Calça Pantalona Alfaiataria Creme', 'conjuntos', 'calca', 259.9, { selo: 'Coleção Assinatura', cores: [['Creme', '#EEE3CF']], tamanhos: PP_G }),
   P('ai-trico-preto', 'Suéter Tricô Preto Decote V', 'blusas', 'blusa', 179.9, { selo: 'Coleção Assinatura', cores: [['Preto', '#1C1917']], tamanhos: PP_G }),
@@ -125,7 +125,7 @@ window.PRODUTOS = [
    Na vitrine só entram peças com foto no fundo bege de estúdio. Ainda sem essa foto (precisam
    de foto nova): trench-caramelo, vestido-onca, bota-western, sandalia. */
 window.VITRINE = [
-  { id: 'destaques',   nome: 'Destaques',     ids: ['ai-vestido-azul', 'longo-azul', 'ai-macacao-vermelho', 'conjunto-vermelho', 'ai-chemise', 'vestido-verde', 'ai-camisa-laco', 'vestido-vermelho-curto'] },
+  { id: 'destaques',   nome: 'Destaques',     ids: ['ai-vestido-azul', 'ai-camisa-salvia', 'ai-macacao-vermelho', 'ai-camisa-laco', 'longo-azul', 'conjunto-vermelho', 'ai-chemise', 'vestido-verde'] },
   { id: 'lancamentos', nome: 'Lançamentos',   ids: ['jaqueta-couro', 'ai-calca-caramelo', 'trico-menta', 'camisa-couro', 'casaco-trico', 'conjunto-laranja', 'sueter-saia', 'bota-preta'] },
   { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-vermelho', 'ai-pantalona-preta', 'bolsa-caramelo', 'ai-camisa-salvia', 'vestido-rosa', 'ai-trico-preto', 'macacao-lima', 'bota-preta'] }
 ];

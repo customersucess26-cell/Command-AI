@@ -246,44 +246,73 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
 }
 .vit-aba:hover, .vit-aba[aria-selected="true"] { color: var(--tinta); }
 .vit-corpo { position: relative; }
-.vit-trilho { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px clamp(16px, 2vw, 28px); }
+.vit-trilho { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px clamp(14px, 1.6vw, 24px); }
 .seta { display: none; }
 
-/* ---------- cartão de produto ---------- */
-.card { position: relative; min-width: 0; }
-.card-foto { aspect-ratio: 3 / 4; cursor: pointer; }
+/* ---------- cartão de produto ----------
+   Igual ao modelo aprovado: caixa creme com filete marfim, foto encostada
+   na borda, selo dourado, coração branco, preço em destaque e botão
+   azul-petróleo com borda de ouro. O botão fica sempre no pé do cartão. */
+.card {
+  --petroleo: #0B252C;
+  position: relative; min-width: 0; display: flex; flex-direction: column;
+  padding: 3px; border: 1px solid #E2CDB4; border-radius: 18px; background: #FAECDF;
+  box-shadow: inset 0 0 0 2px #FFF8EF, 0 16px 30px -20px rgba(42, 29, 21, .5);
+  transition: box-shadow .35s var(--ease), transform .35s var(--ease);
+}
+.card:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 2px #FFF8EF, 0 24px 40px -22px rgba(42, 29, 21, .6); }
+.card-foto { aspect-ratio: 3 / 4; cursor: pointer; border-radius: 15px; isolation: isolate; }
 .card-foto img.principal { transition: transform 1.2s var(--ease); }
 .card-foto:hover img.principal { transform: scale(1.025); }
 .card-selo {
   position: absolute; left: 12px; top: 12px; z-index: 2;
-  padding: 5px 9px 4px; background: var(--branco);
-  font: 400 12px/1 var(--sans); letter-spacing: .04em;
+  padding: 7px 15px 6px; border-radius: 999px;
+  background: linear-gradient(135deg, #B98636 0%, #9A651B 50%, #A9752B 100%);
+  color: #fff; font: 500 13.5px/1 var(--sans); letter-spacing: .02em;
+  text-shadow: 0 1px 1px rgba(70, 40, 5, .45);
+  box-shadow: inset 0 1px 0 rgba(255, 232, 186, .5), 0 3px 8px -2px rgba(80, 52, 20, .35);
 }
-.card-selo.off { left: auto; right: 52px; }
-.card-selo + .card-selo.off { right: 52px; }
+/* desconto: mesmo canto, abaixo do selo quando a peça tem os dois */
+.card-selo.off { background: var(--petroleo, #0B252C); text-shadow: none; }
+.card-selo + .card-selo.off { top: 48px; }
 .fav {
-  position: absolute; right: 6px; top: 6px; z-index: 3; width: 40px; height: 40px;
-  display: grid; place-items: center; opacity: 0; transition: opacity .2s;
+  position: absolute; right: 8px; top: 8px; z-index: 3; width: 42px; height: 42px;
+  display: grid; place-items: center;
 }
-.fav svg { width: 19px; height: 19px; fill: none; stroke: var(--tinta); stroke-width: 1.3; }
-.fav[aria-pressed="true"] svg { fill: var(--tinta); }
-.card:hover .fav, .fav:focus-visible, .fav[aria-pressed="true"] { opacity: 1; }
-@media (hover: none) { .fav { opacity: 1; } }
-.card-info { display: grid; gap: 3px; padding-top: 14px; }
-.card-nome { font: 400 14px/1.4 var(--sans); letter-spacing: .01em; text-wrap: pretty; }
+.fav svg {
+  width: 27px; height: 27px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round;
+  filter: drop-shadow(0 0 1px rgba(42, 29, 21, .55)) drop-shadow(0 1px 3px rgba(42, 29, 21, .45)); transition: transform .2s var(--ease), fill .2s;
+}
+.fav:hover svg { transform: scale(1.1); }
+.fav[aria-pressed="true"] svg { fill: #fff; }
+.card-info { display: flex; flex: 1; flex-direction: column; gap: 5px; padding: 16px 16px 15px; }
+.card-nome { font: 400 14.5px/1.35 var(--sans); color: #1E140C; letter-spacing: .005em; text-wrap: pretty; }
 .card-nome a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.precos { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
-.precos .de { color: var(--cinza); text-decoration: line-through; text-decoration-thickness: 1px; }
-.precos .por { font-weight: 500; }
-.parc { font-size: 12.5px; color: var(--cinza); }
-.bolinhas { display: flex; gap: 6px; margin-top: 7px; }
-.bolinhas i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); }
+.precos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 14px; }
+.precos .de { color: var(--cinza); font-size: 13px; text-decoration: line-through; text-decoration-thickness: 1px; }
+.precos .por { font: 600 21px/1.2 var(--sans); color: #0D1A1C; letter-spacing: -.005em; }
+.parc { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #1E140C; }
+.parc-ico { display: grid; flex: none; }
+.parc-ico svg { width: 18px; height: 18px; fill: none; stroke: #8A5E22; stroke-width: 1.5; stroke-linecap: round; }
+.bolinhas { display: flex; gap: 9px; margin: 6px 0 16px; }
+.bolinhas i { width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
 .card-btn {
-  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; margin-top: 14px;
-  border: 1px solid rgba(42, 29, 21, .3); border-radius: 4px; font: 500 12px/1 var(--sans); letter-spacing: .08em;
-  transition: background-color .25s, color .25s, border-color .25s;
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 46px; margin-top: auto;
+  border: 2px solid transparent; border-radius: 999px;
+  background: linear-gradient(#0B252C, #0B252C) padding-box,
+    linear-gradient(100deg, #EDE0BE 0%, #9C7436 18%, #5F4520 36%, #A07B42 55%, #E3DCC0 72%, #A8884F 86%, #6A532F 100%) border-box;
+  color: #FFF8EC; font: 500 15.5px/1 var(--sans); letter-spacing: .01em;
+  box-shadow: 0 8px 16px -10px rgba(11, 37, 44, .8);
+  transition: box-shadow .25s, transform .25s var(--ease);
 }
-.card-btn:hover, .card-btn:focus-visible { background: var(--tinta); border-color: var(--tinta); color: var(--branco); }
+.card-btn svg { width: 22px; height: 22px; flex: none; fill: none; stroke: #D9B676; stroke-width: 1.5; stroke-linejoin: round; }
+.card-btn:hover {
+  background: linear-gradient(#123540, #123540) padding-box,
+    linear-gradient(100deg, #F4E8C8 0%, #B08848 18%, #74562A 36%, #B48E52 55%, #EEE7CC 72%, #BA9A60 86%, #7D6438 100%) border-box;
+  box-shadow: 0 12px 22px -12px rgba(11, 37, 44, .9);
+}
+.card-btn:active { transform: translateY(1px); }
+.card-btn:focus-visible { outline: 2px solid #0B252C; outline-offset: 3px; }
 
 /* total com desconto: usado pelo "Monte seu look" */
 .monte-total { margin-top: 24px; }
@@ -390,7 +419,7 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
 .filtros .chip { flex: none; padding: 4px 0; font-size: 13.5px; color: var(--cinza); white-space: nowrap; }
 .filtros .chip:hover { color: var(--tinta); }
 .filtros .chip[aria-current="page"] { color: var(--tinta); text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; }
-.grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 52px clamp(16px, 2vw, 28px); }
+.grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px clamp(14px, 1.6vw, 24px); }
 .vazio { grid-column: 1 / -1; padding: 60px 0; color: var(--cinza); }
 .vazio a { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
 
@@ -775,7 +804,7 @@ body.chat-on .whats-flut { display: none; }
 .busca-in input::placeholder { color: var(--apagado); }
 .busca-in input:focus-visible { outline: none; box-shadow: 0 1px 0 var(--tinta); }
 .busca-in input::-webkit-search-cancel-button { display: none; }
-.busca-res { display: grid; grid-template-columns: repeat(5, 1fr); gap: 36px 20px; max-width: var(--max); margin: 0 auto; padding: 32px var(--borda) 48px; }
+.busca-res { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px 16px; max-width: var(--max); margin: 0 auto; padding: 32px var(--borda) 48px; }
 .busca-res > p { grid-column: 1 / -1; font-size: 13px; color: var(--cinza); }
 
 /* aviso de cookies e toast */
@@ -901,7 +930,6 @@ body.chat-on .whats-flut { display: none; }
   .hero-selos li, .hero-selos li:first-child { padding: 0; border: 0; gap: 10px; font-size: 13px; line-height: 1.3; }
   .hero-selos li + li { border: 0; }
   .hero-selos svg { width: 24px; height: 24px; }
-  .card-btn { min-height: 40px; margin-top: 10px; }
 
   .sec-topo { flex-direction: column; align-items: flex-start; gap: 14px; }
   .vit-abas { gap: 4px 22px; }
@@ -909,18 +937,30 @@ body.chat-on .whats-flut { display: none; }
   /* vitrine rola de lado */
   .vit-trilho {
     display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 64vw; gap: 14px;
-    margin: 0 calc(var(--borda) * -1); padding: 0 var(--borda) 8px; overflow-x: auto;
+    margin: 0 calc(var(--borda) * -1); padding: 4px var(--borda) 24px; overflow-x: auto;
     scroll-snap-type: x mandatory; scroll-padding: 0 var(--borda); scrollbar-width: none;
   }
   .vit-trilho::-webkit-scrollbar { display: none; }
   .vit-trilho > :nth-child(n+7) { display: block; }
   .vit-trilho .card { scroll-snap-align: start; }
-  .grade { grid-template-columns: 1fr 1fr; gap: 36px 12px; }
-  .busca-res { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
-  .card-info { padding-top: 10px; }
-  .card-nome, .precos { font-size: 13.5px; }
-  .parc { font-size: 12px; }
-  .card-selo { left: 8px; top: 8px; font-size: 11.5px; padding: 4px 7px 3px; }
+  .grade { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+  .busca-res { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+  .card { padding: 2px; border-radius: 15px; }
+  .card:hover { transform: none; }
+  .card-foto { border-radius: 13px; }
+  .card-info { gap: 4px; padding: 11px 10px 10px; }
+  .card-nome { font-size: 13.5px; }
+  .precos .por { font-size: 17.5px; }
+  .parc { gap: 5px; font-size: 11.5px; line-height: 1.3; }
+  .parc-ico svg { width: 15px; height: 15px; }
+  .bolinhas { gap: 7px; margin: 4px 0 12px; }
+  .bolinhas i { width: 11px; height: 11px; }
+  .card-btn { min-height: 40px; gap: 7px; font-size: 13.5px; }
+  .card-btn svg { width: 18px; height: 18px; }
+  .card-selo { left: 8px; top: 8px; font-size: 11.5px; padding: 5px 11px 4px; }
+  .card-selo + .card-selo.off { top: 35px; }
+  .fav { right: 2px; top: 2px; }
+  .fav svg { width: 23px; height: 23px; }
 
   .monte-quadro { grid-template-columns: 1fr 1fr; }
   .monte-opcoes { grid-auto-columns: 112px; }
