@@ -58,3 +58,11 @@ Ao mudar arquivos da PWA, suba a versão do cache em `sw.js` (`tempobom-v7` → 
 2. Escolha Claude, ChatGPT ou Gemini e cole a chave de API (não é a senha da assinatura: cada empresa tem uma página para criar a chave, indicada na tela).
 3. Toque em **Testar e conectar**. Para tirar, toque em **Desconectar e apagar a chave**.
 Sem chave, o chat continua funcionando de graça com as orientações do próprio app.
+
+### Respira (quando você está perdendo a paciência)
+1. Toque no botão escuro **Respira**, no canto de baixo de qualquer tela dos adultos.
+2. Leia a frase para dizer ao seu filho e toque em **Respirar 1 minuto**.
+3. Depois, escolha o que ele pode estar tentando dizer: o app mostra um caminho, uma frase e uma técnica do Almanaque.
+
+### Nossos 30 dias
+Perfil → **Nossos 30 dias** (ou Minha jornada). Mostra o que a família registrou no último mês e pergunta o que você quer levar para o próximo. **Gerar imagem** cria uma imagem só com os números, sem nomes, para guardar ou compartilhar.

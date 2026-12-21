@@ -54,6 +54,8 @@ const REFS={
  duckworth2013:{c:'Duckworth AL, Kirby TA, Gollwitzer A, Oettingen G. From fantasy to action: mental contrasting with implementation intentions (MCII) improves academic performance in children. Soc Psychol Personal Sci. 2013;4(6):745-753.',u:'',t:'Ensaio clínico pequeno',v:'m'},
  eyberg2011:{c:'Eyberg SM, Funderburk B. Parent-Child Interaction Therapy Protocol. PCIT International; 2011.',u:'',t:'Protocolo',v:'m'},
  lgpd:{c:'Brasil. Lei nº 13.709/2018 (Lei Geral de Proteção de Dados), art. 14: tratamento de dados de crianças e adolescentes.',u:'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm',t:'Lei',v:'m'},
+ lei13185:{c:'Brasil. Lei nº 13.185, de 6 de novembro de 2015. Institui o Programa de Combate à Intimidação Sistemática (Bullying).',u:'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13185.htm',t:'Lei',v:'m'},
+ lei14811:{c:'Brasil. Lei nº 14.811, de 12 de janeiro de 2024. Medidas de proteção à criança e ao adolescente contra a violência nos estabelecimentos educacionais; inclui a intimidação sistemática no Código Penal.',u:'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14811.htm',t:'Lei',v:'m'},
  ecaDigital:{c:'Brasil. Lei nº 15.211/2025 (ECA Digital), em vigor desde 17/03/2026; fiscalização pela ANPD. Conferir o decreto regulamentador no Planalto.',u:'https://www12.senado.leg.br/noticias/materias/2026/03/17/eca-digital-para-protecao-on-line-de-criancas-e-adolescentes-entra-em-vigor',t:'Lei',v:'b'}
 };
 

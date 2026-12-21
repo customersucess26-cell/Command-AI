@@ -79,3 +79,5 @@ Todos os testes do servidor passaram.
 - Funcionamento off-line do service worker (o teste usa servidor local sem HTTPS).
 
 Atualização: incluído o teste "Minha IA" (chave própria do ChatGPT com resposta simulada da API: confere que a resposta aparece, que o nome do filho não é enviado e que a chave não vai para os dados exportados) e o teste do assistente grátis.
+
+Atualização: 25 verificações. Incluídos os testes das 7 situações novas (busca por "meu avô morreu", bullying, sono, esgotamento, separação, irmão e medo), do Respira (abre, respira, sugere técnica, registra a pausa e some no Modo filho) e de Nossos 30 dias (mostra só dados reais e guarda o próximo passo). A imagem foi gerada e conferida a olho, fora do teste automático.

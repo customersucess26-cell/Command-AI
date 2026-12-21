@@ -88,7 +88,7 @@ await caso('Espaço dos pais: 4 áreas e Central com filtros e busca', async () 
   await pg.click('[data-cf="a"]'); const peq = await ids();
   await pg.click('[data-cf="d"]'); const ado = await ids();
   ok(peq.includes('tvbirra') && !ado.includes('tvbirra') && ado.includes('adofechado') && !peq.includes('adofechado'), 'filtro de idade');
-  await pg.click('[data-cf="todas"]'); ok((await ids()).length === 16, 'deveriam ser 16 situações');
+  await pg.click('[data-cf="todas"]'); ok((await ids()).length === 23, 'deveriam ser 23 situações');
   await pg.click('[data-cc="telas"]');
   const tel = await pg.$$eval('#cL [data-sit]', e => e.map(x => x.dataset.sit)); ok(tel.includes('celular') && !tel.includes('mente'), 'filtro de tema');
   await pg.click('[data-cc="todas"]'); await pg.fill('#cq', 'meu filho vive no tiktok');
@@ -200,6 +200,38 @@ await caso('Jornada do exemplo mostra acompanhamento do dia 3 pendente e salva r
   const s = await estado(p2); ok(s.planos[0].acomp['3'].s === 'pouco', 'acompanhamento não salvo');
   await p2.click('[data-rev]'); await p2.fill('#rvO', 'Menos brigas no jantar'); await p2.click('#rvOk'); await p2.waitForTimeout(80);
   ok((await estado(p2)).revisoes.length === 1, 'revisão não salva');
+});
+await caso('Situações novas: busca encontra luto, bullying, sono e esgotamento', async () => {
+  await p2.goto('about:blank'); await p2.goto(url + '#pais'); await p2.waitForTimeout(80); await p2.click('[data-tile="ajuda"]'); await p2.waitForTimeout(80);
+  await p2.click('[data-cf="todas"]');
+  for (const [q, id] of [['meu avô morreu', 'luto'], ['estão zoando meu filho na escola', 'bullying'], ['não quer dormir na cama', 'dormir'], ['estou exausta', 'esgotado'], ['vamos nos divorciar', 'separacao'], ['vai nascer um bebê', 'irmaonovo'], ['tem medo de tudo', 'medo']]) {
+    await p2.fill('#cq', q); await p2.waitForTimeout(40);
+    const b = await p2.$$eval('#cL [data-sit]', e => e.map(x => x.dataset.sit)); ok(b.slice(0, 2).includes(id), `"${q}" deu ${b.slice(0, 3)}`);
+  }
+  await p2.fill('#cq', 'luto'); await p2.waitForTimeout(40); await p2.click('#cL [data-sit="luto"]'); await p2.waitForTimeout(80);
+  const t = await p2.textContent('#xB'); ok(t.includes('O que a pesquisa diz') && t.includes('aguarda revisão profissional'), 'situação luto incompleta');
+  await p2.keyboard.press('Escape');
+});
+await caso('Respira: botão visível fora do Modo filho, 3 etapas e registro da pausa', async () => {
+  await p2.goto('about:blank'); await p2.goto(url + '#inicio'); await p2.waitForTimeout(80); ok(await p2.isVisible('#respBtn'), 'botão Respira não aparece');
+  const antes = (await estado(p2)).respira.length;
+  await p2.click('#respBtn'); ok(await p2.isVisible('#fResp'), 'Respira não abriu');
+  await p2.click('[data-rs="1"]'); ok(await p2.isVisible('#rsBall'), 'sem respiração');
+  await p2.click('[data-rs="2"]'); await p2.click('[data-rso="sentir"]');
+  ok((await p2.textContent('#rsA')).includes('Técnica'), 'sem técnica sugerida');
+  const s = await estado(p2); ok(s.respira.length === antes + 1 && s.respira[0].m === 'sentir', 'pausa não registrada');
+  await p2.click('[data-rs="3"]'); await p2.click('[data-rs-x]'); ok(await p2.isHidden('#fResp'), 'não fechou');
+  await p2.goto(url + '#filho'); await p2.waitForTimeout(80); ok(await p2.isHidden('#respBtn'), 'Respira aparece no Modo filho');
+});
+await caso('Nossos 30 dias: mostra só dados reais e guarda o próximo passo', async () => {
+  await p2.goto('about:blank'); await p2.goto(url + '#pais'); await p2.waitForTimeout(80); await p2.click('[data-tile="jornada"]'); await p2.waitForTimeout(80);
+  await p2.click('[data-retro]'); await p2.waitForTimeout(80);
+  const t = await p2.textContent('#xB'); ok(t.includes('Nossos 30 dias'), 'retrospectiva não abriu');
+  if (t.includes('poucos registros')) return;
+  ok(t.includes('Pausas com o Respira'), 'pausa do Respira não contada');
+  await p2.fill('#rtT', 'Mais tempo especial'); await p2.click('#rtOk'); await p2.waitForTimeout(80);
+  ok((await estado(p2)).retros[0].t === 'Mais tempo especial', 'próximo mês não guardado');
+  await p2.keyboard.press('Escape');
 });
 await caso('Migração: dados v3 antigos são aceitos e convertidos para v4', async () => {
   await p2.evaluate(() => { const s = JSON.parse(localStorage.getItem('tempobom.v3')); s.v = 3; delete s.familia; delete s.planos; s.chat = [{ role: 'user', content: 'oi' }]; localStorage.setItem('tempobom.v3', JSON.stringify(s)); });

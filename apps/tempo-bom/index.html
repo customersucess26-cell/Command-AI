@@ -320,6 +320,18 @@ details.g[open] summary svg{transform:rotate(180deg)}
 .note5{background:#fff;color:var(--ink);padding:12px 16px;border-radius:14px;font-weight:600;font-size:14.5px}
 .ball{width:min(54vw,210px);aspect-ratio:1;border-radius:50%;background:#ffd166;transform:scale(.55);transition:transform 4s ease-in-out;box-shadow:0 0 0 18px #ffffff22}
 .ball.grow{transform:scale(1)}.ball.out{transition-duration:6s}
+.respb{position:fixed;z-index:35;right:max(14px,calc(50% - 226px));bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:7px;padding:10px 16px 10px 12px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(20,24,60,.28)}
+.respb svg{width:20px;height:20px}.respb[hidden]{display:none}
+#fResp .ball{width:min(46vw,180px)}
+#fResp .rsq{font-size:20px;font-weight:700;line-height:1.35;background:#ffffff1f;border-radius:16px;padding:14px 16px}
+#fResp .rsops{display:grid;gap:8px;width:100%}
+#fResp .rsops button{background:#ffffff1a;color:#fff;border:1.5px solid #ffffff40;border-radius:14px;padding:12px 14px;text-align:left;font-weight:600;font-size:14.5px}
+#fResp .rsops button[aria-pressed=true]{background:#fff;color:var(--pri)}
+#fResp .rsans{background:#fff;color:var(--ink);border-radius:16px;padding:14px 16px;text-align:left;width:100%;display:grid;gap:8px}
+#fResp .rsans p{margin:0;font-size:14.5px}#fResp .rsans .btn{background:var(--pri2);color:var(--pri);min-height:40px}
+#fResp .link{color:#fff}
+.rsquote{font-size:15px;font-style:italic;border-left:3px solid var(--pri);padding-left:10px;margin-top:4px}#fResp small{opacity:.8}
+body.show .respb{position:fixed}
 .pride{display:grid;gap:8px;width:100%;text-align:left}
 .pride label{display:flex;gap:12px;align-items:flex-start;background:#ffffff1a;border-radius:14px;padding:12px;font-weight:400;font-size:14px}
 .pride input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
@@ -431,7 +443,7 @@ details.refs ul,.rl{padding-left:18px;display:grid;gap:6px;font-size:12.5px;marg
   <div class="card" style="margin-top:14px"><h3 id="ciQ">Como você está agora?</h3><p class="sub">O dia se ajusta a como você chega nele.</p><div class="moods" id="moods"></div><div id="adapt"></div></div>
   <div class="sec" style="margin-top:6px"><h3>Ações rápidas</h3></div>
   <div class="g4" id="quick"></div>
-  <button class="pcard" id="toPais"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></i><span style="flex:1"><b>Espaço dos pais</b><small>Ajuda agora para 16 situações do dia a dia, orientadora com IA, Almanaque com 33 técnicas e Minha jornada.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px;flex:none"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="pcard" id="toPais"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></i><span style="flex:1"><b>Espaço dos pais</b><small>Ajuda agora para 23 situações do dia a dia, orientadora com IA, Almanaque com 33 técnicas e Minha jornada.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px;flex:none"><path d="M9 6l6 6-6 6"/></svg></button>
   <button class="pcard kids" id="toFilho"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></i><span style="flex:1"><b>Modo filho</b><small>Três missões fora da tela para hoje, escolhidas pela idade e pelos interesses. Sem pontos e sem disputa.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px;flex:none"><path d="M9 6l6 6-6 6"/></svg></button>
   <div class="sec"><h3>Tarefas de hoje</h3><a class="link" href="#tarefas">Ver todas</a></div>
   <div class="tl" id="today"></div>
@@ -511,7 +523,7 @@ details.refs ul,.rl{padding-left:18px;display:grid;gap:6px;font-size:12.5px;marg
   <div class="hd"><a class="ib" href="#inicio" aria-label="Voltar" data-back></a><div class="t"><small>Psicologia para o dia a dia</small><h2>Espaço dos pais</h2></div><button class="ib" id="gFocus" aria-label="Buscar no guia" data-ico="search"></button></div>
   <div class="card lockc" id="pLock" hidden><h3>Espaço dos pais protegido</h3><p class="sub">Digite o PIN para abrir as orientações e as conversas dos adultos.</p><label class="sr" for="pPin">PIN</label><input id="pPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><button class="btn" id="pUn">Desbloquear</button><p class="base" id="pLm" style="margin-top:6px"></p><p class="base">Esqueceu o PIN? Em Perfil, Privacidade e dados, você pode apagar tudo e recomeçar.</p></div>
   <div class="ptiles" id="pTiles">
-   <button class="hot" data-tile="ajuda"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></svg></i><b>Preciso de ajuda agora</b><small>16 situações do dia a dia, passo a passo, e segurança</small></button>
+   <button class="hot" data-tile="ajuda"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></svg></i><b>Preciso de ajuda agora</b><small>23 situações do dia a dia, passo a passo, e segurança</small></button>
    <button data-tile="ia"><i style="background:var(--pri2);color:var(--pri)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></i><b>Orientadora com IA</b><small>Converse sobre o seu caso, uma pergunta de cada vez</small></button>
    <button data-tile="alm"><i style="background:var(--tealS);color:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H3zM21 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg></i><b>Almanaque</b><small>33 técnicas com nível de evidência e referências</small></button>
    <button data-tile="jornada"><i style="background:var(--pinkS);color:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></i><b>Minha jornada</b><small>Planos, salvos, reflexões e próximos passos</small></button>
@@ -570,6 +582,9 @@ details.refs ul,.rl{padding-left:18px;display:grid;gap:6px;font-size:12.5px;marg
  <h2 id="bT">Respiração do balão</h2><p style="opacity:.85">Inspire pelo nariz enchendo a barriga. Solte devagar pela boca, mais longo do que entrou: isso avisa o corpo que está seguro.</p>
  <div class="ball" id="ball"></div><p style="font-size:28px;font-weight:800" id="bTx"></p><p id="bC"></p>
  <button class="btn" id="bX">Pronto, estou mais calmo</button></div></div>
+
+<div class="full" id="fResp" hidden role="dialog" aria-modal="true" aria-labelledby="rsT"><div class="in" id="rsB"></div></div>
+<button class="respb" id="respBtn" hidden aria-label="Respira: socorro de 90 segundos para quando você está perdendo a paciência"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h6"/></svg>Respira</button>
 
 <div class="full" id="fSpecial" hidden role="dialog" aria-modal="true" aria-labelledby="spT"><div class="in">
  <h2 id="spT">Tempo especial</h2><p style="opacity:.85">10 minutos a sós. A criança escolhe a brincadeira e conduz. Sem celular, sem perguntas, sem ensinar ou corrigir.</p>
@@ -786,7 +801,7 @@ function week(off=0){const d=new Date(),m=new Date(d);m.setDate(d.getDate()-(d.g
 const mk=r=>({id:uid(),block:r[0],title:r[1],kind:r[2],time:r[3],min:r[4],eff:r[5]||'leve',done:{}});
 const EMPTY=()=>({chat:[],v:4,example:false,kids:[],cur:null,tasks:{},ci:{},mom:[],special:{},goals:[],deals:[],meet:{},contrib:{},plan:null,pal:'lavanda',
  familia:{feito:false,consent:null,data:null,dificuldades:[],prioridade:null,momentos:[],objetivos:[],comunicacao:'',rotina:''},
- planos:[],salvos:[],diario:[],missoesFeitas:[],midia:{},semanal:{},revisoes:[],pin:null,iaCtx:false,chatDias:30});
+ planos:[],salvos:[],diario:[],missoesFeitas:[],midia:{},semanal:{},revisoes:[],respira:[],retros:[],pin:null,iaCtx:false,chatDias:30});
 
 function seed(){
  const a={id:uid(),name:'Lia',age:7,color:COLORS[0],screen:90,zones:['mesa','quarto'],interesses:['arte','animais','danca']};
@@ -1017,7 +1032,7 @@ const TOOLS=[
 ];
 $('tools').innerHTML=TOOLS.map((t,i)=>`<button class="tool" data-t="${i}"><i style="background:${t.c};color:${t.f}">${ic(t.i)}</i><div><b>${t.n}</b><small>${t.d}</small></div>${ic('right')}</button>`).join('');
 $('tools').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)TOOLS[b.dataset.t].fn()});
-$('sos').onclick=()=>openBreath();
+$('sos').onclick=()=>openResp();
 
 function planB(step=0,d={}){
  const k=kid(),nm=k?k.name:'a criança';
@@ -1161,7 +1176,7 @@ function rPerfil(){
  $('pfG').textContent=k?S.goals.filter(g=>g.kid===k.id).length:0;
  $('pfC').textContent=k?w.filter(d=>S.special[d]&&S.special[d][k.id]).length:0;
  const nn=notes().length;
- const M=[['target','Minhas metas','',()=>go('metas')],['bell','Notificações',nn?`<span class="num">${nn}</span>`:'',notifSheet],['map','Mapa da família','',guard(()=>openMapa())],['flag','Minha jornada',String(S.planos.filter(p=>p.st==='ativo').length||''),guard(openJornada)],['smile','Modo filho','',()=>go('filho')],['guide','Espaço dos pais','',()=>go('pais')],['book','Almanaque do resgate','',()=>openAlm()],['talk','Combinados',String(S.deals.filter(d=>k&&d.kid===k.id).length),dealsSheet],['screen','Plano de mídia','',mediaSheet],['people','Família',S.kids.length+' filhos',famSheet],['star','Cores do app',PALS.find(x=>x[0]===S.pal)?.[1]||'',palSheet],['spark','Minha IA',minhaIA()?IA_PROV[minhaIA().p].n.split(' ')[0]:'',guard(()=>iaSheet())],['lock','Privacidade e dados','',privSheet],['info','Sobre e referências','',aboutSheet]];
+ const M=[['target','Minhas metas','',()=>go('metas')],['bell','Notificações',nn?`<span class="num">${nn}</span>`:'',notifSheet],['map','Mapa da família','',guard(()=>openMapa())],['flag','Minha jornada',String(S.planos.filter(p=>p.st==='ativo').length||''),guard(openJornada)],['heart','Nossos 30 dias','',guard(()=>openRetro())],['smile','Modo filho','',()=>go('filho')],['guide','Espaço dos pais','',()=>go('pais')],['book','Almanaque do resgate','',()=>openAlm()],['talk','Combinados',String(S.deals.filter(d=>k&&d.kid===k.id).length),dealsSheet],['screen','Plano de mídia','',mediaSheet],['people','Família',S.kids.length+' filhos',famSheet],['star','Cores do app',PALS.find(x=>x[0]===S.pal)?.[1]||'',palSheet],['spark','Minha IA',minhaIA()?IA_PROV[minhaIA().p].n.split(' ')[0]:'',guard(()=>iaSheet())],['lock','Privacidade e dados','',privSheet],['info','Sobre e referências','',aboutSheet]];
  $('pfMenu').innerHTML=M.map((m,i)=>`<button data-pm="${i}">${ic(m[0])}<span>${m[1]}</span><em>${m[2]}</em><span class="chev" style="flex:none">${ic('right')}</span></button>`).join('');
  $('pfMenu').onclick=e=>{const b=e.target.closest('[data-pm]');if(b)M[b.dataset.pm][3]()};
 }
@@ -1190,6 +1205,51 @@ function openBreath(){closeSheet();$('fBreath').hidden=false;$('bX').focus();let
  const step=()=>{c++;$('bC').textContent=`Respiração ${Math.ceil(c/2)} de 5`;if(c%2){ball.classList.remove('out');ball.classList.add('grow');$('bTx').textContent='Encha o balão';B=setTimeout(step,4000)}else{ball.classList.add('out');ball.classList.remove('grow');$('bTx').textContent='Solte devagar';B=setTimeout(c>=10?()=>{$('bTx').textContent='Muito bem';$('bC').textContent='Como está o corpo agora?'}:step,6000)}};step()}
 function closeBreath(){clearTimeout(B);$('fBreath').hidden=true;$('ball').className='ball'}
 $('bX').onclick=closeBreath;
+/* ================= Respira: socorro de 90 segundos para o adulto ================= */
+const RS_OPS=[
+ ['corpo','Ele está com sono, fome ou cansado','Corpo primeiro: água, lanche, colo ou descanso. A conversa fica para depois.','"Acho que seu corpo está pedindo descanso. Vamos cuidar disso primeiro."','3rs'],
+ ['atencao','Ele quer a minha atenção','Atenção positiva antes de ele precisar buscá-la pelo conflito: 10 minutos só de vocês, hoje.','"Eu vi que você quer ficar comigo. Daqui a pouco é a nossa hora."','pride'],
+ ['dificil','Está difícil demais para ele','Quando falta uma habilidade, não adianta mais pressão. Divida a tarefa e pense na solução junto com ele.','"Parece que isso está difícil. O que está atrapalhando?"','cps'],
+ ['sentir','Ele sente algo grande e não sabe dizer','Dê nome ao sentimento antes de corrigir: nomear ajuda o corpo a baixar o alarme.','"Você está muito bravo porque queria continuar. Eu entendo."','janela'],
+ ['limite','Ele está testando um limite','Limite firme, voz calma e poucas palavras. Não precisa de sermão nem de ameaça.','"Eu não vou deixar. Você pode ficar bravo, e a regra continua."','comandos'],
+ ['naosei','Não sei','Tudo bem não saber agora. Volte quando estiver calmo e pergunte com curiosidade o que aconteceu.','"Eu quero entender o que aconteceu. Me conta do seu jeito?"','reparo']];
+let RT=[],rsReg=false;
+const rsClear=()=>{RT.forEach(clearTimeout);RT=[]};
+function openResp(){closeSheet();rsClear();rsReg=false;$('fResp').hidden=false;document.body.style.overflow='hidden';rsStep(0)}
+function closeResp(){if($('fResp').hidden)return;rsClear();$('fResp').hidden=true;$('rsB').innerHTML='';if($('fX').hidden&&$('fAlm').hidden)document.body.style.overflow=''}
+function rsLog(m){if(rsReg){const r=S.respira[0];if(r&&m)r.m=m;save();return}rsReg=true;S.respira.unshift({d:dk(),at:Date.now(),m:m||null});if(S.respira.length>400)S.respira.length=400;save()}
+function rsStep(n){rsClear();const b=fresh('rsB');
+ if(n===0){b.innerHTML=`<small>Respira · 90 segundos</small><h2 id="rsT">Pare. Você não precisa responder agora.</h2>
+  <p style="opacity:.9">Raiva no corpo é um alarme, não uma ordem. Antes de falar qualquer coisa, saia por um minuto ou só dê um passo para trás.</p>
+  <p class="rsq">"Eu estou ficando muito bravo. Vou respirar um minuto e já volto."</p>
+  <small>Criança pequena: fique no mesmo cômodo, só um pouco mais longe.</small>
+  <button class="btn" data-rs="1">Respirar 1 minuto</button>
+  <button class="link" data-rs-risk>Alguém corre perigo agora?</button>
+  <button class="link" data-rs-x>Fechar</button>`}
+ else if(n===1){b.innerHTML=`<h2 id="rsT">Encha a barriga devagar</h2><div class="ball" id="rsBall"></div><p style="font-size:24px;font-weight:800" id="rsTx">Inspire</p><p id="rsC">60 segundos</p><p style="opacity:.85" id="rsH">Pés no chão. Solte os ombros.</p><button class="link" data-rs="2">Pular</button>`;
+  const ball=b.querySelector('#rsBall'),H=['Pés no chão. Solte os ombros.','Solte o ar mais devagar do que entrou.','Abra as mãos. Afrouxe o queixo.','Isso vai passar. Você está no comando.','Você está escolhendo como responder.','Mais uma. Quase lá.'];let c=0;const t0=Date.now();
+  const cyc=()=>{if(c>=6)return rsStep(2);ball.classList.remove('out');ball.classList.add('grow');b.querySelector('#rsTx').textContent='Inspire';b.querySelector('#rsH').textContent=H[c];
+   RT.push(setTimeout(()=>{ball.classList.add('out');ball.classList.remove('grow');b.querySelector('#rsTx').textContent='Solte devagar'},4000));
+   RT.push(setTimeout(()=>{c++;cyc()},10000))};
+  const tick=()=>{const r=Math.max(0,60-Math.round((Date.now()-t0)/1000));const e=b.querySelector('#rsC');if(e)e.textContent=r?`${r} segundos`:'';if(r)RT.push(setTimeout(tick,1000))};
+  cyc();tick()}
+ else if(n===2){rsLog();b.innerHTML=`<small>Agora, com um pouco mais de calma</small><h2 id="rsT">O que ele pode estar tentando me dizer?</h2>
+  <div class="rsops">${RS_OPS.map(o=>`<button data-rso="${o[0]}" aria-pressed="false">${o[1]}</button>`).join('')}</div><div id="rsA" style="width:100%"></div>
+  <button class="btn" data-rs="3">Estou pronto para voltar</button>`}
+ else{b.innerHTML=`<h2 id="rsT">Você pausou antes de reagir</h2><p style="opacity:.9">Isso é o que mais ensina: seu filho está vendo um adulto lidar com a raiva. Volte devagar, abaixe-se na altura dele e fale pouco.</p>
+  <button class="btn" data-rs-x>Voltar para meu filho</button><button class="btn ghost" data-rs-sit="gritei">Já gritei: como reparar</button><button class="btn ghost" data-rs-sit="esgotado">Estou esgotado</button>
+  <small>${S.respira.length>1?`Você já usou o Respira ${S.respira.length} vezes. Cada pausa conta.`:'Cada pausa conta.'}</small>`}
+ const f=b.querySelector('button');f&&f.focus();
+ b.onclick=e=>{const g=s=>e.target.closest(s);let x;
+  if(x=g('[data-rs]'))return rsStep(+x.dataset.rs);
+  if(g('[data-rs-x]'))return closeResp();
+  if(g('[data-rs-risk]')){closeResp();return riskSheet()}
+  if(x=g('[data-rs-sit]')){const id=x.dataset.rsSit;closeResp();return openSit(id)}
+  if(x=g('[data-rs-alm]')){const id=x.dataset.rsAlm;closeResp();return openAlm(1,id)}
+  if(x=g('[data-rso]')){const o=RS_OPS.find(y=>y[0]===x.dataset.rso),a=ALM.find(y=>y.id===o[4]);b.querySelectorAll('[data-rso]').forEach(y=>y.setAttribute('aria-pressed',y===x));rsLog(o[0]);
+   b.querySelector('#rsA').innerHTML=`<div class="rsans"><p>${esc(o[2])}</p><p><b>Você pode dizer:</b> ${esc(o[3])}</p>${a?`<button class="btn sm" data-rs-alm="${a.id}">Técnica: ${esc(a.t)}</button>`:''}</div>`}}}
+$('respBtn').onclick=()=>openResp();
+
 
 /* ================= paletas ================= */
 const PALS=[['lavanda','Lavanda','Calma e acolhedora, a original do app',['#5b5bf0','#8b5cf6','#3b8af2','#1d2445']],
@@ -1240,7 +1300,7 @@ function openAlm(tab,id){closeSheet();rAlm();almTab(tab||1);$('fAlm').hidden=fal
 function closeAlm(){$('fAlm').hidden=true;document.body.style.overflow=''}
 $('aX').onclick=closeAlm;
 
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeTimer();closeBreath();closeSpecial();if(!$('shade').hidden)return closeSheet();if(!$('fAlm').hidden)return closeAlm();closeX()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeTimer();closeBreath();closeResp();closeSpecial();if(!$('shade').hidden)return closeSheet();if(!$('fAlm').hidden)return closeAlm();closeX()}});
 
 
 /* ================= v4: jornada, situações, segurança, privacidade ================= */
@@ -1286,7 +1346,7 @@ let pinOK=false;
 const guard=fn=>(...a)=>{if(S.pin&&!pinOK){closeSheet();closeX();go('pais');toast('Desbloqueie o Espaço dos pais com o PIN');return}fn(...a)};
 
 /* ---------- busca inteligente ---------- */
-const SINON={birra:'explosao choro escandalo crise raiva',tela:'celular jogo videogame tablet youtube redes computador',celular:'tela redes internet',jogo:'videogame computador tela',ansiedade:'medo preocupacao panico fobia',medo:'ansiedade preocupacao',trist:'tristeza depressao desanimo isolado sozinho',raiva:'birra explosao agressivo irritado bravo',irrit:'raiva bravo explode',dormir:'sono noite cama',sono:'dormir noite',escola:'estudo licao dever nota',estud:'escola licao dever foco',adolesc:'adolescente jovem fechado',irma:'briga ciume irmao',briga:'conflito irmaos discussao',separa:'divorcio',limite:'regras desobedece obedecer',mente:'mentira',grit:'gritei paciencia reparo',rede:'redes sociais seguranca internet',convers:'conversar fala dialogo'};
+const SINON={birra:'explosao choro escandalo crise raiva',tela:'celular jogo videogame tablet youtube redes computador',celular:'tela redes internet',jogo:'videogame computador tela',ansiedade:'medo preocupacao panico fobia',medo:'ansiedade preocupacao',trist:'tristeza depressao desanimo isolado sozinho',raiva:'birra explosao agressivo irritado bravo',irrit:'raiva bravo explode',dormir:'sono noite cama',sono:'dormir noite',escola:'estudo licao dever nota',estud:'escola licao dever foco',adolesc:'adolescente jovem fechado',irma:'briga ciume irmao',briga:'conflito irmaos discussao',separa:'divorcio separacao',divorc:'separacao',morr:'morte luto perda',morte:'luto perda morreu',luto:'morte perda saudade',bebe:'irmaozinho irmao ciume',ciume:'irmao irmaozinho',cansad:'esgotado exausto paciencia',exaust:'esgotado cansado',esgot:'cansado exausto',bully:'bullying intimidacao zoacao',zoa:'bullying zoacao',pesadel:'dormir sono medo',limite:'regras desobedece obedecer',mente:'mentira',grit:'gritei paciencia reparo',rede:'redes sociais seguranca internet',convers:'conversar fala dialogo'};
 function qTerms(q){const w=norm(q||'').split(/[^a-z0-9]+/).filter(x=>x.length>2);const o=new Set(w);w.forEach(x=>{for(const k in SINON)if(x.startsWith(k)||k.startsWith(x))SINON[k].split(' ').forEach(s=>o.add(s))});return [...o]}
 const score=(terms,hay)=>{const h=norm(hay);return terms.reduce((n,t)=>n+(h.includes(t)?1:0),0)};
 
@@ -1345,12 +1405,13 @@ function proximos(){const o=[],t=dk();
  S.planos.filter(p=>p.st==='ativo').forEach(p=>{const s=sitOf(p.sit),k=kidOf(p.kid);if(!s)return;const pa=pendAcomp(p);if(pa.length)o.push([`Acompanhamento do dia ${pa[0]}: ${s.t}${k?` (${k.name})`:''}`,'acomp',p.id,pa[0]]);if(!p.dias[t])o.push([`Marcar a ação de hoje: ${s.t}`,'plano',p.id])});
  if(!S.semanal[wkKey()])o.push(['Responder o termômetro semanal da família','semana']);
  const last=S.revisoes[0]?S.revisoes[0].d:S.familia.data;if(last&&dayDiff(last)>=28)o.push(['Fazer a revisão do ciclo de 4 semanas','revisao']);
+ const lr=S.retros[0]?S.retros[0].d:S.familia.data;if(S.familia.data&&dayDiff(S.familia.data)>=30&&lr&&dayDiff(lr)>=28)o.push(['Ver a retrospectiva: Nossos 30 dias','retro']);
  if(!S.planos.some(p=>p.st==='ativo')&&S.familia.prioridade&&sitOf(S.familia.prioridade))o.push([`Começar pelo foco da família: ${sitOf(S.familia.prioridade).t}`,'sit',S.familia.prioridade]);
  return o}
 function openJornada(){const t=dk(),A=S.planos.filter(p=>p.st==='ativo'),C=S.planos.filter(p=>p.st!=='ativo'),P=proximos();
  const lastU=[...S.chat].reverse().find(m=>m.role==='user');
  const apr=S.planos.flatMap(p=>Object.entries(p.acomp).filter(([,a])=>a.f).map(([d,a])=>({s:sitOf(p.sit),d,a})));
- openX('Minha jornada',`<div class="ahero"><h2>Minha jornada</h2><p>Seus planos, o que você salvou, conversas para retomar, reflexões e o próximo passo. Tudo comparado só com a própria família.</p></div>
+ openX('Minha jornada',`<div class="ahero"><h2>Minha jornada</h2><p>Seus planos, o que você salvou, conversas para retomar, reflexões e o próximo passo. Tudo comparado só com a própria família.</p><button class="btn sm" data-retro style="margin-top:10px;width:auto">Nossos 30 dias</button></div>
  <div class="card"><h3>Próximos passos</h3>${P.length?P.map((x,i)=>`<button class="tool sheetrow" data-nx="${i}"><i style="background:var(--pri2);color:var(--pri)">${ic('flag')}</i><div><b style="font-weight:500">${esc(x[0])}</b></div>${ic('right')}</button>`).join(''):'<p class="sub">Tudo em dia. Que tal escolher uma situação para trabalhar?</p>'}<button class="btn soft" data-central style="margin-top:6px">Abrir a Central de situações</button></div>
  <div class="sec"><h3>Planos ativos</h3></div>
  ${A.map(p=>{const s=sitOf(p.sit),k=kidOf(p.kid),n=Math.min(14,dayDiff(p.start)+1),dn=Object.keys(p.dias).length,pa=pendAcomp(p);if(!s)return '';
@@ -1370,7 +1431,8 @@ function openJornada(){const t=dk(),A=S.planos.filter(p=>p.st==='ativo'),C=S.pla
   b.querySelector('#jDs').onclick=()=>{const v=$('jDi').value.trim();if(!v)return;S.diario.unshift({d:dk(),t:v});save();openJornada();toast('Reflexão guardada')};
   b.addEventListener('change',e=>{const c=e.target.closest('[data-dia]');if(!c)return;const p=S.planos.find(x=>x.id===c.dataset.dia);if(!p)return;if(c.checked)p.dias[t]=true;else delete p.dias[t];save();openJornada()});
   b.addEventListener('click',e=>{const g=s=>e.target.closest(s);let x;
-   if(x=g('[data-nx]')){const n=P[+x.dataset.nx];if(n[1]==='acomp')return acompSheet(n[2],n[3]);if(n[1]==='plano'){const p=S.planos.find(y=>y.id===n[2]);p.dias[t]=true;save();toast('Ação de hoje marcada');return openJornada()}if(n[1]==='semana'){closeX();evTab='familia';go('evolucao');return render()}if(n[1]==='revisao')return openRevisao();if(n[1]==='sit')return openSit(n[2])}
+   if(g('[data-retro]'))return openRetro();
+   if(x=g('[data-nx]')){const n=P[+x.dataset.nx];if(n[1]==='acomp')return acompSheet(n[2],n[3]);if(n[1]==='plano'){const p=S.planos.find(y=>y.id===n[2]);p.dias[t]=true;save();toast('Ação de hoje marcada');return openJornada()}if(n[1]==='semana'){closeX();evTab='familia';go('evolucao');return render()}if(n[1]==='revisao')return openRevisao();if(n[1]==='retro')return openRetro();if(n[1]==='sit')return openSit(n[2])}
    if(x=g('[data-ac]'))return acompSheet(x.dataset.ac,+x.dataset.d);
    if(x=g('[data-sit]'))return openSit(x.dataset.sit);
    if(x=g('[data-almid]'))return openAlm(1,x.dataset.almid);
@@ -1393,14 +1455,54 @@ const wkAvg=w=>{const v=S.semanal[w];if(!v)return null;const a=IND.map(i=>v[i[0]
 function openRevisao(){const ws=Object.keys(S.semanal).sort(),f=ws[0],l=ws[ws.length-1],four=[0,-1,-2,-3].flatMap(o=>week(o).map(dk));
  const conc=S.planos.filter(p=>p.st==='concluido').length,at=S.planos.filter(p=>p.st==='ativo').length,mis=S.missoesFeitas.filter(m=>four.includes(m.d)).length,con=S.mom.filter(m=>m.t==='pos'&&four.includes(m.d)).length,esp=four.filter(d=>S.special[d]&&Object.values(S.special[d]).some(Boolean)).length;
  const melh=S.planos.flatMap(p=>Object.values(p.acomp)).filter(a=>a.s==='pouco'||a.s==='bem').length;
- openX('Revisão do ciclo',`<div class="ahero"><h2>Quatro semanas de caminho</h2><p>Olhar para trás, celebrar o que melhorou e decidir o próximo foco. Sem notas: vocês só se comparam com vocês mesmos.</p></div>
+ openX('Revisão do ciclo',`<div class="ahero"><h2>Quatro semanas de caminho</h2><p>Olhar para trás, celebrar o que melhorou e decidir o próximo foco. Sem notas: vocês só se comparam com vocês mesmos.</p><button class="btn sm" data-retro style="margin-top:10px;width:auto">Ver Nossos 30 dias</button></div>
  <div class="card"><h3>O que vocês fizeram</h3><div class="g2" style="margin-top:10px">${[['Planos concluídos',conc],['Planos ativos',at],['Momentos de conexão',con],['Dias com tempo especial',esp],['Missões fora da tela',mis],['Acompanhamentos com melhora',melh]].map(x=>`<div class="stat"><div><small>${x[0]}</small><b>${x[1]}</b></div></div>`).join('')}</div>
  ${f&&l&&f!==l?`<p class="sub" style="margin-top:10px;color:var(--ink)">Termômetro da família: média ${wkAvg(f).toFixed(1)} na primeira semana registrada e ${wkAvg(l).toFixed(1)} na mais recente (escala de 1 a 5).</p>`:'<p class="sub" style="margin-top:10px">Responda o termômetro semanal na aba Evolução para ver a comparação.</p>'}</div>
  <div class="card"><h3>Celebrar</h3><label>Do que vocês se orgulham neste ciclo?<textarea id="rvO" maxlength="600" placeholder="A gente conseguiu..."></textarea></label><p class="base" style="margin-top:6px">Ideia: contem isso juntos no jantar. A conquista é da família, não de um filho contra o outro.</p></div>
  <div class="card"><h3>Próximo ciclo</h3><div style="display:grid;gap:8px;margin-top:8px">${[['continuar','Continuar com o mesmo foco'],['novo','Escolher um novo foco'],['pausa','Fazer uma pausa e só manter a rotina']].map(([v,n],i)=>`<label class="opt"><input type="radio" name="rvD" value="${v}" ${i?'':'checked'}>${n}</label>`).join('')}</div>
  <label style="margin-top:10px">Novo foco<select id="rvF">${SITUACOES.map(s=>`<option value="${s.id}" ${s.id===S.familia.prioridade?'selected':''}>${esc(s.t)}</option>`).join('')}</select></label>
  <button class="btn" id="rvOk" style="margin-top:12px">Guardar revisão</button></div>
- ${S.revisoes.length?`<div class="card"><h3>Revisões anteriores</h3>${S.revisoes.map(r=>`<p class="sub"><b>${r.d.split('-').reverse().join('/')}</b> · ${esc(r.o||'')}</p>`).join('')}</div>`:''}`,b=>{b.querySelector('#rvOk').onclick=()=>{const d=b.querySelector('input[name=rvD]:checked').value;S.revisoes.unshift({d:dk(),o:$('rvO').value.trim(),dec:d,foco:$('rvF').value});if(d==='novo')S.familia.prioridade=$('rvF').value;save();toast('Revisão guardada. Novo ciclo começa hoje.');d==='novo'?openSit($('rvF').value):openJornada()}})}
+ ${S.revisoes.length?`<div class="card"><h3>Revisões anteriores</h3>${S.revisoes.map(r=>`<p class="sub"><b>${r.d.split('-').reverse().join('/')}</b> · ${esc(r.o||'')}</p>`).join('')}</div>`:''}`,b=>{b.querySelector('[data-retro]').onclick=()=>openRetro();b.querySelector('#rvOk').onclick=()=>{const d=b.querySelector('input[name=rvD]:checked').value;S.revisoes.unshift({d:dk(),o:$('rvO').value.trim(),dec:d,foco:$('rvF').value});if(d==='novo')S.familia.prioridade=$('rvF').value;save();toast('Revisão guardada. Novo ciclo começa hoje.');d==='novo'?openSit($('rvF').value):openJornada()}})}
+
+
+/* ---------- Retrospectiva: Nossos 30 dias ---------- */
+function retroDados(){const D=[...Array(30)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-i);return dk(x)}),inD=d=>D.includes(d);
+ const r={con:S.mom.filter(m=>m.t==='pos'&&inD(m.d)).length,esp:D.filter(d=>S.special[d]&&Object.values(S.special[d]).some(Boolean)).length,
+  mis:S.missoesFeitas.filter(m=>inD(m.d)),pau:S.respira.filter(m=>inD(m.d)).length,
+  pIni:S.planos.filter(p=>inD(p.start)),pFim:S.planos.filter(p=>p.st==='concluido'&&p.fim&&inD(p.fim)),
+  melh:S.planos.flatMap(p=>Object.entries(p.acomp).filter(([d,a])=>(a.s==='pouco'||a.s==='bem')&&(!a.d||inD(a.d)))).length,
+  dia:S.diario.filter(x=>inD(x.d)).slice().reverse(),
+  sem:Object.keys(S.semanal).filter(w=>dayDiff(w)<=34).sort()};
+ r.total=r.con+r.esp+r.mis.length+r.pau+r.pIni.length+r.pFim.length+r.dia.length;return r}
+function retroStats(r){return [['Momentos de conexão',r.con],['Dias com tempo especial',r.esp],['Missões fora da tela',r.mis.length],['Pausas com o Respira',r.pau],['Planos começados',r.pIni.length],['Planos concluídos',r.pFim.length],['Acompanhamentos com melhora',r.melh]].filter(x=>x[1]>0)}
+function openRetro(){const r=retroDados(),foco=sitOf(S.familia.prioridade),st=retroStats(r);
+ const misTop=Object.entries(r.mis.reduce((o,m)=>{const x=MISSOES.find(y=>y[0]===m.id);if(x){const t=misObj(x).t;o[t]=(o[t]||0)+1}return o},{})).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const w0=r.sem[0],w1=r.sem[r.sem.length-1],a0=w0&&wkAvg(w0),a1=w1&&wkAvg(w1);
+ if(r.total<3){openX('Nossos 30 dias',`<div class="ahero"><h2>Nossos 30 dias</h2><p>Aqui vocês vão ver o caminho da família no último mês, só com o que vocês mesmos registraram.</p></div>
+  <div class="card"><h3>Ainda há poucos registros</h3><p class="sub" style="color:var(--ink)">Nos últimos 30 dias o app tem ${r.total} registro${r.total===1?'':'s'}. Para a retrospectiva fazer sentido, use por alguns dias: marque momentos de conexão, faça o tempo especial, conclua missões no Modo filho e escreva no diário da Minha jornada.</p><p class="base" style="margin-top:8px">O app não inventa números: ele só mostra o que aconteceu de verdade.</p></div>
+  <button class="btn" data-jor>Ir para Minha jornada</button>`,b=>b.querySelector('[data-jor]').onclick=openJornada);return}
+ openX('Nossos 30 dias',`<div class="ahero"><h2>Nossos 30 dias</h2><p>O caminho da família no último mês, com o que vocês registraram. Sem notas e sem comparar ninguém: só vocês com vocês mesmos.</p></div>
+ ${foco?`<div class="card"><h3>O foco que vocês escolheram</h3><p>${esc(foco.t)}</p></div>`:''}
+ <div class="card"><h3>O que aconteceu</h3><div class="g2" style="margin-top:10px">${st.map(x=>`<div class="stat"><div><small>${x[0]}</small><b>${x[1]}</b></div></div>`).join('')}</div>
+  ${misTop.length?`<p class="sub" style="margin-top:10px">Missões preferidas: ${misTop.map(x=>esc(x[0])).join(', ')}.</p>`:''}
+  ${a0!=null&&a1!=null&&w0!==w1?`<p class="sub" style="margin-top:8px;color:var(--ink)">Termômetro da família: ${a0.toFixed(1)} na primeira semana do período e ${a1.toFixed(1)} na mais recente (de 1 a 5).</p>`:''}</div>
+ ${r.dia.length?`<div class="card"><h3>Nas suas palavras</h3>${r.dia.length>1?`<p class="sub">No começo do mês você escreveu:</p><p class="rsquote">"${esc(r.dia[0].t)}"</p><p class="sub" style="margin-top:8px">Mais recentemente:</p><p class="rsquote">"${esc(r.dia[r.dia.length-1].t)}"</p>`:`<p class="rsquote">"${esc(r.dia[0].t)}"</p>`}</div>`:''}
+ <div class="card"><h3>Para o próximo mês</h3><label>O que você quer levar para o próximo mês?<textarea id="rtT" maxlength="400" placeholder="Quero continuar..."></textarea></label><button class="btn" id="rtOk" style="margin-top:10px">Guardar</button>
+  ${S.retros.length?`<p class="sub" style="margin-top:10px">Antes você escreveu (${S.retros[0].d.split('-').reverse().join('/')}): "${esc(S.retros[0].t)}"</p>`:''}</div>
+ <div class="card"><h3>Guardar como imagem</h3><p class="sub">A imagem mostra só os números do mês. Não leva nomes, fotos nem o que você escreveu, então pode ser compartilhada.</p><button class="btn soft" id="rtImg" style="margin-top:8px">Gerar imagem</button><p class="base" id="rtM"></p></div>`,b=>{
+  b.querySelector('#rtOk').onclick=()=>{const v=$('rtT').value.trim();if(!v)return;S.retros.unshift({d:dk(),t:v});save();toast('Guardado. Bom próximo mês!');openRetro()};
+  b.querySelector('#rtImg').onclick=()=>retroImg(st)})}
+async function retroImg(st){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),cs=getComputedStyle(document.documentElement),pri=cs.getPropertyValue('--pri').trim()||'#5b5bf0',pd=cs.getPropertyValue('--priD').trim()||'#3b3bb0';
+ const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,pri);g.addColorStop(1,pd);x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.fillStyle='#ffd166';x.beginPath();x.arc(930,170,90,0,7);x.fill();x.fillStyle='#ffffff';x.font='600 40px system-ui,sans-serif';x.fillText('Tempo Bom',90,150);
+ x.font='800 96px system-ui,sans-serif';x.fillText('Nossos 30 dias',90,290);x.font='400 38px system-ui,sans-serif';x.globalAlpha=.85;x.fillText('O caminho da nossa família no último mês',90,355);x.globalAlpha=1;
+ st.slice(0,6).forEach(([t,n],i)=>{const cx=90+(i%2)*470,cy=440+Math.floor(i/2)*250;x.fillStyle='rgba(255,255,255,.14)';x.beginPath();x.roundRect?x.roundRect(cx,cy,430,210,32):x.rect(cx,cy,430,210);x.fill();x.fillStyle='#fff';x.font='800 92px system-ui,sans-serif';x.fillText(String(n),cx+36,cy+110);x.font='500 32px system-ui,sans-serif';x.fillText(t,cx+36,cy+170)});
+ x.font='400 30px system-ui,sans-serif';x.globalAlpha=.8;x.fillText('Sem notas e sem comparações: só nós com nós mesmos.',90,1270);x.globalAlpha=1;
+ const blob=await new Promise(r=>c.toBlob(r,'image/png')),filename=`nossos-30-dias-${dk()}.png`,M=$('rtM');
+ try{const f=new File([blob],filename,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Nossos 30 dias'});M.textContent='Imagem pronta.';return}}catch(e){if(e&&e.name==='AbortError')return}
+ if(dlNs){try{await dlNs.save({filename,data:blob});M.textContent='Imagem salva.'}catch(e){M.textContent='A imagem não foi salva. Tente de novo.'}return}
+ if(window.claude){M.textContent='Nesta visualização o download não está disponível. Abra o app instalado ou no navegador.';return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();M.textContent='Imagem salva nos downloads.'}
 
 /* ---------- onboarding e Mapa da Família ---------- */
 const MOMENTOS=['Ao acordar','Saída para a escola','Refeições','Hora da lição','Desligar as telas','Banho','Hora de dormir','Fins de semana'];
@@ -1629,10 +1731,11 @@ const VIEWS=['inicio','evolucao','tarefas','agenda','metas','perfil','pais','fil
 let show=false;
 function go(v){if(show){const p=$('p-'+v);if(!p)return;p.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});p.classList.add('flash');setTimeout(()=>p.classList.remove('flash'),900)}else location.hash=v}
 function route(){
- if(show){document.querySelectorAll('[data-p]').forEach(p=>p.hidden=false);return}
+ if(show){document.querySelectorAll('[data-p]').forEach(p=>p.hidden=false);$('respBtn').hidden=false;return}
  let v=location.hash.slice(1);if(!VIEWS.includes(v))v=S.started?'inicio':'boasvindas';
  if(v!=='boasvindas'&&!S.started){S.started=true;save()}
  document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.id!=='p-'+v);
+ $('respBtn').hidden=v==='boasvindas'||v==='filho';
  if(v!=='boasvindas'&&!S.familia.feito&&$('fX').hidden)setTimeout(()=>{if(!S.familia.feito&&$('fX').hidden&&!show)onboarding()},0);
 }
 function layout(){

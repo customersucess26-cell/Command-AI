@@ -24,9 +24,17 @@ Todo o conteúdo abaixo está marcado no app como "Rascunho editorial: aguarda r
 | Orientações do check-in emocional (criança e adulto) | 5 | `index.html` → `MOODS` |
 | Roteiros de reparação, elogio e reunião de família | — | `index.html` → `REPAIR`, `PRAISE` |
 
+## Prioridade 2b: conteúdo novo (21/12/2026)
+
+| Item | Arquivo | O que revisar |
+|---|---|---|
+| 7 situações novas: dormir, medo, separacao, irmaonovo, luto, esgotado, bullying | `situacoes.js` | Texto, faixas etárias, sinais de quando procurar ajuda. **Luto não tem referência verificada.** |
+| Respira: frases e as 6 leituras de "o que ele pode estar tentando dizer" | `index.html` → `RS_OPS` | Adequação das frases e das técnicas sugeridas |
+| Leis 13.185/2015 e 14.811/2024 | `ciencia.js` → `REFS` | Conferir números, datas e o texto citado |
+
 ## Prioridade 3: referências
 
-- 29 referências marcadas "citada de memória, a conferir" e 2 "indicada pelo projeto, a conferir" (lista completa em `CIENCIA.md`). Conferir autores, título, revista, ano e identificador.
+- 31 referências marcadas "citada de memória, a conferir" e 2 "indicada pelo projeto, a conferir" (lista completa em `CIENCIA.md`). Conferir autores, título, revista, ano e identificador.
 - PMID 35790649 (indicado pelo projeto) não pôde ser confirmado nesta revisão.
 - O número do decreto que regulamenta o ECA Digital não foi confirmado e não aparece no app.
 

@@ -10,7 +10,7 @@
 
 **Entender e orientar**
 - Espaço dos pais em 4 áreas: Preciso de ajuda agora, Orientadora com IA, Almanaque e Minha jornada.
-- Central de situações: 16 situações, filtros por 5 faixas etárias e 7 temas, busca com sinônimos.
+- Central de situações: 23 situações, filtros por 5 faixas etárias e 7 temas, busca com sinônimos.
 - Cada situação com 8 blocos e plano prático (objetivo, frequência, passos com o que o adulto faz, o que o filho faz e a atividade, progresso e ajuste).
 - Almanaque em 8 partes por técnica, nível de evidência revisado, referências com selo de conferência, busca com sinônimos e botão Salvar.
 - Protocolo de segurança sem IA: 7 categorias de risco, roteiro do que fazer e contatos brasileiros com botão de ligar.
@@ -57,3 +57,10 @@
 
 - **Pronto:** Minha IA (chave do cliente para Claude, ChatGPT ou Gemini, com teste de conexão e botão para apagar a chave) e assistente grátis que responde com o conteúdo do app. Testados (o teste da chave usa resposta simulada da API, sem chave real).
 - **Depende do cliente:** ter uma chave de API com faturamento ativo. Os nomes de modelo sugeridos (gpt-4o-mini, gemini-2.5-flash) podem mudar; o campo Modelo é editável.
+
+## Atualização: Respira, Nossos 30 dias e 7 situações novas
+
+- **Pronto:** botão **Respira** fixo em todas as telas dos adultos (fica escondido no Modo filho e na capa): pausa, 1 minuto de respiração guiada, a pergunta "o que ele pode estar tentando me dizer?" com sugestão de técnica, e atalhos para reparar ("Já gritei") e para "Estou esgotado". Cada pausa fica registrada só no aparelho.
+- **Pronto:** **Nossos 30 dias** (Perfil, Minha jornada e Revisão do ciclo): mostra só o que a família registrou no mês. Com menos de 3 registros, a tela diz isso em vez de mostrar números. A imagem para compartilhar leva só os números do mês, sem nomes, fotos ou textos.
+- **Pronto:** 7 situações novas (agora são 23): hora de dormir, medo e ansiedade, separação dos pais, chegada de irmão, luto, pais esgotados e bullying (quem sofre e quem pratica).
+- **Pendente:** revisão profissional das 7 situações e das frases do Respira. A situação de luto não tem referência verificada e diz isso na tela. As leis 13.185/2015 e 14.811/2024 entraram marcadas "a conferir".

@@ -1,6 +1,6 @@
 # Base científica e bibliografia
 
-Revisão de 20/12/2026. Fonte de dados: `ciencia.js` (o app lê dali).
+Revisão de 21/12/2026. Fonte de dados: `ciencia.js` (o app lê dali).
 
 ## Como classificamos a evidência
 
@@ -60,7 +60,7 @@ Total: Emergente 10, Robusta 8, Moderada 14, Insuficiente 1.
 - **Meu filho não quer estudar**: técnicas ost, flagra, escada; referências abikoff2013, mueller1998.
 - **Meu filho não ajuda em casa**: técnicas flagra, comandos, cps; referências ryan2000, kaminski2008.
 - **Meu filho não aceita limites**: técnicas kazdin, comandos, pausa, cps, piramide; referências oms2022, thomas2017, menting2013, sanders2014, pmt35790649.
-- **Meu filho mente**: técnicas flagra, reparo, cps; referências nenhuma específica (orientação por princípios gerais).
+- **Meu filho mente**: técnicas flagra, reparo, cps; sem referência específica verificada (aguarda revisão profissional).
 - **Meus filhos brigam o tempo todo**: técnicas pride, cps, flagra; referências oms2022.
 - **Meu filho está muito irritado**: técnicas 3rs, coaching, janela, tipp; referências havighurst2010, lieberman2007, aasm2016.
 - **Meu filho parece triste ou isolado**: técnicas ativacao, validacao, abft; referências martin2019, diamond2010.
@@ -69,6 +69,13 @@ Total: Emergente 10, Robusta 8, Moderada 14, Insuficiente 1.
 - **Não sei como conversar sobre certos assuntos**: técnicas validacao, oars, separacao; referências oms2022, amato2001.
 - **Meu adolescente está com problemas com amigos**: técnicas validacao, oars, solucao; referências mccauley2018, jensen2011.
 - **Não sei como conversar sobre redes sociais e segurança digital**: técnicas midia, oars, meio; referências aap2026, sbp2024, ecaDigital.
+- **A hora de dormir virou uma batalha**: técnicas passe, 3rs, midia; referências aasm2016, oms2019, friman1999, sbp2024.
+- **Meu filho tem muito medo ou ansiedade**: técnicas space, escada, preocupa, validacao; referências lebowitz2020, walkup2008.
+- **Estamos nos separando: como ajudar meu filho**: técnicas separacao, validacao, reparo; referências amato2001.
+- **Vai chegar (ou chegou) um irmãozinho**: técnicas pride, flagra, validacao; referências eyberg2011.
+- **Morreu alguém importante: como falar com meu filho**: técnicas validacao, coaching, trauma; sem referência específica verificada (aguarda revisão profissional).
+- **Estou esgotado e sem paciência**: técnicas autocomp, 3rs, reparo; referências neff2015, oms2022.
+- **Bullying: meu filho sofre ou pratica**: técnicas validacao, solucao, oars; referências lei13185, lei14811.
 
 ## Bibliografia
 
@@ -118,9 +125,11 @@ Legenda da coluna Conferência: **b** = conferida nesta revisão; **p** = indica
 | duckworth2013 | Ensaio clínico pequeno | Duckworth AL, Kirby TA, Gollwitzer A, Oettingen G. From fantasy to action: mental contrasting with implementation intentions (MCII) improves academic performance in children. Soc Psychol Personal Sci. 2013;4(6):745-753. | citada de memória, A CONFERIR | — |
 | eyberg2011 | Protocolo | Eyberg SM, Funderburk B. Parent-Child Interaction Therapy Protocol. PCIT International; 2011. | citada de memória, A CONFERIR | — |
 | lgpd | Lei | Brasil. Lei nº 13.709/2018 (Lei Geral de Proteção de Dados), art. 14: tratamento de dados de crianças e adolescentes. | citada de memória, A CONFERIR | [abrir](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) |
+| lei13185 | Lei | Brasil. Lei nº 13.185, de 6 de novembro de 2015. Institui o Programa de Combate à Intimidação Sistemática (Bullying). | citada de memória, A CONFERIR | [abrir](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13185.htm) |
+| lei14811 | Lei | Brasil. Lei nº 14.811, de 12 de janeiro de 2024. Medidas de proteção à criança e ao adolescente contra a violência nos estabelecimentos educacionais; inclui a intimidação sistemática no Código Penal. | citada de memória, A CONFERIR | [abrir](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14811.htm) |
 | ecaDigital | Lei | Brasil. Lei nº 15.211/2025 (ECA Digital), em vigor desde 17/03/2026; fiscalização pela ANPD. Conferir o decreto regulamentador no Planalto. | conferida nesta revisão | [abrir](https://www12.senado.leg.br/noticias/materias/2026/03/17/eca-digital-para-protecao-on-line-de-criancas-e-adolescentes-entra-em-vigor) |
 
-Total: 43 referências. conferida nesta revisão: 12; indicada pelo projeto, a conferir: 2; citada de memória, A CONFERIR: 29.
+Total: 45 referências. conferida nesta revisão: 12; indicada pelo projeto, a conferir: 2; citada de memória, A CONFERIR: 31.
 
 **Antes de publicar nas lojas**, todas as referências marcadas como "a conferir" precisam ser checadas por um profissional (título, autores, revista, ano, DOI ou PMID). Nenhum DOI foi inventado: onde não havia certeza, ele foi omitido.
 

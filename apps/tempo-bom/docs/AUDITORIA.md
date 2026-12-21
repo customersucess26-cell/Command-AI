@@ -48,7 +48,7 @@ Data: 20/12/2026. Arquivo de trabalho: `tempo-bom-completo.html`, gerado a parti
 ## 3. Problemas que continuam (não escondidos)
 
 - **Conteúdo clínico ainda é rascunho editorial.** Situações, técnicas, roteiros de risco e textos do onboarding precisam de revisão por psicólogo e pediatra antes de publicar (lista em `REVISAO-PROFISSIONAL.md`).
-- **29 das 43 referências foram citadas de memória** e estão marcadas "a conferir" no próprio app.
+- **31 das 45 referências foram citadas de memória** e estão marcadas "a conferir" no próprio app.
 - **Detecção de risco por palavras** perde frases indiretas e pode dar falso alarme. Ela complementa, não substitui, o julgamento do adulto.
 - **Dados só no aparelho:** trocar de celular exige exportar e importar. Sem sincronização entre os responsáveis.
 - **Sem notificações push reais**: os lembretes aparecem quando o app é aberto.

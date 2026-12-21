@@ -7,7 +7,7 @@ apps/tempo-bom/
   index.html        telas, estilos e lógica principal (sem framework, sem build)
   almanaque.js      33 técnicas + plano de 4 semanas
   ciencia.js        níveis de evidência, bibliografia, metadados editoriais, contatos e palavras de risco
-  situacoes.js      16 situações (8 blocos + plano) e faixas etárias
+  situacoes.js      23 situações (8 blocos + plano) e faixas etárias
   missoes.js        50 missões do Modo filho
   sw.js, manifest.json, icone.svg, capa2.jpg, arvore.jpg   PWA
   build.py          gera ../tempo-bom-completo.html (arquivo único)
