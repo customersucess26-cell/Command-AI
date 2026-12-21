@@ -72,6 +72,10 @@ TESTE NO CELULAR (5 minutos)
 - Mande o link do site para você mesmo no WhatsApp e veja se aparece a foto da capa.
 
 PARA ATUALIZAR DEPOIS
+- Site inteiro (zip novo): no Gerenciador de Arquivos, abra a pasta do site, selecione TUDO que
+  está dentro dela e apague. Envie o zip novo, clique com o botão direito > Extrair e apague o
+  zip. Depois use "Limpar cache" no hPanel (se houver) e abra o site numa aba anônima.
+  O zip já força o navegador a baixar os arquivos novos (cada arquivo leva um ?v= no endereço).
 - Preços, peças e textos (assets/loja.js): envie o arquivo novo por cima do antigo. Vale na
   hora para todo mundo.
 - Fotos: envie com o mesmo nome por cima. Quem já visitou o site pode ver a foto antiga por até
