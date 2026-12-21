@@ -211,6 +211,19 @@ body.inicio-on .topo:not(.rolou) { background: transparent; }
 .hero-fundo { position: absolute; inset: 0; z-index: -1; background: #EFE3D3; }
 /* em telas mais estreitas que a foto, a sobra sai da esquerda (lisa) e a modelo fica inteira à direita */
 .hero-fundo img.principal { object-position: 10% 30%; animation: aproxima 1.8s var(--ease) both; }
+/* tela mais larga que a foto (monitor largo, janela baixa): em vez de ampliar e cortar a cabeça,
+   a foto cabe inteira na altura, encostada à direita, e se funde à esquerda na cor da parede dela */
+@media (min-aspect-ratio: 16/9) and (min-width: 721px) {
+  .hero-fundo { background: #F1D3BB; }
+  .hero-fundo img.principal {
+    left: auto; right: 0; width: auto; height: 100%; aspect-ratio: 1672 / 941; object-position: 100% 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%);
+    mask-image: linear-gradient(90deg, transparent, #000 28%);
+  }
+  /* com a foto encostada à direita, o cabelo da modelo pode passar atrás dos ícones do topo:
+     um círculo marfim discreto mantém busca, favoritos e sacola sempre visíveis */
+  body.inicio-on .topo:not(.rolou) .ico { background: radial-gradient(circle, rgba(251, 247, 241, .82) 0 17px, transparent 17.5px); }
+}
 .hero-texto { margin-left: clamp(0px, 4.8vw, 80px); padding: 24px 0 40px; }
 .hero-chapeu {
   display: flex; align-items: center; gap: 28px; width: max-content;
