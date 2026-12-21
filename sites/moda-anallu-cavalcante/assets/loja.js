@@ -24,6 +24,15 @@ window.LOJA = {
   whatsapp: '5500000000000',
   email: '',               /* ex.: contato@anallucavalcante.com.br (vazio = não aparece) */
   cnpj: '',                /* ex.: 12.345.678/0001-90 (vazio = não aparece no rodapé) */
+  /* Usados pelo atendimento (chat). Vazio = o chat manda a cliente perguntar no WhatsApp. */
+  endereco: '',            /* ex.: 'Rua X, 123, Boa Viagem, Recife/PE' */
+  horario: '',             /* ex.: 'de segunda a sábado, das 9h às 18h' */
+
+  /* ATENDIMENTO COM IA (opcional, para o futuro). Vazio = o chat do site responde sozinho,
+     com as regras e o catálogo deste arquivo, sem custo. Para ligar uma IA, cole aqui o
+     endereço do Chat Trigger do n8n (ver LEIA-ME). Se a IA não responder, o chat volta
+     a responder sozinho. */
+  chatbot: '',
 
   /* Medição de visitas e anúncios. Vazio = desligado.
      Só carregam depois que a cliente aceita no aviso de cookies (LGPD). */

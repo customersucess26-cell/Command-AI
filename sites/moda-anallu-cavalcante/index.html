@@ -301,10 +301,39 @@
   </div>
 </footer>
 
-<!-- WhatsApp flutuante -->
-<a class="whats-flut link-whats" href="#" data-whats="Olá! Vim pelo site e gostaria de ajuda para escolher uma peça." aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
-</a>
+<!-- Atendimento: chat que tira dúvidas na hora e passa a conversa para o WhatsApp da loja -->
+<button class="chat-abrir" id="chatAbrir" type="button" aria-controls="chat" aria-expanded="false" aria-label="Abrir o atendimento">
+  <svg class="chat-ico-abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5h15v10.5H10l-4.5 3.8v-3.8h-1z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg>
+  <svg class="chat-ico-fechar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  <span class="chat-abrir-txt" aria-hidden="true">Tire sua dúvida</span>
+</button>
+<div class="chat-convite" id="chatConvite" hidden>
+  <button class="chat-convite-txt" id="chatConviteAbrir" type="button"></button>
+  <button class="chat-convite-x" id="chatConviteX" type="button" aria-label="Dispensar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<section class="chat" id="chat" role="dialog" aria-labelledby="chatTitulo" aria-describedby="chatSub" tabindex="-1" hidden>
+  <header class="chat-cab">
+    <svg class="logo-ac" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><text x="50" y="58" text-anchor="middle" class="logo-ac-ini">AC</text><text x="50" y="75" text-anchor="middle" class="logo-ac-nome">Anallu Cavalcante</text></svg>
+    <div class="chat-cab-txt">
+      <h2 id="chatTitulo">Atendimento</h2>
+      <p id="chatSub">Assistente virtual da loja. Responde na hora.</p>
+    </div>
+    <button class="ico chat-x" id="chatFechar" type="button" aria-label="Fechar o atendimento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <div class="chat-msgs" id="chatMsgs" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div class="chat-pe">
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <label class="sr" for="chatCampo">Escreva sua pergunta</label>
+      <input id="chatCampo" type="text" maxlength="300" placeholder="Escreva sua dúvida" enterkeyhint="send">
+      <button class="chat-enviar" type="submit" aria-label="Enviar pergunta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <a class="chat-whats" id="chatWhats" href="#" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+      <span>Prefere falar com uma pessoa? <b>Continuar no WhatsApp</b></span>
+    </a>
+  </div>
+</section>
 
 <!-- Fundo dos painéis -->
 <div class="veu" id="veu" hidden></div>

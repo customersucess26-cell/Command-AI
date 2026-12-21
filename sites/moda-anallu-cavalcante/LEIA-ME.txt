@@ -39,12 +39,27 @@ O QUE TEM
 - Sacola com barra de frete grátis, cupom de 1ª compra (BEMVINDA10)
 - Checkout com CEP automático (ViaCEP) que envia o pedido pronto pelo WhatsApp
 - Tabela de medidas, trocas, entrega, pagamento, privacidade (LGPD), aviso de cookies
+- Atendimento (chat) no canto da tela, no lugar do antigo botão do WhatsApp. Funciona sem
+  servidor e sem custo: responde com os dados do próprio site. Sabe:
+  . o tamanho pelas medidas (busto, cintura, quadril) ou pela numeração ("visto 40"), e marca
+    o tamanho na página da peça com um toque
+  . achar peças pelo jeito que a cliente escreve ("vestido vermelho até 300", "algo para
+    casamento", "calça preta", "tem para o frio?") e mostrar com foto e preço
+  . frete (e quanto falta para o frete grátis com a sacola dela), prazo, trocas, pagamento,
+    cupom, embalagem de presente e o que combina com a peça aberta
+  . quando não sabe, ou quando a cliente quer falar com alguém, passa para o WhatsApp da loja
+    com o resumo da conversa: o que ela perguntou, as peças que interessaram e o tamanho dela
+  As regras que ele usa são as mesmas das páginas de informação (frete, trocas, pagamento,
+  medidas): mudou lá, muda no chat. Ele se apresenta como assistente virtual e não inventa:
+  sobre tecido, forro, estoque e outros detalhes, manda a cliente para a equipe.
+  Uma vez por visita, depois de 20 segundos, aparece um convite curto ao lado do botão
 
 O QUE TROCAR ANTES DE PUBLICAR (assets/loja.js)
 - demonstracao: false
 - whatsapp: número com 55 + DDD (com o número certo, os botões abrem o WhatsApp de verdade)
 - email, cnpj (vazios não aparecem no site)
 - metaPixel e googleAnalytics: os IDs da conta da loja (vazios = desligados)
+- endereco e horario: se a loja tiver ponto físico (vazios = o chat manda perguntar no WhatsApp)
 - DEPOIMENTOS: depoimentos reais, com autorização das clientes, sem o exemplo: true
 - produtos: nome, preço, cores, tamanhos
 - VITRINE: quais peças aparecem em Destaques, Lançamentos e Mais vendidos (ids)
@@ -74,6 +89,18 @@ SEGURANÇA
 - Nenhum dado de cartão é digitado no site. O pagamento vai por link seguro (Mercado Pago,
   PagSeguro, InfinitePay) ou PIX pelo WhatsApp.
 - Preços sempre recalculados a partir do catálogo (a sacola salva não altera preço)
+
+ATENDIMENTO COM IA (para quando a loja quiser investir; hoje fica desligado)
+- O chat já sabe conversar com uma IA no n8n: é só colar em assets/loja.js, no campo chatbot, o
+  endereço do Chat Trigger do n8n (modo "Embedded Chat"). Sem resposta da IA em 25 segundos, ou
+  com o n8n fora do ar, o chat volta a responder sozinho, sem a cliente perceber.
+- Junto com cada pergunta o site manda para o n8n as regras da loja, o catálogo (nome, preço,
+  cores, tamanhos e o link de cada peça) e a página em que a cliente está. Peça à IA para
+  indicar peças com o link #peca/...: o chat mostra a foto e o preço da peça.
+- Para ligar, também é preciso liberar o endereço do n8n na regra de segurança (CSP): em
+  connect-src, no index.html (meta Content-Security-Policy), no .htaccess e no _headers.
+- Custos: o n8n roda num servidor próprio (VPS, a partir de uns R$ 25 a R$ 40 por mês) e a IA
+  cobra por mensagem. Defina um limite de gasto mensal na conta da IA.
 
 PRÓXIMO PASSO (se quiser checkout automático com cartão)
 - Ligar os produtos a Nuvemshop, Yampi ou Mercado Pago Checkout Pro e trocar o botão

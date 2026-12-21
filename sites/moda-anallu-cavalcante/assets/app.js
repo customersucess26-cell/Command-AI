@@ -48,6 +48,9 @@
   var numWhats = String(L.whatsapp || '').replace(/\D/g, '');
   var semWhats = numWhats.length < 12 || /^55?0+$/.test(numWhats);
   function linkWhats(msg) { return 'https://wa.me/' + String(L.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg); }
+  /* endereço do atendimento com IA no n8n (loja.js, chatbot). Só https; http apenas no próprio computador, para testes */
+  var urlIA = String(L.chatbot || '').trim();
+  if (!/^(https:\/\/[^\s/]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)\/\S*$/.test(urlIA)) urlIA = '';
 
   /* ---------- medição: Pixel da Meta e Google Analytics 4 ----------
      Só carregam com o ID preenchido em loja.js E depois que a cliente aceita no aviso de cookies. */
@@ -505,8 +508,8 @@
     aberto = $('#' + id); focoAntes = document.activeElement;
     aberto.hidden = false; $('#veu').hidden = false;
     document.body.classList.add('travado');
-    var f = aberto.querySelector('input,button:not([data-fechar]),[href]');
-    setTimeout(function () { (f || aberto).focus({ preventScroll: true }); }, 60);
+    var f = aberto.querySelector('input,button:not([data-fechar]),[href]'), painel = aberto;
+    setTimeout(function () { if (!painel.hidden) (f || painel).focus({ preventScroll: true }); }, 60);
   }
   function fecharPainel(trocando) {
     if (!aberto) return;
@@ -939,15 +942,30 @@
     ok.appendChild(el('code', { text: L.cupomBoasVindas.codigo })); ok.append(' na sacola.');
   });
 
-  /* ---------- páginas de informação ---------- */
+  /* ---------- páginas de informação ----------
+     As regras da loja ficam escritas uma vez só, aqui: as páginas de informação, o chat e a IA do
+     atendimento (n8n) leem destes mesmos textos. */
+  var MEDIDAS = [ /* tamanho, busto, cintura, quadril (cm, de-até) */
+    ['PP', [80, 84], [62, 66], [88, 92]], ['P', [85, 89], [67, 71], [93, 97]], ['M', [90, 95], [72, 77], [98, 103]],
+    ['G', [96, 101], [78, 83], [104, 109]], ['GG', [102, 108], [84, 90], [110, 116]]
+  ];
+  var REGRA = {
+    postagem: 'Pedidos com pagamento aprovado até 14h são postados no mesmo dia útil. Envio por Correios ou transportadora, com código de rastreio pelo WhatsApp.',
+    frete: 'Frete grátis para compras acima de ' + brl(L.freteGratisAcima) + '.',
+    trocaPrazo: 'Você tem até 7 dias corridos após o recebimento para trocar ou devolver (art. 49 do Código de Defesa do Consumidor).',
+    trocaGratis: 'A primeira troca de cada pedido é por nossa conta. A peça deve estar sem uso, com etiqueta.',
+    trocaComo: 'Chame no WhatsApp com o código do pedido e enviamos as instruções de postagem.',
+    pagamento: 'PIX com ' + L.descontoPix + '% de desconto, cartão de crédito em até ' + L.parcelasSemJuros + 'x sem juros (parcela mínima de ' + brl(L.parcelaMinima) + ') e boleto.',
+    pagSeguro: 'Nenhum dado de cartão é digitado neste site. O pagamento é feito por link seguro do processador de pagamentos ou por PIX, enviado pelo nosso atendimento.'
+  };
   var INFO = {
     medidas: ['Tabela de medidas', [['p', 'Medidas do corpo em centímetros. Na dúvida entre dois tamanhos, chame no WhatsApp que ajudamos você.'],
-      ['table', [['Tam.', 'Busto', 'Cintura', 'Quadril'], ['PP', '80-84', '62-66', '88-92'], ['P', '85-89', '67-71', '93-97'], ['M', '90-95', '72-77', '98-103'], ['G', '96-101', '78-83', '104-109'], ['GG', '102-108', '84-90', '110-116']]]]],
-    trocas: ['Trocas e devoluções', [['p', 'Você tem até 7 dias corridos após o recebimento para trocar ou devolver (art. 49 do Código de Defesa do Consumidor).'], ['h3', 'Primeira troca grátis'], ['p', 'A primeira troca de cada pedido é por nossa conta. A peça deve estar sem uso, com etiqueta.'], ['h3', 'Como solicitar'], ['p', 'Chame no WhatsApp com o código do pedido e enviamos as instruções de postagem.']]],
-    entrega: ['Prazos de entrega', [['p', 'Pedidos com pagamento aprovado até 14h são postados no mesmo dia útil. Envio por Correios ou transportadora, com código de rastreio pelo WhatsApp.'], ['p', 'Frete grátis para compras acima de ' + brl(L.freteGratisAcima) + '.']]],
-    pagamento: ['Formas de pagamento', [['p', 'PIX com ' + L.descontoPix + '% de desconto, cartão de crédito em até ' + L.parcelasSemJuros + 'x sem juros (parcela mínima de ' + brl(L.parcelaMinima) + ') e boleto.'], ['h3', 'Segurança'], ['p', 'Nenhum dado de cartão é digitado neste site. O pagamento é feito por link seguro do processador de pagamentos ou por PIX, enviado pelo nosso atendimento.']]],
+      ['table', [['Tam.', 'Busto', 'Cintura', 'Quadril']].concat(MEDIDAS.map(function (m) { return [m[0], m[1].join('-'), m[2].join('-'), m[3].join('-')]; }))]]],
+    trocas: ['Trocas e devoluções', [['p', REGRA.trocaPrazo], ['h3', 'Primeira troca grátis'], ['p', REGRA.trocaGratis], ['h3', 'Como solicitar'], ['p', REGRA.trocaComo]]],
+    entrega: ['Prazos de entrega', [['p', REGRA.postagem], ['p', REGRA.frete]]],
+    pagamento: ['Formas de pagamento', [['p', REGRA.pagamento], ['h3', 'Segurança'], ['p', REGRA.pagSeguro]]],
     sobre: ['Sobre a marca', [['p', L.nome + ' nasceu da vontade de vestir mulheres reais com elegância, conforto e personalidade. Cada peça é escolhida a dedo, pensando em caimento, tecido e versatilidade.']]],
-    privacidade: ['Política de privacidade', [['p', 'Tratamos seus dados conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).'], ['h3', 'O que coletamos'], ['p', 'Nome, telefone e endereço informados no pedido, usados só para entregar sua compra e falar com você sobre ela.'], ['h3', 'Onde fica'], ['p', 'Sua sacola e seus dados de entrega ficam salvos apenas no seu próprio navegador, para agilizar a próxima compra. Você pode apagá-los limpando os dados do site.'], ['h3', 'Seus direitos'], ['p', 'Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento ' + (dadoReal(L.email) ? 'pelo e-mail ' + L.email : 'pelo WhatsApp da loja') + '.']].concat(temMedicao ? [['h3', 'Cookies de medição'], ['p', 'Com a sua permissão no aviso de cookies, usamos o Pixel da Meta e o Google Analytics para contar as visitas e mostrar nossas ofertas no Instagram e no Google. Sem a permissão, eles não são carregados.']] : [])],
+    privacidade: ['Política de privacidade', [['p', 'Tratamos seus dados conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).'], ['h3', 'O que coletamos'], ['p', 'Nome, telefone e endereço informados no pedido, usados só para entregar sua compra e falar com você sobre ela.'], ['h3', 'Onde fica'], ['p', 'Sua sacola e seus dados de entrega ficam salvos apenas no seu próprio navegador, para agilizar a próxima compra. Você pode apagá-los limpando os dados do site.'], ['h3', 'Seus direitos'], ['p', 'Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento ' + (dadoReal(L.email) ? 'pelo e-mail ' + L.email : 'pelo WhatsApp da loja') + '.']].concat(temMedicao ? [['h3', 'Cookies de medição'], ['p', 'Com a sua permissão no aviso de cookies, usamos o Pixel da Meta e o Google Analytics para contar as visitas e mostrar nossas ofertas no Instagram e no Google. Sem a permissão, eles não são carregados.']] : []).concat(urlIA ? [['h3', 'Atendimento automático'], ['p', 'As perguntas escritas no atendimento do site vão para o sistema de atendimento da loja e para um serviço de inteligência artificial, só para gerar a resposta. Não escreva ali dados de cartão, senhas ou documentos.']] : [])],
     termos: ['Termos de uso', [['p', 'Preços e condições podem mudar sem aviso e valem os do momento do pedido. As imagens são ilustrativas; cores podem variar conforme a tela. Pedidos são confirmados após a aprovação do pagamento.']]]
   };
   document.addEventListener('click', function (e) {
@@ -964,6 +982,539 @@
     });
     abrir('modalInfo');
   });
+
+  /* =========================================================================
+     ATENDIMENTO (chat)
+     Responde na hora com os dados do próprio site: tamanhos, frete, trocas, pagamento,
+     descontos e as peças do catálogo. Para fechar a compra, ou quando não sabe a resposta,
+     passa a conversa para o WhatsApp da loja com o resumo já escrito.
+     Com o endereço do n8n em loja.js (chatbot), as perguntas vão para a IA da loja; se a
+     IA não responder, o chat volta a responder sozinho.
+     ========================================================================= */
+  (function () {
+    var chat = $('#chat'); if (!chat) return;
+    var msgs = $('#chatMsgs'), campo = $('#chatCampo'), botao = $('#chatAbrir');
+    var historico = [], interesse = [], ultimaPeca = null, esperando = null, ocupado = false;
+    function marcaInteresse(p) { if (!p) return; var i = interesse.indexOf(p.id); if (i > -1) interesse.splice(i, 1); interesse.push(p.id); }
+    var tamanhoAchado = null, perguntasIA = 0;
+    var sessao = 'site-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    function celular() { return window.matchMedia('(max-width: 720px)').matches; }
+    function pecaAtual() { return !$('#peca').hidden && pg.id ? porId[pg.id] : null; }
+    function pecaContexto() { return pecaAtual() || (ultimaPeca && porId[ultimaPeca]) || null; }
+    function lista(a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a.join(''); }
+    function ehRoupa(p) { return p && p.categoria !== 'calcados' && p.categoria !== 'bolsas'; }
+
+    /* ---------- desenho das mensagens ---------- */
+    function rolaFim() { msgs.scrollTop = msgs.scrollHeight; }
+    function negrito(alvo, s) {
+      String(s).split('**').forEach(function (parte, k) { if (parte) alvo.appendChild(k % 2 ? el('b', { text: parte }) : document.createTextNode(parte)); });
+    }
+    /* texto da IA: só negrito e links (do próprio site ou https); nada entra como HTML */
+    var RE_LINK = /\[([^\]\n]{1,90})\]\(((?:https:\/\/|#)[^\s)]+)\)|(https:\/\/[^\s<>()]*[^\s<>().,;:!?])|(#peca\/[a-z0-9-]+)/g;
+    function textoComLinks(alvo, linha) {
+      var ult = 0, m; RE_LINK.lastIndex = 0;
+      while ((m = RE_LINK.exec(linha))) {
+        negrito(alvo, linha.slice(ult, m.index));
+        var href = m[2] || m[3] || m[4], txt = m[1];
+        if (!txt) { var x = m[4] && porSlug[m[4].slice(6)]; txt = x ? x.nome : href; }
+        alvo.appendChild(href.charAt(0) === '#' ? el('a', { href: href, text: txt }) : el('a', { href: href, text: txt, target: '_blank', rel: 'noopener noreferrer' }));
+        ult = RE_LINK.lastIndex;
+      }
+      negrito(alvo, linha.slice(ult));
+    }
+    function paragrafos(alvo, texto, comLinks) {
+      String(texto).split(/\n{2,}/).forEach(function (bloco) {
+        var p = el('p');
+        bloco.split('\n').forEach(function (linha, i) {
+          if (i) p.appendChild(el('br'));
+          linha = linha.replace(/^\s*[-*]\s+/, '• ');
+          if (comLinks) textoComLinks(p, linha); else negrito(p, linha);
+        });
+        alvo.appendChild(p);
+      });
+    }
+    function miniPecas(pecas) {
+      var w = el('div', { class: 'chat-pecas' });
+      pecas.forEach(function (p) {
+        var pc = parcelas(p.preco);
+        var preco = el('span', { class: 'chat-peca-preco' }, [p.precoDe ? el('s', { text: brl(p.precoDe) }) : null, brl(p.preco)]);
+        w.appendChild(el('a', { class: 'chat-peca', href: '#peca/' + p.slug }, [
+          foto(el('span', { class: 'foto chat-foto', 'data-enquadre': 'inteiro' }), p.img, p.forma, ''),
+          el('span', { class: 'chat-peca-info' }, [el('b', { text: p.nome }), preco, el('small', { text: pc.n + 'x de ' + brl(pc.valor) + ' ou ' + brl(precoPix(p.preco)) + ' no PIX' })])
+        ]));
+      });
+      if (pecas.length === 1) ultimaPeca = pecas[0].id;
+      return w;
+    }
+    var SVG_WHATS = $('.chat-whats svg').outerHTML; /* o mesmo ícone do rodapé do chat */
+    function botaoWhats() {
+      var a = el('a', { class: 'btn btn-bloco chat-btn-whats chat-whats-link', href: '#', target: '_blank', rel: 'noopener noreferrer' });
+      a.innerHTML = SVG_WHATS; /* ícone fixo do próprio site */
+      a.appendChild(document.createTextNode('Continuar no WhatsApp'));
+      return a;
+    }
+    function chips(textos) {
+      var w = el('div', { class: 'chat-chips', role: 'group', 'aria-label': 'Sugestões de pergunta' });
+      textos.forEach(function (s) {
+        var b = el('button', { type: 'button', class: 'chat-chip', text: s });
+        b.addEventListener('click', function () { envia(s); });
+        w.appendChild(b);
+      });
+      return w;
+    }
+    function balaoCliente(texto) {
+      msgs.appendChild(el('div', { class: 'chat-msg chat-cliente' }, [el('p', { text: texto })]));
+      rolaFim();
+    }
+    /* r: { partes: [texto], pecas: [peça], acoes: [{ texto, ir | info }], whats, chips, ia } */
+    function balaoLoja(r) {
+      var b = el('div', { class: 'chat-msg chat-loja' });
+      r.partes.forEach(function (t) { paragrafos(b, t, r.ia); });
+      if (r.pecas && r.pecas.length) b.appendChild(miniPecas(r.pecas));
+      if (r.acoes && r.acoes.length) {
+        var ac = el('div', { class: 'chat-acoes' });
+        r.acoes.forEach(function (a) {
+          if (a.tam) {
+            var bt = el('button', { type: 'button', class: 'chat-acao chat-acao-cheia', text: a.texto });
+            bt.addEventListener('click', function () { marcaTamanho(a.tam); });
+            ac.appendChild(bt);
+          } else ac.appendChild(a.info ? el('button', { type: 'button', class: 'chat-acao', 'data-abrir': a.info, text: a.texto }) : el('a', { class: 'chat-acao', href: '#' + a.ir, text: a.texto }));
+        });
+        b.appendChild(ac);
+      }
+      if (r.whats) b.appendChild(botaoWhats());
+      msgs.appendChild(b);
+      if (r.chips && r.chips.length) msgs.appendChild(chips(r.chips));
+      historico.push({ quem: 'loja', texto: r.partes.join(' ') });
+      rolaFim();
+    }
+    /* marca o tamanho na página da peça aberta, para a cliente só adicionar à sacola */
+    function marcaTamanho(tam) {
+      var b = $$('#pgTam button').filter(function (x) { return x.textContent.trim() === tam; })[0];
+      if (!b || !pecaAtual()) return;
+      b.click();
+      toast('Tamanho ' + tam + ' marcado. É só adicionar à sacola.');
+      if (celular()) { fechaChat(true); $('#pgTam').scrollIntoView({ block: 'center', behavior: semMovimento.matches ? 'instant' : 'smooth' }); }
+    }
+    function digitando() {
+      var d = el('div', { class: 'chat-msg chat-loja chat-digitando', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]);
+      msgs.appendChild(d); rolaFim(); return d;
+    }
+
+    /* ---------- o resumo que vai para o WhatsApp ---------- */
+    function resumoWhats() {
+      var p = pecaAtual();
+      var perguntas = historico.filter(function (h) { return h.quem === 'cliente'; }).map(function (h) { return h.texto; }).slice(-4);
+      if (!perguntas.length) return p ? 'Olá! Vim pelo site e tenho uma dúvida sobre a peça "' + p.nome + '".' : 'Olá! Vim pelo site e gostaria de ajuda para escolher uma peça.';
+      var ids = interesse.slice().reverse();
+      if (p) ids = [p.id].concat(ids.filter(function (id) { return id !== p.id; }));
+      var linhas = ['Olá! Vim pelo site e conversei com a assistente virtual.', '', '*O que eu perguntei:*'];
+      perguntas.forEach(function (q) { linhas.push('• ' + q.slice(0, 160)); });
+      if (ids.length) {
+        linhas.push('', ids.length > 1 ? '*Peças que me interessaram:*' : '*Peça que me interessou:*');
+        ids.slice(0, 4).forEach(function (id) { linhas.push('• ' + porId[id].nome + ' (' + brl(porId[id].preco) + ')'); });
+      }
+      if (tamanhoAchado) linhas.push('', 'Meu tamanho pela tabela de medidas: *' + tamanhoAchado + '*');
+      linhas.push('', 'Pode me ajudar?');
+      return linhas.join('\n');
+    }
+    /* o link é montado na hora do clique, com a conversa até ali */
+    chat.addEventListener('click', function (e) {
+      var w = e.target.closest('.chat-whats, .chat-whats-link');
+      if (w) w.href = linkWhats(resumoWhats());
+      var cp = e.target.closest('.chat-peca');
+      if (cp) marcaInteresse(porSlug[cp.getAttribute('href').slice(6)]);
+      var a = e.target.closest('a[href^="#"], [data-abrir]');
+      if (a && !a.hasAttribute('data-abrir') && celular()) fechaChat(true); /* no celular o chat cobre a página */
+    });
+
+    /* ---------- tamanho pelas medidas ---------- */
+    var NOMES_MED = ['busto', 'cintura', 'quadril'];
+    function leMedidas(t) {
+      var v = [null, null, null], achou = false;
+      NOMES_MED.forEach(function (n, k) {
+        var m = t.match(new RegExp(n + '\\D{0,12}?(\\d{2,3}(?:[.,]\\d)?)'));
+        if (m) { v[k] = parseFloat(m[1].replace(',', '.')); achou = true; }
+      });
+      if (!achou && esperando === 'medidas') {
+        var nums = (t.match(/\b\d{2,3}(?:[.,]\d)?\b/g) || []).map(function (x) { return parseFloat(x.replace(',', '.')); });
+        if (nums.length >= 2 && nums.length <= 3) { v = [nums[0], nums[1], nums[2] || null]; achou = true; }
+      }
+      if (!achou) return null;
+      var faixa = [[55, 160], [40, 150], [60, 170]];
+      v = v.map(function (x, k) { return x && x >= faixa[k][0] && x <= faixa[k][1] ? x : null; });
+      return v.some(Boolean) ? v : null;
+    }
+    function tamanhoDe(k, v) {
+      var i = 0; while (i < MEDIDAS.length - 1 && v > MEDIDAS[i][k + 1][1]) i++;
+      return { i: i, acima: v > MEDIDAS[MEDIDAS.length - 1][k + 1][1], abaixo: v < MEDIDAS[0][k + 1][0] };
+    }
+    function respTamanho(r, v, p) {
+      var res = [];
+      v.forEach(function (x, k) { if (x) res.push({ k: k, v: x, t: tamanhoDe(k, x) }); });
+      var ditas = res.map(function (x) { return NOMES_MED[x.k] + ' ' + String(x.v).replace('.', ','); });
+      var maior = Math.max.apply(null, res.map(function (x) { return x.t.i; }));
+      var iguais = res.every(function (x) { return x.t.i === res[0].t.i; });
+      /* para a peça aberta, vale a medida que manda nela */
+      var vale = maior;
+      if (p && ehRoupa(p)) {
+        var conta = p.categoria === 'blusas' || p.categoria === 'casacos' ? [0] : p.forma === 'calca' ? [1, 2] : [0, 1, 2];
+        var daPeca = res.filter(function (x) { return conta.indexOf(x.k) > -1; });
+        if (daPeca.length) vale = Math.max.apply(null, daPeca.map(function (x) { return x.t.i; }));
+      }
+      var tam = MEDIDAS[vale][0];
+      if (res.some(function (x) { return x.t.acima; })) {
+        r.partes.push('Com ' + lista(ditas) + ', suas medidas passam um pouco da nossa tabela, que vai até o GG (busto 108, cintura 90 e quadril 116). Vale chamar a equipe no WhatsApp: algumas peças têm modelagem mais ampla e elas te dizem quais.');
+        r.whats = true; esperando = null; return;
+      }
+      tamanhoAchado = tam;
+      if (iguais) r.partes.push('Com ' + lista(ditas) + ', o seu tamanho aqui é o **' + tam + '**.');
+      else r.partes.push('Suas medidas caem em tamanhos diferentes: ' + lista(res.map(function (x) { return NOMES_MED[x.k] + ' ' + MEDIDAS[x.t.i][0]; })) + '. Em blusas e vestidos vale o do busto; em calças, o do quadril. Na dúvida, o maior é o mais seguro: **' + MEDIDAS[maior][0] + '**.');
+      if (res.some(function (x) { return x.t.abaixo; })) r.partes.push('Como alguma medida fica abaixo do PP, ele pode ficar um pouco folgado.');
+      if (p && ehRoupa(p)) {
+        if (p.tamanhos.indexOf(tam) > -1) {
+          if (p === pecaAtual()) { if (!iguais) r.partes.push('Para a peça **' + p.nome + '**, eu iria de **' + tam + '**.'); r.acoes.push({ texto: 'Marcar o ' + tam + ' na peça', tam: tam }); }
+          else r.partes.push((iguais ? '' : 'Para a peça **' + p.nome + '**, eu iria de **' + tam + '**. ') + 'É só escolher o ' + tam + ' na página da peça.');
+        }
+        else r.partes.push('A peça **' + p.nome + '** vem em ' + lista(p.tamanhos) + ', então o seu tamanho não está nela. A equipe pode indicar uma parecida no WhatsApp.');
+      }
+      var falta = NOMES_MED.filter(function (n, k) { return !v[k]; });
+      if (falta.length) { r.partes.push('Se puder, me passa também ' + lista(falta) + ' para eu confirmar.'); esperando = 'medidas'; }
+      else esperando = null;
+    }
+    var NUMERACAO = { 34: 'PP', 36: 'PP', 38: 'P', 40: 'M', 42: 'G', 44: 'GG', 46: 'GG' };
+
+    /* ---------- busca de peças pela conversa ---------- */
+    var PARADAS = {};
+    ('a o as os um uma uns umas de do da dos das para pra pro com sem e ou que qual quais quanto quantos quanta tem tens teria ter voce voces vc vcs eu me mim meu minha minhas meus quero queria gostaria preciso procuro procurando busco algum alguma alguns algumas mais menos muito muita bem bom boa ola oi por favor pfv pf mostra mostrar mostre ver vi tipo coisa coisas peca pecas roupa roupas modelo modelos site loja aqui ai la isso esse essa esses essas este esta estes estas tambem ja so sobre como onde quando no na nos nas em num numa ate tudo nada vai vou ficar fica seria sera estou to ta usar uso cor cores opcao opcoes indica indicar recomenda sugestao sugere algo').split(' ').forEach(function (w) { PARADAS[w] = 1; });
+    var SINONIMO = { sapato: 'calcados', sapatos: 'calcados', calcado: 'calcados', sandalia: 'papete', sandalias: 'papete', rasteira: 'papete', rasteirinha: 'papete', vestidinho: 'vestido', blusinha: 'blusa', camiseta: 'blusa', casaquinho: 'casaco', cardigan: 'cardiga', bolsinha: 'bolsa', clutch: 'bolsa', branca: 'branco', nude: 'bege' };
+    var AUSENTES = { saia: 'Saia', saias: 'Saia', short: 'Short', shorts: 'Short', bermuda: 'Bermuda', jeans: 'Jeans', biquini: 'Biquíni', maio: 'Maiô', body: 'Body', regata: 'Regata', tenis: 'Tênis', moletom: 'Moletom', blazer: 'Blazer', legging: 'Legging', pijama: 'Pijama', lingerie: 'Lingerie', cinto: 'Cinto', oculos: 'Óculos', brinco: 'Brinco', brincos: 'Brinco', colar: 'Colar', chapeu: 'Chapéu', sapatilha: 'Sapatilha', scarpin: 'Scarpin', salto: 'Salto', mocassim: 'Mocassim', tamanco: 'Tamanco' };
+    var OCASIAO = {
+      festa: ['a-festa', 'Para festa'], casamento: ['a-festa', 'Para casamento'], formatura: ['a-festa', 'Para formatura'], batizado: ['a-festa', 'Para batizado'],
+      aniversario: ['a-festa', 'Para aniversário'], evento: ['a-festa', 'Para evento'], jantar: ['a-festa', 'Para jantar'], madrinha: ['a-festa', 'Para madrinha'],
+      convidada: ['a-festa', 'Para convidada'], balada: ['a-festa', 'Para a balada'], noite: ['a-festa', 'Para a noite'],
+      trabalho: ['a-alfaiataria', 'Para o trabalho'], trabalhar: ['a-alfaiataria', 'Para trabalhar'], escritorio: ['a-alfaiataria', 'Para o escritório'], reuniao: ['a-alfaiataria', 'Para reunião'],
+      entrevista: ['a-alfaiataria', 'Para entrevista'], social: ['a-alfaiataria', 'Social'], alfaiataria: ['a-alfaiataria', 'De alfaiataria'],
+      frio: ['frio', 'Para o frio'], inverno: ['frio', 'Para o inverno'], serra: ['frio', 'Para a serra'],
+      verao: ['verao', 'Para o verão'], praia: ['verao', 'Para a praia'], calor: ['verao', 'Para o calor'],
+      floral: ['a-florais', 'Nos florais e estampados'], florido: ['a-florais', 'Nos florais'], estampado: ['a-florais', 'Nos estampados'], estampa: ['a-florais', 'Nos estampados']
+    };
+    function idsOcasiao(k) {
+      if (k === 'frio') return PRODUTOS.filter(function (p) { return p.categoria === 'casacos' || /trico|sueter|cardiga/.test(normal(p.nome)); }).map(function (p) { return p.id; });
+      if (k === 'verao') return ['farm-floral', 'longo-amarelo', 'macacao-lima', 'vestido-offwhite', 'vestido-rosa', 'ai-vestido-azul', 'conjunto-laranja', 'sandalia'];
+      return selecao(k).lista.map(function (p) { return p.id; });
+    }
+    var LINK_OCASIAO = { frio: 'loja/casacos', verao: 'loja/a-florais' };
+    var FAMILIA = { salvia: 'verde', menta: 'verde', lima: 'verde', oliva: 'verde', caramelo: 'marrom', chocolate: 'marrom', cafe: 'marrom', onca: 'marrom animal', bege: 'nude', creme: 'branco claro', off: 'branco claro', royal: 'azul', floral: 'florido estampado', estampa: 'estampado' };
+    var SEM_CORTE = { calca: 1, bota: 1, saia: 1, blusa: 1, bolsa: 1, papete: 1, lima: 1, rosa: 1, menta: 1, cafe: 1, onca: 1, gola: 1, pelo: 1 };
+    var palavras = {};
+    PRODUTOS.forEach(function (p) {
+      var s = normal([p.nome, nomeCat(p.categoria), p.cores.map(function (c) { return c[0]; }).join(' '), p.selo || ''].join(' '));
+      Object.keys(FAMILIA).forEach(function (f) { if (s.indexOf(f) > -1) s += ' ' + FAMILIA[f]; });
+      palavras[p.id] = s.split(/[^a-z0-9]+/).filter(Boolean);
+    });
+    function raiz(w) {
+      if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) w = w.slice(0, -1);
+      if (/oe$/.test(w)) w = w.slice(0, -2) + 'ao'; /* macacoes */
+      if (!SEM_CORTE[w] && w.length > 4 && /[ao]$/.test(w)) w = w.slice(0, -1);
+      return w;
+    }
+    function bate(p, r) {
+      return palavras[p.id].some(function (w) { return SEM_CORTE[r] ? w === r || w === r + 's' : w.indexOf(r) === 0; });
+    }
+    function buscaPecas(t) {
+      var limpo = t.replace(/\b(bom dia|boa tarde|boa noite)\b/g, ' ');
+      var mp = limpo.match(/\b(?:ate|abaixo de|menos de|no maximo|maximo de|por ate)\s*(?:r\s*\$?\s*)?(\d{2,4})\b/);
+      var teto = mp ? +mp[1] : null;
+      var barato = /\b(barat\w*|em conta|menor preco|economic\w*)\b/.test(limpo);
+      var tam = (limpo.match(/\b(?:tamanho|tam|no|na|numero)\s+(pp|p|m|g|gg|3[4-9])\b/) || [])[1];
+      var ocas = null, termos = [], ausente = null;
+      limpo.split(/[^a-z0-9]+/).forEach(function (w) {
+        if (!w) return;
+        if (OCASIAO[w]) { ocas = ocas || OCASIAO[w]; return; }
+        if (AUSENTES[w]) { ausente = ausente || AUSENTES[w]; return; }
+        if (w.length < 3 || PARADAS[w] || /^\d+$/.test(w)) return;
+        termos.push(raiz(SINONIMO[w] || w));
+      });
+      /* só contam as palavras que existem em alguma peça ("frete", "troca" não) */
+      termos = termos.filter(function (r, i) { return termos.indexOf(r) === i && PRODUTOS.some(function (p) { return bate(p, r); }); });
+      if (!termos.length && !ocas && !teto && !barato) return ausente ? { ausente: ausente, pecas: [] } : null;
+      function acha(base) {
+        var pontos = base.map(function (p, i) { return { p: p, n: termos.filter(function (r) { return bate(p, r); }).length, i: i }; });
+        if (!termos.length) return pontos;
+        var todas = pontos.filter(function (x) { return x.n === termos.length; });
+        return todas.length ? todas : pontos.filter(function (x) { return x.n > 0; });
+      }
+      var achadas = acha(ocas ? idsOcasiao(ocas[0]).map(function (id) { return porId[id]; }).filter(Boolean) : PRODUTOS.slice());
+      if (ocas && termos.length && !achadas.length) { ocas = null; achadas = acha(PRODUTOS.slice()); }
+      if (teto) achadas = achadas.filter(function (x) { return x.p.preco <= teto; });
+      if (tam) achadas = achadas.filter(function (x) { return x.p.tamanhos.indexOf(tam.toUpperCase()) > -1; });
+      achadas.sort(function (a, b) {
+        return (b.n - a.n) || (barato || teto ? a.p.preco - b.p.preco : 0) || ((naVitrine[b.p.id] ? 1 : 0) - (naVitrine[a.p.id] ? 1 : 0)) || (a.i - b.i);
+      });
+      var pecas = achadas.map(function (x) { return x.p; });
+      var cats = pecas.map(function (p) { return p.categoria; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+      var link = ocas ? (LINK_OCASIAO[ocas[0]] || 'loja/' + ocas[0]) : cats.length === 1 ? 'loja/' + cats[0] : null;
+      return {
+        pecas: pecas, teto: teto, tam: tam && tam.toUpperCase(), ocas: ocas, ausente: ausente, barato: barato, link: link,
+        exato: !!link && link.indexOf('loja/') === 0 && selecao(link.slice(5)).lista.length === pecas.length /* o link mostra as mesmas peças */
+      };
+    }
+
+    /* ---------- o que a cliente quis dizer ---------- */
+    var R = {
+      humano: /\b(atendente|humano|human[ao]|pessoa|vendedor[a]?|consultora?|falar com (alguem|voces?|a loja|a equipe|uma pessoa)|whats(app)?|zap|wpp|ligar|telefone|contato)\b/,
+      obrigado: /\b(obrigad[ao]s?|valeu|brigad[ao]|agradeco|grata|grato)\b/,
+      ola: /^(oi+e?|ola+|bom dia|boa tarde|boa noite|e ai|eai|hey|opa|tudo bem)\b/,
+      tamanho: /\b(tamanho|tamanhos|medida|medidas|tabela|vestir|veste|visto|serve|servir|cabe|caber|numeracao|manequim|caimento|modelagem|apertad[ao]|larg[ao]|folgad[ao]|justo|justa)\b/,
+      frete: /\b(frete|entrega|entregam|entregar|envio|enviam|enviar|prazo|chega|chegar|demora|correios?|rastreio|rastrear|postagem|postam|transportadora|sedex|pac|cep)\b/,
+      troca: /\b(troca|trocas|trocar|devolucao|devolucoes|devolver|devolvo|nao serviu|arrependi|defeito|reembolso|estorno)\b/,
+      pagamento: /\b(pagamento|pagar|pago|pix|cartao|credito|debito|parcela\w*|parcelar|parcelado|boleto|vezes|juros|\d{1,2}x)\b/,
+      desconto: /\b(cupom|cupons|desconto|descontos|promocao|promocoes|oferta|ofertas|sale|liquidacao)\b/,
+      presente: /\b(presente|embalagem|embrulho|embrulhar)\b/,
+      loja: /\b(endereco|loja fisica|onde fica|onde voces ficam|onde e a loja|retirar|retirada|retiro|horario|aberto|aberta|funciona|funcionamento|visitar|showroom)\b/,
+      combina: /\b(combina|combinar|combinaria|combinam|look|usar com|vai bem com|montar|monte)\b/,
+      preco: /\b(quanto custa|quanto e|quanto sai|quanto fica|preco|valor)\b/,
+      temTam: /\b(?:tem|teria|ha|disponivel|chegou|estoque|sobrou|vem)\b[^?]*\b(pp|p|m|g|gg|3[4-9])\b|\b(?:tamanho|no|na)\s+(pp|p|m|g|gg)\b/,
+      corpo: /\b\d{2,3}\s?(kg|quilos?)\b|\bpeso\b|\baltura\b|\b1[,.]\d{2}\b/,
+      calcado: /\b(calco|calcado|calcados|pe|pes|sapato|bota|botas|papete|sandalia)\b/
+    };
+    var CHIPS_INICIO = ['Qual é o meu tamanho?', 'Vestidos para festa', 'Frete e prazo de entrega', 'Trocas e devoluções', 'Formas de pagamento'];
+    var CHIPS_PECA = ['Qual tamanho escolho?', 'O que combina com ela?', 'Frete e prazo de entrega', 'Formas de pagamento'];
+
+    function subtotalSacola() { return sacola.reduce(function (s, i) { return s + (porId[i.id] ? porId[i.id].preco * i.qtd : 0); }, 0); }
+
+    function responde(bruto) {
+      var t0 = normal(bruto), t = t0.replace(/[!?.,;:()"]+/g, ' ').replace(/\s+/g, ' ').trim();
+      var r = { partes: [], pecas: [], acoes: [], whats: false, chips: null }, p = pecaContexto(), info = 0;
+      var tamanhoFeito = false, med = leMedidas(t0);
+      if (med) { respTamanho(r, med, p); tamanhoFeito = true; }
+      else if (R.corpo.test(t0) && (R.tamanho.test(t) || esperando === 'medidas')) {
+        r.partes.push('Peso e altura enganam um pouco, porque cada corpo é de um jeito. O que acerta o tamanho são as medidas de busto, cintura e quadril. Com uma fita métrica, me passa as três que eu te digo.');
+        r.acoes.push({ texto: 'Ver a tabela de medidas', info: 'medidas' }); esperando = 'medidas'; tamanhoFeito = true;
+      } else {
+        var num = t.match(/\b(?:visto|uso|veste|manequim|numero|calco)\s*(3[3-9]|4[0-8])\b/);
+        if (num && R.calcado.test(t)) {
+          var n = +num[1];
+          r.partes.push(n >= 34 && n <= 39 ? 'Os calçados vão do 34 ao 39, então tem o ' + n + '. Se a forma de algum modelo for pequena ou grande, a equipe te avisa no WhatsApp.' : 'Os calçados vão do 34 ao 39, então o ' + n + ' não tem agora. A equipe pode te avisar no WhatsApp se chegar.');
+          tamanhoFeito = true;
+        } else if (num && NUMERACAO[+num[1]]) {
+          tamanhoAchado = NUMERACAO[+num[1]];
+          r.partes.push('Quem veste ' + num[1] + ' costuma usar **' + tamanhoAchado + '** aqui. Para acertar de vez, me passa busto, cintura e quadril.');
+          esperando = 'medidas'; tamanhoFeito = true;
+        }
+      }
+      if (!tamanhoFeito && esperando === 'medidas') esperando = null;
+
+      var busca = tamanhoFeito ? null : buscaPecas(t);
+      if (busca && busca.pecas && busca.pecas.length) {
+        var qtas = busca.pecas.length;
+        var intro = busca.teto ? 'Até ' + brl(busca.teto) + ', separei estas:' : busca.ocas ? busca.ocas[1] + ', separei estas:' : busca.barato ? 'Do menor preço para cima, separei estas:' : qtas === 1 ? 'Achei esta:' : 'Separei estas:';
+        if (qtas === 1 && busca.teto) intro = 'Até ' + brl(busca.teto) + ', achei esta:';
+        if (busca.ausente) intro = busca.ausente + ' a gente não tem no site agora. Separei ' + (qtas === 1 ? 'esta outra opção:' : 'outras opções:');
+        r.partes.push(intro + (busca.tam ? ' (' + (qtas === 1 ? 'vem' : 'todas vêm') + ' no ' + busca.tam + ')' : ''));
+        r.pecas = busca.pecas.slice(0, 4);
+        if (qtas > 4 && busca.link) r.acoes.push({ texto: busca.exato ? 'Ver as ' + qtas + ' opções' : 'Ver mais opções', ir: busca.link });
+      } else if (busca && busca.ausente) {
+        r.partes.push(busca.ausente + ' a gente não tem no site agora. Se quiser, a equipe te avisa no WhatsApp quando chegar.');
+        r.whats = true;
+      } else if (busca && busca.pecas) {
+        r.partes.push(busca.teto ? 'Até ' + brl(busca.teto) + ' não achei essa peça. Se quiser, me pergunte de novo sem o limite de preço.' : 'Não achei essa peça no tamanho ' + (busca.tam || 'pedido') + '. A equipe pode ver outras opções no WhatsApp.');
+        r.whats = !busca.teto;
+      }
+      var achouPecas = r.pecas.length > 0;
+
+      if (!tamanhoFeito && !achouPecas && R.temTam.test(t)) {
+        var m = t.match(R.temTam), pedido = (m[1] || m[2] || '').toUpperCase();
+        if (p && pedido) {
+          if (p.tamanhos.indexOf(pedido) > -1) {
+            r.partes.push('Tem sim: a peça **' + p.nome + '** vem em ' + lista(p.tamanhos) + '.' + (p === pecaAtual() ? '' : ' É só escolher o ' + pedido + ' na página da peça.'));
+            if (p === pecaAtual()) r.acoes.push({ texto: 'Marcar o ' + pedido + ' na peça', tam: pedido });
+          }
+          else { r.partes.push('A peça **' + p.nome + '** vem em ' + lista(p.tamanhos) + ', sem o ' + pedido + '.'); r.chips = [nomeCat(p.categoria) + ' no tamanho ' + pedido]; }
+        } else r.partes.push('De qual peça? Me diz o nome, ou abra a página da peça e me pergunte de lá, que eu confiro os tamanhos.');
+        info++;
+      } else if (!tamanhoFeito && R.tamanho.test(t)) {
+        if (p && p.categoria === 'calcados') r.partes.push('Os calçados vão do 34 ao 39, na numeração de sempre. Se você fica entre dois números, a equipe te ajuda a escolher no WhatsApp.');
+        else if (p && p.categoria === 'bolsas') r.partes.push('A bolsa tem tamanho único.');
+        else {
+          r.partes.push('Me passa suas medidas de busto, cintura e quadril, em centímetros, que eu te digo o tamanho. Por exemplo: busto 92, cintura 74, quadril 100.' + (p ? ' A peça **' + p.nome + '** vem em ' + lista(p.tamanhos) + '.' : ''));
+          r.acoes.push({ texto: 'Ver a tabela de medidas', info: 'medidas' }); esperando = 'medidas';
+        }
+        info++;
+      }
+      if (R.frete.test(t)) {
+        var sub = subtotalSacola(), falta = '';
+        if (sub > 0) falta = sub >= L.freteGratisAcima ? ' Com o que está na sua sacola, o frete já sai grátis.' : ' Com o que está na sua sacola, faltam ' + brl(L.freteGratisAcima - sub) + ' para o frete grátis.';
+        else if (p) falta = p.preco >= L.freteGratisAcima ? ' A peça **' + p.nome + '** já sai com frete grátis.' : ' Com a peça **' + p.nome + '**, faltam ' + brl(L.freteGratisAcima - p.preco) + ' para o frete grátis.';
+        r.partes.push('Frete grátis nas compras acima de ' + brl(L.freteGratisAcima) + '. Abaixo disso, a loja calcula o frete pelo seu CEP e confirma no WhatsApp junto com o pedido.' + falta);
+        r.partes.push(REGRA.postagem); info++;
+      }
+      if (R.troca.test(t)) {
+        r.partes.push(REGRA.trocaPrazo.replace(' (art. 49 do Código de Defesa do Consumidor)', '') + ' ' + REGRA.trocaGratis + ' Para pedir, é só chamar no WhatsApp com o código do pedido.');
+        r.acoes.push({ texto: 'Ver a política de trocas', info: 'trocas' }); info++;
+      }
+      if (R.pagamento.test(t)) {
+        var pc = p && parcelas(p.preco);
+        r.partes.push('Você pode pagar no PIX, com ' + L.descontoPix + '% de desconto, no cartão de crédito em até ' + L.parcelasSemJuros + 'x sem juros (parcela mínima de ' + brl(L.parcelaMinima) + ') ou no boleto. Nenhum dado de cartão é digitado no site: a loja manda o link de pagamento seguro ou a chave PIX pelo WhatsApp.' + (p ? ' Na peça **' + p.nome + '**: ' + brl(precoPix(p.preco)) + ' no PIX ou ' + pc.n + 'x de ' + brl(pc.valor) + '.' : ''));
+        info++;
+      }
+      if (R.desconto.test(t) && info < 3) {
+        r.partes.push('Na primeira compra, o cupom **' + L.cupomBoasVindas.codigo + '** dá ' + L.cupomBoasVindas.desconto + '% off: é só colocar na sacola. No PIX, o desconto é de ' + L.descontoPix + '%. E montando um look com ' + M.minimoDesconto + ' peças ou mais, ele sai com ' + L.descontoLook + '% off.');
+        if (PRODUTOS.some(function (x) { return x.precoDe; })) r.acoes.push({ texto: 'Ver peças em promoção', ir: 'loja/sale' });
+        r.acoes.push({ texto: 'Montar meu look', ir: 'monte' }); info++;
+      }
+      if (R.presente.test(t) && info < 3) { r.partes.push('A embalagem de presente não tem custo. É só avisar no WhatsApp quando fechar o pedido.'); info++; }
+      if (R.loja.test(t) && info < 3) {
+        if (dadoReal(L.endereco)) r.partes.push('A loja fica em ' + L.endereco + '.' + (L.horario ? ' Atendemos ' + L.horario + '.' : ''));
+        else { r.partes.push('O endereço e o horário de atendimento a equipe te passa pelo WhatsApp.'); r.whats = true; }
+        info++;
+      }
+      if (R.combina.test(t) && !achouPecas && info < 3) {
+        if (p) {
+          var cats = p.categoria === 'conjuntos' && p.forma !== 'calca' ? ['calcados', 'bolsas', 'casacos'] : COMBINA[p.categoria] || [];
+          r.partes.push('Com a peça **' + p.nome + '**, estas combinam:');
+          r.pecas = sugestoes(cats, [p.id], 3, PRODUTOS.indexOf(p));
+        } else r.partes.push('No **Monte seu look** você veste as peças juntas na tela, e com ' + M.minimoDesconto + ' peças ou mais o look sai com ' + L.descontoLook + '% off.');
+        r.acoes.push({ texto: 'Montar o look na tela', ir: 'monte' }); info++;
+      }
+      if (R.preco.test(t) && !achouPecas && p && !info) {
+        var pp = parcelas(p.preco);
+        r.partes.push('A peça **' + p.nome + '** custa ' + brl(p.preco) + (p.precoDe ? ' (antes ' + brl(p.precoDe) + ')' : '') + ': ' + brl(precoPix(p.preco)) + ' no PIX ou ' + pp.n + 'x de ' + brl(pp.valor) + ' sem juros.');
+        info++;
+      }
+      if (R.humano.test(t)) {
+        r.partes.push('Claro! O botão abaixo abre o WhatsApp da loja com o resumo da nossa conversa, para você não precisar repetir nada.');
+        r.whats = true;
+      }
+      if (!r.partes.length) {
+        if (R.obrigado.test(t)) r.partes.push('Imagina! Se aparecer outra dúvida, é só chamar. E para fechar a compra, a equipe te atende no WhatsApp.');
+        else if (R.ola.test(t)) { r.partes.push('Oi! Como posso te ajudar? Posso achar uma peça, dizer o seu tamanho ou explicar frete, trocas e pagamento.'); r.chips = pecaAtual() ? CHIPS_PECA : CHIPS_INICIO; }
+        else {
+          r.partes.push('Essa eu prefiro deixar com a equipe da loja, para não te passar nada errado. No WhatsApp vai o resumo da conversa junto.');
+          r.whats = true; r.chips = pecaAtual() ? CHIPS_PECA.slice(0, 3) : CHIPS_INICIO.slice(0, 3);
+        }
+      }
+      return r;
+    }
+
+    /* ---------- IA da loja no n8n (opcional) ---------- */
+    var lojaIA = [
+      'Loja: ' + L.nome + '. Instagram @' + L.instagram + '.',
+      REGRA.frete + ' Abaixo disso, o frete é calculado pelo CEP e confirmado no WhatsApp.', REGRA.postagem,
+      REGRA.trocaPrazo, REGRA.trocaGratis, REGRA.trocaComo, REGRA.pagamento, REGRA.pagSeguro,
+      'Cupom de primeira compra: ' + L.cupomBoasVindas.codigo + ' (' + L.cupomBoasVindas.desconto + '% off). Look com ' + M.minimoDesconto + ' peças ou mais: ' + L.descontoLook + '% off.',
+      'Embalagem de presente sem custo.',
+      dadoReal(L.endereco) ? 'Endereço: ' + L.endereco + (L.horario ? '. Horário: ' + L.horario : '') : 'Endereço e horário: passar pelo WhatsApp.',
+      'Tabela de medidas (cm), tamanho: busto / cintura / quadril: ' + MEDIDAS.map(function (m) { return m[0] + ' ' + m[1].join('-') + ' / ' + m[2].join('-') + ' / ' + m[3].join('-'); }).join('; ') + '. Calçados do 34 ao 39.'
+    ].join('\n');
+    var catalogoIA = PRODUTOS.map(function (p) {
+      return [p.nome, nomeCat(p.categoria), (p.precoDe ? 'de ' + brl(p.precoDe) + ' por ' : '') + brl(p.preco), 'cor ' + p.cores.map(function (c) { return c[0]; }).join(', '), 'tamanhos ' + p.tamanhos.join(' '), '#peca/' + p.slug].join(' | ');
+    }).join('\n');
+    function perguntaIA(texto) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var limite = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
+      var p = pecaAtual();
+      return fetch(urlIA, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
+        body: JSON.stringify({ action: 'sendMessage', sessionId: sessao, chatInput: texto, metadata: { loja: lojaIA, catalogo: catalogoIA, pagina: p ? 'Página da peça ' + p.nome + ' (#peca/' + p.slug + ')' : 'Página: ' + (hAtual || 'inicial') } })
+      }).then(function (resp) {
+        if (!resp.ok) throw new Error('IA ' + resp.status);
+        return resp.json();
+      }).then(function (d) {
+        clearTimeout(limite);
+        if (Array.isArray(d)) d = d[0];
+        var s = d && (d.output || d.text);
+        if (typeof s !== 'string' || !s.trim()) throw new Error('IA sem resposta');
+        return s.trim().slice(0, 2000);
+      }, function (e) { clearTimeout(limite); throw e; });
+    }
+    function respostaDaIA(texto) {
+      var ids = [], m, re = /#peca\/([a-z0-9-]+)/g;
+      while ((m = re.exec(texto))) { var x = porSlug[m[1]]; if (x && ids.indexOf(x) < 0) ids.push(x); }
+      return { partes: [texto], pecas: ids.slice(0, 4), acoes: [], ia: true };
+    }
+
+    /* ---------- conversa ---------- */
+    function envia(texto) {
+      texto = String(texto || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+      if (!texto || ocupado) return;
+      $$('.chat-chips', msgs).forEach(function (n) { n.remove(); });
+      balaoCliente(texto);
+      historico.push({ quem: 'cliente', texto: texto });
+      marcaInteresse(pecaAtual());
+      campo.value = '';
+      ocupado = true;
+      var dig = digitando(), local = responde(texto);
+      function mostra(r) { dig.remove(); balaoLoja(r); ocupado = false; }
+      if (urlIA && perguntasIA < 40) {
+        perguntasIA++;
+        perguntaIA(texto).then(function (s) { mostra(respostaDaIA(s)); }, function () { mostra(local); });
+      } else setTimeout(function () { mostra(local); }, semMovimento.matches ? 0 : 520);
+    }
+    aoEnviar($('#chatForm'), function (e) { e.preventDefault(); envia(campo.value); });
+
+    function boasVindas() {
+      var p = pecaAtual();
+      balaoLoja({
+        partes: [p ? 'Oi! Sou a assistente virtual da ' + L.nome + '. Sobre a peça **' + p.nome + '**, posso te ajudar com o tamanho, o frete ou com o que combina com ela.'
+                   : 'Oi! Sou a assistente virtual da ' + L.nome + '. Te ajudo a achar a peça certa, descobrir o seu tamanho e entender frete, trocas e pagamento. Pode perguntar do seu jeito.'],
+        chips: p ? CHIPS_PECA : CHIPS_INICIO
+      });
+    }
+
+    /* ---------- abrir e fechar ---------- */
+    var abriuAlguma = false;
+    function abreChat() {
+      escondeConvite();
+      chat.hidden = false; abriuAlguma = true;
+      botao.setAttribute('aria-expanded', 'true'); botao.setAttribute('aria-label', 'Fechar o atendimento');
+      document.body.classList.add('chat-on');
+      if (!msgs.children.length) boasVindas();
+      rolaFim();
+      setTimeout(function () { if (celular()) chat.focus({ preventScroll: true }); else campo.focus({ preventScroll: true }); }, 60);
+    }
+    function fechaChat(semFoco) {
+      if (chat.hidden) return;
+      chat.hidden = true;
+      botao.setAttribute('aria-expanded', 'false'); botao.setAttribute('aria-label', 'Abrir o atendimento');
+      document.body.classList.remove('chat-on');
+      if (!semFoco) botao.focus({ preventScroll: true });
+    }
+    botao.addEventListener('click', function () { if (chat.hidden) abreChat(); else fechaChat(); });
+    $('#chatFechar').addEventListener('click', function () { fechaChat(); });
+    /* Esc fecha o chat (se não houver outra janela por cima); no celular, o Tab fica dentro dele */
+    document.addEventListener('keydown', function (e) {
+      if (chat.hidden || aberto) return;
+      if (e.key === 'Escape') { fechaChat(); return; }
+      if (e.key === 'Tab' && celular()) {
+        var fs = $$('button:not([disabled]),[href],input', chat).filter(function (n) { return n.offsetParent !== null; });
+        if (!fs.length) return;
+        if (e.shiftKey && (document.activeElement === fs[0] || document.activeElement === chat)) { e.preventDefault(); fs[fs.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === fs[fs.length - 1]) { e.preventDefault(); fs[0].focus(); }
+      }
+    }, true);
+
+    /* convite: uma vez por visita, depois de um tempo na página, se a cliente ainda não abriu o chat */
+    var convite = $('#chatConvite'), timerConvite;
+    function escondeConvite() { convite.hidden = true; clearTimeout(timerConvite); }
+    $('#chatConviteAbrir').addEventListener('click', abreChat);
+    $('#chatConviteX').addEventListener('click', escondeConvite);
+    var jaConvidou = false;
+    try { jaConvidou = sessionStorage.getItem('ac_convite') === '1'; } catch (x) { /* modo privado */ }
+    if (!jaConvidou) {
+      var tentativas = 0;
+      var tenta = function () {
+        if (abriuAlguma) return;
+        if (aberto || !$('#cookies').hidden || $('#menu').classList.contains('aberto')) { if (++tentativas < 8) timerConvite = setTimeout(tenta, 8000); return; }
+        $('#chatConviteAbrir').textContent = pecaAtual() ? 'Ficou na dúvida do tamanho? Eu te ajudo.' : 'Posso te ajudar a escolher uma peça?';
+        convite.hidden = false;
+        try { sessionStorage.setItem('ac_convite', '1'); } catch (x) { /* modo privado */ }
+        timerConvite = setTimeout(escondeConvite, 14000);
+      };
+      timerConvite = setTimeout(tenta, 20000);
+    }
+  })();
 
   /* ---------- cookies ---------- */
   var consentimento = ler('ac_cookies', false); /* true (antigo) | 'essenciais' | 'todos' */
