@@ -47,7 +47,8 @@
   function dadoReal(v) { return !!v && !/seudominio|^00\.000\.000/.test(String(v)); }
   var numWhats = String(L.whatsapp || '').replace(/\D/g, '');
   var semWhats = numWhats.length < 12 || /^55?0+$/.test(numWhats);
-  function linkWhats(msg) { return 'https://wa.me/' + String(L.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg); }
+  /* sem o número da loja (modo demonstração) o WhatsApp abre com a mensagem pronta e a pessoa escolhe a conversa */
+  function linkWhats(msg) { return 'https://wa.me/' + (semWhats ? '' : numWhats) + '?text=' + encodeURIComponent(msg); }
   /* endereço do atendimento com IA no n8n (loja.js, chatbot). Só https; http apenas no próprio computador, para testes */
   var urlIA = String(L.chatbot || '').trim();
   if (!/^(https:\/\/[^\s/]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)\/\S*$/.test(urlIA)) urlIA = '';
@@ -909,17 +910,20 @@
     linhas.push('*Total: ' + brl(pag === 'PIX' ? t.total : t.parcial) + '*');
     linhas.push('Pagamento: ' + pag, '', '*Entrega*', d.nome + ' · ' + d.fone, d.rua + ', ' + d.numero + (d.comp ? ' - ' + d.comp : ''), d.bairro + ' · ' + d.cidade + ' · CEP ' + d.cep);
     mede('pedido', sacola.map(function (i) { return { p: porId[i.id], qtd: i.qtd }; }), pag === 'PIX' ? t.total : t.parcial, codigo);
-    if (semWhats) {
-      mostraWhats(linhas.join('\n'), 'Pedido ' + codigo + ' pronto',
-        'No site publicado, o pedido abre no WhatsApp da ' + L.nome + ' já escrito, assim. A loja confirma e manda a chave PIX ou o link de pagamento.');
-      return;
-    }
-    window.open(linkWhats(linhas.join('\n')), '_blank', 'noopener');
-    toast('Pedido ' + codigo + ' enviado! Finalize o pagamento no WhatsApp.');
+    var abriu = abreWhats(linkWhats(linhas.join('\n')), linhas.join('\n'), 'Pedido ' + codigo + ' pronto',
+      'No site publicado, o pedido abre no WhatsApp da ' + L.nome + ' já escrito, assim. A loja confirma e manda a chave PIX ou o link de pagamento.');
+    if (abriu) toast(semWhats ? 'Pedido ' + codigo + ' pronto. No WhatsApp, escolha a conversa e envie.' : 'Pedido ' + codigo + ' enviado! Finalize o pagamento no WhatsApp.');
   });
 
-  /* Sem o número da loja (modo demonstração), a mensagem aparece numa janela do jeito que
-     chegaria no WhatsApp: serve para apresentar o site antes de publicar */
+  /* Abre o WhatsApp numa aba nova. Se o navegador não deixar abrir (a prévia dentro de outro
+     site, sem permissão para janelas), a mensagem aparece numa janela do jeito que chegaria */
+  function abreWhats(url, msg, titulo, sub) {
+    var w = null;
+    try { w = window.open(url, '_blank'); } catch (x) { w = null; }
+    if (w) { try { w.opener = null; } catch (x) { /* outra origem */ } return true; }
+    mostraWhats(msg, titulo, sub);
+    return false;
+  }
   function mostraWhats(msg, titulo, sub) {
     $('#tZap').textContent = titulo || 'É esta mensagem que chega no WhatsApp da loja';
     $('#zapSub').textContent = sub || 'No site publicado, este botão abre o WhatsApp da ' + L.nome + ' com a mensagem já escrita. A cliente só aperta enviar.';
@@ -934,10 +938,9 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="https://wa.me/"]'); if (!a) return;
     mede('contato');
-    if (!semWhats) return;
     e.preventDefault();
     var txt = ''; try { txt = new URL(a.href).searchParams.get('text') || ''; } catch (x) { /* link sem texto */ }
-    mostraWhats(txt);
+    abreWhats(a.href, txt);
   });
 
   /* links de WhatsApp gerais */

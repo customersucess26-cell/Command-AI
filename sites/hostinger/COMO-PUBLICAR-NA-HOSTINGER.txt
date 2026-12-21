@@ -9,9 +9,10 @@ O QUE VEM NO PACOTE (anallu-cavalcante-site.zip, 1,7 MB)
   arquivo do mesmo jeito.
 
 ANTES DE SUBIR: DEMONSTRAÇÃO OU LOJA DE VERDADE?
-- Para apresentar à dona da loja: suba como está. O site fica em modo demonstração: os botões
-  de WhatsApp mostram, numa janela, a mensagem que chegaria para a loja, e os depoimentos
-  aparecem com o aviso de que são exemplo.
+- Para apresentar à dona da loja: suba como está. O site fica em modo demonstração: sem o
+  número da loja, os botões de WhatsApp abrem o WhatsApp com a mensagem pronta e a pessoa
+  escolhe a conversa. Com um número em whatsapp (assets/loja.js), abre direto nessa conversa.
+  Os depoimentos aparecem com o aviso de que são exemplo.
 - Para vender de verdade: antes de subir, abra assets/loja.js num editor de texto (o Bloco de
   Notas serve) e troque:
     demonstracao: false

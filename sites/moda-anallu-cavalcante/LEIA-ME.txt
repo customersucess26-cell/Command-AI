@@ -25,8 +25,10 @@ O QUE TEM
   A foto e o nome do cartão abrem a página; o botão "Comprar" continua com a compra rápida
 - Depoimentos de clientes numa faixa café entre a vitrine e o Monte seu look
 - Modo demonstração (demonstracao: true em assets/loja.js), para apresentar antes de ter os
-  dados da loja: os botões de WhatsApp mostram numa janela a mensagem que chegaria para a loja
-  (o pedido completo, a dúvida sobre a peça, o look montado); e-mail e CNPJ vazios não aparecem
+  dados da loja: sem o número, os botões de WhatsApp abrem o WhatsApp com a mensagem pronta
+  (o pedido completo, a dúvida sobre a peça, o look montado) e a pessoa escolhe a conversa.
+  Na prévia aberta dentro de outro site, que não deixa abrir janelas, a mensagem aparece numa
+  janela na tela. E-mail e CNPJ vazios não aparecem
 - Pixel da Meta e Google Analytics 4 prontos: basta colar os IDs em assets/loja.js. Só
   carregam depois que a cliente aceita no aviso de cookies (LGPD). Eventos enviados: peça vista,
   sacola, início do checkout e pedido enviado (com valor e código do pedido)

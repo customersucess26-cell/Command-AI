@@ -9,14 +9,15 @@ window.LOJA = {
   instagram: 'anallucavalcante',
 
   /* DEMONSTRAÇÃO: true enquanto o site é apresentado sem os dados reais da loja.
-     - os botões de WhatsApp mostram, numa janela, a mensagem que chegaria para a loja
-       (o pedido completo, a dúvida sobre a peça, o look montado);
+     - sem o número da loja, os botões de WhatsApp abrem o WhatsApp com a mensagem pronta
+       (o pedido completo, a dúvida sobre a peça, o look montado) e a pessoa escolhe a conversa;
      - os depoimentos de exemplo aparecem, com o aviso de que são exemplo.
      Para publicar: preencha whatsapp, email e cnpj e troque para false. */
   demonstracao: true,
 
   /* WhatsApp com DDI e DDD, só números. Ex.: 5581999998888
-     Enquanto estiver com zeros, os botões de WhatsApp mostram a mensagem numa janela. */
+     Enquanto estiver com zeros, o WhatsApp abre com a mensagem pronta e a pessoa escolhe a
+     conversa. Com o número certo, abre direto na conversa da loja. */
   whatsapp: '5500000000000',
   email: '',               /* ex.: contato@anallucavalcante.com.br (vazio = não aparece) */
   cnpj: '',                /* ex.: 12.345.678/0001-90 (vazio = não aparece no rodapé) */
