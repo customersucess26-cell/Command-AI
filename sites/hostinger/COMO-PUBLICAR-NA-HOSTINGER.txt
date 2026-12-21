@@ -34,7 +34,24 @@ PASSO A PASSO NO PAINEL DA HOSTINGER (hPanel)
 7. Cadeado (https): no hPanel, em Segurança > SSL, confira se o certificado gratuito está
    ativo para o domínio. Costuma ser automático e pode levar alguns minutos.
 
-DOMÍNIO
+USANDO UM DOMÍNIO QUE VOCÊ JÁ TEM (recomendado: um subdomínio)
+- Coloque a loja num subdomínio, por exemplo anallu.seudominio.com.br. Assim o site e o e-mail
+  que já estão no domínio continuam funcionando.
+- Não coloque numa pasta (seudominio.com.br/anallu): a página de erro e as regras do .htaccess
+  contam que o site está na raiz do endereço.
+- Se o domínio já está na Hostinger: no painel do site, em Domínios > Subdomínios, crie
+  "anallu". A Hostinger cria uma pasta para ele (ex.: public_html/anallu). Envie e extraia o zip
+  DENTRO dessa pasta, não na public_html. Depois, em Segurança > SSL, ative o certificado do
+  subdomínio.
+- Se o domínio está em outro lugar (Registro.br, GoDaddy, outra hospedagem): na Hostinger, em
+  Sites > Adicionar site, use o domínio existente e digite o subdomínio inteiro
+  (anallu.seudominio.com.br). Onde o DNS do domínio é administrado, crie um registro tipo A com
+  nome "anallu" apontando para o IP da hospedagem que o hPanel mostrar. Não troque os servidores
+  DNS do domínio inteiro: isso mudaria também o e-mail e o site que já existem.
+- Se o domínio não tem nada em uso e vai ser só da loja: pode usar o domínio inteiro, seguindo
+  o passo a passo acima na public_html.
+
+DOMÍNIO NOVO
 - Comprado na própria Hostinger: já aponta para o site, não precisa fazer nada.
 - Registrado no Registro.br: no Registro.br, em DNS, troque os servidores para os que o hPanel
   mostrar (normalmente ns1.dns-parking.com e ns2.dns-parking.com). Leva de algumas horas até
