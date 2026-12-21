@@ -1,8 +1,8 @@
 entregas/
 clientes/motor.json
 tempo-bom.zip
-apps/tempo-bom/server/node_modules/
-apps/tempo-bom-site/
-apps/tempo-bom-site.zip
-apps/tempo-bom/venda/licenca/config.php
-apps/tempo-bom/venda/dados/*.sqlite
+apps/modo-offline/server/node_modules/
+apps/modo-offline-site/
+apps/modo-offline-site.zip
+apps/modo-offline/venda/licenca/config.php
+apps/modo-offline/venda/dados/*.sqlite

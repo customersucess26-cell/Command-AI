@@ -37,7 +37,7 @@ Toque em **Alguém corre perigo agora?** (tela Pais ou Central). O app mostra o 
 Depois de editar:
 
 ```bash
-cd apps/tempo-bom && python3 build.py && node tests/regressao.mjs
+cd apps/modo-offline && python3 build.py && node tests/regressao.mjs
 ```
 
 Ao mudar arquivos da PWA, suba a versão do cache em `sw.js` (`tempobom-v7` → `v8`).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera ../tempo-bom-completo.html (um único arquivo) a partir dos arquivos desta pasta.
+"""Gera ../modo-offline.html (um único arquivo) a partir dos arquivos desta pasta.
 Uso: python3 build.py
 - embute as imagens (capa, árvore e as 7 ilustrações ilu-*.jpg) e o ícone em base64;
 - coloca almanaque.js, ciencia.js, situacoes.js e missoes.js dentro do HTML;
@@ -8,7 +8,7 @@ A fonte da verdade continua sendo index.html e os .js desta pasta: edite lá e r
 import base64, pathlib, re, sys
 
 AQUI = pathlib.Path(__file__).resolve().parent
-SAIDA = AQUI.parent / 'tempo-bom-completo.html'
+SAIDA = AQUI.parent / 'modo-offline.html'
 
 def b64(nome, mime):
     return f'data:{mime};base64,' + base64.b64encode((AQUI / nome).read_bytes()).decode()

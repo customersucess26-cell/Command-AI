@@ -1,5 +1,5 @@
 {
-  "name": "tempo-bom-orientadora",
+  "name": "modo-offline-orientadora",
   "version": "1.0.0",
   "private": true,
   "description": "Servidor da Orientadora com IA do Modo Offline: guarda a chave da API só no servidor, filtra risco e limita uso.",

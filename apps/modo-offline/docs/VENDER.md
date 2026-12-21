@@ -17,21 +17,21 @@ Os dados da família (rotina, metas, anotações) continuam **só no aparelho** 
 | Hospedagem com PHP 8.1 ou mais novo | Qualquer plano de hospedagem de sites da Hostinger serve (Premium, Business…). Não precisa de VPS. |
 | Domínio com HTTPS | A Hostinger instala o certificado SSL grátis. **Sem HTTPS o acesso não funciona** (o cookie de acesso exige conexão segura). |
 | Conta de produtor na Hotmart | Produto cadastrado como "aplicativo / software / acesso a área externa". |
-| O arquivo `tempo-bom-site.zip` | Gerado por `python3 build_site.py` (dentro de `apps/tempo-bom/`). |
+| O arquivo `modo-offline-site.zip` | Gerado por `python3 build_site.py` (dentro de `apps/modo-offline/`). |
 
 ## Passo 1 — Gerar o pacote
 
 ```bash
-cd apps/tempo-bom && python3 build_site.py
+cd apps/modo-offline && python3 build_site.py
 ```
 
-Sai `apps/tempo-bom-site.zip`. Ele já vem com o app, as páginas de entrada, termos, privacidade e o sistema de acesso. **Não** vem com senhas (o `config.php` você cria no servidor).
+Sai `apps/modo-offline-site.zip`. Ele já vem com o app, as páginas de entrada, termos, privacidade e o sistema de acesso. **Não** vem com senhas (o `config.php` você cria no servidor).
 
 ## Passo 2 — Subir na Hostinger
 
 1. hPanel → **Sites** → seu domínio → **Gerenciador de arquivos**.
 2. Entre em `public_html` (ou na subpasta onde o app vai morar, por exemplo `public_html/app`).
-3. Envie o `tempo-bom-site.zip` e use **Extrair**. Os arquivos devem ficar direto na pasta (você deve ver `index.html`, `entrar.html`, `porteiro.php`, `.htaccess`, `licenca/`, `dados/`).
+3. Envie o `modo-offline-site.zip` e use **Extrair**. Os arquivos devem ficar direto na pasta (você deve ver `index.html`, `entrar.html`, `porteiro.php`, `.htaccess`, `licenca/`, `dados/`).
 4. hPanel → **Segurança → SSL**: confirme que o certificado está ativo e ligue **Forçar HTTPS**.
 5. hPanel → **Avançado → Configuração do PHP**: escolha PHP 8.1 ou mais novo e confirme que as extensões `pdo_sqlite` (ou `pdo_mysql`) estão marcadas.
 
@@ -110,7 +110,7 @@ Sai `apps/tempo-bom-site.zip`. Ele já vem com o app, as páginas de entrada, te
 
 - **Compartilhamento de senha**: o limite de 3 aparelhos reduz, mas não elimina, quem divide a compra com amigos. É o mesmo nível de proteção de cursos online comuns.
 - **Uso sem internet**: depois de entrar, o app funciona offline no aparelho (os arquivos ficam em cache). Se a compra for reembolsada, o bloqueio vale na próxima vez que o aparelho abrir o app com internet.
-- **A versão "tudo em um HTML só"** (`tempo-bom-completo.html`) **não tem proteção**: quem tiver o arquivo usa. Não entregue esse arquivo para clientes; ele serve para você demonstrar e testar.
+- **A versão "tudo em um HTML só"** (`modo-offline.html`) **não tem proteção**: quem tiver o arquivo usa. Não entregue esse arquivo para clientes; ele serve para você demonstrar e testar.
 - **IA**: continua sendo a chave do próprio cliente (Minha IA) ou o assistente gratuito com o conteúdo do app. Você não paga nada de IA.
 
 ## Próximo passo opcional: lojas de aplicativo
@@ -120,7 +120,7 @@ O mesmo app pode virar app da Play Store (Android) com Capacitor ou TWA, apontan
 ## Testes
 
 ```bash
-cd apps/tempo-bom && python3 build_site.py && node tests/venda.mjs
+cd apps/modo-offline && python3 build_site.py && node tests/venda.mjs
 ```
 
 30 verificações: webhook com e sem hottok certo, produto errado, compra aprovada, entrada com e-mail e código, limite de 3 aparelhos, sair, reembolso bloqueando, cookie falso recusado, arquivos protegidos, limite de tentativas e o fluxo completo num navegador de verdade.

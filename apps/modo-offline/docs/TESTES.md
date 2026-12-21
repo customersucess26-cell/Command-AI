@@ -5,21 +5,21 @@ Data: 20/12/2026. Navegador: Chromium (Playwright), telas de 390×844 e 375×667
 ## Como rodar
 
 ```bash
-cd apps/tempo-bom && node tests/regressao.mjs                          # fontes (index.html)
+cd apps/modo-offline && node tests/regressao.mjs                          # fontes (index.html)
 ```
 
 ```bash
-cd apps/tempo-bom && node tests/regressao.mjs ../tempo-bom-completo.html   # arquivo único
+cd apps/modo-offline && node tests/regressao.mjs ../modo-offline.html   # arquivo único
 ```
 
 ```bash
-cd apps/tempo-bom/server && npm install && npm test                    # servidor, sem chave de API
+cd apps/modo-offline/server && npm install && npm test                    # servidor, sem chave de API
 ```
 
 ## Resultado
 
 - App (fontes): **22 de 22** verificações passaram.
-- App (arquivo único `tempo-bom-completo.html`): **22 de 22**.
+- App (arquivo único `modo-offline.html`): **22 de 22**.
 - Servidor: **13 de 13**.
 - Nenhum erro de JavaScript na página durante os testes.
 
@@ -48,7 +48,7 @@ ok      Jornada do exemplo mostra acompanhamento do dia 3 pendente e salva respo
 ok      Migração: dados v3 antigos são aceitos e convertidos para v4 
 ok      Vitrine em tela larga mostra todas as telas, inclusive Modo filho 
 
-22 de 22 verificações passaram (tempo-bom-completo.html).
+22 de 22 verificações passaram (modo-offline.html).
 
 ok      saúde informa IA pendente
 ok      sem chave responde 503 integração pendente
@@ -85,7 +85,7 @@ Atualização: 25 verificações. Incluídos os testes das 7 situações novas (
 ## Sistema de venda
 
 ```bash
-cd apps/tempo-bom && python3 build_site.py && node tests/venda.mjs
+cd apps/modo-offline && python3 build_site.py && node tests/venda.mjs
 ```
 
 Sobe o pacote do site num servidor PHP local (`tests/roteador-hostinger.php` imita as regras do `.htaccess`) e faz 30 verificações: arquivos protegidos sem acesso, webhook com hottok certo e errado, produto de outra conta, compra aprovada e repetida, entrada com e-mail e código, limite de 3 aparelhos, desconectar, reembolso bloqueando, cookie falsificado, senha errada no admin, limite de tentativas e o fluxo completo num navegador. Resultado atual: 30 de 30. Não substitui o teste numa conta Hostinger e numa compra Hotmart reais.

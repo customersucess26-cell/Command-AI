@@ -74,17 +74,18 @@
 ## Atualização: preparado para vender (Hostinger + Hotmart)
 
 - **Pronto:** sistema de acesso em PHP (`venda/`): webhook da Hotmart, página Entrar (e-mail + código da compra), até 3 aparelhos por compra, botão "Desconectar este aparelho" no app, bloqueio automático em reembolso/chargeback/cancelamento e página de administração para atendimento. O porteiro bloqueia no servidor: sem acesso, os arquivos do app não são entregues.
-- **Pronto:** `build_site.py` gera `tempo-bom-site.zip` para subir na Hostinger. `tests/venda.mjs` faz 30 verificações num servidor PHP local que imita as regras do `.htaccess`, incluindo o fluxo completo num navegador.
+- **Pronto:** `build_site.py` gera `modo-offline-site.zip` para subir na Hostinger. `tests/venda.mjs` faz 30 verificações num servidor PHP local que imita as regras do `.htaccess`, incluindo o fluxo completo num navegador.
 - **Pronto:** a fonte Inter agora vem do próprio site (`fontes/`), sem carregar nada do Google. A política de privacidade pode dizer que o app não chama terceiros.
 - **Pendente (seu):** revisão por advogado de `termos.html` e `privacidade.html` (rascunhos com campos entre colchetes), conferir os nomes dos campos do webhook na documentação oficial da Hotmart, e fazer o teste real numa conta Hostinger e numa compra de teste. Nada disso foi testado em conta real. Guia completo: `VENDER.md`.
-- **Limite:** o arquivo único (`tempo-bom-completo.html`) não tem proteção de acesso. Serve para demonstração, não para entregar a clientes.
+- **Limite:** o arquivo único (`modo-offline.html`) não tem proteção de acesso. Serve para demonstração, não para entregar a clientes.
 
 ## Atualização: novo nome
 
-- **Pronto:** o app passou a se chamar **Modo Offline — O guia para pais na era digital** (capa, título, ícone instalado, página Entrar, termos, privacidade, administração, imagem de Nossos 30 dias e textos da orientadora). Nomes internos (pasta `tempo-bom`, chave de armazenamento `tempobom.v3`) ficaram iguais para ninguém perder dados.
+- **Pronto:** o app passou a se chamar **Modo Offline — O guia para pais na era digital** (capa, título, ícone instalado, página Entrar, termos, privacidade, administração, imagem de Nossos 30 dias e textos da orientadora). A chave de armazenamento (`tempobom.v3`) ficou igual para ninguém perder dados.
 - **Pendente:** busca de marca no INPI para "Modo Offline" e checar domínio e perfis em redes sociais. "Modo offline" é expressão comum em tecnologia, o que pode dificultar o registro como marca e a busca no Google: vale registrar com o subtítulo ou com um logotipo próprio.
 
 ## Atualização: logotipo
 
 - **Pronto:** logotipo do Modo Offline (rosa dos ventos com avião) na capa e na página Entrar; ícone do app (tela inicial do celular, aba do navegador, iPhone) feito só com a rosa dos ventos sobre fundo azul-escuro. Arquivos: `logo.png` (capa), `icone-192.png`, `icone-512.png`, `apple-touch-icon.png`, `icone.svg` e o original enviado em `logo-original.webp`.
 - O logotipo tem letras brancas e fundo transparente: funciona em fundo escuro. Para fundo claro (impressos, e-mail), peça ao designer uma versão com letras escuras.
+- **Arquivos renomeados:** a pasta agora é `apps/modo-offline/`, o arquivo único é `apps/modo-offline.html` e o pacote da Hostinger é `apps/modo-offline-site.zip`.

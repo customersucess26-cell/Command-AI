@@ -1,6 +1,6 @@
 # Auditoria do Modo Offline (versão 3 → versão 4)
 
-Data: 20/12/2026. Arquivo de trabalho: `tempo-bom-completo.html`, gerado a partir da pasta `apps/tempo-bom/` (fonte da verdade). Cópias de segurança feitas antes de qualquer alteração em `apps/tempo-bom/backup/`:
+Data: 20/12/2026. Arquivo de trabalho: `modo-offline.html`, gerado a partir da pasta `apps/modo-offline/` (fonte da verdade). Cópias de segurança feitas antes de qualquer alteração em `apps/modo-offline/backup/`:
 
 - `tempo-bom-completo-v3-2026-12-20.html` (o arquivo único original)
 - `index-v3.html` e `almanaque-v3.js` (as fontes originais)
@@ -42,7 +42,7 @@ Data: 20/12/2026. Arquivo de trabalho: `tempo-bom-completo.html`, gerado a parti
 ### Código
 12. **Ouvintes de eventos se acumulavam** nas folhas inferiores: cada abertura de uma folha somava um novo ouvinte ao mesmo elemento (ex.: abrir o Plano de mídia 5 vezes fazia cada mudança rodar 5 vezes). **Corrigido:** o corpo da folha é recriado a cada abertura (`fresh()`).
 13. **Atributo `data-p` reservado** pela navegação (já tinha causado sumiço de botões). Mantida a regra: nenhum elemento novo usa `data-p`.
-14. **Geração do arquivo único era manual.** **Corrigido:** `build.py` gera `tempo-bom-completo.html` a partir das fontes.
+14. **Geração do arquivo único era manual.** **Corrigido:** `build.py` gera `modo-offline.html` a partir das fontes.
 15. **Dados v3 sem migração.** **Corrigido:** `fixState` aceita v3 e converte para v4, preenchendo os campos novos, sem apagar nada.
 
 ## 3. Problemas que continuam (não escondidos)

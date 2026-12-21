@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
-const site = resolve(here, '..', '..', 'tempo-bom-site');
+const site = resolve(here, '..', '..', 'modo-offline-site');
 const dir = mkdtempSync(join(tmpdir(), 'tb-venda-'));
 cpSync(site, dir, { recursive: true });
 const HOT = 'hottok-de-teste-123', SENHA = 'senha-admin-de-teste';

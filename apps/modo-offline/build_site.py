@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera a versão para vender: ../tempo-bom-site.zip, pronta para enviar à Hostinger.
+"""Gera a versão para vender: ../modo-offline-site.zip, pronta para enviar à Hostinger.
 Uso: python3 build_site.py
 - junta o app (index.html, .js, imagens, fontes, ícone, manifest e service worker);
 - liga o sistema de acesso (meta tempo-bom-licenca = "licenca/");
@@ -8,8 +8,8 @@ Depois de enviar, copie licenca/config.exemplo.php para licenca/config.php no se
 import pathlib, shutil, sys, zipfile
 
 AQUI = pathlib.Path(__file__).resolve().parent
-DEST = AQUI.parent / 'tempo-bom-site'
-ZIP = AQUI.parent / 'tempo-bom-site.zip'
+DEST = AQUI.parent / 'modo-offline-site'
+ZIP = AQUI.parent / 'modo-offline-site.zip'
 APP = ['manifest.json', 'icone.svg', 'icone-192.png', 'icone-512.png', 'apple-touch-icon.png', 'logo.png', 'sw.js', 'almanaque.js', 'ciencia.js', 'situacoes.js', 'missoes.js',
        'capa2.jpg', 'arvore.jpg'] + sorted(p.name for p in AQUI.glob('ilu-*.jpg'))
 FONTES = ['inter.css', 'inter-latin.woff2', 'inter-latin-ext.woff2']
