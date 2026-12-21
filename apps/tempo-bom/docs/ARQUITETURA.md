@@ -72,3 +72,12 @@ Decisão do responsável pelo projeto: o app não paga IA. Por isso a ordem dos 
 4. **Assistente do app, grátis:** sem IA conectada, o chat responde com o conteúdo do próprio app (a situação mais parecida, o que fazer agora, uma frase pronta, outras situações e técnicas). Fica rotulado "Resposta com o conteúdo do próprio app, não é IA".
 
 Observações: assinaturas de consumidor (ChatGPT Plus, Gemini Advanced, Claude Pro) não incluem chave de API; a API é cobrada à parte. MCP não serve para usar a assinatura de uma IA dentro de outro app: ele liga ferramentas a um assistente de IA, no sentido contrário. Na visualização do Claude, chamadas externas são bloqueadas; a "Minha IA" funciona no app instalado ou aberto no navegador.
+
+## Atualização: venda com acesso controlado (`venda/`)
+
+- **Hospedagem:** site estático + PHP 8.1 (qualquer hospedagem compartilhada, ex.: Hostinger). Banco SQLite em `dados/` (protegido) ou MySQL, com 3 tabelas: `compras`, `aparelhos`, `tentativas`.
+- **Fluxo:** Hotmart → `licenca/hotmart.php` (confere o hottok com comparação em tempo constante, aceita webhook v2 JSON e v1 formulário, é idempotente) → pessoa entra em `entrar.html` → `licenca/entrar.php` confere compra ativa e limite de aparelhos → cookie `tb_acesso` assinado com HMAC (HttpOnly, Secure, SameSite=Lax).
+- **Porteiro:** o `.htaccess` manda todo pedido que não seja público para `porteiro.php`, que confere o cookie no banco a cada pedido, entrega só tipos de arquivo da lista, recusa caminhos para fora da pasta e responde 302 (páginas) ou 401 (demais arquivos) sem acesso. Sem `mod_rewrite`, tudo é negado (falha fechada).
+- **App:** a meta `tempo-bom-licenca` (preenchida por `build_site.py`) liga no app o cartão "Acesso deste aparelho" e os links de termos e privacidade. Sem ela (arquivo único, artifact), o app funciona como antes.
+- **Service worker:** não guarda em cache nada de `/licenca/`, nem respostas redirecionadas ou de outro domínio.
+- **Fontes:** Inter servida localmente (`fontes/`, licença OFL); o arquivo único embute a fonte.

@@ -81,3 +81,11 @@ Todos os testes do servidor passaram.
 Atualização: incluído o teste "Minha IA" (chave própria do ChatGPT com resposta simulada da API: confere que a resposta aparece, que o nome do filho não é enviado e que a chave não vai para os dados exportados) e o teste do assistente grátis.
 
 Atualização: 25 verificações. Incluídos os testes das 7 situações novas (busca por "meu avô morreu", bullying, sono, esgotamento, separação, irmão e medo), do Respira (abre, respira, sugere técnica, registra a pausa e some no Modo filho) e de Nossos 30 dias (mostra só dados reais e guarda o próximo passo). A imagem foi gerada e conferida a olho, fora do teste automático.
+
+## Sistema de venda
+
+```bash
+cd apps/tempo-bom && python3 build_site.py && node tests/venda.mjs
+```
+
+Sobe o pacote do site num servidor PHP local (`tests/roteador-hostinger.php` imita as regras do `.htaccess`) e faz 30 verificações: arquivos protegidos sem acesso, webhook com hottok certo e errado, produto de outra conta, compra aprovada e repetida, entrada com e-mail e código, limite de 3 aparelhos, desconectar, reembolso bloqueando, cookie falsificado, senha errada no admin, limite de tentativas e o fluxo completo num navegador. Resultado atual: 30 de 30. Não substitui o teste numa conta Hostinger e numa compra Hotmart reais.

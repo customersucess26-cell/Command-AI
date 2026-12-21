@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d2445">
+<title>Entrar · Tempo Bom</title>
+<link rel="icon" href="icone.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0e1029;color:#1d2445;min-height:100vh;display:grid;place-items:center;padding:20px}
+.box{width:100%;max-width:420px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 60px #0006}
+.hero{background:linear-gradient(180deg,rgba(12,16,42,0),rgba(12,16,42,.4) 40%,rgba(12,16,42,.95) 85%),url(ilu-maos.jpg) center 35%/cover #141a3d;color:#fff;padding:150px 24px 22px}
+.hero small{opacity:.8;font-weight:600;letter-spacing:.04em}.hero h1{margin:4px 0 6px;font-size:26px;line-height:1.2}.hero p{margin:0;color:#d6d9f5;font-size:14.5px}
+form{padding:22px 24px 10px;display:grid;gap:14px}label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input{font:inherit;padding:13px 14px;border-radius:14px;border:1.5px solid #d9dcef;background:#f7f8fd;color:#1d2445}input:focus{outline:2px solid #5b5bf0;border-color:transparent}
+button{font:inherit;font-weight:700;padding:14px;border:0;border-radius:16px;background:#5b5bf0;color:#fff;cursor:pointer}button[disabled]{opacity:.6}
+.dica{font-size:13px;color:#5d6488;margin:-6px 0 0}.err{background:#fdecec;color:#a3262b;border-radius:12px;padding:10px 12px;font-size:14px}
+.pe{padding:6px 24px 22px;font-size:13.5px;color:#5d6488;display:grid;gap:8px}.pe a{color:#4b4be0;font-weight:600}
+</style>
+</head>
+<body>
+<main class="box">
+ <div class="hero"><small>TEMPO BOM</small><h1>Bem-vindo de volta</h1><p>Entre com o e-mail da compra para liberar o app neste aparelho.</p></div>
+ <form id="f" novalidate>
+  <label>E-mail da compra<input id="em" type="email" autocomplete="email" required></label>
+  <label>Código da compra<input id="cd" autocomplete="off" autocapitalize="characters" placeholder="HP0000000000" required></label>
+  <p class="dica">Está no e-mail "Compra aprovada" que a Hotmart enviou. Começa com HP.</p>
+  <div class="err" id="er" hidden role="alert"></div>
+  <button id="bt">Entrar</button>
+ </form>
+ <div class="pe">
+  <span>Ainda não tem? <a id="lc" href="#">Conheça o Tempo Bom</a></span>
+  <span>Ajuda: <a id="ls" href="#"></a></span>
+  <span><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a></span>
+  <span>Os dados da sua família ficam só no seu aparelho. Aqui usamos apenas o e-mail e o código da compra para liberar o acesso.</span>
+ </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+fetch('licenca/entrar.php?info').then(r=>r.json()).then(i=>{if(i.link_compra&&/^https:\/\//.test(i.link_compra))$('lc').href=i.link_compra;if(i.email_suporte){$('ls').textContent=i.email_suporte;$('ls').href='mailto:'+i.email_suporte}}).catch(()=>{});
+fetch('licenca/entrar.php?status',{credentials:'same-origin'}).then(r=>r.json()).then(s=>{if(s.ok)location.replace('./')}).catch(()=>{});
+$('f').addEventListener('submit',async e=>{e.preventDefault();const er=$('er');er.hidden=true;$('bt').disabled=true;$('bt').textContent='Conferindo...';
+ try{const r=await fetch('licenca/entrar.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('em').value,codigo:$('cd').value})});const j=await r.json();
+  if(j.ok){location.replace('./');return}er.textContent=j.erro||'Não foi possível entrar. Tente de novo.'}
+ catch(x){er.textContent='Sem conexão com o servidor. Confira a internet e tente de novo.'}
+ er.hidden=false;$('bt').disabled=false;$('bt').textContent='Entrar'});
+</script>
+</body>
+</html>

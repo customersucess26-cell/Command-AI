@@ -66,3 +66,7 @@ Sem chave, o chat continua funcionando de graça com as orientações do própri
 
 ### Nossos 30 dias
 Perfil → **Nossos 30 dias** (ou Minha jornada). Mostra o que a família registrou no último mês e pergunta o que você quer levar para o próximo. **Gerar imagem** cria uma imagem só com os números, sem nomes, para guardar ou compartilhar.
+
+### Vender o app
+
+Passo a passo completo em `VENDER.md`: gerar o zip (`python3 build_site.py`), subir na Hostinger, criar `licenca/config.php`, ligar o webhook da Hotmart e fazer uma compra de teste. Para atender clientes (aparelho perdido, cortesia, bloqueio), use `licenca/admin.php`.

@@ -70,3 +70,11 @@
 - **Pronto:** 7 ilustrações geradas por IA (Higgsfield), no mesmo estilo da árvore, em 800×600 e com 30 a 85 KB cada: Respira e Modo calma (balão de luz no lago), Minha jornada (caminho até a árvore), Central e situações (lanterna no caminho), Modo filho (casa na árvore), Nossos 30 dias (mãos com a muda), Almanaque (livro com árvore), Mapa da Família e Revisão do ciclo (mesa sob a árvore).
 - **Pendente:** conferir nos termos do plano do Higgsfield se as imagens podem ser usadas num produto vendido. Planos gratuitos de geradores de imagem costumam ter limites de uso comercial.
 - O arquivo único passou de 661 KB para cerca de 1,25 MB por causa das imagens embutidas.
+
+## Atualização: preparado para vender (Hostinger + Hotmart)
+
+- **Pronto:** sistema de acesso em PHP (`venda/`): webhook da Hotmart, página Entrar (e-mail + código da compra), até 3 aparelhos por compra, botão "Desconectar este aparelho" no app, bloqueio automático em reembolso/chargeback/cancelamento e página de administração para atendimento. O porteiro bloqueia no servidor: sem acesso, os arquivos do app não são entregues.
+- **Pronto:** `build_site.py` gera `tempo-bom-site.zip` para subir na Hostinger. `tests/venda.mjs` faz 30 verificações num servidor PHP local que imita as regras do `.htaccess`, incluindo o fluxo completo num navegador.
+- **Pronto:** a fonte Inter agora vem do próprio site (`fontes/`), sem carregar nada do Google. A política de privacidade pode dizer que o app não chama terceiros.
+- **Pendente (seu):** revisão por advogado de `termos.html` e `privacidade.html` (rascunhos com campos entre colchetes), conferir os nomes dos campos do webhook na documentação oficial da Hotmart, e fazer o teste real numa conta Hostinger e numa compra de teste. Nada disso foi testado em conta real. Guia completo: `VENDER.md`.
+- **Limite:** o arquivo único (`tempo-bom-completo.html`) não tem proteção de acesso. Serve para demonstração, não para entregar a clientes.

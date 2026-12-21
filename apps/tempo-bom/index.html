@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#5b5bf0">
 <!-- Endereço do servidor da orientadora (pasta server/). Vazio = integração pendente. Ex.: https://api.seudominio.com.br -->
 <meta name="tempo-bom-api" content="">
+<meta name="tempo-bom-licenca" content="">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="fontes/inter.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f7fd,#0f1124);--stage:light-dark(#e9ebf8,#0a0c1b);--card:light-dark(#ffffff,#1a1d38);
@@ -1638,6 +1638,8 @@ function rFamiliaTab(){const w=wkKey(),v=S.semanal[w]||{},ws=Object.keys(S.seman
 /* ---------- privacidade, PIN e referências ---------- */
 let dlNs=null;
 const AI_API=(document.querySelector('meta[name="tempo-bom-api"]')||{}).content||'';
+/* Versão vendida: pasta do sistema de acesso (licenca/). Vazio no arquivo solto e na visualização. */
+const LIC=(document.querySelector('meta[name="tempo-bom-licenca"]')||{}).content||'';
 const provedor=()=>minhaIA()?'propria':sample?'claude':AI_API?'backend':null;
 /* ---------- Minha IA: a família usa a própria chave (Claude, ChatGPT ou Gemini) ----------
    A chave fica só neste aparelho (fora do estado S: não entra no arquivo exportado) e a conversa vai
@@ -1685,6 +1687,7 @@ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 function purgeChat(){const lim=Date.now()-(S.chatDias||30)*864e5;S.chat=(S.chat||[]).filter(m=>(m.ts||Date.now())>=lim)}
 function privSheet(){let arm=false;const pv=provedor();
  sheet('Privacidade e dados',`<div class="card"><h3>O que fica guardado</h3><p class="sub">Só neste aparelho, no armazenamento do navegador: apelidos e idades dos filhos, interesses, rotina, check-ins, metas, combinados, planos, reflexões, missões, conversas com a orientadora (apagadas depois de ${S.chatDias} dias) e preferências. Não há conta, servidor do Tempo Bom com seus dados, anúncios ou venda de dados.</p></div>
+ ${LIC?`<div class="card"><h3>Acesso deste aparelho</h3><p class="sub" id="pvAc">Conferindo...</p><p class="base">O servidor guarda só o e-mail e o código da compra para liberar o app. Desconectar libera a vaga deste aparelho e não apaga os dados da família aqui.</p><button class="btn ghost" id="pvSair" style="margin-top:8px">Desconectar este aparelho</button></div>`:''}
  <div class="card"><h3>Orientadora com IA</h3><p class="sub">${pv==='propria'?`Ativa pela sua chave (${esc(IA_PROV[minhaIA().p].n)}): as conversas vão direto deste aparelho para essa empresa.`:pv==='claude'?'Ativa pelo Claude.':pv==='backend'?'Ativa pelo servidor configurado.':'Integração pendente: nenhum serviço de IA está conectado e nada é enviado.'} Quando ativa, a mensagem que você escreve é enviada ao serviço de IA só para gerar a resposta. Os nomes dos filhos cadastrados são trocados por "[filho]" antes do envio. As respostas são geradas automaticamente, não são revisadas por profissional e podem errar.</p>
  <label class="ckl"><input type="checkbox" id="pvIa" ${S.iaCtx?'checked':''}><span>Enviar à IA a idade e o foco da família (sem nomes)</span></label>
  <label>Apagar conversas automaticamente depois de<select id="pvD">${[7,30,90].map(d=>`<option value="${d}" ${d===S.chatDias?'selected':''}>${d} dias</option>`).join('')}</select></label></div>
@@ -1693,6 +1696,8 @@ function privSheet(){let arm=false;const pv=provedor();
  <div class="card"><h3>${ic('lock')} PIN do Espaço dos pais</h3><p class="sub">Evita que as crianças abram orientações e conversas dos adultos. É uma trava de conveniência, não criptografia.</p>
  ${S.pin?`<label style="margin-top:8px">PIN atual<input id="pvP" type="password" inputmode="numeric" maxlength="6"></label><button class="btn ghost" id="pvR" style="margin-top:8px">Remover PIN</button>`:`<label style="margin-top:8px">Novo PIN (4 a 6 números)<input id="pvP" type="password" inputmode="numeric" maxlength="6"></label><button class="btn soft" id="pvS" style="margin-top:8px">Criar PIN</button>`}</div>
  <p class="base">${S.familia.consent?`Consentimento registrado em ${S.familia.consent.d.split('-').reverse().join('/')}.`:'Consentimento ainda não registrado.'} Sem anúncios e sem uso dos dados para treinar modelos de IA.</p>`,b=>{
+  if(LIC){fetch(LIC+'entrar.php?status',{credentials:'same-origin'}).then(r=>r.json()).then(j=>{$('pvAc').textContent=j.ok?`Liberado para a compra de ${j.email}.`:'Este aparelho não está liberado.'}).catch(()=>{$('pvAc').textContent='Sem conexão agora. O app continua funcionando.'});
+   $('pvSair').onclick=async()=>{if(!confirm('Desconectar este aparelho? Para voltar, você entra de novo com o e-mail e o código da compra.'))return;try{await fetch(LIC+'sair.php',{method:'POST',credentials:'same-origin'});location.href='entrar.html'}catch(e){toast('Sem conexão. Tente de novo com internet.')}}}
   $('pvIa').onchange=e=>{S.iaCtx=e.target.checked;if(S.familia.consent)S.familia.consent.ia=S.iaCtx;save()};
   $('pvD').onchange=e=>{S.chatDias=+e.target.value;purgeChat();save();rChat()};
   $('pvE').onclick=async()=>{const filename=`tempo-bom-dados-${dk()}.json`,data=JSON.stringify(S,null,1),aviso='Arquivo gerado. Guarde em lugar seguro: ele tem dados dos seus filhos.';
@@ -1711,7 +1716,7 @@ $('pPin').addEventListener('keydown',e=>{if(e.key==='Enter')$('pUn').click()});
 $('pTiles').addEventListener('click',e=>{const t=e.target.closest('[data-tile]');if(!t)return;const v=t.dataset.tile;
  if(v==='ajuda')openCentral();if(v==='ia'){$('coach').scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>$('cTxt').focus({preventScroll:true}),300)}if(v==='alm')openAlm();if(v==='jornada')openJornada()});
 function aboutSheet(){const G={};for(const k in REFS)(G[REFS[k].t]=G[REFS[k].t]||[]).push(k);
- sheet('Sobre e referências',`<p>O Tempo Bom é um apoio educativo para famílias. Ele organiza a rotina e traduz para casa abordagens estudadas em psicologia do desenvolvimento e em programas de orientação de pais. Não faz diagnóstico, não substitui pediatra ou psicólogo e não promete resultados.</p>
+ sheet('Sobre e referências',`${LIC?'<p class="sub" style="margin-bottom:10px"><a href="termos.html" style="color:var(--priInk);font-weight:600">Termos de uso</a> · <a href="privacidade.html" style="color:var(--priInk);font-weight:600">Política de privacidade</a></p>':''}<p>O Tempo Bom é um apoio educativo para famílias. Ele organiza a rotina e traduz para casa abordagens estudadas em psicologia do desenvolvimento e em programas de orientação de pais. Não faz diagnóstico, não substitui pediatra ou psicólogo e não promete resultados.</p>
  <h4 style="margin:14px 0 6px">Como classificamos a evidência</h4>${Object.entries(EV_NIVEIS).map(([k,v])=>`<p class="sub" style="margin-bottom:6px"><span class="evd ${k}">${k}</span> ${esc(v.split(': ')[1]||v)}</p>`).join('')}
  <h4 style="margin:14px 0 6px">Governança do conteúdo</h4><p class="sub">${esc(META_PADRAO.autor)} · ${esc(META_PADRAO.status)} · revisão em ${REVISAO_DATA.split('-').reverse().join('/')}. A IA não publica nem altera orientações da biblioteca.</p>
  <h4 style="margin:14px 0 6px">Bibliografia</h4><p class="base">Cada referência mostra como foi conferida nesta revisão.</p>${Object.entries(G).map(([t,ks])=>`<details class="refs"><summary>${esc(t)} (${ks.length})</summary><ul>${refsHTML(ks)}</ul></details>`).join('')}

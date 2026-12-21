@@ -1,0 +1,20 @@
+# Tempo Bom: só aparelhos liberados recebem os arquivos do app (ver porteiro.php).
+Options -Indexes
+DirectoryIndex index.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# nunca expor configuração, funções internas nem o banco
+RewriteRule (^|/)licenca/(config|config\.exemplo|lib)\.php$ - [F,L]
+RewriteRule (^|/)dados(/|$) - [F,L]
+RewriteRule (^|/)\. - [F,L]
+# páginas públicas: entrada, termos, privacidade e o sistema de acesso
+RewriteRule ^(entrar\.html|termos\.html|privacidade\.html|icone\.svg|ilu-maos\.jpg|porteiro\.php|licenca/(hotmart|entrar|sair|admin)\.php)$ - [L]
+# todo o resto passa pelo porteiro
+RewriteRule ^(.*)$ porteiro.php?f=$1 [L,QSA]
+</IfModule>
+<IfModule !mod_rewrite.c>
+# sem mod_rewrite o app ficaria aberto: bloqueia tudo
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+</IfModule>

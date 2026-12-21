@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
 const here = dirname(fileURLToPath(import.meta.url));
 const alvo = resolve(process.argv[2] || join(here, '..', 'index.html'));
 const raiz = dirname(alvo), pagina = basename(alvo);
-const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
+const tipos = { '.css': 'text/css', '.woff2': 'font/woff2', '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
 const srv = createServer(async (q, r) => {
   try { const p = join(raiz, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || pagina); const b = await readFile(p); r.writeHead(200, { 'content-type': tipos[extname(p)] || 'application/octet-stream' }); r.end(b); }
   catch { r.writeHead(404); r.end(); }
