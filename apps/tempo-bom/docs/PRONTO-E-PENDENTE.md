@@ -83,3 +83,8 @@
 
 - **Pronto:** o app passou a se chamar **Modo Offline — O guia para pais na era digital** (capa, título, ícone instalado, página Entrar, termos, privacidade, administração, imagem de Nossos 30 dias e textos da orientadora). Nomes internos (pasta `tempo-bom`, chave de armazenamento `tempobom.v3`) ficaram iguais para ninguém perder dados.
 - **Pendente:** busca de marca no INPI para "Modo Offline" e checar domínio e perfis em redes sociais. "Modo offline" é expressão comum em tecnologia, o que pode dificultar o registro como marca e a busca no Google: vale registrar com o subtítulo ou com um logotipo próprio.
+
+## Atualização: logotipo
+
+- **Pronto:** logotipo do Modo Offline (rosa dos ventos com avião) na capa e na página Entrar; ícone do app (tela inicial do celular, aba do navegador, iPhone) feito só com a rosa dos ventos sobre fundo azul-escuro. Arquivos: `logo.png` (capa), `icone-192.png`, `icone-512.png`, `apple-touch-icon.png`, `icone.svg` e o original enviado em `logo-original.webp`.
+- O logotipo tem letras brancas e fundo transparente: funciona em fundo escuro. Para fundo claro (impressos, e-mail), peça ao designer uma versão com letras escuras.

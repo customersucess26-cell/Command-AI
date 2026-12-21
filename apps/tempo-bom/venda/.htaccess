@@ -8,7 +8,7 @@ RewriteRule (^|/)licenca/(config|config\.exemplo|lib)\.php$ - [F,L]
 RewriteRule (^|/)dados(/|$) - [F,L]
 RewriteRule (^|/)\. - [F,L]
 # páginas públicas: entrada, termos, privacidade e o sistema de acesso
-RewriteRule ^(entrar\.html|termos\.html|privacidade\.html|icone\.svg|ilu-maos\.jpg|porteiro\.php|licenca/(hotmart|entrar|sair|admin)\.php)$ - [L]
+RewriteRule ^(entrar\.html|termos\.html|privacidade\.html|icone\.svg|icone-(192|512)\.png|apple-touch-icon\.png|logo\.png|ilu-maos\.jpg|porteiro\.php|licenca/(hotmart|entrar|sair|admin)\.php)$ - [L]
 # todo o resto passa pelo porteiro
 RewriteRule ^(.*)$ porteiro.php?f=$1 [L,QSA]
 </IfModule>

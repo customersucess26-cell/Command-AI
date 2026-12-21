@@ -23,6 +23,8 @@ h = troca(h, '<link rel="manifest" href="manifest.json">\n', '')
 fonte = b64('fontes/inter-latin.woff2', 'font/woff2')
 h = troca(h, '<link rel="stylesheet" href="fontes/inter.css">', "<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(" + fonte + ") format('woff2')}</style>")
 h = troca(h, 'href="icone.svg"', f'href="{b64("icone.svg", "image/svg+xml")}"')
+h = troca(h, '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n', '')
+h = troca(h, 'src="logo.png"', f'src="{b64("logo.png", "image/png")}"')
 h = troca(h, 'src="capa2.jpg"', f'src="{b64("capa2.jpg", "image/jpeg")}"')
 h = troca(h, '<img src="arvore.jpg"', '<img src="${ARVORE}"')
 for nome in ['respira', 'jornada', 'central', 'filho', 'maos', 'almanaque', 'mesa']:

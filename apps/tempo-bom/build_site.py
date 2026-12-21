@@ -10,7 +10,7 @@ import pathlib, shutil, sys, zipfile
 AQUI = pathlib.Path(__file__).resolve().parent
 DEST = AQUI.parent / 'tempo-bom-site'
 ZIP = AQUI.parent / 'tempo-bom-site.zip'
-APP = ['manifest.json', 'icone.svg', 'sw.js', 'almanaque.js', 'ciencia.js', 'situacoes.js', 'missoes.js',
+APP = ['manifest.json', 'icone.svg', 'icone-192.png', 'icone-512.png', 'apple-touch-icon.png', 'logo.png', 'sw.js', 'almanaque.js', 'ciencia.js', 'situacoes.js', 'missoes.js',
        'capa2.jpg', 'arvore.jpg'] + sorted(p.name for p in AQUI.glob('ilu-*.jpg'))
 FONTES = ['inter.css', 'inter-latin.woff2', 'inter-latin-ext.woff2']
 

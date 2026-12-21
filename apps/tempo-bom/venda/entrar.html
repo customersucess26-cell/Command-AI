@@ -6,12 +6,12 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1d2445">
 <title>Entrar · Modo Offline</title>
-<link rel="icon" href="icone.svg">
+<link rel="icon" href="icone.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0e1029;color:#1d2445;min-height:100vh;display:grid;place-items:center;padding:20px}
 .box{width:100%;max-width:420px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 60px #0006}
 .hero{background:linear-gradient(180deg,rgba(12,16,42,0),rgba(12,16,42,.4) 40%,rgba(12,16,42,.95) 85%),url(ilu-maos.jpg) center 35%/cover #141a3d;color:#fff;padding:150px 24px 22px}
-.hero small{opacity:.8;font-weight:600;letter-spacing:.04em}.hero h1{margin:4px 0 6px;font-size:26px;line-height:1.2}.hero p{margin:0;color:#d6d9f5;font-size:14.5px}
+.hero .lg{display:block;width:210px;height:auto;margin:0 0 10px -4px}.hero h1{margin:4px 0 6px;font-size:26px;line-height:1.2}.hero p{margin:0;color:#d6d9f5;font-size:14.5px}
 form{padding:22px 24px 10px;display:grid;gap:14px}label{display:grid;gap:6px;font-weight:600;font-size:14px}
 input{font:inherit;padding:13px 14px;border-radius:14px;border:1.5px solid #d9dcef;background:#f7f8fd;color:#1d2445}input:focus{outline:2px solid #5b5bf0;border-color:transparent}
 button{font:inherit;font-weight:700;padding:14px;border:0;border-radius:16px;background:#5b5bf0;color:#fff;cursor:pointer}button[disabled]{opacity:.6}
@@ -21,7 +21,7 @@ button{font:inherit;font-weight:700;padding:14px;border:0;border-radius:16px;bac
 </head>
 <body>
 <main class="box">
- <div class="hero"><small>MODO OFFLINE · O GUIA PARA PAIS NA ERA DIGITAL</small><h1>Bem-vindo de volta</h1><p>Entre com o e-mail da compra para liberar o app neste aparelho.</p></div>
+ <div class="hero"><img class="lg" src="logo.png" alt="Modo Offline: o guia para pais na era digital"><h1>Bem-vindo de volta</h1><p>Entre com o e-mail da compra para liberar o app neste aparelho.</p></div>
  <form id="f" novalidate>
   <label>E-mail da compra<input id="em" type="email" autocomplete="email" required></label>
   <label>Código da compra<input id="cd" autocomplete="off" autocapitalize="characters" placeholder="HP0000000000" required></label>
