@@ -64,3 +64,9 @@
 - **Pronto:** **Nossos 30 dias** (Perfil, Minha jornada e Revisão do ciclo): mostra só o que a família registrou no mês. Com menos de 3 registros, a tela diz isso em vez de mostrar números. A imagem para compartilhar leva só os números do mês, sem nomes, fotos ou textos.
 - **Pronto:** 7 situações novas (agora são 23): hora de dormir, medo e ansiedade, separação dos pais, chegada de irmão, luto, pais esgotados e bullying (quem sofre e quem pratica).
 - **Pendente:** revisão profissional das 7 situações e das frases do Respira. A situação de luto não tem referência verificada e diz isso na tela. As leis 13.185/2015 e 14.811/2024 entraram marcadas "a conferir".
+
+## Atualização: ilustrações no estilo da árvore
+
+- **Pronto:** 7 ilustrações geradas por IA (Higgsfield), no mesmo estilo da árvore, em 800×600 e com 30 a 85 KB cada: Respira e Modo calma (balão de luz no lago), Minha jornada (caminho até a árvore), Central e situações (lanterna no caminho), Modo filho (casa na árvore), Nossos 30 dias (mãos com a muda), Almanaque (livro com árvore), Mapa da Família e Revisão do ciclo (mesa sob a árvore).
+- **Pendente:** conferir nos termos do plano do Higgsfield se as imagens podem ser usadas num produto vendido. Planos gratuitos de geradores de imagem costumam ter limites de uso comercial.
+- O arquivo único passou de 661 KB para cerca de 1,25 MB por causa das imagens embutidas.

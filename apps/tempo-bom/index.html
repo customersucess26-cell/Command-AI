@@ -345,6 +345,12 @@ body.show .respb{position:fixed}
 .alm .wrap{max-width:780px;margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom,0px))}
 .alm .top{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px}
 .alm .top b{flex:1;font-size:16px}
+:root{--ilu-respira:url(ilu-respira.jpg);--ilu-jornada:url(ilu-jornada.jpg);--ilu-central:url(ilu-central.jpg);--ilu-filho:url(ilu-filho.jpg);--ilu-maos:url(ilu-maos.jpg);--ilu-almanaque:url(ilu-almanaque.jpg);--ilu-mesa:url(ilu-mesa.jpg)}
+[data-ilu=respira]{--im:var(--ilu-respira)}[data-ilu=jornada]{--im:var(--ilu-jornada)}[data-ilu=central]{--im:var(--ilu-central)}[data-ilu=filho]{--im:var(--ilu-filho)}[data-ilu=maos]{--im:var(--ilu-maos)}[data-ilu=almanaque]{--im:var(--ilu-almanaque)}[data-ilu=mesa]{--im:var(--ilu-mesa)}
+.ahero[data-ilu],.fihero[data-ilu]{background:linear-gradient(180deg,rgba(12,16,42,0) 0%,rgba(12,16,42,.35) 38%,rgba(12,16,42,.93) 78%),var(--im) center 35%/cover #141a3d;color:#fff;padding-top:clamp(120px,34vw,170px)}
+.fihero[data-ilu] p{color:#e6e8ff}.fihero[data-ilu] h3{color:#fff}
+.sos[data-ilu]{background:linear-gradient(90deg,rgba(12,16,42,.92) 0%,rgba(12,16,42,.7) 55%,rgba(12,16,42,.15) 100%),var(--im) 70% center/cover #141a3d}.sos[data-ilu] svg.deco{display:none}
+.rsimg{width:100%;aspect-ratio:4/3;max-height:30vh;border-radius:20px;background:var(--ilu-respira) center/cover;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .ahero{background:linear-gradient(135deg,var(--bn1),var(--bn2) 65%);color:#fff;border-radius:24px;padding:22px;margin-bottom:14px;position:relative;overflow:hidden}
 .ahero h2{color:#fff;font-size:24px}.ahero p{color:#c9cdf0;font-size:14px;margin-top:8px;max-width:30em}
 .ahero .st{display:flex;gap:18px;margin-top:14px;font-size:12.5px;color:#c9cdf0}.ahero .st b{display:block;color:#fff;font-size:20px}
@@ -537,7 +543,7 @@ details.refs ul,.rl{padding-left:18px;display:grid;gap:6px;font-size:12.5px;marg
    <form class="send" id="cForm"><label class="sr" for="cTxt">Sua mensagem</label><textarea id="cTxt" rows="1" maxlength="1500" placeholder="Escreva sua mensagem"></textarea><button class="fab" style="margin:0;width:48px;height:48px;box-shadow:none" type="submit" id="cBtn" aria-label="Enviar"></button></form>
    <button class="link" id="cStop" hidden>Parar resposta</button>
    <p class="base" id="cNote" style="margin-top:6px">Orientação educativa com base em psicologia do desenvolvimento. Não é psicoterapia nem diagnóstico.</p></div>
-  <div class="sos"><h2>Modo calma em 60 segundos</h2><p>Criança fora de si precisa de um adulto calmo por perto. Primeiro você se regula, depois ajuda.</p><button class="btn sm" id="sos">Respirar comigo agora</button>
+  <div class="sos" data-ilu="respira"><h2>Modo calma em 60 segundos</h2><p>Criança fora de si precisa de um adulto calmo por perto. Primeiro você se regula, depois ajuda.</p><button class="btn sm" id="sos">Respirar comigo agora</button>
    <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fff" opacity=".12"/><circle cx="60" cy="60" r="38" fill="#fff" opacity=".18"/><circle cx="60" cy="60" r="20" fill="#ffd166"/></svg></div>
   <div class="sec"><h3>Ferramentas</h3></div>
   <div id="tools"></div>
@@ -597,7 +603,7 @@ details.refs ul,.rl{padding-left:18px;display:grid;gap:6px;font-size:12.5px;marg
 
 <div class="alm" id="fAlm" hidden role="dialog" aria-modal="true" aria-label="Almanaque do resgate"><div class="wrap">
  <div class="top"><button class="ib" id="aX" aria-label="Fechar almanaque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Almanaque do resgate</b></div>
- <div class="ahero"><h2>Como os terapeutas ajudam crianças e adolescentes, traduzido para casa</h2><p>As técnicas com melhor base de pesquisa na psicologia infantil e do adolescente, com passo a passo, frases prontas e cuidados. Comece pelo plano de 4 semanas.</p><div class="st"><span><b id="aN"></b>técnicas</span><span><b>10</b>temas</span><span><b>4</b>semanas de plano</span></div></div>
+ <div class="ahero" data-ilu="almanaque"><h2>Como os terapeutas ajudam crianças e adolescentes, traduzido para casa</h2><p>As técnicas com melhor base de pesquisa na psicologia infantil e do adolescente, com passo a passo, frases prontas e cuidados. Comece pelo plano de 4 semanas.</p><div class="st"><span><b id="aN"></b>técnicas</span><span><b>10</b>temas</span><span><b>4</b>semanas de plano</span></div></div>
  <div class="atabs" role="tablist"><button role="tab" id="aT1" aria-selected="true">Técnicas</button><button role="tab" id="aT2" aria-selected="false">Plano de 4 semanas</button></div>
  <div id="aTec"><label class="sr" for="aq">Buscar técnica</label><input id="aq" type="search" placeholder="Buscar: birra, ansiedade, adolescente, sono..." style="margin-bottom:12px;background:var(--card);border:0;box-shadow:var(--sh)">
   <div class="chips" id="aP"></div><div id="aL"></div>
@@ -1219,7 +1225,7 @@ function openResp(){closeSheet();rsClear();rsReg=false;$('fResp').hidden=false;d
 function closeResp(){if($('fResp').hidden)return;rsClear();$('fResp').hidden=true;$('rsB').innerHTML='';if($('fX').hidden&&$('fAlm').hidden)document.body.style.overflow=''}
 function rsLog(m){if(rsReg){const r=S.respira[0];if(r&&m)r.m=m;save();return}rsReg=true;S.respira.unshift({d:dk(),at:Date.now(),m:m||null});if(S.respira.length>400)S.respira.length=400;save()}
 function rsStep(n){rsClear();const b=fresh('rsB');
- if(n===0){b.innerHTML=`<small>Respira · 90 segundos</small><h2 id="rsT">Pare. Você não precisa responder agora.</h2>
+ if(n===0){b.innerHTML=`<div class="rsimg" role="img" aria-label="Um balão de luz sobre um lago calmo à noite"></div><small>Respira · 90 segundos</small><h2 id="rsT">Pare. Você não precisa responder agora.</h2>
   <p style="opacity:.9">Raiva no corpo é um alarme, não uma ordem. Antes de falar qualquer coisa, saia por um minuto ou só dê um passo para trás.</p>
   <p class="rsq">"Eu estou ficando muito bravo. Vou respirar um minuto e já volto."</p>
   <small>Criança pequena: fique no mesmo cômodo, só um pouco mais longe.</small>
@@ -1353,7 +1359,7 @@ const score=(terms,hay)=>{const h=norm(hay);return terms.reduce((n,t)=>n+(h.incl
 /* ---------- Central de Situações ---------- */
 let cF=null,cC='todas';
 function openCentral(q){const k=kid();if(cF==null)cF=k?faixaDe(k.age):'todas';
- openX('Central de situações',`<div class="ahero"><h2>O que está acontecendo?</h2><p>Escolha a situação mais parecida com a sua. Cada uma traz acolhimento, hipóteses (nunca diagnóstico), o que a pesquisa diz, o que fazer e dizer, um plano prático e o acompanhamento.</p></div>
+ openX('Central de situações',`<div class="ahero" data-ilu="central"><h2>O que está acontecendo?</h2><p>Escolha a situação mais parecida com a sua. Cada uma traz acolhimento, hipóteses (nunca diagnóstico), o que a pesquisa diz, o que fazer e dizer, um plano prático e o acompanhamento.</p></div>
  <button class="riskline" data-risk>${ic('shield')}<span><b>Alguém corre perigo agora?</b><small>Suicídio, automutilação, abuso, violência, exploração on-line, bullying grave, transtorno alimentar</small></span>${ic('right')}</button>
  <label class="sr" for="cq">Buscar situação</label><input id="cq" type="search" placeholder="Descreva: não larga o celular, gritei, não estuda..." value="${esc(q||'')}" style="margin:12px 0;background:var(--card);border:0;box-shadow:var(--sh)">
  <div class="chips" id="cFx">${[['todas','Todas as idades'],...Object.entries(FAIXAS)].map(([v,n])=>`<button class="chip" data-cf="${v}" aria-pressed="${v===cF}">${n}</button>`).join('')}</div>
@@ -1374,7 +1380,7 @@ function openSit(id){const s=sitOf(id);if(!s)return;const k=kid(),act=S.planos.f
  const tec=s.ciencia.tec.map(t=>ALM.find(a=>a.id===t)).filter(Boolean);
  const mis=MISSOES.map(misObj).filter(m=>s.mis.includes(m.cat)&&(!k||m.f.includes(faixaDe(k.age)))).slice(0,4);
  openX(s.t,`<div class="sitnav"><button class="link" data-back-central>${ic('back')}Todas as situações</button></div>
- <div class="ahero"><h2>${esc(s.t)}</h2><p>${esc(s.acolher)}</p></div>
+ <div class="ahero" data-ilu="central"><h2>${esc(s.t)}</h2><p>${esc(s.acolher)}</p></div>
  <div class="card stp"><h3><i class="num1">1</i>O que pode estar acontecendo</h3><p class="sub">Hipóteses comuns, não diagnóstico. Veja quais combinam com a sua casa.</p><ul>${s.entender.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
  <div class="card stp"><h3><i class="num1">2</i>O que a pesquisa diz</h3><p>${esc(s.ciencia.txt)}</p>${tec.length?`<p class="sub" style="margin-top:8px">Técnicas no Almanaque:</p><div class="chips wrap">${tec.map(a=>`<button class="chip" data-almid="${a.id}">${esc(a.t)} <span class="evd ${ALM_CIENCIA[a.id]?.ev||''}">${ALM_CIENCIA[a.id]?.ev||''}</span></button>`).join('')}</div>`:''}${s.ciencia.refs.length?`<details class="refs"><summary>Referências</summary><ul>${refsHTML(s.ciencia.refs)}</ul></details>`:'<p class="base">Área com poucos estudos específicos: orientação baseada em princípios gerais de parentalidade.</p>'}</div>
  <div class="card stp"><h3><i class="num1">3</i>O que fazer agora</h3><ol>${s.agora.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
@@ -1411,7 +1417,7 @@ function proximos(){const o=[],t=dk();
 function openJornada(){const t=dk(),A=S.planos.filter(p=>p.st==='ativo'),C=S.planos.filter(p=>p.st!=='ativo'),P=proximos();
  const lastU=[...S.chat].reverse().find(m=>m.role==='user');
  const apr=S.planos.flatMap(p=>Object.entries(p.acomp).filter(([,a])=>a.f).map(([d,a])=>({s:sitOf(p.sit),d,a})));
- openX('Minha jornada',`<div class="ahero"><h2>Minha jornada</h2><p>Seus planos, o que você salvou, conversas para retomar, reflexões e o próximo passo. Tudo comparado só com a própria família.</p><button class="btn sm" data-retro style="margin-top:10px;width:auto">Nossos 30 dias</button></div>
+ openX('Minha jornada',`<div class="ahero" data-ilu="jornada"><h2>Minha jornada</h2><p>Seus planos, o que você salvou, conversas para retomar, reflexões e o próximo passo. Tudo comparado só com a própria família.</p><button class="btn sm" data-retro style="margin-top:10px;width:auto">Nossos 30 dias</button></div>
  <div class="card"><h3>Próximos passos</h3>${P.length?P.map((x,i)=>`<button class="tool sheetrow" data-nx="${i}"><i style="background:var(--pri2);color:var(--pri)">${ic('flag')}</i><div><b style="font-weight:500">${esc(x[0])}</b></div>${ic('right')}</button>`).join(''):'<p class="sub">Tudo em dia. Que tal escolher uma situação para trabalhar?</p>'}<button class="btn soft" data-central style="margin-top:6px">Abrir a Central de situações</button></div>
  <div class="sec"><h3>Planos ativos</h3></div>
  ${A.map(p=>{const s=sitOf(p.sit),k=kidOf(p.kid),n=Math.min(14,dayDiff(p.start)+1),dn=Object.keys(p.dias).length,pa=pendAcomp(p);if(!s)return '';
@@ -1455,7 +1461,7 @@ const wkAvg=w=>{const v=S.semanal[w];if(!v)return null;const a=IND.map(i=>v[i[0]
 function openRevisao(){const ws=Object.keys(S.semanal).sort(),f=ws[0],l=ws[ws.length-1],four=[0,-1,-2,-3].flatMap(o=>week(o).map(dk));
  const conc=S.planos.filter(p=>p.st==='concluido').length,at=S.planos.filter(p=>p.st==='ativo').length,mis=S.missoesFeitas.filter(m=>four.includes(m.d)).length,con=S.mom.filter(m=>m.t==='pos'&&four.includes(m.d)).length,esp=four.filter(d=>S.special[d]&&Object.values(S.special[d]).some(Boolean)).length;
  const melh=S.planos.flatMap(p=>Object.values(p.acomp)).filter(a=>a.s==='pouco'||a.s==='bem').length;
- openX('Revisão do ciclo',`<div class="ahero"><h2>Quatro semanas de caminho</h2><p>Olhar para trás, celebrar o que melhorou e decidir o próximo foco. Sem notas: vocês só se comparam com vocês mesmos.</p><button class="btn sm" data-retro style="margin-top:10px;width:auto">Ver Nossos 30 dias</button></div>
+ openX('Revisão do ciclo',`<div class="ahero" data-ilu="mesa"><h2>Quatro semanas de caminho</h2><p>Olhar para trás, celebrar o que melhorou e decidir o próximo foco. Sem notas: vocês só se comparam com vocês mesmos.</p><button class="btn sm" data-retro style="margin-top:10px;width:auto">Ver Nossos 30 dias</button></div>
  <div class="card"><h3>O que vocês fizeram</h3><div class="g2" style="margin-top:10px">${[['Planos concluídos',conc],['Planos ativos',at],['Momentos de conexão',con],['Dias com tempo especial',esp],['Missões fora da tela',mis],['Acompanhamentos com melhora',melh]].map(x=>`<div class="stat"><div><small>${x[0]}</small><b>${x[1]}</b></div></div>`).join('')}</div>
  ${f&&l&&f!==l?`<p class="sub" style="margin-top:10px;color:var(--ink)">Termômetro da família: média ${wkAvg(f).toFixed(1)} na primeira semana registrada e ${wkAvg(l).toFixed(1)} na mais recente (escala de 1 a 5).</p>`:'<p class="sub" style="margin-top:10px">Responda o termômetro semanal na aba Evolução para ver a comparação.</p>'}</div>
  <div class="card"><h3>Celebrar</h3><label>Do que vocês se orgulham neste ciclo?<textarea id="rvO" maxlength="600" placeholder="A gente conseguiu..."></textarea></label><p class="base" style="margin-top:6px">Ideia: contem isso juntos no jantar. A conquista é da família, não de um filho contra o outro.</p></div>
@@ -1478,10 +1484,10 @@ function retroStats(r){return [['Momentos de conexão',r.con],['Dias com tempo e
 function openRetro(){const r=retroDados(),foco=sitOf(S.familia.prioridade),st=retroStats(r);
  const misTop=Object.entries(r.mis.reduce((o,m)=>{const x=MISSOES.find(y=>y[0]===m.id);if(x){const t=misObj(x).t;o[t]=(o[t]||0)+1}return o},{})).sort((a,b)=>b[1]-a[1]).slice(0,3);
  const w0=r.sem[0],w1=r.sem[r.sem.length-1],a0=w0&&wkAvg(w0),a1=w1&&wkAvg(w1);
- if(r.total<3){openX('Nossos 30 dias',`<div class="ahero"><h2>Nossos 30 dias</h2><p>Aqui vocês vão ver o caminho da família no último mês, só com o que vocês mesmos registraram.</p></div>
+ if(r.total<3){openX('Nossos 30 dias',`<div class="ahero" data-ilu="maos"><h2>Nossos 30 dias</h2><p>Aqui vocês vão ver o caminho da família no último mês, só com o que vocês mesmos registraram.</p></div>
   <div class="card"><h3>Ainda há poucos registros</h3><p class="sub" style="color:var(--ink)">Nos últimos 30 dias o app tem ${r.total} registro${r.total===1?'':'s'}. Para a retrospectiva fazer sentido, use por alguns dias: marque momentos de conexão, faça o tempo especial, conclua missões no Modo filho e escreva no diário da Minha jornada.</p><p class="base" style="margin-top:8px">O app não inventa números: ele só mostra o que aconteceu de verdade.</p></div>
   <button class="btn" data-jor>Ir para Minha jornada</button>`,b=>b.querySelector('[data-jor]').onclick=openJornada);return}
- openX('Nossos 30 dias',`<div class="ahero"><h2>Nossos 30 dias</h2><p>O caminho da família no último mês, com o que vocês registraram. Sem notas e sem comparar ninguém: só vocês com vocês mesmos.</p></div>
+ openX('Nossos 30 dias',`<div class="ahero" data-ilu="maos"><h2>Nossos 30 dias</h2><p>O caminho da família no último mês, com o que vocês registraram. Sem notas e sem comparar ninguém: só vocês com vocês mesmos.</p></div>
  ${foco?`<div class="card"><h3>O foco que vocês escolheram</h3><p>${esc(foco.t)}</p></div>`:''}
  <div class="card"><h3>O que aconteceu</h3><div class="g2" style="margin-top:10px">${st.map(x=>`<div class="stat"><div><small>${x[0]}</small><b>${x[1]}</b></div></div>`).join('')}</div>
   ${misTop.length?`<p class="sub" style="margin-top:10px">Missões preferidas: ${misTop.map(x=>esc(x[0])).join(', ')}.</p>`:''}
@@ -1560,7 +1566,7 @@ function obFim(){const o=OB;
  Object.assign(S.familia,{dificuldades:o.dif,prioridade:o.pri,momentos:o.mom,objetivos:o.obj,comunicacao:o.com,rotina:o.rot,feito:true,data:S.familia.data||dk()});
  save();render();openMapa(true)}
 function openMapa(novo){const F=S.familia,p=F.prioridade&&sitOf(F.prioridade);
- openX('Mapa da Família',`<div class="ahero mapa"><h2>${novo?'Pronto! Este é o retrato da sua família hoje':'Mapa da Família'}</h2><p>Um ponto de partida, não um rótulo. Ele muda conforme vocês avançam.</p></div>
+ openX('Mapa da Família',`<div class="ahero mapa" data-ilu="mesa"><h2>${novo?'Pronto! Este é o retrato da sua família hoje':'Mapa da Família'}</h2><p>Um ponto de partida, não um rótulo. Ele muda conforme vocês avançam.</p></div>
  ${S.example?'<div class="exbar">Família de exemplo, com dados fictícios.</div>':''}
  <div class="card"><h3>Quem mora no plano</h3>${S.kids.map(k=>`<div class="row kidrow"><div class="av" style="background:${k.color}">${avHTML(k)}</div><div style="flex:1"><b>${esc(k.name)}, ${k.age} anos</b><p class="base">${FAIXAS[faixaDe(k.age)]}${(k.interesses||[]).length?' · gosta de '+esc(k.interesses.join(', ')):''}</p></div></div>`).join('')||'<p class="sub">Nenhum filho cadastrado.</p>'}</div>
  <div class="card"><h3>Foco agora</h3>${p?`<p style="font-weight:600">${esc(p.t)}</p><p class="sub">${esc(p.plano.obj)}</p>`:'<p class="sub">Sem prioridade escolhida.</p>'}
@@ -1579,7 +1585,7 @@ const misMeta=m=>`${m.min} min · ${AMB[m.amb]} · ${m.acomp==='a'?'com um adult
 function rFilho(){const k=kid();if(!k){$('fiH').textContent='Modo filho';$('fiBody').innerHTML='<p class="empty">Cadastre um filho em Perfil, Família.</p>';return}
  const teen=k.age>=13,t=dk(),M=misHoje(k),feitas=S.missoesFeitas.filter(x=>x.kid===k.id&&x.d===t);
  $('fiSm').textContent=teen?'Ideias para hoje':'Modo filho';$('fiH').textContent=teen?k.name:`Oi, ${k.name}!`;
- $('fiBody').innerHTML=`<div class="fihero${teen?' teen':''}"><h3>${teen?'Três ideias fora da tela':'Missões de hoje'}</h3><p>${teen?'Escolha uma, se quiser. Depois, pode fechar o app: ele não precisa ficar aberto.':'Escolha uma missão e vá brincar longe da tela. Não tem pontos nem disputa: é só para se divertir.'}</p></div>
+ $('fiBody').innerHTML=`<div class="fihero${teen?' teen':''}" data-ilu="filho"><h3>${teen?'Três ideias fora da tela':'Missões de hoje'}</h3><p>${teen?'Escolha uma, se quiser. Depois, pode fechar o app: ele não precisa ficar aberto.':'Escolha uma missão e vá brincar longe da tela. Não tem pontos nem disputa: é só para se divertir.'}</p></div>
  ${M.map(m=>{const f=feitas.find(x=>x.id===m.id);return `<div class="card mis"><span class="pill" style="background:var(--pri2);color:var(--priInk)">${esc(MIS_CATS[m.cat])}</span><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><p class="base">${misMeta(m)}</p>${f?`<p class="feito">${ic('check',2.6)}Feito${f.como?' · '+esc(f.como):''}</p>`:`<button class="btn sm" data-fiz="${m.id}">${teen?'Fiz':'Missão cumprida!'}</button>`}</div>`}).join('')}
  <button class="btn ghost" id="fiLib">${teen?'Ver mais ideias':'Ver todas as missões'}</button>
  <p class="base" style="margin-top:12px;text-align:center">As missões nunca são castigo e não dependem do tempo de tela. ${feitas.length?`Hoje: ${feitas.length} feita${feitas.length>1?'s':''}.`:''}</p>`}
