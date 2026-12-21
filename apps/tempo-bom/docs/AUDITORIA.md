@@ -1,4 +1,4 @@
-# Auditoria do Tempo Bom (versão 3 → versão 4)
+# Auditoria do Modo Offline (versão 3 → versão 4)
 
 Data: 20/12/2026. Arquivo de trabalho: `tempo-bom-completo.html`, gerado a partir da pasta `apps/tempo-bom/` (fonte da verdade). Cópias de segurança feitas antes de qualquer alteração em `apps/tempo-bom/backup/`:
 

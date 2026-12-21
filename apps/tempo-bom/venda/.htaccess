@@ -1,4 +1,4 @@
-# Tempo Bom: só aparelhos liberados recebem os arquivos do app (ver porteiro.php).
+# Modo Offline: só aparelhos liberados recebem os arquivos do app (ver porteiro.php).
 Options -Indexes
 DirectoryIndex index.html
 <IfModule mod_rewrite.c>

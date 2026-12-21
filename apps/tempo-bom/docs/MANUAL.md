@@ -1,4 +1,4 @@
-# Manual do Tempo Bom
+# Manual do Modo Offline
 
 ## Para as famílias
 

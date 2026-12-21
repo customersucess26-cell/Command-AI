@@ -1,4 +1,4 @@
-/* Tempo Bom: base científica e governança de conteúdo.
+/* Modo Offline: base científica e governança de conteúdo.
    REFS: bibliografia. Campo v = como a referência foi conferida nesta revisão (2026-12-20):
      'b' = conferida em busca nesta revisão (título, revista, ano e, quando indicado, volume/páginas/PMID);
      'p' = indicada pelo projeto (link fornecido pelo responsável), ainda não conferida aqui;
@@ -99,7 +99,7 @@ const ALM_CIENCIA={
 };
 
 /* Governança: metadados comuns. Nada é publicado automaticamente pela IA. */
-const META_PADRAO={autor:'Equipe editorial Tempo Bom',status:'Rascunho editorial: aguarda revisão de psicólogo e pediatra',publicado:'2026-12-19',revisado:REVISAO_DATA};
+const META_PADRAO={autor:'Equipe editorial Modo Offline',status:'Rascunho editorial: aguarda revisão de psicólogo e pediatra',publicado:'2026-12-19',revisado:REVISAO_DATA};
 
 /* Contatos oficiais no Brasil (conferir periodicamente). */
 const CONTATOS=[

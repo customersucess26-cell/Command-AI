@@ -27,9 +27,9 @@ if ($ok && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') !== '
     else $msg = 'E-mail inválido.';
   }
 }
-?><!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tempo Bom · Administração</title>
+?><!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Modo Offline · Administração</title>
 <style>body{font:15px system-ui,sans-serif;max-width:860px;margin:0 auto;padding:20px;color:#1d2445;background:#f5f6fb}h1{font-size:22px}.c{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0001}input,button{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #ccd}button{background:#5b5bf0;color:#fff;border:0;cursor:pointer}button.g{background:#eef;color:#33a}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid #eee;text-align:left}.m{background:#e7f8ef;padding:10px;border-radius:10px}.b{color:#b42}.ok{color:#178}</style></head><body>
-<h1>Tempo Bom · Administração</h1>
+<h1>Modo Offline · Administração</h1>
 <?php if ($msg): ?><p class="m"><?= $h($msg) ?></p><?php endif; ?>
 <?php if (!$ok): ?>
 <form method="post" class="c"><input type="hidden" name="acao" value="entrar"><label>Senha <input type="password" name="senha" autocomplete="current-password"></label> <button>Entrar</button></form>

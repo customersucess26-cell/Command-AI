@@ -1,4 +1,4 @@
-// Teste de regressão do Tempo Bom (Playwright, sem dependências do projeto).
+// Teste de regressão do Modo Offline (Playwright, sem dependências do projeto).
 // Uso: node tests/regressao.mjs [caminho-do-html]   (padrão: index.html; serve a pasta do app num servidor local)
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -163,7 +163,7 @@ await caso('Plano de mídia v2 salva regras por filho e compromissos dos adultos
 });
 await caso('Privacidade: PIN trava o Espaço dos pais e exportação gera arquivo', async () => {
   await pg.click('#pfMenu button:has-text("Privacidade")');
-  const [dl] = await Promise.all([pg.waitForEvent('download'), pg.click('#pvE')]); ok(/tempo-bom-dados/.test(dl.suggestedFilename()), 'download');
+  const [dl] = await Promise.all([pg.waitForEvent('download'), pg.click('#pvE')]); ok(/modo-offline-dados/.test(dl.suggestedFilename()), 'download');
   await pg.fill('#pvP', '1234'); await pg.click('#pvS'); await pg.waitForTimeout(150);
   const s = await estado(pg); ok(s.pin && s.pin.h && s.pin.h.length === 64 && !JSON.stringify(s.pin).includes('1234'), 'PIN em texto puro ou ausente');
   await pg.reload(); await pg.goto(url + '#pais'); await pg.waitForTimeout(200);

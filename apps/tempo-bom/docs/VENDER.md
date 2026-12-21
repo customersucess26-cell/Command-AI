@@ -1,4 +1,4 @@
-# Como vender o Tempo Bom (Hostinger + Hotmart)
+# Como vender o Modo Offline (Hostinger + Hotmart)
 
 Guia passo a passo para colocar o app no ar num site seu e vender pela Hotmart, com acesso liberado só para quem comprou.
 
@@ -45,7 +45,7 @@ Sai `apps/tempo-bom-site.zip`. Ele já vem com o app, as páginas de entrada, te
 | Campo | O que colocar |
 |---|---|
 | `hottok` | Hotmart → Ferramentas → Webhook → o "Hottok" da sua conta. |
-| `produtos` | O ID do produto na Hotmart, ex.: `['1234567']`. Deixe `[]` só se esta conta Hotmart vende apenas o Tempo Bom. |
+| `produtos` | O ID do produto na Hotmart, ex.: `['1234567']`. Deixe `[]` só se esta conta Hotmart vende apenas o Modo Offline. |
 | `max_aparelhos` | Padrão 3. |
 | `segredo` | Um texto aleatório com **mais de 32 caracteres**. Se ficar curto ou igual ao exemplo, o sistema se recusa a funcionar (de propósito). |
 | `admin_senha` | Senha forte para a página de administração. |
@@ -60,7 +60,7 @@ Sai `apps/tempo-bom-site.zip`. Ele já vem com o app, as páginas de entrada, te
 1. Hotmart → **Ferramentas → Webhook (API e notificações)** → **Cadastrar webhook**.
 2. URL: `https://seudominio.com.br/licenca/hotmart.php` (ajuste se o app estiver numa subpasta).
 3. Versão: **2.0.0** (o sistema também entende a 1.0, mas prefira a 2).
-4. Produto: o Tempo Bom.
+4. Produto: o Modo Offline.
 5. Eventos: marque pelo menos **Compra aprovada**, **Compra completa**, **Compra reembolsada**, **Chargeback**, **Compra cancelada** e **Compra em protesto**.
 6. Use o botão de **enviar teste** da Hotmart. A resposta do seu site deve ser `{"ok":true,...}`.
 
@@ -95,7 +95,7 @@ Sai `apps/tempo-bom-site.zip`. Ele já vem com o app, as páginas de entrada, te
 - [ ] CNPJ ou MEI compatível com venda de software/conteúdo digital.
 - [ ] `termos.html` e `privacidade.html` revisados por **advogado**. Eles são rascunhos com `[CAMPOS ENTRE COLCHETES]` para preencher (razão social, CNPJ, foro, contato do encarregado de dados).
 - [ ] Encarregado de dados (DPO) definido, mesmo que seja você, com e-mail de contato.
-- [ ] Busca de nome e marca no INPI para "Tempo Bom" (ou o nome final).
+- [ ] Busca de nome e marca no INPI para "Modo Offline".
 
 **Conteúdo**
 - [ ] Revisão profissional do conteúdo (ver `REVISAO-PROFISSIONAL.md`): situações como luto e bullying pedem revisão de psicólogo antes de vender.

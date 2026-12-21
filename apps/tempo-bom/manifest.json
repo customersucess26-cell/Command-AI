@@ -1,6 +1,6 @@
 {
-  "name": "Tempo Bom: rotina e conexão em família",
-  "short_name": "Tempo Bom",
+  "name": "Modo Offline: o guia para pais na era digital",
+  "short_name": "Modo Offline",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f4f5fc",

@@ -1,5 +1,5 @@
 <?php
-/* Funções do sistema de acesso do Tempo Bom. Guarda só o necessário para liberar o app:
+/* Funções do sistema de acesso do Modo Offline. Guarda só o necessário para liberar o app:
    e-mail do comprador, código da compra, situação da compra e os aparelhos liberados.
    Nenhum dado da família passa por aqui: esses dados ficam só no aparelho. */
 declare(strict_types=1);

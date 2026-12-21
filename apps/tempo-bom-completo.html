@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tempo Bom rotina em família</title>
+<title>Modo Offline · O guia para pais na era digital</title>
 <meta name="claude:search" content="Aplicativo de rotina e conexão em família para crianças e adolescentes, mostrado como várias telas de celular lado a lado: boas-vindas em fundo escuro com logo, selos e foto da família no sofá, início com progresso do dia, evolução com gráficos, tarefas, agenda, metas, perfil e espaço dos pais com sessão de conversa com orientadora parental por IA e o Almanaque do resgate, um guia de técnicas de terapeutas infantis com plano de 4 semanas. Tem check-in de emoções, timer visual, placar de conexão entre pais e filhos, conversa colaborativa, roteiro de reparação e tempo especial. Visual de app moderno em lavanda e azul-índigo, com cartões brancos e barra inferior com botão de adicionar.">
 <meta name="theme-color" content="#5b5bf0">
 <!-- Endereço do servidor da orientadora (pasta server/). Vazio = integração pendente. Ex.: https://api.seudominio.com.br -->
@@ -110,6 +110,7 @@ body.show .welcome{min-height:0;height:auto;flex:1;overflow:hidden}
 .logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--g1),var(--pri) 55%,var(--g2));display:grid;place-items:center;box-shadow:0 10px 28px rgba(var(--rgb),.45)}
 .logo svg{width:30px;height:30px}
 .brand span{font-size:26px;letter-spacing:-.02em;font-weight:300}.brand b{font-weight:800}
+.wtag{margin:8px 0 0 60px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#c4b5fd}
 .welcome h1{margin:26px 0 12px;color:#fff;font-size:36px;line-height:1.08;letter-spacing:-.03em}
 .welcome h1 span{background:linear-gradient(90deg,var(--hl1),var(--hl2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .welcome .l{color:#c9cbe4;font-size:15px;max-width:22em}
@@ -422,7 +423,8 @@ details.refs ul,.rl{padding-left:18px;display:grid;gap:6px;font-size:12.5px;marg
  <div class="sb" data-sb></div>
  <div class="welcome">
   <div class="wt">
-   <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M12 18s-4-2.4-4-5.1A2.1 2.1 0 0 1 12 12a2.1 2.1 0 0 1 4 .9C16 15.6 12 18 12 18z" fill="#fff"/></svg></div><span>Tempo <b>Bom</b></span></div>
+   <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M12 18s-4-2.4-4-5.1A2.1 2.1 0 0 1 12 12a2.1 2.1 0 0 1 4 .9C16 15.6 12 18 12 18z" fill="#fff"/></svg></div><span>Modo <b>Offline</b></span></div>
+   <p class="wtag">O guia para pais na era digital</p>
    <h1>A rotina da família,<br><span>em harmonia</span><br>todos os dias</h1>
    <p class="l">Organize, conecte e viva momentos ainda melhores com quem você ama.</p>
    <div class="wline"></div>
@@ -854,7 +856,7 @@ const ARVORE="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAY
 </script>
 <script>
 /* ciencia.js */
-/* Tempo Bom: base científica e governança de conteúdo.
+/* Modo Offline: base científica e governança de conteúdo.
    REFS: bibliografia. Campo v = como a referência foi conferida nesta revisão (2026-12-20):
      'b' = conferida em busca nesta revisão (título, revista, ano e, quando indicado, volume/páginas/PMID);
      'p' = indicada pelo projeto (link fornecido pelo responsável), ainda não conferida aqui;
@@ -955,7 +957,7 @@ const ALM_CIENCIA={
 };
 
 /* Governança: metadados comuns. Nada é publicado automaticamente pela IA. */
-const META_PADRAO={autor:'Equipe editorial Tempo Bom',status:'Rascunho editorial: aguarda revisão de psicólogo e pediatra',publicado:'2026-12-19',revisado:REVISAO_DATA};
+const META_PADRAO={autor:'Equipe editorial Modo Offline',status:'Rascunho editorial: aguarda revisão de psicólogo e pediatra',publicado:'2026-12-19',revisado:REVISAO_DATA};
 
 /* Contatos oficiais no Brasil (conferir periodicamente). */
 const CONTATOS=[
@@ -1867,9 +1869,9 @@ addEventListener('claude:export',e=>e.detail.setRows('#guide',GUIDE.map(g=>({'Si
 $('cAge').innerHTML=[...Array(17)].map((_,i)=>`<option value="${i+2}">${i+2} anos</option>`).join('');
 let sample=null,ctl=null;
 const NOAI='A sessão com a orientadora funciona com o app aberto no Claude. Enquanto isso, use as ferramentas e as situações abaixo.';
-const HELLO='Oi! Sou a orientadora do Tempo Bom. Aqui você pode falar sem julgamento sobre o que está difícil com seu filho: birras, telas, brigas, escola, sono, adolescência.\n\nMe conta: o que aconteceu, e com que frequência isso acontece?';
+const HELLO='Oi! Sou a orientadora do Modo Offline. Aqui você pode falar sem julgamento sobre o que está difícil com seu filho: birras, telas, brigas, escola, sono, adolescência.\n\nMe conta: o que aconteceu, e com que frequência isso acontece?';
 const TOPICS=['Birras e explosões','Não quer ajudar em casa','Briga por tela','Brigas entre irmãos','Adolescente fechado','Medo e ansiedade','Perdi a paciência'];
-const SYS=c=>`Você é a orientadora parental do app Tempo Bom, numa conversa com um pai, mãe ou cuidador no Brasil. Baseie-se em abordagens de parentalidade estudadas (programas de treinamento de pais como PCIT, Incredible Years e Triple P, Soluções Colaborativas e Proativas, coaching emocional, SPACE para ansiedade, entrevista motivacional), sem exagerar a força da evidência e sem dizer "cientificamente comprovado".
+const SYS=c=>`Você é a orientadora parental do app Modo Offline, numa conversa com um pai, mãe ou cuidador no Brasil. Baseie-se em abordagens de parentalidade estudadas (programas de treinamento de pais como PCIT, Incredible Years e Triple P, Soluções Colaborativas e Proativas, coaching emocional, SPACE para ansiedade, entrevista motivacional), sem exagerar a força da evidência e sem dizer "cientificamente comprovado".
 Como conduzir: acolha primeiro, sem julgar. Faça no máximo uma pergunta por mensagem, só quando faltar informação importante. Com contexto suficiente, ofereça: o que pode estar por trás (como hipótese, nunca diagnóstico), 2 ou 3 frases prontas entre aspas e um passo concreto para esta semana. Quando fizer sentido, cite pelo nome uma técnica do Almanaque do app: ${ALM.map(a=>a.t).join('; ')}. Até 170 palavras, português do Brasil, texto simples sem markdown nem asteriscos.
 Limites: não diagnostique, não indique nem ajuste medicamentos, não faça psicoterapia, não prometa resultados e não substitua avaliação profissional. Nada de punição física, humilhação, ameaças, castigos com telas ou competição entre irmãos. Se houver sinais de risco (suicídio, automutilação, abuso, violência, exploração on-line, bullying grave, transtorno alimentar), diga com cuidado para buscar ajuda agora: CVV 188, SAMU 192, 190, Disque 100 ou Conselho Tutelar; o app também mostra esses contatos. Se o problema for intenso ou durar semanas, sugira psicólogo ou pediatra. Se não souber, diga que não sabe.
 Contexto (sem nomes): ${c}`;
@@ -2276,7 +2278,7 @@ function openRetro(){const r=retroDados(),foco=sitOf(S.familia.prioridade),st=re
   b.querySelector('#rtImg').onclick=()=>retroImg(st)})}
 async function retroImg(st){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),cs=getComputedStyle(document.documentElement),pri=cs.getPropertyValue('--pri').trim()||'#5b5bf0',pd=cs.getPropertyValue('--priD').trim()||'#3b3bb0';
  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,pri);g.addColorStop(1,pd);x.fillStyle=g;x.fillRect(0,0,1080,1350);
- x.fillStyle='#ffd166';x.beginPath();x.arc(930,170,90,0,7);x.fill();x.fillStyle='#ffffff';x.font='600 40px system-ui,sans-serif';x.fillText('Tempo Bom',90,150);
+ x.fillStyle='#ffd166';x.beginPath();x.arc(930,170,90,0,7);x.fill();x.fillStyle='#ffffff';x.font='600 40px system-ui,sans-serif';x.fillText('Modo Offline',90,150);
  x.font='800 96px system-ui,sans-serif';x.fillText('Nossos 30 dias',90,290);x.font='400 38px system-ui,sans-serif';x.globalAlpha=.85;x.fillText('O caminho da nossa família no último mês',90,355);x.globalAlpha=1;
  st.slice(0,6).forEach(([t,n],i)=>{const cx=90+(i%2)*470,cy=440+Math.floor(i/2)*250;x.fillStyle='rgba(255,255,255,.14)';x.beginPath();x.roundRect?x.roundRect(cx,cy,430,210,32):x.rect(cx,cy,430,210);x.fill();x.fillStyle='#fff';x.font='800 92px system-ui,sans-serif';x.fillText(String(n),cx+36,cy+110);x.font='500 32px system-ui,sans-serif';x.fillText(t,cx+36,cy+170)});
  x.font='400 30px system-ui,sans-serif';x.globalAlpha=.8;x.fillText('Sem notas e sem comparações: só nós com nós mesmos.',90,1270);x.globalAlpha=1;
@@ -2295,7 +2297,7 @@ let OB=null;
 function onboarding(step){const F=S.familia;OB={s:step||0,real:!S.example,kids:S.example?[]:S.kids.map(k=>({id:k.id,name:k.name,age:k.age,interesses:k.interesses||[]})),dif:[...F.dificuldades],pri:F.prioridade,mom:[...F.momentos],obj:[...F.objetivos],com:F.comunicacao,rot:F.rotina,ia:S.iaCtx};if(OB.s===0&&F.consent)OB.s=1;obRender()}
 const chipsSel=(arr,sel,attr)=>arr.map(([v,n])=>`<button class="chip" type="button" ${attr}="${esc(v)}" aria-pressed="${sel.includes(v)}">${esc(n)}</button>`).join('');
 function obRender(){const o=OB,N=5;const bar=`<div class="steps">${[...Array(N)].map((_,i)=>`<i class="${i<=o.s?'on':''}"></i>`).join('')}</div>`;let h='';
- if(o.s===0)h=`<h2>Antes de começar</h2><p class="sub" style="margin:6px 0 12px">O Tempo Bom guarda tudo só neste aparelho. Não há conta, servidor com os dados da sua família, anúncios ou venda de dados.</p>
+ if(o.s===0)h=`<h2>Antes de começar</h2><p class="sub" style="margin:6px 0 12px">O Modo Offline guarda tudo só neste aparelho. Não há conta, servidor com os dados da sua família, anúncios ou venda de dados.</p>
  <div class="card"><h3>O que vamos guardar</h3><p class="sub">Apelido e idade dos filhos, interesses, rotina, check-ins, metas, planos, reflexões e conversas com a orientadora. Você pode baixar ou apagar tudo quando quiser em Perfil, Privacidade e dados.</p></div>
  <label class="ckl"><input type="checkbox" id="o1"><span>Sou pai, mãe ou responsável legal e autorizo o uso dos dados dos meus filhos neste aparelho para organizar a rotina e receber orientações (LGPD, art. 14).</span></label>
  <label class="ckl"><input type="checkbox" id="o2"><span>Entendi que o app é educativo e não substitui pediatra, psicólogo nem serviços de emergência.</span></label>
@@ -2418,7 +2420,7 @@ const LIC=(document.querySelector('meta[name="tempo-bom-licenca"]')||{}).content
 const provedor=()=>minhaIA()?'propria':sample?'claude':AI_API?'backend':null;
 /* ---------- Minha IA: a família usa a própria chave (Claude, ChatGPT ou Gemini) ----------
    A chave fica só neste aparelho (fora do estado S: não entra no arquivo exportado) e a conversa vai
-   direto do aparelho para a empresa escolhida. O Tempo Bom não recebe nem guarda a chave. */
+   direto do aparelho para a empresa escolhida. O Modo Offline não recebe nem guarda a chave. */
 const IA_PROV={
  anthropic:{n:'Claude (Anthropic)',m:'claude-opus-5-5',dica:'Crie a chave em console.anthropic.com, em API Keys. A assinatura Claude Pro não inclui chave de API: a API é cobrada à parte, por uso.'},
  openai:{n:'ChatGPT (OpenAI)',m:'gpt-4o-mini',dica:'Crie a chave em platform.openai.com, em API keys. A assinatura ChatGPT Plus não inclui chave de API: a API é cobrada à parte, por uso.'},
@@ -2450,7 +2452,7 @@ function iaSheet(){const c=minhaIA()||{p:'anthropic',m:IA_PROV.anthropic.m,k:''}
  <label style="margin-top:10px">Modelo<input id="iaM" value="${esc(c.m)}" autocomplete="off" spellcheck="false"></label>
  <label class="ckl"><input type="checkbox" id="iaL" ${lembra?'checked':''}><span>Lembrar neste aparelho (desmarque para pedir a chave a cada vez que abrir o app)</span></label>
  <button class="btn" id="iaT">Testar e conectar</button>${minhaIA()?'<button class="btn ghost" id="iaR" style="margin-top:8px;color:var(--red)">Desconectar e apagar a chave</button>':''}<p class="base" id="iaS" style="margin-top:8px"></p>
- <div class="card" style="margin-top:12px"><h3>Sua chave, suas regras</h3><p class="sub">A chave fica só neste aparelho. Ela não vai para o Tempo Bom e não entra no arquivo de dados que você baixa. As conversas vão direto daqui para a empresa que você escolheu, pelo contrato que você tem com ela, e são cobradas na sua conta. Os nomes dos filhos continuam trocados por "[filho]", e a detecção de risco continua funcionando sem IA. Não compartilhe a chave: quem tiver acesso a ela pode gastar no seu nome.</p></div>`,b=>{
+ <div class="card" style="margin-top:12px"><h3>Sua chave, suas regras</h3><p class="sub">A chave fica só neste aparelho. Ela não vai para o Modo Offline e não entra no arquivo de dados que você baixa. As conversas vão direto daqui para a empresa que você escolheu, pelo contrato que você tem com ela, e são cobradas na sua conta. Os nomes dos filhos continuam trocados por "[filho]", e a detecção de risco continua funcionando sem IA. Não compartilhe a chave: quem tiver acesso a ela pode gastar no seu nome.</p></div>`,b=>{
   b.addEventListener('change',e=>{if(e.target.name==='iaP'){p=e.target.value;$('iaD').textContent=IA_PROV[p].dica;if(p!==c.p||!$('iaM').value)$('iaM').value=IA_PROV[p].m}});
   $('iaT').onclick=async()=>{const k=$('iaK').value.trim()||(p===c.p?c.k:''),m=$('iaM').value.trim()||IA_PROV[p].m;if(!k){$('iaS').textContent='Cole a chave da '+IA_PROV[p].n+'.';return}
    $('iaT').disabled=true;$('iaS').textContent='Testando...';
@@ -2461,7 +2463,7 @@ function iaSheet(){const c=minhaIA()||{p:'anthropic',m:IA_PROV.anthropic.m,k:''}
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function purgeChat(){const lim=Date.now()-(S.chatDias||30)*864e5;S.chat=(S.chat||[]).filter(m=>(m.ts||Date.now())>=lim)}
 function privSheet(){let arm=false;const pv=provedor();
- sheet('Privacidade e dados',`<div class="card"><h3>O que fica guardado</h3><p class="sub">Só neste aparelho, no armazenamento do navegador: apelidos e idades dos filhos, interesses, rotina, check-ins, metas, combinados, planos, reflexões, missões, conversas com a orientadora (apagadas depois de ${S.chatDias} dias) e preferências. Não há conta, servidor do Tempo Bom com seus dados, anúncios ou venda de dados.</p></div>
+ sheet('Privacidade e dados',`<div class="card"><h3>O que fica guardado</h3><p class="sub">Só neste aparelho, no armazenamento do navegador: apelidos e idades dos filhos, interesses, rotina, check-ins, metas, combinados, planos, reflexões, missões, conversas com a orientadora (apagadas depois de ${S.chatDias} dias) e preferências. Não há conta, servidor do Modo Offline com seus dados, anúncios ou venda de dados.</p></div>
  ${LIC?`<div class="card"><h3>Acesso deste aparelho</h3><p class="sub" id="pvAc">Conferindo...</p><p class="base">O servidor guarda só o e-mail e o código da compra para liberar o app. Desconectar libera a vaga deste aparelho e não apaga os dados da família aqui.</p><button class="btn ghost" id="pvSair" style="margin-top:8px">Desconectar este aparelho</button></div>`:''}
  <div class="card"><h3>Orientadora com IA</h3><p class="sub">${pv==='propria'?`Ativa pela sua chave (${esc(IA_PROV[minhaIA().p].n)}): as conversas vão direto deste aparelho para essa empresa.`:pv==='claude'?'Ativa pelo Claude.':pv==='backend'?'Ativa pelo servidor configurado.':'Integração pendente: nenhum serviço de IA está conectado e nada é enviado.'} Quando ativa, a mensagem que você escreve é enviada ao serviço de IA só para gerar a resposta. Os nomes dos filhos cadastrados são trocados por "[filho]" antes do envio. As respostas são geradas automaticamente, não são revisadas por profissional e podem errar.</p>
  <label class="ckl"><input type="checkbox" id="pvIa" ${S.iaCtx?'checked':''}><span>Enviar à IA a idade e o foco da família (sem nomes)</span></label>
@@ -2475,7 +2477,7 @@ function privSheet(){let arm=false;const pv=provedor();
    $('pvSair').onclick=async()=>{if(!confirm('Desconectar este aparelho? Para voltar, você entra de novo com o e-mail e o código da compra.'))return;try{await fetch(LIC+'sair.php',{method:'POST',credentials:'same-origin'});location.href='entrar.html'}catch(e){toast('Sem conexão. Tente de novo com internet.')}}}
   $('pvIa').onchange=e=>{S.iaCtx=e.target.checked;if(S.familia.consent)S.familia.consent.ia=S.iaCtx;save()};
   $('pvD').onchange=e=>{S.chatDias=+e.target.value;purgeChat();save();rChat()};
-  $('pvE').onclick=async()=>{const filename=`tempo-bom-dados-${dk()}.json`,data=JSON.stringify(S,null,1),aviso='Arquivo gerado. Guarde em lugar seguro: ele tem dados dos seus filhos.';
+  $('pvE').onclick=async()=>{const filename=`modo-offline-dados-${dk()}.json`,data=JSON.stringify(S,null,1),aviso='Arquivo gerado. Guarde em lugar seguro: ele tem dados dos seus filhos.';
    if(dlNs){try{await dlNs.save({filename,data});$('pvM').textContent=aviso}catch(e){$('pvM').textContent='O download não foi feito. Tente de novo ou use "Copiar ou importar dados".'}return}
    if(window.claude){$('pvM').textContent='Nesta visualização o download não está disponível. Use "Copiar ou importar dados".';return}
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;document.body.appendChild(a);a.click();a.remove();$('pvM').textContent=aviso};
@@ -2491,7 +2493,7 @@ $('pPin').addEventListener('keydown',e=>{if(e.key==='Enter')$('pUn').click()});
 $('pTiles').addEventListener('click',e=>{const t=e.target.closest('[data-tile]');if(!t)return;const v=t.dataset.tile;
  if(v==='ajuda')openCentral();if(v==='ia'){$('coach').scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>$('cTxt').focus({preventScroll:true}),300)}if(v==='alm')openAlm();if(v==='jornada')openJornada()});
 function aboutSheet(){const G={};for(const k in REFS)(G[REFS[k].t]=G[REFS[k].t]||[]).push(k);
- sheet('Sobre e referências',`${LIC?'<p class="sub" style="margin-bottom:10px"><a href="termos.html" style="color:var(--priInk);font-weight:600">Termos de uso</a> · <a href="privacidade.html" style="color:var(--priInk);font-weight:600">Política de privacidade</a></p>':''}<p>O Tempo Bom é um apoio educativo para famílias. Ele organiza a rotina e traduz para casa abordagens estudadas em psicologia do desenvolvimento e em programas de orientação de pais. Não faz diagnóstico, não substitui pediatra ou psicólogo e não promete resultados.</p>
+ sheet('Sobre e referências',`${LIC?'<p class="sub" style="margin-bottom:10px"><a href="termos.html" style="color:var(--priInk);font-weight:600">Termos de uso</a> · <a href="privacidade.html" style="color:var(--priInk);font-weight:600">Política de privacidade</a></p>':''}<p>O Modo Offline é um apoio educativo para famílias. Ele organiza a rotina e traduz para casa abordagens estudadas em psicologia do desenvolvimento e em programas de orientação de pais. Não faz diagnóstico, não substitui pediatra ou psicólogo e não promete resultados.</p>
  <h4 style="margin:14px 0 6px">Como classificamos a evidência</h4>${Object.entries(EV_NIVEIS).map(([k,v])=>`<p class="sub" style="margin-bottom:6px"><span class="evd ${k}">${k}</span> ${esc(v.split(': ')[1]||v)}</p>`).join('')}
  <h4 style="margin:14px 0 6px">Governança do conteúdo</h4><p class="sub">${esc(META_PADRAO.autor)} · ${esc(META_PADRAO.status)} · revisão em ${REVISAO_DATA.split('-').reverse().join('/')}. A IA não publica nem altera orientações da biblioteca.</p>
  <h4 style="margin:14px 0 6px">Bibliografia</h4><p class="base">Cada referência mostra como foi conferida nesta revisão.</p>${Object.entries(G).map(([t,ks])=>`<details class="refs"><summary>${esc(t)} (${ks.length})</summary><ul>${refsHTML(ks)}</ul></details>`).join('')}

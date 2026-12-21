@@ -78,3 +78,8 @@
 - **Pronto:** a fonte Inter agora vem do próprio site (`fontes/`), sem carregar nada do Google. A política de privacidade pode dizer que o app não chama terceiros.
 - **Pendente (seu):** revisão por advogado de `termos.html` e `privacidade.html` (rascunhos com campos entre colchetes), conferir os nomes dos campos do webhook na documentação oficial da Hotmart, e fazer o teste real numa conta Hostinger e numa compra de teste. Nada disso foi testado em conta real. Guia completo: `VENDER.md`.
 - **Limite:** o arquivo único (`tempo-bom-completo.html`) não tem proteção de acesso. Serve para demonstração, não para entregar a clientes.
+
+## Atualização: novo nome
+
+- **Pronto:** o app passou a se chamar **Modo Offline — O guia para pais na era digital** (capa, título, ícone instalado, página Entrar, termos, privacidade, administração, imagem de Nossos 30 dias e textos da orientadora). Nomes internos (pasta `tempo-bom`, chave de armazenamento `tempobom.v3`) ficaram iguais para ninguém perder dados.
+- **Pendente:** busca de marca no INPI para "Modo Offline" e checar domínio e perfis em redes sociais. "Modo offline" é expressão comum em tecnologia, o que pode dificultar o registro como marca e a busca no Google: vale registrar com o subtítulo ou com um logotipo próprio.
