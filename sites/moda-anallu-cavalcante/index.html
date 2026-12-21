@@ -8,15 +8,29 @@
 <title>Anallu Cavalcante | Moda Feminina</title>
 <meta name="description" content="Moda feminina: vestidos, alfaiataria, conjuntos, tricôs e bolsas. Frete grátis acima de R$ 299, 6x sem juros e 5% off no PIX.">
 <meta name="theme-color" content="#F1E7DA">
+<!-- Ao publicar: troque img/capa.jpg pelo endereço completo (ex.: https://anallucavalcante.com.br/img/capa.jpg)
+     em og:image e twitter:image. Com o endereço completo a foto aparece quando o link é enviado no WhatsApp. -->
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Anallu Cavalcante Store">
 <meta property="og:title" content="Anallu Cavalcante | Moda Feminina">
 <meta property="og:description" content="As peças do nosso Instagram com preço, tamanhos e 6x sem juros. Frete grátis acima de R$ 299.">
 <meta property="og:image" content="img/capa.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="Modelo com look em tons de bege na loja Anallu Cavalcante">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="img/capa.jpg">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="img/capa.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="assets/fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"Anallu Cavalcante Store","description":"Moda feminina: vestidos, alfaiataria, conjuntos, tricôs, calçados e bolsas.","sameAs":["https://www.instagram.com/anallucavalcante/"],"currenciesAccepted":"BRL","paymentAccepted":"PIX, cartão de crédito"}</script>
 </head>
 <body>
 
@@ -38,9 +52,9 @@
       </button>
       <button class="ico" id="abrirBusca" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
     </div>
-    <a class="marca" href="#" aria-label="Anallu Cavalcante: início">
+    <a class="marca" href="#">
       <svg class="logo-ac" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><text x="50" y="58" text-anchor="middle" class="logo-ac-ini">AC</text><text x="50" y="75" text-anchor="middle" class="logo-ac-nome">Anallu Cavalcante</text></svg>
-      <span class="marca-txt"><span class="marca-nome" data-txt="nome"></span><span class="marca-assin" data-txt="assinatura"></span></span>
+      <span class="marca-txt"><span class="marca-nome" data-txt="nome"></span> <span class="marca-assin" data-txt="assinatura"></span></span>
     </a>
     <div class="acoes">
       <button class="ico so-desktop" id="abrirFavoritos" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><i class="bolha" id="qtdFav" hidden></i></button>
@@ -88,7 +102,8 @@
   </section>
 
   <!-- Vitrine: destaques, lançamentos e mais vendidos -->
-  <section class="vitrine" id="vitrine" aria-label="Vitrine">
+  <section class="vitrine" id="vitrine" aria-labelledby="tVitrine">
+    <h2 class="sr" id="tVitrine">Vitrine da loja</h2>
     <div class="sec-topo">
       <div class="vit-abas" id="vitAbas" role="tablist" aria-label="Seleções da vitrine"></div>
       <a class="link" href="#loja/todos">Ver todas as peças</a>
@@ -157,7 +172,8 @@
         </select>
       </label>
     </div>
-    <nav class="filtros" id="filtros" aria-label="Categorias"></nav>
+    <nav class="filtros" id="filtros" aria-label="Filtrar por categoria"></nav>
+    <h2 class="sr">Peças</h2>
     <div class="grade" id="grade" aria-live="polite"></div>
   </section>
 
@@ -263,7 +279,7 @@
 <footer class="rodape">
   <div class="rodape-in">
     <div class="rodape-marca">
-      <a class="marca" href="#" aria-label="Anallu Cavalcante: início">
+      <a class="marca" href="#">
         <svg class="logo-ac" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><text x="50" y="58" text-anchor="middle" class="logo-ac-ini">AC</text><text x="50" y="75" text-anchor="middle" class="logo-ac-nome">Anallu Cavalcante</text></svg>
         <span class="marca-nome" data-txt="nome"></span>
       </a>
@@ -302,7 +318,7 @@
 </footer>
 
 <!-- Atendimento: chat que tira dúvidas na hora e passa a conversa para o WhatsApp da loja -->
-<button class="chat-abrir" id="chatAbrir" type="button" aria-controls="chat" aria-expanded="false" aria-label="Abrir o atendimento">
+<button class="chat-abrir" id="chatAbrir" type="button" aria-controls="chat" aria-expanded="false" aria-label="Tire sua dúvida no atendimento">
   <svg class="chat-ico-abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5h15v10.5H10l-4.5 3.8v-3.8h-1z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg>
   <svg class="chat-ico-fechar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   <span class="chat-abrir-txt" aria-hidden="true">Tire sua dúvida</span>
@@ -313,14 +329,14 @@
 </div>
 
 <section class="chat" id="chat" role="dialog" aria-labelledby="chatTitulo" aria-describedby="chatSub" tabindex="-1" hidden>
-  <header class="chat-cab">
+  <div class="chat-cab">
     <svg class="logo-ac" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><text x="50" y="58" text-anchor="middle" class="logo-ac-ini">AC</text><text x="50" y="75" text-anchor="middle" class="logo-ac-nome">Anallu Cavalcante</text></svg>
     <div class="chat-cab-txt">
       <h2 id="chatTitulo">Atendimento</h2>
       <p id="chatSub">Assistente virtual da loja. Responde na hora.</p>
     </div>
     <button class="ico chat-x" id="chatFechar" type="button" aria-label="Fechar o atendimento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </header>
+  </div>
   <div class="chat-msgs" id="chatMsgs" role="log" aria-live="polite" aria-relevant="additions"></div>
   <div class="chat-pe">
     <form class="chat-form" id="chatForm" autocomplete="off">
@@ -339,7 +355,7 @@
 <div class="veu" id="veu" hidden></div>
 
 <!-- Sacola -->
-<aside class="gaveta" id="sacola" role="dialog" aria-modal="true" aria-labelledby="tSacola" hidden>
+<div class="gaveta" id="sacola" role="dialog" aria-modal="true" aria-labelledby="tSacola" hidden>
   <div class="gaveta-cab">
     <h2 id="tSacola">Sua sacola</h2>
     <button class="ico" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -357,10 +373,10 @@
     <button class="btn btn-bloco" id="irCheckout">Finalizar compra</button>
     <p class="mini centro">Nenhum dado de cartão é digitado neste site.</p>
   </div>
-</aside>
+</div>
 
 <!-- Checkout -->
-<aside class="gaveta" id="checkout" role="dialog" aria-modal="true" aria-labelledby="tCheck" hidden>
+<div class="gaveta" id="checkout" role="dialog" aria-modal="true" aria-labelledby="tCheck" hidden>
   <div class="gaveta-cab">
     <button class="ico" id="voltarSacola" aria-label="Voltar para a sacola"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
     <h2 id="tCheck">Finalizar pedido</h2>
@@ -400,7 +416,7 @@
     <label class="aceite"><input type="checkbox" name="aceite" required> Li e aceito a <a href="#" data-abrir="privacidade">Política de Privacidade</a> e as <a href="#" data-abrir="trocas">regras de troca</a>.</label>
     <button class="btn btn-bloco" type="submit">Enviar pedido pelo WhatsApp</button>
   </form>
-</aside>
+</div>
 
 <!-- Produto -->
 <div class="modal" id="modalProduto" role="dialog" aria-modal="true" aria-labelledby="mpNome" hidden>
@@ -473,7 +489,7 @@
 </div>
 
 <!-- Aviso de cookies (LGPD): com Pixel ou Analytics configurados, a cliente escolhe -->
-<div class="cookies" id="cookies" hidden>
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
   <p><span id="cookiesTxt">Usamos cookies essenciais para guardar sua sacola.</span> Saiba mais na <a href="#" data-abrir="privacidade">Política de Privacidade</a>.</p>
   <div class="cookies-botoes">
     <button class="btn" id="aceitarTodos" type="button" hidden>Aceitar todos</button>

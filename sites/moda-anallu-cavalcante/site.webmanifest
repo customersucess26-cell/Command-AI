@@ -1,0 +1,13 @@
+{
+  "name": "Anallu Cavalcante Store",
+  "short_name": "Anallu",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FBF7F1",
+  "theme_color": "#F1E7DA",
+  "icons": [
+    { "src": "img/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

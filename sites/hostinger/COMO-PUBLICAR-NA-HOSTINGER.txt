@@ -1,0 +1,67 @@
+COMO PUBLICAR O SITE DA ANALLU CAVALCANTE NA HOSTINGER
+=====================================================
+
+O QUE VEM NO PACOTE (anallu-cavalcante-site.zip, 1,7 MB)
+- Só o que o site usa: a página, a página de erro (404.html), os estilos, as fontes, as fotos
+  das 33 peças, os ícones e o .htaccess (segurança, https e cache).
+- Ficaram de fora o LEIA-ME, as prévias e as fotos que não aparecem no site.
+- O .htaccess já foi testado num servidor Apache. A Hostinger usa LiteSpeed, que lê o mesmo
+  arquivo do mesmo jeito.
+
+ANTES DE SUBIR: DEMONSTRAÇÃO OU LOJA DE VERDADE?
+- Para apresentar à dona da loja: suba como está. O site fica em modo demonstração: os botões
+  de WhatsApp mostram, numa janela, a mensagem que chegaria para a loja, e os depoimentos
+  aparecem com o aviso de que são exemplo.
+- Para vender de verdade: antes de subir, abra assets/loja.js num editor de texto (o Bloco de
+  Notas serve) e troque:
+    demonstracao: false
+    whatsapp: '55' + DDD + número, só números (ex.: '5581999998888')
+    email e cnpj (vazios não aparecem)
+    preços, tamanhos e os depoimentos reais (ou apague os de exemplo)
+  O resto da lista está no LEIA-ME.txt, em "O QUE TROCAR ANTES DE PUBLICAR".
+
+PASSO A PASSO NO PAINEL DA HOSTINGER (hPanel)
+1. Entre em hpanel.hostinger.com, abra o site (domínio) e entre no Gerenciador de Arquivos
+   (fica na parte de Arquivos).
+2. Abra a pasta public_html. Se houver arquivos de exemplo da Hostinger (default.php,
+   index.php ou index.html antigos), apague-os.
+3. Clique em Enviar (Upload) e envie o arquivo anallu-cavalcante-site.zip.
+4. Clique com o botão direito no zip e escolha Extrair. Extraia DENTRO da public_html, sem criar
+   subpasta: o index.html tem que ficar direto na public_html, ao lado das pastas assets e img.
+5. Apague o anallu-cavalcante-site.zip da public_html depois de extrair.
+6. O .htaccess pode não aparecer na lista (arquivos com ponto no começo ficam ocultos). Ele está
+   lá; para ver, ative "mostrar arquivos ocultos" nas configurações do gerenciador.
+7. Cadeado (https): no hPanel, em Segurança > SSL, confira se o certificado gratuito está
+   ativo para o domínio. Costuma ser automático e pode levar alguns minutos.
+
+DOMÍNIO
+- Comprado na própria Hostinger: já aponta para o site, não precisa fazer nada.
+- Registrado no Registro.br: no Registro.br, em DNS, troque os servidores para os que o hPanel
+  mostrar (normalmente ns1.dns-parking.com e ns2.dns-parking.com). Leva de algumas horas até
+  um dia para valer.
+- O site abre sem o www: quem digitar www.dominio vai direto para dominio (com https).
+
+DEPOIS QUE O DOMÍNIO ESTIVER NO AR (2 minutos, para a foto aparecer no WhatsApp)
+- No index.html, troque img/capa.jpg pelo endereço completo nas linhas og:image e
+  twitter:image, por exemplo: https://anallucavalcante.com.br/img/capa.jpg
+  O WhatsApp e o Instagram só mostram a foto do link com o endereço completo.
+
+TESTE NO CELULAR (5 minutos)
+- Abra http://seudominio (sem o s): tem que ir sozinho para https, com o cadeado.
+- Abra seudominio/qualquercoisa: tem que aparecer a página "Esta página não existe" da loja.
+- Monte um look, coloque na sacola e finalize: confira a mensagem que chega no WhatsApp.
+- Pergunte algo no atendimento (botão "Tire sua dúvida"), por exemplo "qual meu tamanho?".
+- Mande o link do site para você mesmo no WhatsApp e veja se aparece a foto da capa.
+
+PARA ATUALIZAR DEPOIS
+- Preços, peças e textos (assets/loja.js): envie o arquivo novo por cima do antigo. Vale na
+  hora para todo mundo.
+- Fotos: envie com o mesmo nome por cima. Quem já visitou o site pode ver a foto antiga por até
+  7 dias; para aparecer na hora, use um nome novo e troque o nome em assets/loja.js.
+- Se uma mudança não aparecer, use "Limpar cache" no hPanel (em Desempenho ou CDN, se estiver
+  ligado) e recarregue a página.
+
+GOOGLE E META
+- Google Search Console: cadastre o domínio para o site aparecer nas buscas.
+- Gerenciador de Negócios da Meta: verifique o domínio e cole o ID do Pixel em assets/loja.js
+  (campo metaPixel). O ID do Google Analytics vai no campo googleAnalytics.

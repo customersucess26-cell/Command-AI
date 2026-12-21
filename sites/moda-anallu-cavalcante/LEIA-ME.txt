@@ -33,7 +33,13 @@ O QUE TEM
 - O botão Voltar do navegador devolve a cliente ao mesmo ponto da vitrine ou do catálogo
 - Catálogo completo em página própria: abre só pelo menu, pelas categorias ou por
   "Ver todas as peças" (endereços #loja/vestidos, #loja/sale...), com filtros e ordenação
-- Compra rápida, favoritos, busca
+- Compra rápida, favoritos e busca que entende frases ("vestido vermelho", "calça preta até 300",
+  "algo para festa") e avisa quando a loja não tem a peça ou a cor
+- Pronto para publicar: página de erro (404.html) com a cara da loja, ícone para a tela inicial
+  do celular (apple-touch-icon e site.webmanifest), favicon.ico, robots.txt e os dados da loja
+  para o Google (nome e Instagram), além da foto e do texto que aparecem no link do WhatsApp
+- Acessibilidade conferida com o axe (o mesmo teste do Lighthouse): contraste, nomes dos botões
+  para leitor de tela, títulos em ordem e áreas de toque de pelo menos 24px
 - Preço "de/por", preço no PIX e parcelas sem juros em cada peça
 - Desconto ao levar o look completo no "Monte seu look"
 - Sacola com barra de frete grátis, cupom de 1ª compra (BEMVINDA10)
@@ -69,9 +75,10 @@ FOTOS (sem foto aparece uma ilustração, nunca imagem quebrada)
 - img/capa.jpg: a foto da capa (deitada, 16:9, 1672x941 ou maior). A modelo fica do meio para
   a direita e o lado esquerdo fica livre e claro para o texto. Também aparece quando o link do
   site é compartilhado no WhatsApp. No celular a foto é cortada no lado da modelo, então ela
-  precisa estar inteira na metade direita. look.jpg, boasvindas.jpg, banner.jpg e colecao.webp
-  não aparecem na página.
-- img/produtos/<id>.jpg (3:4, 900x1200): o nome é o id da peça em assets/loja.js
+  precisa estar inteira na metade direita. look.jpg, boasvindas.jpg, banner.jpg, monte.jpg e
+  colecao.webp não aparecem na página (ficam fora do pacote da Hostinger).
+- img/produtos/<id>.jpg (3:4, 900x1200): o nome é o id da peça em assets/loja.js. As fotos de
+  hoje estão em 600x800; com as originais em 900x1200 ficam mais nítidas na tela do celular
 - Para a página não repetir o mesmo rosto, as próximas fotos de modelo devem ser de mulheres
   diferentes, de corpo inteiro (cabeça e pés à mostra), no mesmo fundo de estúdio
 - O fundo de estúdio das fotos (#F7F0E8 a #E9DCCC) é o mesmo atrás de todas as fotos do site:
@@ -124,9 +131,11 @@ ANTES DE PUBLICAR (textos que precisam ser verdade)
 PUBLICAR NO DOMÍNIO PRÓPRIO (ex.: anallucavalcante.com.br)
 1. Domínio: registre no Registro.br (registro.br), no CPF ou no CNPJ da loja.
 2. Hospedagem, um destes caminhos:
-   a) Hospedagem com Apache (Hostinger, Locaweb, HostGator): envie o conteúdo desta pasta para
-      a pasta public_html pelo gerenciador de arquivos. O .htaccess já força HTTPS e liga os
-      cabeçalhos de segurança.
+   a) Hostinger (servidor LiteSpeed, que lê o .htaccess como o Apache), Locaweb ou HostGator:
+      use o pacote pronto sites/hostinger/anallu-cavalcante-site.zip e siga o passo a passo
+      em sites/hostinger/COMO-PUBLICAR-NA-HOSTINGER.txt. O .htaccess força HTTPS, tira o www,
+      liga os cabeçalhos de segurança, mostra a página 404 da loja e cuida do cache (preços
+      valem na hora; fotos ficam 7 dias no celular de quem já visitou).
    b) Netlify ou Cloudflare Pages (têm plano gratuito): arraste esta pasta no painel. O arquivo
       _headers faz o papel do .htaccess.
    Não precisa enviar: LEIA-ME.txt, previa-site.html e previa-imagem.jpg (são só para você).

@@ -6,10 +6,6 @@
 window.LOJA = {
   nome: 'Anallu Cavalcante',
   assinatura: 'Store',
-  /* Marcas da curadoria (aparecem numa faixa; deixe [] para esconder) */
-  marcas: ['FARM Rio'],
-  /* Brinde: sacola personalizada nas compras acima deste valor (0 = sem brinde) */
-  brindeAcima: 799,
   instagram: 'anallucavalcante',
 
   /* DEMONSTRAÇÃO: true enquanto o site é apresentado sem os dados reais da loja.
@@ -50,12 +46,7 @@ window.LOJA = {
   /* Fotos: coloque os arquivos na pasta img/ com o nome indicado em cada item.
      Sem a foto, o site mostra uma ilustração no lugar (nunca uma imagem quebrada). */
   fotos: {
-    hero: 'img/capa.jpg',   /* capa: foto deitada (16:9), a modelo à direita e o lado esquerdo livre para o texto */
-    look: 'img/look.jpg',
-    banner: 'img/banner.jpg',
-    monte: 'img/monte.jpg',
-    boasvindas: 'img/boasvindas.jpg',
-    colecao: 'img/colecao.webp'
+    hero: 'img/capa.jpg'    /* capa: foto deitada (16:9), a modelo à direita e o lado esquerdo livre para o texto */
   }
 };
 
@@ -135,7 +126,7 @@ window.PRODUTOS = [
 window.VITRINE = [
   { id: 'destaques',   nome: 'Destaques',     ids: ['ai-vestido-azul', 'longo-azul', 'ai-macacao-vermelho', 'conjunto-vermelho', 'ai-chemise', 'vestido-verde', 'ai-camisa-laco', 'vestido-vermelho-curto'] },
   { id: 'lancamentos', nome: 'Lançamentos',   ids: ['jaqueta-couro', 'ai-calca-caramelo', 'trico-menta', 'camisa-couro', 'casaco-trico', 'conjunto-laranja', 'sueter-saia', 'bota-preta'] },
-  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-vermelho', 'ai-pantalona-preta', 'bolsa-caramelo', 'camisa-marrom', 'vestido-rosa', 'ai-trico-preto', 'macacao-lima', 'bota-preta'] }
+  { id: 'vendidos',    nome: 'Mais vendidos', ids: ['longo-vermelho', 'ai-pantalona-preta', 'bolsa-caramelo', 'ai-camisa-salvia', 'vestido-rosa', 'ai-trico-preto', 'macacao-lima', 'bota-preta'] }
 ];
 
 window.LOOK = {

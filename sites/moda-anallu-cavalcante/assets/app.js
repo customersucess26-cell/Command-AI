@@ -181,7 +181,8 @@
 
   /* ---------- cartão de produto ---------- */
   function cardProduto(p) {
-    var box = el('div', { class: 'foto card-foto', role: 'button', tabindex: '0', 'aria-label': 'Ver ' + p.nome });
+    /* a foto abre a peça com o mouse ou o toque; no teclado e no leitor de tela quem abre é o link do nome */
+    var box = el('div', { class: 'foto card-foto' });
     foto(box, p.img, p.forma, p.nome);
     if (p.selo && p.selo !== 'Coleção Assinatura') box.appendChild(el('span', { class: 'card-selo', text: p.selo }));
     if (p.precoDe) box.appendChild(el('span', { class: 'card-selo off', text: '-' + Math.round((1 - p.preco / p.precoDe) * 100) + '%' }));
@@ -190,7 +191,6 @@
     fav.addEventListener('click', function (e) { e.stopPropagation(); alternaFav(p.id); });
     box.appendChild(fav);
     box.addEventListener('click', function () { irPara('peca/' + p.slug); });
-    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') irPara('peca/' + p.slug); });
 
     var pc = parcelas(p.preco);
     var nome = el('h3', { class: 'card-nome' }, [el('a', { href: '#peca/' + p.slug, text: p.nome })]);
@@ -398,9 +398,11 @@
 
   function slotMonte(pt, grande) {
     var it = escolha[pt.id], p = it && porId[it.id];
-    var b = el('button', { type: 'button', class: 'slot' + (grande ? ' slot-grande' : '') + (p ? ' cheio' : '') + (pt.id === parteAtiva ? ' ativo' : ''), 'aria-label': p ? 'Trocar ' + pt.nome + ': ' + p.nome : 'Escolher ' + pt.nome });
+    /* o nome lido pelo leitor de tela começa pela ação e repete o texto visível */
+    var b = el('button', { type: 'button', class: 'slot' + (grande ? ' slot-grande' : '') + (p ? ' cheio' : '') + (pt.id === parteAtiva ? ' ativo' : '') });
+    b.appendChild(el('span', { class: 'sr', text: p ? 'Trocar ' + pt.nome + ': ' : 'Escolher ' }));
     var f = el('div', { class: 'foto' });
-    if (p) foto(f, p.img, p.forma, p.nome); else { f.appendChild(ilustracao(pt.forma)); f.appendChild(el('span', { class: 'slot-mais', text: '+' })); }
+    if (p) foto(f, p.img, p.forma, ''); else { f.appendChild(ilustracao(pt.forma)); f.appendChild(el('span', { class: 'slot-mais', text: '+', 'aria-hidden': 'true' })); }
     b.appendChild(f);
     b.appendChild(el('span', { class: 'slot-nome', text: p ? p.nome : pt.nome }));
     b.appendChild(el('span', { class: 'slot-cor', text: p ? it.cor + ', ' + brl(p.preco) : pt.dica }));
@@ -755,6 +757,7 @@
   function desenhaSacola() {
     var qtd = sacola.reduce(function (s, i) { return s + i.qtd; }, 0);
     var b = $('#qtdSacola'); b.textContent = qtd; b.hidden = !qtd;
+    $('#abrirSacola').setAttribute('aria-label', qtd ? 'Sacola de compras, ' + qtd + (qtd > 1 ? ' peças' : ' peça') : 'Sacola de compras');
     var lista = $('#sacolaItens'); lista.textContent = '';
     $('#sacolaPe').hidden = !sacola.length;
     var t = totais();
@@ -816,18 +819,29 @@
 
   /* ---------- busca ---------- */
   function normal(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
-  function mostraBusca(lista, titulo) {
+  var SUGESTAO = 'Tente "vestido", "calça", "tricô" ou "bolsa".';
+  function mostraBusca(lista, titulo, vazio) {
     var r = $('#buscaRes'); r.textContent = '';
     if (titulo) r.appendChild(el('p', { text: titulo }));
-    if (!lista.length) { r.appendChild(el('p', { text: 'Nenhuma peça encontrada. Tente "vestido", "blazer" ou "saia".' })); return; }
+    if (!lista.length) { r.appendChild(el('p', { text: vazio || 'Nenhuma peça encontrada. ' + SUGESTAO })); return; }
     lista.forEach(function (p) { r.appendChild(cardProduto(p)); });
     atualizaFavs();
   }
+  /* a busca usa o mesmo índice do atendimento: entende "vestido vermelho", "calça preta até 300", "algo para festa" */
+  var buscaInteligente = null;
   $('#abrirBusca').addEventListener('click', function () { abrir('busca'); mostraBusca(PRODUTOS.slice(0, 4), 'Mais buscados'); });
   $('#buscaCampo').addEventListener('input', function () {
-    var q = normal(this.value.trim());
+    var bruto = this.value.trim(), q = normal(bruto);
     if (q.length < 2) { mostraBusca(PRODUTOS.slice(0, 4), 'Mais buscados'); return; }
-    mostraBusca(PRODUTOS.filter(function (p) { return normal(p.nome + ' ' + nomeCat(p.categoria)).indexOf(q) > -1; }));
+    var achou = buscaInteligente ? buscaInteligente(q.replace(/[!?.,;:()"]+/g, ' ')) : null;
+    /* palavra digitada que nenhuma peça tem ("roxo"), escrita como a cliente digitou */
+    var falta = achou && achou.semPeca && achou.semPeca.length ? bruto.split(/[\s,.;!?]+/).filter(function (w) { return achou.semPeca.indexOf(normal(w)) > -1; })[0] : null;
+    if (achou && achou.pecas.length) {
+      mostraBusca(achou.pecas.slice(0, 20), achou.ausente ? achou.ausente + ' a loja não tem agora. Veja outras opções:' : falta ? 'Nenhuma peça com "' + falta + '". Veja as mais parecidas:' : achou.parcial ? 'Não achamos tudo o que você escreveu. Veja as mais parecidas:' : null);
+      return;
+    }
+    var lista = PRODUTOS.filter(function (p) { return normal(p.nome + ' ' + nomeCat(p.categoria)).indexOf(q) > -1; });
+    mostraBusca(lista, null, achou && achou.ausente ? achou.ausente + ' a loja não tem no momento. ' + SUGESTAO : 'Nenhuma peça com "' + bruto + '". ' + SUGESTAO);
   });
 
   /* ---------- checkout ---------- */
@@ -1207,8 +1221,9 @@
     var LINK_OCASIAO = { frio: 'loja/casacos', verao: 'loja/a-florais' };
     var FAMILIA = { salvia: 'verde', menta: 'verde', lima: 'verde', oliva: 'verde', caramelo: 'marrom', chocolate: 'marrom', cafe: 'marrom', onca: 'marrom animal', bege: 'nude', creme: 'branco claro', off: 'branco claro', royal: 'azul', floral: 'florido estampado', estampa: 'estampado' };
     var SEM_CORTE = { calca: 1, bota: 1, saia: 1, blusa: 1, bolsa: 1, papete: 1, lima: 1, rosa: 1, menta: 1, cafe: 1, onca: 1, gola: 1, pelo: 1 };
-    var palavras = {};
+    var palavras = {}, palavrasNome = {};
     PRODUTOS.forEach(function (p) {
+      palavrasNome[p.id] = normal(p.nome).split(/[^a-z0-9]+/).filter(Boolean);
       var s = normal([p.nome, nomeCat(p.categoria), p.cores.map(function (c) { return c[0]; }).join(' '), p.selo || ''].join(' '));
       Object.keys(FAMILIA).forEach(function (f) { if (s.indexOf(f) > -1) s += ' ' + FAMILIA[f]; });
       palavras[p.id] = s.split(/[^a-z0-9]+/).filter(Boolean);
@@ -1219,8 +1234,8 @@
       if (!SEM_CORTE[w] && w.length > 4 && /[ao]$/.test(w)) w = w.slice(0, -1);
       return w;
     }
-    function bate(p, r) {
-      return palavras[p.id].some(function (w) { return SEM_CORTE[r] ? w === r || w === r + 's' : w.indexOf(r) === 0; });
+    function bate(p, r, soNome) {
+      return (soNome ? palavrasNome : palavras)[p.id].some(function (w) { return SEM_CORTE[r] ? w === r || w === r + 's' : w.indexOf(r) === 0; });
     }
     function buscaPecas(t) {
       var limpo = t.replace(/\b(bom dia|boa tarde|boa noite)\b/g, ' ');
@@ -1228,19 +1243,23 @@
       var teto = mp ? +mp[1] : null;
       var barato = /\b(barat\w*|em conta|menor preco|economic\w*)\b/.test(limpo);
       var tam = (limpo.match(/\b(?:tamanho|tam|no|na|numero)\s+(pp|p|m|g|gg|3[4-9])\b/) || [])[1];
-      var ocas = null, termos = [], ausente = null;
+      var ocas = null, termos = [], ausente = null, semPeca = [], origem = {};
       limpo.split(/[^a-z0-9]+/).forEach(function (w) {
         if (!w) return;
         if (OCASIAO[w]) { ocas = ocas || OCASIAO[w]; return; }
         if (AUSENTES[w]) { ausente = ausente || AUSENTES[w]; return; }
         if (w.length < 3 || PARADAS[w] || /^\d+$/.test(w)) return;
-        termos.push(raiz(SINONIMO[w] || w));
+        var r = raiz(SINONIMO[w] || w); origem[r] = w; termos.push(r);
       });
-      /* só contam as palavras que existem em alguma peça ("frete", "troca" não) */
-      termos = termos.filter(function (r, i) { return termos.indexOf(r) === i && PRODUTOS.some(function (p) { return bate(p, r); }); });
-      if (!termos.length && !ocas && !teto && !barato) return ausente ? { ausente: ausente, pecas: [] } : null;
+      /* só contam as palavras que existem em alguma peça ("frete", "troca" não); as outras vão em semPeca */
+      termos = termos.filter(function (r, i) {
+        if (termos.indexOf(r) !== i) return false;
+        if (PRODUTOS.some(function (p) { return bate(p, r); })) return true;
+        semPeca.push(origem[r]); return false;
+      });
+      if (!termos.length && !ocas && !teto && !barato) return ausente ? { ausente: ausente, semPeca: semPeca, pecas: [] } : null;
       function acha(base) {
-        var pontos = base.map(function (p, i) { return { p: p, n: termos.filter(function (r) { return bate(p, r); }).length, i: i }; });
+        var pontos = base.map(function (p, i) { return { p: p, n: termos.filter(function (r) { return bate(p, r); }).length, nn: termos.filter(function (r) { return bate(p, r, true); }).length, i: i }; });
         if (!termos.length) return pontos;
         var todas = pontos.filter(function (x) { return x.n === termos.length; });
         return todas.length ? todas : pontos.filter(function (x) { return x.n > 0; });
@@ -1250,16 +1269,19 @@
       if (teto) achadas = achadas.filter(function (x) { return x.p.preco <= teto; });
       if (tam) achadas = achadas.filter(function (x) { return x.p.tamanhos.indexOf(tam.toUpperCase()) > -1; });
       achadas.sort(function (a, b) {
-        return (b.n - a.n) || (barato || teto ? a.p.preco - b.p.preco : 0) || ((naVitrine[b.p.id] ? 1 : 0) - (naVitrine[a.p.id] ? 1 : 0)) || (a.i - b.i);
+        return (b.n - a.n) || (b.nn - a.nn) || (barato || teto ? a.p.preco - b.p.preco : 0) || ((naVitrine[b.p.id] ? 1 : 0) - (naVitrine[a.p.id] ? 1 : 0)) || (a.i - b.i);
       });
+      var parcial = termos.length > 0 && achadas.length > 0 && achadas[0].n < termos.length;
       var pecas = achadas.map(function (x) { return x.p; });
       var cats = pecas.map(function (p) { return p.categoria; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
       var link = ocas ? (LINK_OCASIAO[ocas[0]] || 'loja/' + ocas[0]) : cats.length === 1 ? 'loja/' + cats[0] : null;
       return {
-        pecas: pecas, teto: teto, tam: tam && tam.toUpperCase(), ocas: ocas, ausente: ausente, barato: barato, link: link,
+        pecas: pecas, teto: teto, tam: tam && tam.toUpperCase(), ocas: ocas, ausente: ausente, barato: barato, link: link, parcial: parcial, semPeca: semPeca,
         exato: !!link && link.indexOf('loja/') === 0 && selecao(link.slice(5)).lista.length === pecas.length /* o link mostra as mesmas peças */
       };
     }
+
+    buscaInteligente = buscaPecas; /* a lupa do topo usa a mesma busca */
 
     /* ---------- o que a cliente quis dizer ---------- */
     var R = {
@@ -1477,7 +1499,7 @@
     function fechaChat(semFoco) {
       if (chat.hidden) return;
       chat.hidden = true;
-      botao.setAttribute('aria-expanded', 'false'); botao.setAttribute('aria-label', 'Abrir o atendimento');
+      botao.setAttribute('aria-expanded', 'false'); botao.setAttribute('aria-label', 'Tire sua dúvida no atendimento');
       document.body.classList.remove('chat-on');
       if (!semFoco) botao.focus({ preventScroll: true });
     }
@@ -1523,9 +1545,11 @@
     $('#aceitarTodos').hidden = false; $('#aceitarCookies').textContent = 'Só os essenciais';
   }
   if (consentimento === 'todos') ligaMedicao();
-  if (!consentimento || (temMedicao && consentimento === true)) $('#cookies').hidden = false;
-  $('#aceitarTodos').addEventListener('click', function () { gravar('ac_cookies', 'todos'); $('#cookies').hidden = true; ligaMedicao(); });
-  $('#aceitarCookies').addEventListener('click', function () { gravar('ac_cookies', temMedicao ? 'essenciais' : true); $('#cookies').hidden = true; });
+  /* com o aviso na tela, o botão do atendimento sai do caminho no celular (classe no body) */
+  function avisoCookies(mostra) { $('#cookies').hidden = !mostra; document.body.classList.toggle('cookies-on', mostra); }
+  if (!consentimento || (temMedicao && consentimento === true)) avisoCookies(true);
+  $('#aceitarTodos').addEventListener('click', function () { gravar('ac_cookies', 'todos'); avisoCookies(false); ligaMedicao(); });
+  $('#aceitarCookies').addEventListener('click', function () { gravar('ac_cookies', temMedicao ? 'essenciais' : true); avisoCookies(false); });
 
   /* ---------- efeitos de rolagem ---------- */
   var topo = $('#topo');

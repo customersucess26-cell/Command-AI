@@ -1,4 +1,4 @@
-# Cabeçalhos de segurança para Netlify e Cloudflare Pages (o .htaccess vale para Apache/Hostinger)
+# Cabeçalhos para Netlify e Cloudflare Pages (na Hostinger quem faz isso é o .htaccess)
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
@@ -6,7 +6,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self'; font-src 'self'; script-src 'self' https://connect.facebook.net https://www.googletagmanager.com; connect-src 'self' https://viacep.com.br https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.g.doubleclick.net; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+# página, preços (loja.js) e estilo: conferidos a cada visita
 /assets/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: no-cache
+# fotos: 7 dias (uma foto trocada com o mesmo nome aparece em até uma semana)
 /img/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800
