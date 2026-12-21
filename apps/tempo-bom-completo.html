@@ -348,6 +348,7 @@ body.show .respb{position:fixed}
 [data-ilu=respira]{--im:var(--ilu-respira)}[data-ilu=jornada]{--im:var(--ilu-jornada)}[data-ilu=central]{--im:var(--ilu-central)}[data-ilu=filho]{--im:var(--ilu-filho)}[data-ilu=maos]{--im:var(--ilu-maos)}[data-ilu=almanaque]{--im:var(--ilu-almanaque)}[data-ilu=mesa]{--im:var(--ilu-mesa)}
 .ahero[data-ilu],.fihero[data-ilu]{background:linear-gradient(180deg,rgba(12,16,42,0) 0%,rgba(12,16,42,.35) 38%,rgba(12,16,42,.93) 78%),var(--im) center 35%/cover #141a3d;color:#fff;padding-top:clamp(120px,34vw,170px)}
 .fihero[data-ilu] p{color:#e6e8ff}.fihero[data-ilu] h3{color:#fff}
+.banner[data-ilu]{background:linear-gradient(90deg,rgba(12,16,42,.94) 0%,rgba(12,16,42,.72) 50%,rgba(12,16,42,.1) 100%),var(--im) 75% 40%/cover #141a3d;min-height:160px}.banner[data-ilu] svg.deco{display:none}
 .sos[data-ilu]{background:linear-gradient(90deg,rgba(12,16,42,.92) 0%,rgba(12,16,42,.7) 55%,rgba(12,16,42,.15) 100%),var(--im) 70% center/cover #141a3d}.sos[data-ilu] svg.deco{display:none}
 .rsimg{width:100%;aspect-ratio:4/3;max-height:30vh;border-radius:20px;background:var(--ilu-respira) center/cover;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .ahero{background:linear-gradient(135deg,var(--bn1),var(--bn2) 65%);color:#fff;border-radius:24px;padding:22px;margin-bottom:14px;position:relative;overflow:hidden}
@@ -499,9 +500,9 @@ details.refs ul,.rl{padding-left:18px;display:grid;gap:6px;font-size:12.5px;marg
  <div class="sb" data-sb></div>
  <div class="scr">
   <div class="hd"><div class="t"><h2>Metas</h2></div><button class="ib" id="glAdd2" aria-label="Nova meta" data-ico="plus"></button></div>
-  <div class="banner"><h2>Construa sua melhor versão</h2><p>Metas pelo método WOOP: desejo, obstáculo e um plano "se... então".</p><button class="btn sm" id="glAdd">Nova meta</button>
+  <div class="banner" data-ilu="jornada"><h2>Construa sua melhor versão</h2><p>Metas pelo método WOOP: desejo, obstáculo e um plano "se... então".</p><button class="btn sm" id="glAdd">Nova meta</button>
    <svg class="deco" viewBox="0 0 150 110" aria-hidden="true"><defs><linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--priA)"/><stop offset="1" style="stop-color:var(--priD)"/></linearGradient></defs><path d="M10 110l54-74 20 26 14-16 46 64z" fill="url(#mt)"/><path d="M64 36l20 26-12-2-8 8z" fill="#ffffff" opacity=".55"/><path d="M98 46l14 18-8-2z" fill="#ffffff" opacity=".4"/><path d="M64 36V8" stroke="#fff" stroke-width="2.5"/><path d="M64 8l20 7-20 7z" fill="#f0525a"/></svg></div>
-  <div class="sec"><h3>Metas de <span id="glWho"></span></h3></div>
+  <div class="sec"><h3 id="glWho">Metas da família</h3></div>
   <div id="goals"></div>
  </div>
  <nav class="nav" data-nav="metas" aria-label="Seções"></nav>
@@ -1780,7 +1781,7 @@ function logMom(t){if(!kid())return;S.mom.push({d:dk(),kid:S.cur,t,at:Date.now()
 
 /* ================= METAS ================= */
 function rMetas(){
- const k=kid();$('glWho').textContent=k?k.name:'';
+ const k=kid();$('glWho').textContent=k?`Metas de ${k.name}`:'Metas da família';
  const G=S.goals.filter(g=>k&&g.kid===k.id);
  $('goals').innerHTML=G.map(g=>`<button class="goal" data-g="${g.id}"><i style="background:${g.c}1f;color:${g.c}">${ic(g.i||'target')}</i><div><b>${esc(g.w)}</b><small>${g.n}/${g.tot} passos concluídos</small><div class="bar"><u style="width:${g.n/g.tot*100}%;background:${g.c}"></u></div></div>${ic('right')}</button>`).join('')||'<p class="empty">Nenhuma meta ainda. Escolham juntos algo que a criança quer conquistar.</p>';
  $('goals').querySelectorAll('.goal>svg').forEach(s=>s.classList.add('chev'));
