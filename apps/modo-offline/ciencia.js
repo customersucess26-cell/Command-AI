@@ -112,13 +112,76 @@ const CONTATOS=[
  ['CAPS / UBS','Atendimento em saúde mental pelo SUS, incluindo o CAPS infantojuvenil.']
 ];
 
+/* Contatos por país (o país é escolhido em Perfil → Idioma e país).
+   Funções: crise (apoio emocional e suicídio), medica, policia, denuncia (violência contra crianças),
+   protecao (órgão de proteção da criança), online (crimes na internet), saude (saúde mental pública).
+   CONFERIR todos os números antes de vender em cada país: serviços mudam. Brasil usa CONTATOS acima. */
+const FUNCAO_BR={'188':'crise','192':'medica','190':'policia','100':'denuncia','Conselho Tutelar':'protecao','SaferNet':'online','CAPS / UBS':'saude'};
+const PAISES={
+ BR:{n:'Brasil'},
+ PT:{n:'Portugal',c:[
+  ['112','geral','112: emergência médica, polícia e bombeiros, 24 horas.'],
+  ['808 24 24 24','crise','SNS 24: aconselhamento de saúde e apoio psicológico por telefone, 24 horas.'],
+  ['116 111','denuncia','SOS Criança: linha de apoio a crianças e famílias, gratuita.'],
+  ['CPCJ','protecao','Comissão de Proteção de Crianças e Jovens: procure a do seu concelho.'],
+  ['800 21 90 90','online','Linha Internet Segura: ajuda e denúncia de crimes on-line.'],
+  ['Centro de saúde','saude','Atendimento em saúde mental pelo SNS: comece pelo médico de família.']]},
+ ES:{n:'España',c:[
+  ['112','geral','112: emergência médica, polícia e bombeiros, 24 horas.'],
+  ['024','crise','024: linha de atenção à conduta suicida, gratuita, 24 horas.'],
+  ['900 20 20 10','denuncia','Fundação ANAR: ajuda a crianças e adolescentes em risco, gratuita, 24 horas.'],
+  ['017','online','INCIBE 017: ajuda em cibersegurança e problemas na internet, gratuita.'],
+  ['Centro de salud','saude','Atendimento em saúde mental pela rede pública: comece pelo médico de família.']]},
+ MX:{n:'México',c:[
+  ['911','geral','911: emergência médica, polícia e bombeiros, 24 horas.'],
+  ['800 911 2000','crise','Línea de la Vida: apoio emocional e prevenção do suicídio, gratuita, 24 horas.'],
+  ['DIF','protecao','Procuradoria de Proteção de Crianças e Adolescentes (DIF) do seu estado.'],
+  ['088','online','Guarda Nacional 088: denúncia de crimes, incluindo os cometidos pela internet.']]},
+ AR:{n:'Argentina',c:[
+  ['911','policia','911: polícia e emergências.'],
+  ['107','medica','107: emergência médica (SAME).'],
+  ['135','crise','135: Centro de Assistência ao Suicida (Buenos Aires e região), gratuito.'],
+  ['102','denuncia','Línea 102: proteção dos direitos de crianças e adolescentes.']]},
+ CO:{n:'Colombia',c:[
+  ['123','geral','123: emergência médica, polícia e bombeiros, 24 horas.'],
+  ['141','denuncia','Línea 141 do ICBF: proteção de crianças e adolescentes, gratuita, 24 horas.'],
+  ['106','crise','Línea 106: apoio emocional (Bogotá; em outras cidades, procure a linha local).']]},
+ CL:{n:'Chile',c:[
+  ['131','medica','131: ambulância (SAMU).'],
+  ['133','policia','133: Carabineros, polícia.'],
+  ['*4141','crise','*4141: linha de prevenção do suicídio, gratuita, 24 horas.'],
+  ['800 200 818','denuncia','Fono Infancia: orientação para famílias e crianças, gratuita.']]},
+ US:{n:'United States',c:[
+  ['911','geral','911: emergência médica, polícia e bombeiros, 24 horas.'],
+  ['988','crise','988 Suicide & Crisis Lifeline: apoio em crise, ligação ou mensagem, 24 horas.'],
+  ['1-800-422-4453','denuncia','Childhelp: linha nacional sobre abuso infantil, 24 horas.'],
+  ['1-800-843-5678','online','NCMEC CyberTipline: denúncia de exploração sexual de crianças on-line.']]},
+ GB:{n:'United Kingdom',c:[
+  ['999','geral','999: emergência médica, polícia e bombeiros, 24 horas.'],
+  ['116 123','crise','Samaritans: apoio emocional, gratuito, 24 horas.'],
+  ['0808 800 5000','denuncia','NSPCC: orientação para adultos preocupados com uma criança.'],
+  ['0800 1111','protecao','Childline: linha gratuita para crianças e adolescentes.']]},
+ XX:{n:'Outro país',c:[
+  ['112','geral','Número geral de emergência na Europa e em muitos países. Nas Américas, em geral 911. Confira o número do seu país.'],
+  ['Serviço de saúde','saude','Procure o serviço público de saúde ou um psicólogo da sua cidade.']]}
+};
+/* Para cada função, que contato do país usar (geral cobre médica e polícia). */
+function contatosPais(funcoes){const P=(window.IDIOMA&&window.IDIOMA.pais)||'BR';
+ if(P==='BR'||!PAISES[P])return CONTATOS.filter(c=>!funcoes||funcoes.includes(c[0]));
+ const want=funcoes?funcoes.map(k=>FUNCAO_BR[k]||k):null,L=PAISES[P].c;
+ const sel=want?L.filter(c=>want.includes(c[1])||(c[1]==='geral'&&want.some(w=>w==='medica'||w==='policia'||w==='denuncia'||w==='protecao'))):L;
+ return (sel.length?sel:L.filter(c=>c[1]==='geral')).map(c=>[c[0],c[2]])}
+/* Números de emergência imediata do país (para os textos curtos). */
+function emergPais(){const P=(window.IDIOMA&&window.IDIOMA.pais)||'BR';if(P==='BR'||!PAISES[P])return {crise:'188',medica:'192',policia:'190'};
+ const L=PAISES[P].c,f=k=>(L.find(c=>c[1]===k)||L.find(c=>c[1]==='geral')||L[0])[0];return {crise:f('crise'),medica:f('medica'),policia:f('policia')}}
+
 /* Palavras que disparam o protocolo de segurança (o app nunca depende só da IA nesses casos). */
 const RISCO=[
- {k:'suicidio',t:'Fala de suicídio ou de não querer viver',p:['suicid','se matar','me matar','quer morrer','querer morrer','nao quer mais viver','tirar a propria vida','sumir para sempre','acabar com tudo'],c:['188','192']},
- {k:'autolesao',t:'Automutilação',p:['se corta','se cortando','cortes no braco','automutil','se machuca de proposito','se machucar de proposito','autolesao'],c:['188','192','CAPS / UBS']},
- {k:'abuso',t:'Suspeita de abuso ou violência sexual',p:['abuso sexual','abusad','estupr','tocou nas partes','tocar nas partes','partes intimas','assedio','molest'],c:['100','190','Conselho Tutelar']},
- {k:'violencia',t:'Violência em casa',p:['espancad','agredid','violencia domestica','apanha muito','ameacou matar','marcas roxas'],c:['190','100','Conselho Tutelar']},
- {k:'exploracao',t:'Exploração sexual on-line',p:['nudes','foto intima','fotos intimas','sextors','chantage','aliciad','grooming','pedofil'],c:['SaferNet','100','190']},
- {k:'bullying',t:'Bullying grave ou ameaças',p:['bullying grave','ameacad','ameaca de morte','apanhou na escola','cyberbullying'],c:['Conselho Tutelar','100']},
- {k:'alimentar',t:'Sinais de transtorno alimentar',p:['vomita depois de comer','vomitar depois','parou de comer','nao come nada','laxante','emagrecendo muito','sem menstruar'],c:['CAPS / UBS','192']}
+ {k:'suicidio',t:'Fala de suicídio ou de não querer viver',p:['suicid','se matar','me matar','quer morrer','querer morrer','nao quer mais viver','tirar a propria vida','sumir para sempre','acabar com tudo','kill myself','kill himself','kill herself','want to die','wants to die','end my life','end it all','matarme','matarse','quiere morir','quitarse la vida','no quiere vivir'],c:['188','192']},
+ {k:'autolesao',t:'Automutilação',p:['se corta','se cortando','cortes no braco','automutil','se machuca de proposito','se machucar de proposito','autolesao','self harm','self-harm','cutting himself','cutting herself','cuts on','autolesion','cortarse','se lastima a proposito'],c:['188','192','CAPS / UBS']},
+ {k:'abuso',t:'Suspeita de abuso ou violência sexual',p:['abuso sexual','abusad','estupr','tocou nas partes','tocar nas partes','partes intimas','assedio','molest','sexual abuse','sexually abused','touched private','private parts','rape','violad','violacion','tocamientos','acoso sexual'],c:['100','190','Conselho Tutelar']},
+ {k:'violencia',t:'Violência em casa',p:['espancad','agredid','violencia domestica','apanha muito','ameacou matar','marcas roxas','domestic violence','beaten','beats him','beats her','hits him','golpead','le pega','maltrato'],c:['190','100','Conselho Tutelar']},
+ {k:'exploracao',t:'Exploração sexual on-line',p:['nudes','foto intima','fotos intimas','sextors','chantage','aliciad','grooming','pedofil','sextort','blackmail','chantaj','intimate photo','nude photo','fotos intimas','acosador'],c:['SaferNet','100','190']},
+ {k:'bullying',t:'Bullying grave ou ameaças',p:['bullying grave','ameacad','ameaca de morte','apanhou na escola','cyberbullying','severe bullying','threatened','death threat','amenaza','amenazad','acoso escolar'],c:['Conselho Tutelar','100']},
+ {k:'alimentar',t:'Sinais de transtorno alimentar',p:['vomita depois de comer','vomitar depois','parou de comer','nao come nada','laxante','emagrecendo muito','sem menstruar','vomits after eating','throws up after','stopped eating','not eating','laxative','deja de comer','no come nada','vomita despues','bajando mucho de peso'],c:['CAPS / UBS','192']}
 ];

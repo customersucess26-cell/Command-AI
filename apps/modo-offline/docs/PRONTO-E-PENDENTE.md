@@ -93,3 +93,21 @@
 ## Atualização: nova copy da capa
 
 - **Pronto:** capa com o gancho de tirar os filhos das telas: "Desligar a tela é fácil. Difícil é a birra que vem depois.", subtítulo sobre o que dizer na hora e o que colocar no lugar da tela, selos "O que dizer na birra", "Combinados de tela" e "50 missões longe da tela" (número real da biblioteca de missões) e botão "Ativar o modo offline". A copy promete orientação, não bloqueio de aparelhos.
+
+## Atualização: idiomas PT, ES e EN (etapa 1)
+
+Pronto:
+
+- Seletor PT · ES · EN na capa e o item "Idioma e país" em Perfil. O app abre no idioma do navegador (português, espanhol; qualquer outro vira inglês) e guarda a escolha neste aparelho.
+- Telas, botões, avisos, mensagens de erro, Respira, Ferramentas, Minha jornada, Plano de mídia, Privacidade, Minha IA e o protocolo de segurança traduzidos (cerca de 1.360 textos).
+- Emergência por país: Brasil, Portugal, Espanha, México, Argentina, Colômbia, Chile, Estados Unidos e Reino Unido. Para outros países, número geral (112, ou 911 nas Américas) e o aviso para conferir. O Brasil continua com CVV 188, SAMU 192, 190, Disque 100, Conselho Tutelar, SaferNet e CAPS/UBS.
+- A detecção de risco reconhece também frases em espanhol e inglês.
+- Com IA conectada, a orientadora responde no idioma escolhido e cita os contatos do país.
+
+Pendente (próximas etapas):
+
+- **Conferir todos os números de emergência fora do Brasil** com as fontes oficiais de cada país antes de vender lá. Foram escritos de memória.
+- Traduzir o conteúdo: as 23 situações, as técnicas do Almanaque, as 50 missões, a bibliografia e os níveis de evidência. Hoje esses textos aparecem em português nas versões ES e EN.
+- Busca (situações e Almanaque) com palavras em espanhol e inglês.
+- Páginas de venda (entrar, termos e privacidade) em ES e EN. Nos termos, a versão em português prevalece.
+- Revisão das traduções por um nativo de cada idioma.

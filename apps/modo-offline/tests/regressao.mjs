@@ -24,8 +24,8 @@ const ok = (c, m) => { if (!c) throw new Error(m); };
 
 const browser = await chromium.launch();
 const erros = [];
-async function nova(vp = { width: 390, height: 844 }) {
-  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1 });
+async function nova(vp = { width: 390, height: 844 }, locale = 'pt-BR') {
+  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, locale });
   ctx.setDefaultTimeout(4000);
   const pg = await ctx.newPage();
   pg.on('pageerror', e => erros.push(e.message));
@@ -243,6 +243,31 @@ await caso('Migração: dados v3 antigos são aceitos e convertidos para v4', as
 const p3 = await nova({ width: 1600, height: 1000 });
 await caso('Vitrine em tela larga mostra todas as telas, inclusive Modo filho', async () => {
   const vis = await p3.$$eval('[data-p]', e => e.filter(x => !x.hidden).length); ok(vis >= 9, 'telas visíveis: ' + vis);
+});
+
+// 4. Idiomas e emergência por país
+await caso('Idioma: navegador em espanhol abre em espanhol, com emergência do país e troca para inglês', async () => {
+  const p4 = await nova({ width: 390, height: 844 }, 'es-MX');
+  ok((await p4.textContent('#wStart')).includes('Activar el modo offline'), 'capa não ficou em espanhol');
+  ok(await p4.evaluate(() => document.documentElement.lang === 'es' && IDIOMA.pais === 'MX'), 'idioma ou país errado');
+  const cs = await p4.evaluate(() => contatosPais(null).map(c => c[0]));
+  ok(cs.includes('911') && !cs.includes('188'), 'contatos do México errados: ' + cs.join(','));
+  await p4.click('.lgq [data-lgq="en"]'); await p4.waitForLoadState(); await p4.waitForTimeout(400);
+  ok((await p4.textContent('#wStart')).includes('Turn on offline mode'), 'não trocou para inglês');
+  const sv = await p4.evaluate(() => JSON.parse(localStorage.getItem('modooffline.idioma')));
+  ok(sv.l === 'en', 'idioma não salvo');
+  await p4.click('.lgq [data-lgq="pt"]'); await p4.waitForLoadState(); await p4.waitForTimeout(400);
+  ok((await p4.textContent('#wStart')).includes('Ativar o modo offline'), 'não voltou ao português');
+  await p4.context().close();
+});
+await caso('Idioma: país fora da lista usa número geral e o Brasil mantém CVV, SAMU e Disque 100', async () => {
+  const p5 = await nova({ width: 390, height: 844 }, 'fr-FR');
+  ok(await p5.evaluate(() => IDIOMA.lang === 'en' && IDIOMA.pais === 'XX'), 'padrão para outro idioma errado');
+  ok(await p5.evaluate(() => contatosPais(null)[0][0] === '112'), 'sem número geral');
+  await p5.evaluate(() => IDIOMA.trocar('pt', 'BR')); await p5.waitForLoadState(); await p5.waitForTimeout(400);
+  const cs = await p5.evaluate(() => contatosPais(null).map(c => c[0]));
+  ok(['188', '192', '190', '100'].every(n => cs.includes(n)), 'Brasil sem os números de sempre');
+  await p5.context().close();
 });
 
 ok(true);

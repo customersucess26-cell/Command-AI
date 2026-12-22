@@ -113,6 +113,7 @@ body.show .welcome{min-height:0;height:auto;flex:1;overflow:hidden}
 .logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--g1),var(--pri) 55%,var(--g2));display:grid;place-items:center;box-shadow:0 10px 28px rgba(var(--rgb),.45)}
 .logo svg{width:30px;height:30px}
 .brand span{font-size:26px;letter-spacing:-.02em;font-weight:300}.brand b{font-weight:800}
+.lgq{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));right:20px;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);z-index:3}.lgq a{color:#c7c9ea;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.04em;padding:6px 10px;border-radius:99px}.lgq a.on{background:#fff;color:#1b1840}
 .wlogo{margin:0 0 6px -6px;line-height:0}.wlogo img{width:min(220px,60vw);height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
 .welcome h1{margin:26px 0 12px;color:#fff;font-size:36px;line-height:1.08;letter-spacing:-.03em}
 .welcome h1 span{background:linear-gradient(90deg,var(--hl1),var(--hl2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -426,6 +427,7 @@ details.refs ul,.rl{padding-left:18px;display:grid;gap:6px;font-size:12.5px;marg
  <div class="sb" data-sb></div>
  <div class="welcome">
   <div class="wt">
+   <div class="lgq" role="group" aria-label="Idioma" data-notr><a href="#" data-lgq="pt">PT</a><a href="#" data-lgq="es">ES</a><a href="#" data-lgq="en">EN</a></div>
    <div class="wlogo"><img src="logo.png" alt="Modo Offline: o guia para pais na era digital" width="760" height="305"></div>
    <h1>Desligar a tela<br>é fácil.<br><span>Difícil é a birra</span><br>que vem depois.</h1>
    <p class="l">O Modo Offline mostra o que dizer na hora e o que colocar no lugar da tela, com base na psicologia infantil.</p>
@@ -560,8 +562,8 @@ details.refs ul,.rl{padding-left:18px;display:grid;gap:6px;font-size:12.5px;marg
   <div class="card"><h3>Como encontrar um psicólogo</h3><div style="display:grid;gap:10px;margin-top:10px;font-size:14px">
    <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">1</i><p><b>Confira o registro.</b> Todo psicólogo tem CRP. Consulte o nome no Cadastro Nacional do Conselho Federal de Psicologia: <a href="https://cadastro.cfp.org.br" style="color:var(--pri);font-weight:600">cadastro.cfp.org.br</a></p></div>
    <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">2</i><p><b>Pergunte a abordagem.</b> Para crianças e famílias, as de melhor evidência são a terapia cognitivo-comportamental infantil, a terapia de interação pais-criança e os programas de orientação de pais.</p></div>
-   <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">3</i><p><b>Opções gratuitas ou de baixo custo.</b> Unidade Básica de Saúde e CAPS infantojuvenil pelo SUS, e clínicas-escola de psicologia das universidades.</p></div>
-   <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">4</i><p><b>Urgência.</b> CVV 188 (apoio emocional, 24h), SAMU 192, e Disque 100 para violência contra crianças.</p></div>
+   <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">3</i><p data-br-only><b>Opções gratuitas ou de baixo custo.</b> Unidade Básica de Saúde e CAPS infantojuvenil pelo SUS, e clínicas-escola de psicologia das universidades.</p></div>
+   <div class="row" style="align-items:flex-start;gap:12px"><i class="num1">4</i><p data-br-only><b>Urgência.</b> CVV 188 (apoio emocional, 24h), SAMU 192, e Disque 100 para violência contra crianças.</p></div>
   </div></div>
  </div>
  <nav class="nav" data-nav="pais" aria-label="Seções"></nav>
@@ -617,6 +619,10 @@ details.refs ul,.rl{padding-left:18px;display:grid;gap:6px;font-size:12.5px;marg
 
 <div id="toastHost" aria-live="polite"></div>
 
+<script src="i18n-pad.js"></script>
+<script src="i18n-es.js"></script>
+<script src="i18n-en.js"></script>
+<script src="i18n.js"></script>
 <script src="almanaque.js"></script>
 <script src="ciencia.js"></script>
 <script src="situacoes.js"></script>
@@ -1097,9 +1103,9 @@ let sample=null,ctl=null;
 const NOAI='A sessão com a orientadora funciona com o app aberto no Claude. Enquanto isso, use as ferramentas e as situações abaixo.';
 const HELLO='Oi! Sou a orientadora do Modo Offline. Aqui você pode falar sem julgamento sobre o que está difícil com seu filho: birras, telas, brigas, escola, sono, adolescência.\n\nMe conta: o que aconteceu, e com que frequência isso acontece?';
 const TOPICS=['Birras e explosões','Não quer ajudar em casa','Briga por tela','Brigas entre irmãos','Adolescente fechado','Medo e ansiedade','Perdi a paciência'];
-const SYS=c=>`Você é a orientadora parental do app Modo Offline, numa conversa com um pai, mãe ou cuidador no Brasil. Baseie-se em abordagens de parentalidade estudadas (programas de treinamento de pais como PCIT, Incredible Years e Triple P, Soluções Colaborativas e Proativas, coaching emocional, SPACE para ansiedade, entrevista motivacional), sem exagerar a força da evidência e sem dizer "cientificamente comprovado".
-Como conduzir: acolha primeiro, sem julgar. Faça no máximo uma pergunta por mensagem, só quando faltar informação importante. Com contexto suficiente, ofereça: o que pode estar por trás (como hipótese, nunca diagnóstico), 2 ou 3 frases prontas entre aspas e um passo concreto para esta semana. Quando fizer sentido, cite pelo nome uma técnica do Almanaque do app: ${ALM.map(a=>a.t).join('; ')}. Até 170 palavras, português do Brasil, texto simples sem markdown nem asteriscos.
-Limites: não diagnostique, não indique nem ajuste medicamentos, não faça psicoterapia, não prometa resultados e não substitua avaliação profissional. Nada de punição física, humilhação, ameaças, castigos com telas ou competição entre irmãos. Se houver sinais de risco (suicídio, automutilação, abuso, violência, exploração on-line, bullying grave, transtorno alimentar), diga com cuidado para buscar ajuda agora: CVV 188, SAMU 192, 190, Disque 100 ou Conselho Tutelar; o app também mostra esses contatos. Se o problema for intenso ou durar semanas, sugira psicólogo ou pediatra. Se não souber, diga que não sabe.
+const SYS=c=>`Você é a orientadora parental do app Modo Offline, numa conversa com um pai, mãe ou cuidador (país: ${PAISES[IDIOMA.pais]?PAISES[IDIOMA.pais].n:'Brasil'}). Baseie-se em abordagens de parentalidade estudadas (programas de treinamento de pais como PCIT, Incredible Years e Triple P, Soluções Colaborativas e Proativas, coaching emocional, SPACE para ansiedade, entrevista motivacional), sem exagerar a força da evidência e sem dizer "cientificamente comprovado".
+Como conduzir: acolha primeiro, sem julgar. Faça no máximo uma pergunta por mensagem, só quando faltar informação importante. Com contexto suficiente, ofereça: o que pode estar por trás (como hipótese, nunca diagnóstico), 2 ou 3 frases prontas entre aspas e um passo concreto para esta semana. Quando fizer sentido, cite pelo nome uma técnica do Almanaque do app: ${ALM.map(a=>a.t).join('; ')}. Até 170 palavras, texto simples sem markdown nem asteriscos. ${IDIOMA.instrucaoIA()}
+Limites: não diagnostique, não indique nem ajuste medicamentos, não faça psicoterapia, não prometa resultados e não substitua avaliação profissional. Nada de punição física, humilhação, ameaças, castigos com telas ou competição entre irmãos. Se houver sinais de risco (suicídio, automutilação, abuso, violência, exploração on-line, bullying grave, transtorno alimentar), diga com cuidado para buscar ajuda agora, com estes contatos do país da família: ${contatosPais(null).map(c=>c[0]).join(', ')}; o app também mostra esses contatos. Se o problema for intenso ou durar semanas, sugira psicólogo ou pediatra. Se não souber, diga que não sabe.
 Contexto (sem nomes): ${c}`;
 function rChat(){const M=S.chat||[],box=$('cMsgs');box.innerHTML='';
  const add=(cls,html)=>{const d=document.createElement('div');d.className='bub '+cls;d.innerHTML=html;box.appendChild(d)};
@@ -1124,7 +1130,21 @@ function buscaApp(txt){const T=qTerms(txt);if(!T.length)return {sits:[],alm:[]};
  const sits=SITUACOES.map(s=>({s,n:score(T,s.t+' '+s.tags)+(f&&s.f.includes(f)?.5:0)})).filter(x=>x.n>=1).sort((a,b)=>b.n-a.n).slice(0,3).map(x=>x.s.id);
  const alm=ALM.map(a=>({a,n:score(T,[a.t,a.por,a.oque,a.quando].join(' '))})).filter(x=>x.n>=1).sort((a,b)=>b.n-a.n).slice(0,2).map(x=>x.a.id);
  return {sits,alm}}
-function aiNote(){$('cNote').textContent=provedor()?'Respostas geradas por IA, não revisadas por profissional. Orientação educativa: não é psicoterapia nem diagnóstico. Em risco, ligue 188 ou 192.':'Sem IA conectada: o assistente responde com o conteúdo do próprio app (situações e técnicas), sem custo. Se você já paga uma IA, conecte a sua chave em Perfil, Minha IA. A detecção de risco funciona sempre.'}
+function idiomaSheet(){const P=IDIOMA.pais;
+ sheet('Idioma e país',`<div class="card"><h3>Idioma</h3><div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">${['pt','es','en'].map(l=>`<button class="btn sm ${l===IDIOMA.lang?'':'ghost'}" data-lg="${l}" data-notr>${IDIOMA.nomes[l]}</button>`).join('')}</div>
+ <h3 style="margin-top:16px">País</h3><p class="sub">Define os telefones de emergência mostrados no app.</p><select id="lgP" style="margin-top:8px">${Object.keys(PAISES).map(k=>`<option value="${k}" ${k===P?'selected':''}>${PAISES[k].n}</option>`).join('')}</select>
+ <p class="sub" style="margin-top:12px">Contatos de emergência deste país:</p>${contatosHTML(null)}</div>
+ <p class="base" style="margin-top:12px">O conteúdo foi escrito em português e traduzido. Em caso de dúvida, vale o texto em português.</p>`,b=>{
+  b.querySelectorAll('[data-lg]').forEach(x=>x.onclick=()=>IDIOMA.trocar(x.dataset.lg,$('lgP').value));
+  $('lgP').onchange=e=>{IDIOMA.trocar(IDIOMA.lang,e.target.value)}})}
+function aplicaPais(){if(IDIOMA.pais==='BR')return;const ps=document.querySelectorAll('[data-br-only]');
+ if(ps[0])ps[0].innerHTML='<b>Opções gratuitas ou de baixo custo.</b> Serviço público de saúde da sua cidade e clínicas-escola de psicologia das universidades.';
+ if(ps[1])ps[1].innerHTML='<b>Urgência.</b> <span data-notr>'+contatosPais(null).slice(0,3).map(c=>esc(c[0])).join(', ')+'.</span> <span>Veja todos os contatos do seu país em Perfil, Idioma e país.</span>'}
+aplicaPais();
+document.querySelectorAll('[data-lgq]').forEach(x=>x.onclick=e=>{e.preventDefault();IDIOMA.trocar(x.dataset.lgq)});
+document.querySelectorAll('[data-lgq]').forEach(x=>x.classList.toggle('on',x.dataset.lgq===IDIOMA.lang));
+function recusaIA(){const E=emergPais();return IDIOMA.pais==='BR'?'Não consigo ajudar com esse pedido por aqui. Se houver risco a alguém, ligue 188 (CVV), 192 (SAMU) ou 190.':`Não consigo ajudar com esse pedido por aqui. Se houver risco a alguém, ligue ${[...new Set([E.crise,E.medica,E.policia])].join(' ou ')}.`}
+function aiNote(){$('cNote').textContent=provedor()?'Respostas geradas por IA, não revisadas por profissional. Orientação educativa: não é psicoterapia nem diagnóstico. '+(IDIOMA.pais==='BR'?'Em risco, ligue 188 ou 192.':`Em risco, ligue ${emergPais().crise} ou ${emergPais().medica}.`):'Sem IA conectada: o assistente responde com o conteúdo do próprio app (situações e técnicas), sem custo. Se você já paga uma IA, conecte a sua chave em Perfil, Minha IA. A detecção de risco funciona sempre.'}
 async function send(txt){
  txt=txt.trim();if(!txt||ctl)return;
  const rs=riscos(txt),now=Date.now(),prov=provedor();
@@ -1186,7 +1206,7 @@ function rPerfil(){
  $('pfG').textContent=k?S.goals.filter(g=>g.kid===k.id).length:0;
  $('pfC').textContent=k?w.filter(d=>S.special[d]&&S.special[d][k.id]).length:0;
  const nn=notes().length;
- const M=[['target','Minhas metas','',()=>go('metas')],['bell','Notificações',nn?`<span class="num">${nn}</span>`:'',notifSheet],['map','Mapa da família','',guard(()=>openMapa())],['flag','Minha jornada',String(S.planos.filter(p=>p.st==='ativo').length||''),guard(openJornada)],['heart','Nossos 30 dias','',guard(()=>openRetro())],['smile','Modo filho','',()=>go('filho')],['guide','Espaço dos pais','',()=>go('pais')],['book','Almanaque do resgate','',()=>openAlm()],['talk','Combinados',String(S.deals.filter(d=>k&&d.kid===k.id).length),dealsSheet],['screen','Plano de mídia','',mediaSheet],['people','Família',S.kids.length+' filhos',famSheet],['star','Cores do app',PALS.find(x=>x[0]===S.pal)?.[1]||'',palSheet],['spark','Minha IA',minhaIA()?IA_PROV[minhaIA().p].n.split(' ')[0]:'',guard(()=>iaSheet())],['lock','Privacidade e dados','',privSheet],['info','Sobre e referências','',aboutSheet]];
+ const M=[['target','Minhas metas','',()=>go('metas')],['bell','Notificações',nn?`<span class="num">${nn}</span>`:'',notifSheet],['map','Mapa da família','',guard(()=>openMapa())],['flag','Minha jornada',String(S.planos.filter(p=>p.st==='ativo').length||''),guard(openJornada)],['heart','Nossos 30 dias','',guard(()=>openRetro())],['smile','Modo filho','',()=>go('filho')],['guide','Espaço dos pais','',()=>go('pais')],['book','Almanaque do resgate','',()=>openAlm()],['talk','Combinados',String(S.deals.filter(d=>k&&d.kid===k.id).length),dealsSheet],['screen','Plano de mídia','',mediaSheet],['people','Família',S.kids.length+' filhos',famSheet],['star','Cores do app',PALS.find(x=>x[0]===S.pal)?.[1]||'',palSheet],['spark','Minha IA',minhaIA()?IA_PROV[minhaIA().p].n.split(' ')[0]:'',guard(()=>iaSheet())],['lock','Privacidade e dados','',privSheet],['globe','Idioma e país',IDIOMA.nomes[IDIOMA.lang],idiomaSheet],['info','Sobre e referências','',aboutSheet]];
  $('pfMenu').innerHTML=M.map((m,i)=>`<button data-pm="${i}">${ic(m[0])}<span>${m[1]}</span><em>${m[2]}</em><span class="chev" style="flex:none">${ic('right')}</span></button>`).join('');
  $('pfMenu').onclick=e=>{const b=e.target.closest('[data-pm]');if(b)M[b.dataset.pm][3]()};
 }
@@ -1320,6 +1340,7 @@ Object.assign(I,{
  flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
  smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
  shield:'<path d="M12 3 4.5 6v6c0 4.4 3.2 8 7.5 9 4.3-1 7.5-4.6 7.5-9V6z"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/>',
  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'
 });
 const VF={b:'conferida nesta revisão',p:'indicada pelo projeto, a conferir',m:'citada de memória, a conferir'};
@@ -1330,7 +1351,15 @@ const dayDiff=(a,b=dk())=>Math.round((new Date(b)-new Date(a))/864e5);
 const wkKey=(off=0)=>dk(week(off)[0]);
 
 /* ---------- segurança: detecção de risco (sem IA) ---------- */
-const RISCO_O={
+const RISCO_O_G={
+ suicidio:'Fique com a pessoa e não a deixe sozinha. Afaste objetos perigosos e medicamentos. Ouça sem julgar e pergunte com calma se ela pensa em se matar: perguntar não coloca a ideia na cabeça. Ligue para a linha de apoio emocional abaixo, ou para a emergência se houver tentativa ou perigo imediato.',
+ autolesao:'Mantenha a calma e cuide dos ferimentos (emergência médica se forem graves). Não puna nem exponha. Diga que quer ajudar e procure avaliação em saúde mental o quanto antes.',
+ abuso:'Acredite e acolha, sem interrogar nem pedir detalhes várias vezes. Diga que a culpa não é dela. Afaste a criança do possível agressor e denuncie aos contatos abaixo ou à polícia. Procure atendimento de saúde.',
+ violencia:'Se a violência está acontecendo agora, ligue para a emergência. Proteja a criança e você. Denuncie aos serviços de proteção à criança.',
+ exploracao:'Não apague as conversas: salve prints e links. Não negocie nem pague ao chantagista. Depois de salvar as provas, bloqueie e denuncie aos contatos abaixo ou à polícia. Acolha seu filho sem culpar.',
+ bullying:'Acolha e registre o que aconteceu (datas, prints, testemunhas). Comunique a escola por escrito. Se houver ameaça ou agressão, procure os serviços de proteção à criança ou a polícia.',
+ alimentar:'Evite comentários sobre peso e corpo. Procure o pediatra ou o serviço de saúde: transtornos alimentares precisam de avaliação médica. Desmaios, fraqueza intensa ou vômitos frequentes: emergência médica.'};
+const RISCO_O_BR={
  suicidio:'Fique com a pessoa e não a deixe sozinha. Afaste objetos perigosos e medicamentos. Ouça sem julgar e pergunte com calma se ela pensa em se matar: perguntar não coloca a ideia na cabeça. Ligue 188 para orientação, ou 192 se houver tentativa ou perigo imediato.',
  autolesao:'Mantenha a calma e cuide dos ferimentos (SAMU 192 se forem graves). Não puna nem exponha. Diga que quer ajudar e procure avaliação em saúde mental o quanto antes: CAPS, UBS ou psicólogo.',
  abuso:'Acredite e acolha, sem interrogar nem pedir detalhes várias vezes. Diga que a culpa não é dela. Afaste a criança do possível agressor e denuncie: Disque 100, Conselho Tutelar ou 190. Procure atendimento de saúde.',
@@ -1338,11 +1367,12 @@ const RISCO_O={
  exploracao:'Não apague as conversas: salve prints e links. Não negocie nem pague ao chantagista. Depois de salvar as provas, bloqueie e denuncie na SaferNet, no Disque 100 ou à polícia. Acolha seu filho sem culpar.',
  bullying:'Acolha e registre o que aconteceu (datas, prints, testemunhas). Comunique a escola por escrito. Se houver ameaça ou agressão, procure o Conselho Tutelar ou a polícia.',
  alimentar:'Evite comentários sobre peso e corpo. Procure pediatra, UBS ou CAPS: transtornos alimentares precisam de avaliação médica. Desmaios, fraqueza intensa ou vômitos frequentes: SAMU 192.'};
+const RISCO_O=new Proxy({},{get:(o,k)=>(IDIOMA.pais!=='BR'?RISCO_O_G:RISCO_O_BR)[k]});
 function riscos(txt){const n=' '+norm(txt||'')+' ';return RISCO.filter(r=>r.p.some(p=>n.includes(p)))}
-const telOf=k=>/^\d+$/.test(k)?`<a class="btn sm" href="tel:${k}">${ic('phone')}Ligar ${k}</a>`:'';
-function contatosHTML(keys){return CONTATOS.filter(c=>!keys||keys.includes(c[0])).map(([k,t])=>`<div class="ctt"><div><b>${esc(k)}</b><p>${esc(t)}</p></div>${telOf(k)}</div>`).join('')}
+const telOf=k=>/^[\d*][\d\s-]*$/.test(k)?`<a class="btn sm" href="tel:${k.replace(/[\s-]/g,'')}">${ic('phone')}Ligar ${k}</a>`:'';
+function contatosHTML(keys){return contatosPais(keys).map(([k,t])=>`<div class="ctt"><div><b>${esc(k)}</b><p>${esc(t)}</p></div>${telOf(k)}</div>`).join('')}
 function safetyHTML(keys){const R=keys&&keys.length?RISCO.filter(r=>keys.includes(r.k)):RISCO;const cs=[...new Set(R.flatMap(r=>r.c))];
- return `<div class="riskc"><b>${ic('shield')}Segurança primeiro</b><p>Se alguém corre perigo agora, ligue <a href="tel:190">190</a> ou <a href="tel:192">192</a>. Esta orientação é fixa do app e não depende da IA.</p></div>
+ return `<div class="riskc"><b>${ic('shield')}Segurança primeiro</b><p>${(()=>{const E=emergPais();return E.policia===E.medica?`Se alguém corre perigo agora, ligue <a href="tel:${E.policia}">${E.policia}</a>.`:`Se alguém corre perigo agora, ligue <a href="tel:${E.policia}">${E.policia}</a> ou <a href="tel:${E.medica}">${E.medica}</a>.`})()} Esta orientação é fixa do app e não depende da IA.</p></div>
  ${R.map(r=>`<details class="g" ${keys&&keys.length?'open':''}><summary><b>${esc(r.t)}</b>${ic('down')}</summary><div class="gb"><p>${esc(RISCO_O[r.k])}</p>${contatosHTML(r.c)}</div></details>`).join('')}
  ${keys&&keys.length?'':`<h4 style="margin:14px 0 6px">Todos os contatos</h4>${contatosHTML(null)}`}
  <p class="base" style="margin-top:10px">Conteúdo em revisão profissional. O app não monitora ninguém e não aciona serviços sozinho: a ligação é sempre sua.</p>`}
@@ -1660,13 +1690,13 @@ async function chamarIA(c,system,msgs,signal){let r,j;
  if(c.p==='anthropic'){const novo=/^claude-(opus|sonnet|haiku|fable|mythos)-5/.test(c.m),fb=/^claude-(opus-5|sonnet-5-5|fable)/.test(c.m);const h={'content-type':'application/json','x-api-key':c.k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};if(fb)h['anthropic-beta']='server-side-fallback-2026-07-01';
   r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:h,body:JSON.stringify(Object.assign({model:c.m,max_tokens:4000,system,messages:msgs},novo?{output_config:{effort:'low'}}:{},fb?{fallbacks:'default'}:{}))});
   j=await r.json().catch(()=>({}));if(!r.ok)throw iaErr(r.status,j.error&&j.error.message);
-  if(j.stop_reason==='refusal')return 'Não consigo ajudar com esse pedido por aqui. Se houver risco a alguém, ligue 188 (CVV), 192 (SAMU) ou 190.';
+  if(j.stop_reason==='refusal')return recusaIA();
   return (j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('').trim()}
  if(c.p==='openai'){r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',signal,headers:{'content-type':'application/json',authorization:'Bearer '+c.k},body:JSON.stringify({model:c.m,messages:[{role:'system',content:system},...msgs],max_completion_tokens:1500})});
   j=await r.json().catch(()=>({}));if(!r.ok)throw iaErr(r.status,j.error&&j.error.message);return ((j.choices||[])[0]?.message?.content||'').trim()}
  if(c.p==='gemini'){r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(c.m)}:generateContent`,{method:'POST',signal,headers:{'content-type':'application/json','x-goog-api-key':c.k},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),generationConfig:{maxOutputTokens:1500}})});
   j=await r.json().catch(()=>({}));if(!r.ok)throw iaErr(r.status,j.error&&j.error.message);const cand=(j.candidates||[])[0];
-  if(!cand||cand.finishReason==='SAFETY')return 'Não consigo ajudar com esse pedido por aqui. Se houver risco a alguém, ligue 188 (CVV), 192 (SAMU) ou 190.';
+  if(!cand||cand.finishReason==='SAFETY')return recusaIA();
   return ((cand.content&&cand.content.parts)||[]).map(p=>p.text||'').join('').trim()}
  }catch(e){if(e&&(e.code||e.name==='AbortError'))throw e;throw {code:'erro',text:'Não consegui conectar com a IA. Confira a internet. Dentro da visualização do Claude, conexões externas são bloqueadas: lá, use a IA do próprio Claude.'}}
  throw {code:'erro',text:'Provedor de IA desconhecido.'}}
@@ -1723,7 +1753,7 @@ function aboutSheet(){const G={};for(const k in REFS)(G[REFS[k].t]=G[REFS[k].t]|
  <h4 style="margin:14px 0 6px">Como classificamos a evidência</h4>${Object.entries(EV_NIVEIS).map(([k,v])=>`<p class="sub" style="margin-bottom:6px"><span class="evd ${k}">${k}</span> ${esc(v.split(': ')[1]||v)}</p>`).join('')}
  <h4 style="margin:14px 0 6px">Governança do conteúdo</h4><p class="sub">${esc(META_PADRAO.autor)} · ${esc(META_PADRAO.status)} · revisão em ${REVISAO_DATA.split('-').reverse().join('/')}. A IA não publica nem altera orientações da biblioteca.</p>
  <h4 style="margin:14px 0 6px">Bibliografia</h4><p class="base">Cada referência mostra como foi conferida nesta revisão.</p>${Object.entries(G).map(([t,ks])=>`<details class="refs"><summary>${esc(t)} (${ks.length})</summary><ul>${refsHTML(ks)}</ul></details>`).join('')}
- <p class="base" style="margin-top:12px">Em risco, ligue CVV 188, SAMU 192 ou 190.</p>`)}
+ <p class="base" style="margin-top:12px">${IDIOMA.pais==='BR'?'Em risco, ligue CVV 188, SAMU 192 ou 190.':`Em risco, ligue ${[...new Set(Object.values(emergPais()))].join(', ')}.`}</p>`)}
 
 $('evBody').addEventListener('click',e=>{const b=e.target.closest('[data-ind]');if(!b)return;const w=wkKey();S.semanal[w]=S.semanal[w]||{};S.semanal[w][b.dataset.ind]=+b.dataset.v;save();rEvol()});
 

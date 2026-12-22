@@ -70,3 +70,9 @@ Perfil → **Nossos 30 dias** (ou Minha jornada). Mostra o que a família regist
 ### Vender o app
 
 Passo a passo completo em `VENDER.md`: gerar o zip (`python3 build_site.py`), subir na Hostinger, criar `licenca/config.php`, ligar o webhook da Hotmart e fazer uma compra de teste. Para atender clientes (aparelho perdido, cortesia, bloqueio), use `licenca/admin.php`.
+
+### Idiomas (PT, ES, EN)
+
+Os textos das telas ficam em `i18n/textos.tsv`, uma linha por texto: português, espanhol e inglês, separados por TAB. `{}` marca uma parte que muda (nome, número). Para corrigir ou incluir uma tradução, edite o TSV e rode `python3 i18n/gera.py`: ele refaz `i18n-es.js`, `i18n-en.js` e `i18n-pad.js`. Para achar textos novos sem tradução, rode `python3 i18n/extrai.py index.html ciencia.js saida.json` e compare com o TSV.
+
+Os números de emergência por país ficam em `PAISES`, em `ciencia.js`. Confira cada número na fonte oficial antes de vender no país.

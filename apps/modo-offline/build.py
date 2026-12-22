@@ -2,7 +2,7 @@
 """Gera ../modo-offline.html (um único arquivo) a partir dos arquivos desta pasta.
 Uso: python3 build.py
 - embute as imagens (capa, árvore e as 7 ilustrações ilu-*.jpg) e o ícone em base64;
-- coloca almanaque.js, ciencia.js, situacoes.js e missoes.js dentro do HTML;
+- coloca os dicionários de idioma (i18n-*.js), almanaque.js, ciencia.js, situacoes.js e missoes.js dentro do HTML;
 - tira o manifest e o service worker, que não funcionam num arquivo solto.
 A fonte da verdade continua sendo index.html e os .js desta pasta: edite lá e rode este script."""
 import base64, pathlib, re, sys
@@ -29,7 +29,7 @@ h = troca(h, 'src="capa2.jpg"', f'src="{b64("capa2.jpg", "image/jpeg")}"')
 h = troca(h, '<img src="arvore.jpg"', '<img src="${ARVORE}"')
 for nome in ['respira', 'jornada', 'central', 'filho', 'maos', 'almanaque', 'mesa']:
     h = troca(h, f'url(ilu-{nome}.jpg)', f'url({b64(f"ilu-{nome}.jpg", "image/jpeg")})')
-for js in ['almanaque.js', 'ciencia.js', 'situacoes.js', 'missoes.js']:
+for js in ['i18n-pad.js', 'i18n-es.js', 'i18n-en.js', 'i18n.js', 'almanaque.js', 'ciencia.js', 'situacoes.js', 'missoes.js']:
     codigo = (AQUI / js).read_text(encoding='utf-8')
     if js == 'almanaque.js':
         codigo += f'\nconst ARVORE="{b64("arvore.jpg", "image/jpeg")}";\n'

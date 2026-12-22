@@ -81,3 +81,7 @@ Observações: assinaturas de consumidor (ChatGPT Plus, Gemini Advanced, Claude 
 - **App:** a meta `tempo-bom-licenca` (preenchida por `build_site.py`) liga no app o cartão "Acesso deste aparelho" e os links de termos e privacidade. Sem ela (arquivo único, artifact), o app funciona como antes.
 - **Service worker:** não guarda em cache nada de `/licenca/`, nem respostas redirecionadas ou de outro domínio.
 - **Fontes:** Inter servida localmente (`fontes/`, licença OFL); o arquivo único embute a fonte.
+
+## Atualização: idiomas (`i18n.js`)
+
+O app continua escrito em português. `i18n.js` traduz a tela depois de pronta: troca cada texto em português pela tradução do dicionário (`i18n-es.js`, `i18n-en.js`, chaveados por um hash do texto) e usa modelos com `{}` (`i18n-pad.js`) para frases com partes variáveis. Um MutationObserver traduz o que aparece depois; `alert`, `confirm`, datas e o texto da imagem de "Nossos 30 dias" também passam pelo tradutor. O que a família digita e as mensagens dela no chat não são traduzidos. Idioma e país ficam em `localStorage['modooffline.idioma']`; trocar recarrega a página. Os dicionários são gerados por `i18n/gera.py` a partir de `i18n/textos.tsv`.

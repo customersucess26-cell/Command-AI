@@ -66,6 +66,10 @@ ok      idade inválida não entra no prompt
 Todos os testes do servidor passaram.
 ```
 
+## Idiomas
+
+Dois casos novos em `tests/regressao.mjs`: navegador em espanhol (México) abre em espanhol com os contatos do México e troca para inglês e de volta ao português; navegador em francês cai no inglês com o número geral 112, e o Brasil mantém CVV, SAMU, 190 e Disque 100. Os outros casos rodam com o navegador em português. Resultado: 27 de 27 em `index.html` e em `modo-offline.html`; venda 30 de 30.
+
 ## Regressões encontradas e corrigidas durante os testes
 
 1. **Ouvintes acumulados** nas folhas e sobreposições: no onboarding, o passo 0 continuava escutando os passos seguintes e quebrava (`Cannot read properties of null`). Era um problema antigo, também presente nas folhas da v3. Corrigido recriando o corpo da folha a cada abertura.
