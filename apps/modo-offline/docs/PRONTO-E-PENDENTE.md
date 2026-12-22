@@ -89,3 +89,7 @@
 - **Pronto:** logotipo do Modo Offline (rosa dos ventos com avião) na capa e na página Entrar; ícone do app (tela inicial do celular, aba do navegador, iPhone) feito só com a rosa dos ventos sobre fundo azul-escuro. Arquivos: `logo.png` (capa), `icone-192.png`, `icone-512.png`, `apple-touch-icon.png`, `icone.svg` e o original enviado em `logo-original.webp`.
 - O logotipo tem letras brancas e fundo transparente: funciona em fundo escuro. Para fundo claro (impressos, e-mail), peça ao designer uma versão com letras escuras.
 - **Arquivos renomeados:** a pasta agora é `apps/modo-offline/`, o arquivo único é `apps/modo-offline.html` e o pacote da Hostinger é `apps/modo-offline-site.zip`.
+
+## Atualização: nova copy da capa
+
+- **Pronto:** capa com o gancho de tirar os filhos das telas: "Desligar a tela é fácil. Difícil é a birra que vem depois.", subtítulo sobre o que dizer na hora e o que colocar no lugar da tela, selos "O que dizer na birra", "Combinados de tela" e "50 missões longe da tela" (número real da biblioteca de missões) e botão "Ativar o modo offline". A copy promete orientação, não bloqueio de aparelhos.
