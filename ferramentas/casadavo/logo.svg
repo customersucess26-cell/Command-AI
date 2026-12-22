@@ -1,0 +1,18 @@
+<svg viewBox="0 0 600 600" role="img" aria-label="Logo provisória da Casa da Vó" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="cv-fundo" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="#a5552c"/><stop offset=".55" stop-color="#6e3519"/><stop offset="1" stop-color="#3a1a0b"/></radialGradient>
+<linearGradient id="cv-ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dca0"/><stop offset=".5" stop-color="#c8923f"/><stop offset="1" stop-color="#f0cf8a"/></linearGradient>
+</defs>
+<circle cx="300" cy="300" r="300" fill="url(#cv-fundo)"/>
+<circle cx="300" cy="300" r="282" fill="none" stroke="url(#cv-ouro)" stroke-width="3"/>
+<circle cx="300" cy="300" r="266" fill="none" stroke="url(#cv-ouro)" stroke-width="1" stroke-dasharray="2 7" opacity=".7"/>
+<g fill="none" stroke="url(#cv-ouro)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M196 214 300 132l104 82"/>
+<path d="M216 200v116h168V200"/>
+<path d="M352 160v-26h22v42"/>
+<path d="M234 236h132M234 262h132M234 288h132" stroke-width="3" opacity=".55"/>
+</g>
+<path d="M300 300s-34-20-40-42c-4-15 6-28 20-28 9 0 15 5 20 12 5-7 11-12 20-12 14 0 24 13 20 28-6 22-40 42-40 42z" fill="url(#cv-ouro)"/>
+<text x="300" y="420" text-anchor="middle" font-family="Cormorant,Georgia,'DejaVu Serif',serif" font-style="italic" font-weight="700" font-size="92" fill="#f8ecd4">Casa da Vó</text>
+<text x="303" y="476" text-anchor="middle" font-family="Jost,system-ui,'DejaVu Sans',sans-serif" font-weight="500" font-size="30" letter-spacing="9" fill="#f0e2c8">GASTRONOMIA</text>
+</svg>
