@@ -115,9 +115,12 @@ body.show .welcome{min-height:0;height:auto;flex:1;overflow:hidden}
 .brand span{font-size:26px;letter-spacing:-.02em;font-weight:300}.brand b{font-weight:800}
 .lgq{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));right:20px;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);z-index:3}.lgq a{color:#c7c9ea;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.04em;padding:6px 10px;border-radius:99px}.lgq a.on{background:#fff;color:#1b1840}
 .wlogo{margin:0 0 6px -6px;line-height:0}.wlogo img{width:min(220px,60vw);height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
-.welcome h1{margin:26px 0 12px;color:#fff;font-size:36px;line-height:1.08;letter-spacing:-.03em}
-.welcome h1 span{background:linear-gradient(90deg,var(--hl1),var(--hl2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.welcome .l{color:#c9cbe4;font-size:15px;max-width:22em}
+.welcome h1{margin:26px 0 14px;color:#fff;font-weight:800}
+.welcome h1 small{display:block;font-size:21px;font-weight:500;line-height:1.2;letter-spacing:-.01em;color:#d9dbf3;margin-bottom:8px}
+.welcome h1 span{display:block;font-size:39px;line-height:1.04;letter-spacing:-.035em;padding-bottom:.06em;background:linear-gradient(100deg,#fff 0%,#fff 38%,var(--hl1) 70%,var(--hl2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome .l{color:#c9cbe4;font-size:15.5px;line-height:1.55;max-width:21em;text-wrap:pretty}
+.welcome .l b{color:#fff;font-weight:600}
+html[lang=es] .welcome h1 span{font-size:33px}
 .wline{width:84px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--g1),var(--g2));margin:18px 0 16px}
 .wbadges{display:grid;gap:10px;justify-items:start}
 .wbadges div{display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13.5px;line-height:1.25;min-width:170px}
@@ -132,7 +135,7 @@ body.show .welcome{min-height:0;height:auto;flex:1;overflow:hidden}
 .wb p{text-align:center;margin-top:14px;font-size:13px;color:#aeb1cf;display:flex;gap:8px;justify-content:center;align-items:center}
 .wb p svg{width:16px;height:16px}
 .wb p a{color:#c4c5ff;font-weight:600;text-decoration:none}
-@media (max-height:740px){.welcome h1{font-size:31px;margin-top:18px}.wline{margin:12px 0}.wbadges div{padding:6px 14px 6px 8px}.welcome .l{display:none}.wphoto{margin-top:-40px}.wb{margin-top:-56px}}
+@media (max-height:740px){.welcome h1{margin-top:18px}.welcome h1 small{font-size:18px;margin-bottom:6px}.welcome h1 span{font-size:33px}.wline{margin:12px 0}.wbadges div{padding:6px 14px 6px 8px}.welcome .l{display:none}.wphoto{margin-top:-40px}.wb{margin-top:-56px}}
 body.show #p-boasvindas .sb{position:absolute;left:0;right:0;top:0;color:#fff;z-index:3}
 body.show #p-boasvindas .welcome .wt{padding-top:56px}
 
@@ -429,7 +432,7 @@ details.refs ul,.rl{padding-left:18px;display:grid;gap:6px;font-size:12.5px;marg
   <div class="wt">
    <div class="lgq" role="group" aria-label="Idioma" data-notr><a href="#" data-lgq="pt">PT</a><a href="#" data-lgq="es">ES</a><a href="#" data-lgq="en">EN</a></div>
    <div class="wlogo"><img src="logo.png" alt="Modo Offline: o guia para pais na era digital" width="760" height="305"></div>
-   <h1>Desligar a tela<br>é fácil.<br><span>Difícil é a birra</span><br>que vem depois.</h1>
+   <h1><small>Desligar a tela é fácil.</small><span>Difícil é a birra<br>que vem depois.</span></h1>
    <p class="l">O Modo Offline mostra o que dizer na hora e o que colocar no lugar da tela, com base na psicologia infantil.</p>
    <div class="wline"></div>
    <div class="wbadges">
